@@ -1183,6 +1183,41 @@
       "reviews": [
         "reviews/ready-formal.md"
       ]
+    },
+    {
+      "id": "A031",
+      "title": "A common name for all ready occurrences",
+      "status": "completed",
+      "path": "research/approaches/A031.md",
+      "owner": "Codex TLCA-7-common-name",
+      "next_step": "Analyze variable information outside ready subwords.",
+      "depends_on": [
+        "C025"
+      ],
+      "evidence": [
+        "notes/2026-12-13-common-name.md"
+      ],
+      "reviews": [
+        "reviews/common-name.md"
+      ]
+    },
+    {
+      "id": "C026",
+      "title": "A single name for every future ready occurrence",
+      "status": "supported",
+      "path": "research/claims/C026.md",
+      "owner": "Codex TLCA-7-common-name",
+      "next_step": "Check if merging the remaining variables can hide inequality.",
+      "depends_on": [
+        "A031",
+        "C025"
+      ],
+      "evidence": [
+        "notes/2026-12-13-common-name.md"
+      ],
+      "reviews": [
+        "reviews/common-name.md"
+      ]
     }
   ]
 }
