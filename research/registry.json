@@ -2020,7 +2020,8 @@
         "formal/FrontierResearch/Describe.lean",
         "formal/FrontierResearch/DecideTagged.lean",
         "formal/audit.json",
-        "formal/AxiomAudit.lean"
+        "formal/AxiomAudit.lean",
+        "results/tagged-check.json"
       ],
       "reviews": [
         "reviews/tagged-formal.md"
@@ -2046,7 +2047,8 @@
         "formal/FrontierResearch/Describe.lean",
         "formal/FrontierResearch/DecideTagged.lean",
         "formal/audit.json",
-        "formal/AxiomAudit.lean"
+        "formal/AxiomAudit.lean",
+        "results/tagged-check.json"
       ],
       "reviews": [
         "reviews/tagged-formal.md"
