@@ -77,23 +77,25 @@ We shall recover them from the calls and distinguish a partial from a
 saturated word. The example uses both inputs in the update.
 \end{example}
 
-When $B=y$, $P$ contracts by $\eta$ to $\lambda x.x\,x$. Apply the
-\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/output/pdf/unary.pdf}{unary procedure},
-following Statman's unary result. Until Section~\ref{finite} assume only that
-$B$ is a fork with leftmost leaf $y$. Denote its positive left depth by $\ell$.
+For $B=y$, contract $P$ by $\eta$ at every leaf to $\lambda x.x\,x$. The
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/output/pdf/unary.pdf}{unary procedure}
+following Statman decides full conversion by equality of the resulting unary
+codes (\now{ChurchRosser}{unary\_equal}{244}). Until Section~\ref{finite}
+assume only that $B$ is an application whose leftmost leaf is $y$. Write
+$\ell>0$ for the number of edges from the root to that leaf.
 
 \section{First splits and rank}\label{first}
 
-We use the \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/output/pdf/head.pdf}{four comparison rules} (\lean{Traces}{open\_iff}{177}). Two open words are equal exactly when they have a finite proof using these rules.
+Open words may also have variables as leaves. We use the \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/output/pdf/head.pdf}{four comparison rules} (\lean{Traces}{open\_iff}{177}). Two open words are equal exactly when they have a finite proof using these rules.
 \begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
 \item Compare a variable with itself.
 \item Split two applications and compare corresponding children.
 \item Take one head step on either side. This contracts $P\,u\,v$ to $D(u)\,B(u,v)$, leaving any further arguments in place.
 \item If either word is $P$ or $P\,u$, apply both to the same fresh variable and compare the results.
 \end{enumerate}
-Other than fresh variables no new letters occur. The cost of a proof is the maximum number of splits and fresh tests on a branch. Head steps cost zero. Finiteness of the proof is still essential.
+A fresh variable occurs in neither word. The cost of a proof is the maximum number of splits and fresh tests on a branch. Head steps cost zero. Finiteness of the proof is still essential.
 
-Here we invoke the full equivalence, proved in the cited companion paper, including completeness under binders. For clarity, its proof uses Church--Rosser to join the translations. It records the two reductions to the common term by traces, with a fresh name for each binder. Pairing traces at the common term gives a finite comparison. An unguarded fresh test is admissible by induction on its premise. Thus no restriction on intermediate lambda terms is being added. Open words are also needed inside the proofs about partials. The graph itself never contains a free variable.
+We import both directions from the companion paper, including completeness under binders. Its proof joins the translations by Church--Rosser. Traces record both reductions with a fresh name for each binder. Pairing traces yields a finite comparison. Induction on the premise justifies an unguarded fresh test. The search below never runs such tests. All vertices are closed trees with no variable names to compare.
 
 
 Define the rank on all words, with $z$ any variable, by
@@ -117,19 +119,9 @@ For saturated $h,k$,
 Until the first split, steps can only affect $h,k$ and keep them saturated. Restore these steps to the left premise. Both comparisons now have strictly lower cost. The converse is congruence. See \lean{SoleProof}{children}{89}.
 \end{proof}
 
-\paragraph{Three classes.} A closed word is bare $P$, partial $S(a)$, or saturated. Rank separates the bare word. A partial cannot equal a saturated word $h$, even an open one. Otherwise choose a least-cost proof. Rank forces $a$ to be an application. Steps on $h$ preserve saturation. A split would compare $P$ with an application, so we must test on a fresh $z$. At the first split of
-\[
-                          S(a)\,z\quad\text{and}\quad h'\,z
-\]
-the left side has either stayed put or stepped to $D(a)\,B(a,z)$ and then moved only in $D(a)$. In the first case we recover a cheaper counterexample. In the second, $B(a,z)$ must equal $z$, impossible by rank.
+\paragraph{Three classes.} A closed word is bare $P$, partial $S(a)$, or saturated. Rank separates the bare word. A partial cannot equal a saturated word $h$, even an open one. Otherwise choose a least-cost proof. Rank forces $a$ to be an application. Steps on $h$ preserve saturation. A split would compare $P$ with an application, so we must test on a fresh $z$. At the first split of $S(a)\,z$ and $h'\,z$, the left side has either stayed put or stepped to $D(a)\,B(a,z)$ and then moved only in $D(a)$. In the first case we recover a cheaper counterexample. In the second, $B(a,z)$ must equal $z$, impossible by rank.
 
-The last argument behaves differently from the whole word. For every non-bare
-$u$, following the left spine gives
-\[
-                r(B(a,u))=r(u)+\ell .
-\]
-All operators along this spine have positive rank. At $u=P$ the result is
-still an application, so its rank is strictly positive.
+The last argument behaves differently from the whole word. For closed $u\ne P$ we have $r(B(a,u))=r(u)+\ell$, since all operators on its left spine have positive rank. At $u=P$ the result is still an application and has positive rank.
 
 \section{Recovering the children}\label{cancel}
 
@@ -162,14 +154,14 @@ Lemma~\ref{both}. Without a root step the split suffices. With both steps
 we have $a=S(w)$, $c=S(z)$ and the left premise gives $D(w)\eqb D(z)$ at
 lower cost. Induction gives $w\eqb z$, whence $a\eqb c$.
 
-Now compare $S(a)$ and $S(c)$. At rank zero for either input both are $P$.
+For $S(a)\eqb S(c)$ induct on proof cost. If $r(a)=0$, then $a=c=P$.
 Otherwise both are applications. A direct split gives $a\eqb c$.
 If a fresh test is used, compare $S(a)\,z$ with $S(c)\,z$ at their first
 split. Both right children stay $z$, or both change, since $B(a,z)$ and
 $B(c,z)$ have positive rank. In the first case the left premise gives the
-original partial comparison at lower cost. In the second it gives
-$D(a)\eqb D(c)$ at lower cost. This proves the assertion by induction and
-the first part. In particular the search can try either $a\eqb c$ or
+original partial comparison at lower cost, so apply induction. In the second
+it gives $D(a)\eqb D(c)$ at lower cost, so apply the first part.
+The search can therefore try either $a\eqb c$ or
 $D(a)\eqb D(c)$. A true comparison has one of these proofs at lower cost.
 See \lean{SoleProof}{partials}{212} and \now{SoleCancel}{diagonal}{87}.
 \end{proof}
@@ -225,14 +217,21 @@ matching ranks, it suffices to compare at those times. Advance the two calls
 to those states and apply Theorem~\ref{cancelthm}. This is
 \now{SoleCancel}{meeting}{287}.
 
-For the termination proof we keep a finite list of pairs that includes a
-cheaper successful comparison whenever one exists. One update gives an
-application, and two give a saturated word. For saturated $h,k$, recover
-$h\eqb k$ from $F(h)\eqb F(k)$ at no greater cost by following the left
-spine. At every fork along it both operators are saturated, so
-Lemma~\ref{result:61} applies. Induction on this spine gives the claim.
-Cancel common updates until $\min(i,j)\le 2$. The rank on the shorter side
-is now bounded, and $r(F^m(w))\ge m$. A sufficient bound for both times is
+\begin{lemma}[Removing a common update]\label{cost}
+For saturated $h,k$ and any $T$ starting at $y$, a proof of
+$T(P,h)\eqb T(P,k)$ gives $h\eqb k$ at no greater cost.
+\end{lemma}
+\begin{proof}
+Induct on the left depth of $T$. At $y$ there is nothing to prove. For
+$T=L\,U$, both $L(P,h)$ and $L(P,k)$ are saturated, starting with $h,k$
+and appending arguments. Split by Lemma~\ref{result:61} and apply induction
+to the left premise. The right tree $U$ is arbitrary.
+See \now{SoleProof}{cancel\_cost}{106}.
+\end{proof}
+
+For a cheaper comparison, remove common updates until $\min(i,j)\le2$.
+This works since one update gives an application and two give a saturated
+word. As $r(F^2(w))=r(F(w))+\ell$ and $r(F^m(w))\ge m$, both times are at most
 \[
                  N=r(u)+r(v)+r(F(u))+r(F(v))+\ell .
 \]
@@ -254,6 +253,7 @@ children. Each alternative suffices by congruence and at most one root step
 on each side. Conversely, until the first split each root can step at most
 once. Restore subsequent operator moves. Both premises are cheaper.
 
+\newpage
 \section{Why the graph is finite}\label{finite}
 Assume the grammar in Theorem~\ref{decision} and a fork update. Let $h$ be
 height in edges and $K\ge1$ the largest height of $B$ and the two input
@@ -312,6 +312,28 @@ no general termination proof here for this larger grammar. Whether one
 binary letter can have an undecidable word problem remains open here.
 
 \clearpage
+\section*{The finite search}
+Fix $K$ from Section~\ref{finite}. Start with $\operatorname{visit}(s,t,\varnothing)$.
+Here $A$ is the set of ordered pairs on the current path, compared as literal
+closed trees. The names used in the proof play no role.
+\begin{quote}
+\small
+\textbf{visit}$(s,t,A)$\\
+\quad If $r(s)\ne r(t)$, return false.\\
+\quad If $r(s)>K+1$, split both applications and visit both pairs of\\
+\quad children with $A$ unchanged. Return the conjunction.\\
+\quad If $(s,t)\in A$, return false. Set $A'=A\cup\{(s,t)\}$.\\
+\quad Write $V(p,q)=\operatorname{visit}(p,q,A')$.\\
+\quad If $s=t$, return true. If the classes differ, return false.\\
+\quad For $S(a),S(c)$ return $V(a,c)\lor V(D(a),D(c))$.\\
+\quad For $R\,u,R\,v$ return $\bigvee_{0\le i,j\le N}V(F^i(u),F^j(v))$.\\
+\quad Otherwise take all pairs $(l,u)$ for $s$ and $(m,v)$ for $t$ from\\
+\quad Section~\ref{clauses}. Return true if any choice gives $V(l,m)\land V(u,v)$.
+\end{quote}
+The last line ranges over a Cartesian product of at most four choices.
+Rejecting different classes early only discards impossible alternatives.
+Each sibling uses its own copy of the path.
+
 \section*{Lean verification}
 \raggedright
 \now{SoleDecide}{mixed\_correct}{132} proves Theorem~\ref{decision} for
