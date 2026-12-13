@@ -1,14 +1,9 @@
 import FrontierResearch.Multiplicity
 
-/-! A wrapped recursive call.
-
-The body parameter is kept explicit.  Thus `upd b` is a unary update on open
-words, while `R b` is the one-argument call operator `X b (X b)`.  This file
-records the local reflection lemmas used by the wrapped-loop construction; it
-does not yet include the finite compiler for the body `b`.
--/
+/-! Wrapped recursive calls, marks on the state and equal-time sufficiency.
+Reflection follows in the next module. -/
 namespace FrontierResearch.Wrapped
-open Lambda Head Traces Multiplicity TowerProducts WeakOpen
+open Lambda Head Traces TowerProducts WeakOpen
 
 def letter (b : Body) : Body :=
   TowerProducts.nest 7 (.fork (.fork .x .x) b)
@@ -106,27 +101,6 @@ theorem mark_any_move {b : Body} {s t : W}
     Mark b (fun _ => True) t :=
   mark_move (closed:=fun _ _ => trivial) h m
 
-theorem mark_map {b : Body} {S : W → Prop} {s : W}
-    (h : Mark b S s) (ρ : Nat → W) :
-    Mark b (fun u => ∃ v, S v ∧ u = v.map ρ) (s.map ρ) := by
-  induction h with
-  | root hs =>
-    exact .root ⟨_, hs, rfl⟩
-  | x h ih => exact .x ih
-  | arg h ih => exact .arg ih
-
-theorem mark_up {b : Body} {S : W → Prop} {s : W}
-    (h : Mark b S s) :
-    Mark b (fun u => ∃ v, S v ∧ u = v.up 0) (s.up 0) := by
-  change Mark b (fun u => ∃ v, S v ∧ u = v.map (fun i => .var (i+1)))
-    (s.map (fun i => .var (i+1)))
-  exact mark_map h _
-
-theorem mark_probe {b : Body} {S : W → Prop} {s : W}
-    (h : Mark b S s) :
-    Mark b (fun u => ∃ v, S v ∧ u = v.up 0) (probe s) :=
-  .arg (mark_up h)
-
 def call (b : Body) (u : W) : W := .ap (R b) u
 
 def wrap (b : Body) : Nat → W → W
@@ -151,41 +125,6 @@ theorem orbit_mark_move {b : Body} {a s t : W}
     (h : Mark b (orbit b a) s) (m : Move s t) :
     Mark b (orbit b a) t :=
   mark_move (closed:=fun _ => orbit_step) h m
-
-theorem mark_any_weak {b : Body} {s t : W}
-    (h : Mark b (fun _ => True) s) (m : Weak s t) :
-    Mark b (fun _ => True) t := by
-  induction h generalizing t with
-  | root =>
-    cases m with
-    | two =>
-      rw [unfold_call]
-      exact mark_prefix (.root trivial) 7
-    | left p =>
-      cases p with
-      | left q => cases q
-      | right q => cases q
-    | right p => exact .root trivial
-  | x h ih =>
-    cases m with
-    | left p => cases p
-    | right p => exact .x (ih p)
-  | arg h ih =>
-    cases m with
-    | one => cases h
-    | two =>
-      cases h with
-      | x h => exact mark_body_letter h
-      | arg h => cases h
-    | left p => exact .arg (ih p)
-    | right p => exact .arg h
-
-theorem mark_any_path {b : Body} {s t : W}
-    (h : Mark b (fun _ => True) s) (p : Path s t) :
-    Mark b (fun _ => True) t := by
-  induction p with
-  | refl => exact h
-  | step m _ ih => exact ih (mark_any_weak h m)
 
 theorem iter_comm (b : Body) (u : W) : ∀ n,
     iter b n (upd b u) = upd b (iter b n u) := by
