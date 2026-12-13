@@ -12,7 +12,7 @@ Use I x = x and define
 
     T(p,r) = Ω p r I.
 
-The same argument gives T(p,r) ≡ T(q,s) exactly when both components agree. We need the final I to distinguish labels from the trees containing them.
+The same argument gives T(p,r) ≡ T(q,s) exactly when both components agree. Indeed every reduct has the form Ω p′ r′ I with independent reducts p′,r′. At a common reduct the two first components therefore have a common reduct, as do the two second components. We need the final I to distinguish labels from the trees containing them.
 
 Recall the [three-name construction](2026-12-13-passive.md). Its atoms Y x y = y (x x y), L x y = x (y y) and B x y = (x y) (x y) give g = Y Y L and h = Y Y B. Trees there have leaves h t or B h t. We now allow any label t of the form T(p,r) in place of the variable-headed labels in that argument. We must justify this change for arbitrary, possibly divergent, components.
 
@@ -22,7 +22,7 @@ Say a word stays unready if it is unready after every finite sequence of head st
 
 **No label is equivalent to a tree.** In a finite proof the two step options preserve the two classes and probing is unavailable. A split would require I equivalent to the right child of the tree. That child is a label at a leaf and a tree at a fork, both excluded above. The variable rule cannot apply. This argument works in either order by symmetry of ≡.
 
-These are the only changes needed in the tree lemma. At two leaves use the right premise comparing the two labels, whatever their components. At two forks use both premises. At a mismatched split the right premise would compare a label with a tree. The rules for the outside g are unchanged. This proves that the three-label test in Section 4 of the earlier note works also for the new labels.
+In particular, splitting a label against a leaf compares I with a label. Splitting two leaves instead compares their two labels and can succeed. These are the only changes needed in the tree lemma. At two leaves use the right premise comparing the two labels, whatever their components. At two forks use both premises. At a mismatched split the right premise would compare a label with a tree. The rules for the outside g are unchanged. This proves that the three-label test in Section 4 of the earlier note works also for the new labels.
 
 ## 2. One gate
 
