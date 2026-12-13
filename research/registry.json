@@ -771,7 +771,8 @@
         "experiments/transform/check_transform.py",
         "experiments/closed_binders/compare_binders.py",
         "experiments/closed_binders/check_binders.py",
-        "results/transform.json"
+        "results/transform.json",
+        "results/transform-check.json"
       ],
       "reviews": []
     }
