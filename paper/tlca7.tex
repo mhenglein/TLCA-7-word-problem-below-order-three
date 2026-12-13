@@ -3,14 +3,14 @@
 \usepackage{amsmath,amssymb,xcolor}
 \definecolor{ink}{HTML}{125870}
 \usepackage[colorlinks,urlcolor=ink,linkcolor=ink]{hyperref}
-\hypersetup{pdftitle={The word problem below order three is undecidable}}
+\hypersetup{pdftitle={Three fixed binary combinators suffice for an undecidable word problem}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{6pt}
 \setlength{\abovedisplayskip}{5pt}
 \setlength{\belowdisplayskip}{5pt}
 \newcommand{\parthead}[1]{\vspace{3pt}{\large\bfseries\color{ink}#1}\par}
 \newcommand{\runhead}[1]{{\small\color{ink} TLCA 7 \quad / \quad #1 \hfill 13 December 2026}\par\vspace{4pt}}
-\newcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/8f0b9c19a80f7cec73da151b92ff6b466bbd69b0}
+\newcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/886b5a96b5bfa98ecdd9a685117526985438b4d5}
 \newcommand{\lean}[3]{\href{\src/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
 \newcommand{\checks}[1]{\par\vfill{\small\color{ink}Lean\quad #1}\par}
 \newcommand{\be}{\beta\eta}
@@ -25,162 +25,208 @@
 \begin{document}
 \fontsize{12}{16}\selectfont
 \runhead{THE RESULT}
-{\LARGE\bfseries The word problem below order three\\[2pt] is undecidable}
+{\LARGE\bfseries Three fixed binary combinators suffice\\[1pt] for an undecidable word problem}
 
-\textbf{Theorem.} No algorithm decides $\be$ equality of all closed applicative
-combinations of proper combinators of orders one and two taken together.
-It suffices to allow three binary letters per instance. Two are fixed.
-Every letter uses both its arguments.
+\textbf{Theorem.} There are three fixed binary letters $T,D,P$ and a fixed
+number $h_*$ with the following property. Write $G=D\,T$, $G_n=T^nG$
+and $W_n=(P\,P)\,G_n$. Each of the two sets
+\[
+ \boxed{\{n:W_n\equiv W_{h_*}\}}\qquad
+ \boxed{\{n:W_n\equiv W_{n+1}\}}
+\]
+is computably enumerable complete under computable many-one reductions.
+Only the number of $T$ prefixes varies. Every letter uses both arguments.
 
 This answers \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Statman's TLCA problem 7}
-and \href{https://www.cs.tau.ac.il/~nachum/rtaloop/problems/96.html}{RTA problem 96}.
-Order counts arguments. A letter of order $d$ translates to
-$\lambda x_1\ldots x_d.B$, where $B$ is a nonempty application tree on those
-variables. The input is a tree of letters. Equality $\equiv$ means ordinary
-untyped $\be$ conversion of the translations, with unrestricted intermediate
-terms. \href{https://doi.org/10.1184/R1/6477068.v1}{Statman's hereditary order two (1988, p.~2)} allows earlier letters
-inside new bodies. Here only variables may occur at the leaves.
-Application associates to the left. Write $x^0a=a$ and $x^{i+1}a=x(x^ia)$.
+and \href{https://www.cs.tau.ac.il/~nachum/rtaloop/problems/96.html}{RTA problem 96}
+negatively. Order counts arguments. A proper letter translates to
+$\lambda x_1\ldots x_d.B$ where $B$ is an application tree with leaves among
+those variables. Compare closed applicative words by unrestricted untyped
+$\be$ conversion of their translations, written $\equiv$.
+Application associates left. Set $x^0a=a$ and $x^{i+1}a=x(x^ia)$.
 
-\parthead{One extra prefix}
-Use the two fixed letters
+\parthead{Computing with copies of the input}
+Use the letters
 \[
- T\,x\,y=y\,x,\qquad D\,x\,y=x^7\bigl(((y\,(x^7x))\,y)\,(x^6y)\bigr).
+ T\,x\,y=y\,x,\quad D\,x\,y=x^7\bigl(((y\,(x^7x))\,y)\,(x^6y)\bigr),
+ \quad P\,x\,y=(x\,x)\,A(y).
 \]
-Set $G=D\,T$, $G_n=T^nG$ and $T_n=T^nT$. For an application tree $A$ on
-copies of $y$ alone, use the third letter and the two inputs
-\[
- P\,x\,y=(x\,x)\,A(y),\quad R=P\,P,\qquad
- \boxed{R\,G_n\qquad R\,G_{n+1}} .
-\]
-Here $A(u)$ means substitution at every leaf. In two beta steps $R\,u$ becomes $R\,(A(u))$.
-Equality forces two argument iterates to agree, even allowing reductions
-under binders. The extra $T$ is a bit. Each step of a two-counter machine
-preserves it. A halt clears it. The program determines $P$ and, together
-with the initial state, selects $n$.
+Write $T_n=T^nT$. The tree $A$ has only $y$ at its leaves. In two beta steps $W_n$ becomes
+$(P\,P)\,A(G_n)$. The arithmetic comes from the identity
+$G\,G_{n+6}\wk T^7(G\,G_n)$ for $n\ge2$. Six extra prefixes yield seven,
+and the base left after iteration detects a residue. Here $\wk$ allows
+zero or more contractions of saturated letters in application contexts.
 
-\parthead{What a single tree can compute}
-Write $\wk$ for zero or more contractions of saturated letters in application
-contexts. Each contraction gives beta steps. Weak equality alone misses some lambda equalities, as $\lambda x.x$ and $\lambda x y.x\,y$ illustrate.
-
-\textbf{Table lemma.} Given $k\ge0$ and a table of triples of natural numbers
-$(e_j,p_j,q_j)$ for $0\le j<6^k$, one can compute a tree $A$ as above and
-$N$ such that for all $n\ge N$,
+\textbf{Representation theorem.} Given $k\ge0$ and natural triples
+$(e_j,p_j,q_j)$ for $0\le j<6^k$, compute $A$ and $N$ such that for $n\ge N$,
 \[
- A(G_n)\wk G_{f(n)},\qquad
- f(n)=(1+e_j)\fl{n/6}+p_j-q_j>0,\qquad j=n\bmod 6^k .
+ A(G_n)\wk G_{f(n)},\quad
+ f(n)=(1+e_j)\fl{n/6}+p_j-q_j>0,\quad j=n\bmod 6^k .
 \]
-The key calculation is that $G\,G_{n+6}$ reduces to seven prefixes around
-$G\,G_n$ for $n\ge2$. The base left after iteration reveals a residue.
-Page 4 proves this. The appendix constructs the tree and bounds every use
-of subtraction. No constant is hidden inside $A$.
-\checks{\lean{Lambda}{70}{Equal}, \lean{Reduction}{12}{reduce}, \lean{ReductionOrbit}{74}{word\_letters},
-\lean{GateCompiler}{97}{compile\_ok}.}
+For two orbits staying at or above $N$, we have
+\[
+ W_m\equiv W_n\quad\Longleftrightarrow\quad
+ \exists i,j\ge0\quad f^i(m)=f^j(n).
+\]
+Two details matter. For $f(n)=n+1$ take $k=1$ and $(e_j,p_j,q_j)=(5,j+1,0)$.
+Consecutive high starts meet after one step on the left and none on the
+right. They never agree at equal times. Also a high start can leave the
+range. With $k=0$ and row $(0,0,1)$ the bound below is 240 but
+$f(240)=39$.
+
+The appendix builds $A$. Page 2 proves the equivalence. Pages 3 and 4
+use one table for a universal machine.
+\checks{\lean{Lambda}{70}{Equal}, \lean{Representation}{36}{represent},
+\lean{GateCompiler}{97}{compile\_ok}, \lean{ReductionOrbit}{55}{orbit\_iff}.}
 \newpage
 \runhead{WHY FULL CONVERSION CANNOT ADD A COLLISION}
 \parthead{The orbit lemma}
-For any closed $u,v$ and any tree $A$ on $y$ as on page 1,
+Write $R=P\,P$. For any closed terms $u,v$ and any such tree $A$,
 \[
  R\,u\equiv R\,v\quad\Longleftrightarrow\quad
  A^i(u)\equiv A^j(v)\text{ for some }i,j\ge0 .
 \]
-Here $A^0(u)=u$ and $A^{i+1}(u)=A(A^i(u))$. The counts may differ.
-The backward direction follows by contraction and congruence.
-
-For necessity we use untyped $\be$ Church--Rosser
+Here $A^0$ is the identity and powers denote composition. The backward
+direction follows by unfolding and congruence. For necessity use
+$\be$ Church--Rosser
 (\href{https://www.cambridge.org/core/books/lambdacalculus-and-combinators/extensionality-in-calculus/43C380D1D6800A50CE03A9D7856F47BB}{Hindley and Seldin, Thm.~7.13 and Cor.~7.16.1}).
-Convertible terms have a common forward reduct. Write $\many$ for forward beta and eta
-steps in all contexts, up to renaming. If $A(y)=y$, then $P$ eta-contracts
-to $M=\lambda x.x\,x$. In $(M\,M)\,u$ the left term can only reproduce
-itself. A common reduct with $(M\,M)\,v$ therefore gives $u\equiv v$.
+Convertible terms have a common forward reduct. Write $\many$ for
+forward beta and eta steps in all contexts, up to renaming.
 
-Otherwise $P$ is $\be$ normal. Define a class of closed operators inductively.
-It contains $R$. If it contains $H$, it also contains
+If $A(y)=y$, then $P$ eta-contracts to $M=\lambda x.x\,x$. Since $M\,M$
+can only reproduce itself, a common reduct of $(M\,M)\,u$ and $(M\,M)\,v$
+gives $u\equiv v$.
+
+Otherwise $P$ is normal. Consider the following closed operators, with
+$z$ fresh at each use of the second clause.
 \[
- \lambda z.H\,s \quad\text{whenever}\quad
- \mathrm{FV}(s)\subseteq\{z\},\qquad s\equiv A^k(z)\text{ for some } k\ge0 .
+ H ::= R \ \mid\  \lambda z.H\,(A^k(z))\qquad(k\ge1).
 \]
-Here $s$ can have redexes. This class is closed under one forward step.
-Indeed, the only step in $R$ gives $\lambda z.R\,(A(z))$. In the second
-clause a step inside $H$ is covered by induction. One inside $s$ preserves
-its condition. An outer eta step returns $H$. It remains to contract $H\,s$
-itself. Then $H=\lambda w.J\,t$ with $t\equiv A^l(w)$. Taking $w$ fresh,
-the new body is $J\,(t[w:=s])$. Substitution respects conversion, and
-$t[w:=s]\equiv A^{l+k}(z)$ by substitution in an application tree.
-This proves closure, including contraction below the displayed binder.
+They are closed under forward steps. The only step in $R$ gives
+$\lambda z.R\,(A(z))$. Inside the second clause, steps in $H$ are covered
+by induction. The argument is a pure application tree on $z$ with at least
+two leaves, so it has no redex and the displayed binder cannot eta-contract.
+If the body contracts at its root, two successive powers of $A$ compose
+by substitution. Their exponents add. This covers reductions under binders.
 
-Consequently every reduct of $R\,u$ has the form $H\,s$ with $H$ in the
-class and $s\equiv A^i(u)$. Induct on the path. Internal steps preserve the
-conditions. A root beta step adds the exponent of the outer clause of $H$.
-There is no root eta step at an application. The right child of a common
-reduct now gives the required two iterates.
+Consequently every reduct of $R\,u$ is $H\,s$ with $A^i(u)\many s$
+for some $i$. Induct on the path. Internal steps preserve the assertion.
+A root beta step replaces $s$ by $A^k(s)$, reached by copying the path
+to $s$ at every leaf. Now read the right child of a common reduct.
 
 \parthead{Different heights stay different}
-For a fresh variable $a$, $(T\,u)\,a\many a\,u$. Hence $T\,u\equiv T\,v$
-implies $u\equiv v$ by taking a common reduct after that test. With distinct
-fresh $a,b$, the term $G\,a\,b$ reduces to $b$ applied to one argument,
-whereas $(T\,u)\,a\,b$ reduces to $a\,u\,b$. Forward steps from a
-variable-headed application preserve its head and arity. The two cannot
-join. Cancelling common prefixes proves $G_i\equiv G_j$ exactly when $i=j$.
+For fresh $a$, $(T\,u)\,a\many a\,u$. Thus $T\,u\equiv T\,v$ implies
+$u\equiv v$ by taking a common reduct after that test. With distinct fresh
+$a,b$, the term $G\,a\,b$ reduces to $b$ applied to one argument, whereas
+$(T\,u)\,a\,b$ reduces to $a\,u\,b$. The first head is exposed by removing the outermost $T$ of $G\,a$. Variable heads survive every forward
+step. Cancelling common prefixes proves $G_i\equiv G_j$ exactly when $i=j$.
 
+Along a high orbit, copying paths gives $A^i(G_m)\wk G_{f^i(m)}$ by
+induction. Each weak step gives beta steps. The orbit lemma and separation
+now give the claimed equivalence. At a meeting both calls even reach
+the same literal word by weak steps.
 \checks{\lean{ChurchRosser}{228}{convert\_iff\_join},
-\lean{Orbit}{162}{independent\_mixed}, \lean{TowerForms}{52}{seed\_iff}.
-The formal orbit proof uses the equivalent
-\lean{Traces}{181}{finite head criterion}.}
+\lean{Orbit}{162}{independent\_mixed}, \lean{TowerForms}{51}{seed\_iff}.
+\par The formal proof uses the equivalent \lean{Traces}{181}{finite head criterion}.}
 \newpage
-\runhead{THE REDUCTION}
+\runhead{ONE TABLE PER MACHINE}
 \parthead{Two counters and one bit}
-Use \cm, Definition 2, Problem 5 and Theorem 6, pp.~16:3--16:4.
-Given a finite instruction list and any initial triple $(h,a,b)$ of naturals,
-halting is undecidable. Addresses are numbered from zero. The initial address $h$ and counters $a,b$ are arbitrary. An increment advances.
-A decrement advances unchanged on zero. Otherwise it subtracts one and
-jumps to its specified address. Either counter can be used. A missing
-instruction halts, even initially. No reversibility is required.
+Use the machine of \cm, Definition 2, pp.~16:3--16:4.
+An instruction list of length $\ell$ has addresses $0,\ldots,\ell-1$.
+The initial address $h$ and counters $a,b$ are arbitrary naturals.
+Increment advances. Decrement advances unchanged on zero. On success
+it subtracts one and jumps to its specified address. Either counter can
+be used. A missing instruction halts, even initially.
 
-For list length $\ell$, clip all addresses to $\min(h,\ell)$. This preserves
-the run up to the first missing instruction, identifying exactly the missing
-addresses. Extend the run by a bit $\varepsilon$. Preserve it on each real
-step. At $\ell$ stay there, keep the counters and clear the bit.
+Replace addresses by $\min(h,\ell)$. This changes only the name of the
+first missing address. Extend the run by a bit $\varepsilon$ preserved on
+each real step. At $\ell$ stay there, keep the counters and clear the bit.
 
-Set $d=2\ell+1$ and $B=6^d>2\ell+1$. For \emph{any} $M\equiv1\bmod6$,
-$M>0$, encode the extended state by
+Let $B=6^d$ be the least power strictly above $2\ell+1$. Encode a state by
 \[
- s=2h+\varepsilon,\qquad v=M\,2^a3^b,\qquad n=Bv+s .
+ s=2h+\varepsilon,\qquad v=1441\cdot2^a3^b,\qquad n=Bv+s .
 \]
-Since $s<B$, the residue modulo $6B$ gives $s$ and $v\bmod6$. This
-determines the instruction and both zero tests. In fact $2\mid v$ iff $a>0$,
-and $3\mid v$ iff $b>0$. Encoding registers by prime powers is classical
+The residue modulo $6B$ gives $s$ and $v\bmod 6$, since $s<B$.
+This reveals the instruction and both zero tests. Indeed $1441\equiv1\bmod6$,
+so $2\mid v$ iff $a>0$ and $3\mid v$ iff $b>0$. Prime-power register
+encoding is classical
 (\href{https://gwern.net/doc/cs/computable/1972-conway.pdf\#page=3}{Conway, 1972, p.~221}).
 
-Thus a row determines the next control $s'$ and the multiplier
-$\rho\in\{2,3,1/2,1/3,1\}$ of $v$. For all $s\ge 2\ell$, including unused
-controls, put $s'=2\ell$ and $\rho=1$. With $\alpha=6\rho$ take $k=d+1$ and
+\parthead{Reading and writing a row}
+Each row determines the next control $s'$ and a multiplier
+$\rho\in\{2,3,1/2,1/3,1\}$ for $v$. For all $s\ge2\ell$, including unused
+controls, take $s'=2\ell$ and $\rho=1$. Set $\alpha=6\rho$ and $k=d+1$.
 \[
  (e_j,p_j,q_j)=(\alpha-1,s',\alpha\fl{s/6}),\qquad
  f(n)=\alpha\bigl(\fl{n/6}-\fl{s/6}\bigr)+s'=B\rho v+s'.
 \]
-Here $6\mid B$ and every actual division is exact. The table is independent of $M$.
+Here $6\mid B$ and every division on an encoded run is exact.
+There are $6B\le36(2\ell+1)$ rows. Their largest weight $H=\max_j(e_j+p_j+q_j)$
+is at most $17+(B-1)+18(B/6-1)=4B-2$. Appendix C therefore gives
+$N=\max(240\cdot6B,6(H+1))=1440B$. Every encoded state is above $N$.
 
-\parthead{Choosing the inputs}
-Compute $A,N$ first. Then take $M=6N+1$. Every encoded state has
-$n\ge BM\ge N$. Start the two runs with bits zero and one. For example,
-with a single decrement of $a$ jumping to zero, starting from $(0,1,0)$,
-the run for bit $\varepsilon$ is
+\parthead{An example with 36 rows}
+Take the single instruction decrementing $a$ with jump to zero. Start at
+$(0,1,0)$ with both possible bits. Here $B=6$. The pair of heights follows
 \[
- 2BM+\varepsilon\ \longmapsto\ BM+\varepsilon\
- \longmapsto\ BM+2+\varepsilon\ \longmapsto\ BM+2 .
+ (17292,17293)\longmapsto(8646,8647)
+ \longmapsto(8648,8649)\longmapsto(8648,8648).
 \]
-For comparison, incrementing $a$ then decrementing it with a jump to zero
-repeats from $(0,0,0)$, alternating $BM+\varepsilon$ and $2BM+2+\varepsilon$.
-
-In general the iterated arguments reduce to their respective stacks by
-induction, copying the path at each leaf. At a halt one further step gives
-identical heights. Without a halt their parities differ at \emph{all} pairs of
-times. Page 2 now proves the equation on page 1 exactly for halting.
-All choices are finite and effective. A decision procedure for the words would decide Problem 5.
-\checks{\lean{ReductionOrbit}{40}{orbit\_iff}, \lean{ReductionSource}{8}{step}, \lean{ReductionSource}{59}{halts\_iff}, \lean{Machine}{508}{meets\_iff}, \lean{Reduction}{22}{reduction\_iff}. Theorem 6 is external.}
+The first step consumes the unit. The second reaches the missing address.
+Only the third clears the bit. Without a halt the two parities would differ
+at every pair of times, since $B$ is even.
+\checks{\lean{ReductionSource}{8}{step}, \lean{ReductionSource}{59}{halts\_iff},
+\lean{Machine}{508}{meets\_iff}, \lean{Reduction}{22}{reduction\_iff}.\par These declarations allow larger bases and padding.}
 \newpage
-\runhead{THE CALCULATION BEHIND THE TABLE}
+\runhead{FIXING THE ALPHABET AND THE TARGET}
+\parthead{Fix one program before seeing the input}
+Take a Turing machine that on input $x$ simulates the machine and input
+coded by $x$, halting exactly if that computation halts. Its halting set $K$
+is computably enumerable complete. Every enumerable set has a recognizer,
+and pairing its code with an input reduces membership to $K$.
+
+By \href{https://www.scss.tcd.ie/Martin.Emms/2062/PossReading/finite_and_infinite_machines_minsky.pdf\#page=138}{Minsky, \emph{Computation: Finite and Infinite Machines},
+\S14.1, Theorem 14.1-1, p.~257}, this fixed machine can be simulated by
+one two-register program with an effective encoding of the initial tape.
+One register starts at zero. The other holds the prime-power code.
+Use the branch convention on page 3. An unconditional jump to $q$ is an
+increment followed by a successful decrement of the same counter to $q$.
+A decrement branching on zero to $q$ and continuing on success at $r$
+becomes a decrement jumping on success to $r$, followed by an unconditional
+jump to $q$. Relabel targets by block starts. See \cm, p.~16:4.
+Undecidability with a varying program alone would not justify fixing it.
+
+\parthead{One final height}
+Redirect every missing target and every halt to the start of a final pair
+of instructions. First decrement $a$ with a jump to that same instruction.
+Then do the same for $b$. In particular an oversized jump cannot bypass
+either loop. Every halt now occurs at $(\ell,0,0)$, using the new length
+$\ell$. The two finite loops preserve the halting condition.
+
+This fixes the table and hence all three letters, independently of $x$.
+Let $n(x)$ encode the initial state with bit zero, and put
+$h_*=1441B+2\ell$. The orbit of $h_*$ is stationary. Therefore
+\[
+ W_{n(x)}\equiv W_{h_*}
+ \quad\Longleftrightarrow\quad \exists i\quad f^i(n(x))=h_*
+ \quad\Longleftrightarrow\quad x\in K .
+\]
+Indeed the final control can be read from the residue, and terminating
+runs reach this exact height. For the adjacent comparison, the parity
+argument on page 3 gives $W_{n(x)}\equiv W_{n(x)+1}$ exactly for $x\in K$.
+
+\parthead{All heights}
+Both sets are enumerable, even at small heights. Enumerate finite conversion
+proofs and check their endpoints. This proves the theorem. The fixed-target
+result also holds for forward weak reachability. Positive instances of the
+reduction reach the target, every such path gives conversion, and finite
+paths are enumerable. Arbitrary weak equality can miss eta, as witnessed
+by the two isolated letters $\lambda x.x$ and $\lambda x y.x\,y$. \hfill$\square$
+\checks{\lean{Drain}{107}{clean\_iff}, \lean{Fixed}{94}{reduction},
+\lean{Fixed}{71}{letters}. The source simulation and the computability
+arguments on this page are external to these Lean declarations.}
+\newpage
+\runhead{APPENDIX A \quad / \quad THE STACK CALCULATION}
 \parthead{How six extra prefixes give seven}
 Recall $T\,x\,y=y\,x$, $G=D\,T$ and $G_n=T^nG$. One step gives
 \[
@@ -238,12 +284,12 @@ Counting prefixes in two of these progressions gives
  F(6m)\wk G_{7m+1}\ (m\ge1),\qquad
  F(6m+2)\wk T_{7m+23}\ (m\ge0).
 \]
-\checks{\lean{TowerProducts}{129}{small}, \lean{TowerProducts}{155}{recur},
-\lean{TowerProducts}{211}{testPair}.}
+\checks{\lean{TowerProducts}{133}{small}, \lean{TowerProducts}{159}{recur},
+\lean{TowerProducts}{212}{testPair}.}
 \newpage
-\runhead{APPENDIX A \quad / \quad BUILDING THE ARITHMETIC}
+\runhead{APPENDIX B \quad / \quad BUILDING THE ARITHMETIC}
 \parthead{Only the input may occur at a leaf}
-Here is the proof of the table lemma. Call a tree on copies of $y$ a circuit.
+Here is the proof of the computation part of the representation theorem. Call a tree on copies of $y$ a circuit.
 Start with $y=G_n$ for $n\ge240$. To apply two results, form a fork of
 their circuits. To compose circuits, replace every input leaf of the outer
 one by a copy of the inner one. Induction on the outer tree proves closure
@@ -253,12 +299,12 @@ word denotes its whole circuit.
 \textbf{Constants.} We have $y\,y\wk F(0)\wk T_{25}$ and
 $T_{25}\,T_{25}\wk T_1$. Write $\dec(U)=(U\,T_1)$. This lowers either
 index by one for indices at least two and fixes $T_1$. This gives
-$T_1,\ldots,T_{25}$. Page 4 gives $(y\,T_7)\,y\wk G_{12}$, hence also
+$T_1,\ldots,T_{25}$. Page 5 gives $(y\,T_7)\,y\wk G_{12}$, hence also
 $G_1,\ldots,G_{12}$.
 
 \textbf{Bits.} Encode false by $T_1$ and true by $T_2$. On these two values
 application computes $(\neg b)\wedge c$ on inputs $b,c$, by the four products
-on page 4. Hence $\neg b=(b\,T_2)$ and $b\wedge c=((\neg b)\,c)$ in this
+on page 5. Hence $\neg b=(b\,T_2)$ and $b\wedge c=((\neg b)\,c)$ in this
 encoding. A bit applied to $G_i$ preserves it if false and lowers its index
 by one if true, provided the result stays positive.
 
@@ -282,7 +328,7 @@ $n\equiv i\bmod6$. In particular use $i=6$ for zero.
 \parthead{Growing a reference pair}
 Write $n=6m+r$ with $0\le r<6$. For each $j=1,\ldots,5$ apply the test
 for $r=j$ as operator $j$ times to the running value, initially $y$.
-This gives $X=G_{6m}$. By page 4,
+This gives $X=G_{6m}$. By page 5,
 \[
  G_6\,X\wk G_{7m-6},\qquad G_4\,X\wk T_{7m+16}.
 \]
@@ -292,10 +338,10 @@ construction on the new $G$ stack. After $12c+1$ rounds, the last pair
 $G_L,T_{L-6}$ has $L\ge cn$, for any chosen positive integer $c$.
 \checks{\lean{GateDigit}{42}{digit\_ok}, \lean{GateReference}{56}{large\_ok}.}
 \newpage
-\runhead{APPENDIX B \quad / \quad COMPILING A TABLE}
+\runhead{APPENDIX C \quad / \quad COMPILING A TABLE}
 \parthead{Addition and division}
 For $U=G_a,V=G_b$ at positive heights, take a reference $L$ at least 14
-above each height or sum used. Then $U\,T_{L-6}\wk T_{L-a}$ by page 4.
+above each height or sum used. Then $U\,T_{L-6}\wk T_{L-a}$ by page 5.
 Hence
 \[
 \begin{aligned}
@@ -307,7 +353,7 @@ Hence
 \]
 Indeed $V\,T_{L-a}\wk T_{L-a-b+6}$. After six decrements the application
 to $G_L$ yields $G_{a+b+1}$. To divide $y=G_n$, strip its low digit as
-on page 5 to get $X=G_{6m}$, with $m=\fl{n/6}$. Build $G_{7m-6}$ and a
+on page 6 to get $X=G_{6m}$, with $m=\fl{n/6}$. Build $G_{7m-6}$ and a
 reference with $L\ge4n$ from $y$. Thus
 \[
  \copyop(X)\wk T_{6m-6},\qquad
@@ -335,7 +381,7 @@ For a selected unit use $((\neg B)\,G_2)$, giving $G_2$ or $G_1$.
 
 \parthead{The bound and the finite scan}
 Let $H=\max_j(e_j+p_j+q_j)$. Take
-$N=\max(240\cdot6^k,6(H+1))$. Use $c=H+4$ on page 5 to get
+$N=\max(240\cdot6^k,6(H+1))$. Use $c=H+4$ on page 6 to get
 $L\ge(H+4)n$. Initialize $U$ by dividing $y$, giving $G_m$. Build all
 row tests and selected values from fresh copies of $y$, independently of $U$.
 
