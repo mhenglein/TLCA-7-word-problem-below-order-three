@@ -12294,6 +12294,100 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.CostTransfer.Args.same",
+      "module": "FrontierResearch.CostTransfer",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CostTransfer.Args.batch",
+      "module": "FrontierResearch.CostTransfer",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CostTransfer.Args.ready",
+      "module": "FrontierResearch.CostTransfer",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CostTransfer.expose",
+      "module": "FrontierResearch.CostTransfer",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CostTransfer.Batch.fill",
+      "module": "FrontierResearch.CostTransfer",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CostTransfer.Batch.body",
+      "module": "FrontierResearch.CostTransfer",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CostTransfer.commute",
+      "module": "FrontierResearch.CostTransfer",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CostTransfer.Batch.map",
+      "module": "FrontierResearch.CostTransfer",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CostTransfer.Batch.probe",
+      "module": "FrontierResearch.CostTransfer",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CostTransfer.pull",
+      "module": "FrontierResearch.CostTransfer",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CostTransfer.ofStep",
+      "module": "FrontierResearch.CostTransfer",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CostTransfer.left",
+      "module": "FrontierResearch.CostTransfer",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CostTransfer.backwards",
+      "module": "FrontierResearch.CostTransfer",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CostTransfer.duplicate",
+      "module": "FrontierResearch.CostTransfer",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CostTransfer.fresh",
+      "module": "FrontierResearch.CostTransfer",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CostTransfer.needSplit",
+      "module": "FrontierResearch.CostTransfer",
+      "allowed_axioms": []
     }
   ]
 }

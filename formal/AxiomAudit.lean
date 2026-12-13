@@ -103,6 +103,7 @@ import FrontierResearch.SoleSiteGraph
 import FrontierResearch.SoleSite
 import FrontierResearch.SoleSiteEnds
 import FrontierResearch.SoleSiteDecide
+import FrontierResearch.CostTransfer
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -1837,3 +1838,19 @@ import FrontierResearch.SoleSiteDecide
 #print axioms FrontierResearch.SoleSiteDecide.forbidden
 #print axioms FrontierResearch.SoleSiteDecide.yes
 #print axioms FrontierResearch.SoleSiteDecide.no
+#print axioms FrontierResearch.CostTransfer.Args.same
+#print axioms FrontierResearch.CostTransfer.Args.batch
+#print axioms FrontierResearch.CostTransfer.Args.ready
+#print axioms FrontierResearch.CostTransfer.expose
+#print axioms FrontierResearch.CostTransfer.Batch.fill
+#print axioms FrontierResearch.CostTransfer.Batch.body
+#print axioms FrontierResearch.CostTransfer.commute
+#print axioms FrontierResearch.CostTransfer.Batch.map
+#print axioms FrontierResearch.CostTransfer.Batch.probe
+#print axioms FrontierResearch.CostTransfer.pull
+#print axioms FrontierResearch.CostTransfer.ofStep
+#print axioms FrontierResearch.CostTransfer.left
+#print axioms FrontierResearch.CostTransfer.backwards
+#print axioms FrontierResearch.CostTransfer.duplicate
+#print axioms FrontierResearch.CostTransfer.fresh
+#print axioms FrontierResearch.CostTransfer.needSplit
