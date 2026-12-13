@@ -1432,6 +1432,116 @@
       "reviews": [
         "reviews/collisions-formal.md"
       ]
+    },
+    {
+      "id": "A037",
+      "title": "Disjunction in four pages",
+      "status": "completed",
+      "path": "research/approaches/A037.md",
+      "owner": "Codex TLCA-7-disjoin-paper",
+      "next_step": "Limit merging of names to comparisons where one side can discard all but one.",
+      "depends_on": [
+        "C019",
+        "C029",
+        "C030",
+        "C031"
+      ],
+      "evidence": [
+        "paper/disjoin.tex",
+        "output/pdf/disjoin.pdf",
+        "sources/bibliography.md",
+        "results/collisions-check.json"
+      ],
+      "reviews": [
+        "reviews/disjoin-paper.md"
+      ]
+    },
+    {
+      "id": "A038",
+      "title": "Three names in every proof from closed inputs",
+      "status": "completed",
+      "path": "research/approaches/A038.md",
+      "owner": "Codex TLCA-7-three",
+      "next_step": "Check that the finite set of names is maintained through all premises in Lean.",
+      "depends_on": [
+        "C019",
+        "C025",
+        "C031"
+      ],
+      "evidence": [
+        "notes/2026-12-13-three.md"
+      ],
+      "reviews": [
+        "reviews/three.md"
+      ]
+    },
+    {
+      "id": "C032",
+      "title": "Three names suffice at every comparison from closed inputs",
+      "status": "supported",
+      "path": "research/claims/C032.md",
+      "owner": "Codex TLCA-7-three",
+      "next_step": "Test coverage for fixed finite states under the modified probe rule.",
+      "depends_on": [
+        "A038",
+        "C019",
+        "C025",
+        "C031"
+      ],
+      "evidence": [
+        "notes/2026-12-13-three.md"
+      ],
+      "reviews": [
+        "reviews/three.md"
+      ]
+    },
+    {
+      "id": "A039",
+      "title": "Checking the three-name proof system in Lean",
+      "status": "completed",
+      "path": "research/approaches/A039.md",
+      "owner": "Codex TLCA-7-three-formal",
+      "next_step": "Check a separate test for loss of unneeded variables.",
+      "depends_on": [
+        "C019",
+        "C025",
+        "C031",
+        "C032"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Separate.lean",
+        "formal/FrontierResearch/Three.lean",
+        "formal/FrontierResearch/ReadyBound.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/three-formal.md"
+      ]
+    },
+    {
+      "id": "C033",
+      "title": "A finite set of variable names in the Lean comparison",
+      "status": "established",
+      "path": "research/claims/C033.md",
+      "owner": "Codex TLCA-7-three-formal",
+      "next_step": "Test whether a finite relation on states can certify every failed comparison.",
+      "depends_on": [
+        "A039",
+        "C019",
+        "C025",
+        "C031"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Separate.lean",
+        "formal/FrontierResearch/Three.lean",
+        "formal/FrontierResearch/ReadyBound.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/three-formal.md"
+      ]
     }
   ]
 }
