@@ -2739,6 +2739,49 @@
       "reviews": [
         "reviews/cm2.md"
       ]
+    },
+    {
+      "id": "A069",
+      "title": "Verify directed stack products and conversion in Lean",
+      "status": "completed",
+      "path": "research/approaches/A069.md",
+      "owner": "Codex TLCA-7-towers",
+      "next_step": "Combine with the compiler and simulation.",
+      "depends_on": [
+        "C019",
+        "C057"
+      ],
+      "evidence": [
+        "notes/2026-12-13-thrush.md",
+        "formal/FrontierResearch/Heights.lean",
+        "formal/FrontierResearch/TowerProducts.lean",
+        "formal/FrontierResearch/TowerForms.lean"
+      ],
+      "reviews": [
+        "reviews/towers.md"
+      ]
+    },
+    {
+      "id": "C060",
+      "title": "A verified residue test and injectivity of every stack under full conversion",
+      "status": "established",
+      "path": "research/claims/C060.md",
+      "owner": "Codex TLCA-7-towers",
+      "next_step": "Use the separation result for unequal machine states.",
+      "depends_on": [
+        "A069",
+        "C019",
+        "C057"
+      ],
+      "evidence": [
+        "notes/2026-12-13-thrush.md",
+        "formal/FrontierResearch/Heights.lean",
+        "formal/FrontierResearch/TowerProducts.lean",
+        "formal/FrontierResearch/TowerForms.lean"
+      ],
+      "reviews": [
+        "reviews/towers.md"
+      ]
     }
   ]
 }

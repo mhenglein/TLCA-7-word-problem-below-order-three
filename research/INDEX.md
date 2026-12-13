@@ -278,6 +278,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-cm2
   - Next: Verify the machine and full composition in Lean.
 
+- [A069: Verify directed stack products and conversion in Lean](../research/approaches/A069.md) (completed)
+  - Owner: Codex TLCA-7-towers
+  - Next: Combine with the compiler and simulation.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -515,6 +519,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C059: A reduction from the CM2 halting problem to unrestricted mixed equality](../research/claims/C059.md) (supported)
   - Owner: Codex TLCA-7-cm2
   - Next: Check source equivalence, independent reconstruction and replay.
+
+- [C060: A verified residue test and injectivity of every stack under full conversion](../research/claims/C060.md) (established)
+  - Owner: Codex TLCA-7-towers
+  - Next: Use the separation result for unequal machine states.
 
 ## Experiments
 
