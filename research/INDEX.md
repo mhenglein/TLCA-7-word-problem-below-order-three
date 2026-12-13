@@ -386,9 +386,53 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-cm2-integrate
   - Next: Check every raw height with no input promise.
 
+- [A096: A finite-prefix affine recurrence on one virtual register](../research/approaches/A096.md) (completed)
+  - Owner: Codex TLCA-7-affine-code
+  - Next: Use the realized recurrence in A099.
+
+- [A097: Remove the lower bound on heights](../research/approaches/A097.md) (completed)
+  - Owner: Codex TLCA-7-data-orbit
+  - Next: Use both bases in the positive recognizer.
+
+- [A098: Enumerate independent times for a virtual orbit](../research/approaches/A098.md) (completed)
+  - Owner: Codex TLCA-7-search
+  - Next: A107 corrects the success case and completes the trial.
+
+- [A099: Complete raw tests at all heights](../research/approaches/A099.md) (completed)
+  - Owner: Codex TLCA-7-raw
+  - Next: Compare recognition with the lower bounds in C074.
+
+- [A100: First return for the compiled command](../research/approaches/A100.md) (completed)
+  - Owner: Codex TLCA-7-return
+  - Next: Use the return point to compare arbitrary orbits.
+
+- [A101: Represent all total two-counter function orbits at once](../research/approaches/A101.md) (completed)
+  - Owner: Codex TLCA-7-orbit-universal
+  - Next: Apply the transfer to concrete decidable and universal orbits.
+
 - [A102: Publication and branch inventory](../research/approaches/A102.md) (completed)
   - Owner: Codex TLCA-7-tidy
   - Next: Keep the canonical PDF and its sources together.
+
+- [A103: One candidate per stage](../research/approaches/A103.md) (completed)
+  - Owner: Codex TLCA-7-ceer
+  - Next: Compile one bounded trial in A104.
+
+- [A104: Compile the bounded search for representatives](../research/approaches/A104.md) (completed)
+  - Owner: Codex TLCA-7-ceer-code
+  - Next: Use the total transformation in A106.
+
+- [A106: One alphabet for both kinds of universality](../research/approaches/A106.md) (completed)
+  - Owner: Codex TLCA-7-shared
+  - Next: Read the simultaneous quantifiers in C076.
+
+- [A107: One enumeration for three input forms](../research/approaches/A107.md) (completed)
+  - Owner: Codex TLCA-7-time-pairs
+  - Next: Combine trial semantics with the outer search in A099.
+
+- [A108: All-height completeness and universal equivalence](../research/approaches/A108.md) (active)
+  - Owner: Codex TLCA-7-all-integrate
+  - Next: Audit, replay, review and verify the public release.
 
 ## Claims
 
@@ -683,6 +727,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C073: Complete unary tests at computably selected heights](../research/claims/C073.md) (established)
   - Owner: Codex TLCA-7-packed
   - Next: Extend the upper bound to the raw predicates.
+
+- [C074: Completeness on every raw height in the two-counter model](../research/claims/C074.md) (supported)
+  - Owner: Codex TLCA-7-raw
+  - Next: Apply the general recognizer to the joint sequence.
+
+- [C075: One interpreter for the orbits of every total CM2 function](../research/claims/C075.md) (supported)
+  - Owner: Codex TLCA-7-shared
+  - Next: Use the first entry for the least representative search.
+
+- [C076: One three-letter sequence with universal equality and three complete tests](../research/claims/C076.md) (supported)
+  - Owner: Codex TLCA-7-shared
+  - Next: Keep the separate two-letter question open.
 
 ## Experiments
 

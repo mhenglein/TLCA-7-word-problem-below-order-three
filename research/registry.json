@@ -3598,6 +3598,243 @@
       "reviews": [
         "reviews/publication.md"
       ]
+    },
+    {
+      "id": "A096",
+      "status": "completed",
+      "path": "research/approaches/A096.md",
+      "owner": "Codex TLCA-7-affine-code",
+      "next_step": "Use the realized recurrence in A099.",
+      "depends_on": [
+        "A094"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/AffineCode.lean"
+      ],
+      "reviews": [],
+      "title": "A finite-prefix affine recurrence on one virtual register"
+    },
+    {
+      "id": "A097",
+      "status": "completed",
+      "path": "research/approaches/A097.md",
+      "owner": "Codex TLCA-7-data-orbit",
+      "next_step": "Use both bases in the positive recognizer.",
+      "depends_on": [
+        "C070",
+        "C067"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DataOrbit.lean",
+        "formal/FrontierResearch/TotalUpdate.lean"
+      ],
+      "reviews": [],
+      "title": "Remove the lower bound on heights"
+    },
+    {
+      "id": "A098",
+      "status": "completed",
+      "path": "research/approaches/A098.md",
+      "owner": "Codex TLCA-7-search",
+      "next_step": "A107 corrects the success case and completes the trial.",
+      "depends_on": [
+        "A092"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Search.lean"
+      ],
+      "reviews": [],
+      "title": "Enumerate independent times for a virtual orbit"
+    },
+    {
+      "id": "A099",
+      "status": "completed",
+      "path": "research/approaches/A099.md",
+      "owner": "Codex TLCA-7-raw",
+      "next_step": "Compare recognition with the lower bounds in C074.",
+      "depends_on": [
+        "A096",
+        "A097",
+        "A107",
+        "C072"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Raw.lean"
+      ],
+      "reviews": [],
+      "title": "Complete raw tests at all heights"
+    },
+    {
+      "id": "A100",
+      "status": "completed",
+      "path": "research/approaches/A100.md",
+      "owner": "Codex TLCA-7-return",
+      "next_step": "Use the return point to compare arbitrary orbits.",
+      "depends_on": [
+        "A090"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/FirstReturn.lean"
+      ],
+      "reviews": [],
+      "title": "First return for the compiled command"
+    },
+    {
+      "id": "A101",
+      "status": "completed",
+      "path": "research/approaches/A101.md",
+      "owner": "Codex TLCA-7-orbit-universal",
+      "next_step": "Apply the transfer to concrete decidable and universal orbits.",
+      "depends_on": [
+        "A100",
+        "C071",
+        "C067"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/UniversalOrbit.lean"
+      ],
+      "reviews": [],
+      "title": "Represent all total two-counter function orbits at once"
+    },
+    {
+      "id": "A103",
+      "status": "completed",
+      "path": "research/approaches/A103.md",
+      "owner": "Codex TLCA-7-ceer",
+      "next_step": "Compile one bounded trial in A104.",
+      "depends_on": [
+        "A092"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Ceer.lean"
+      ],
+      "reviews": [],
+      "title": "One candidate per stage"
+    },
+    {
+      "id": "A104",
+      "status": "completed",
+      "path": "research/approaches/A104.md",
+      "owner": "Codex TLCA-7-ceer-code",
+      "next_step": "Use the total transformation in A106.",
+      "depends_on": [
+        "A103"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Budget.lean",
+        "formal/FrontierResearch/CeerCode.lean"
+      ],
+      "reviews": [],
+      "title": "Compile the bounded search for representatives"
+    },
+    {
+      "id": "A106",
+      "status": "completed",
+      "path": "research/approaches/A106.md",
+      "owner": "Codex TLCA-7-shared",
+      "next_step": "Read the simultaneous quantifiers in C076.",
+      "depends_on": [
+        "A101",
+        "A099",
+        "A104"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Combined.lean",
+        "formal/FrontierResearch/CeerUniversal.lean"
+      ],
+      "reviews": [],
+      "title": "One alphabet for both kinds of universality"
+    },
+    {
+      "id": "A107",
+      "status": "completed",
+      "path": "research/approaches/A107.md",
+      "owner": "Codex TLCA-7-time-pairs",
+      "next_step": "Combine trial semantics with the outer search in A099.",
+      "depends_on": [
+        "A098",
+        "A104"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Search.lean",
+        "formal/FrontierResearch/TimePairs.lean"
+      ],
+      "reviews": [],
+      "title": "One enumeration for three input forms"
+    },
+    {
+      "id": "A108",
+      "status": "active",
+      "path": "research/approaches/A108.md",
+      "owner": "Codex TLCA-7-all-integrate",
+      "next_step": "Audit, replay, review and verify the public release.",
+      "depends_on": [
+        "C074",
+        "C075",
+        "C076"
+      ],
+      "evidence": [
+        "formal/audit.json",
+        "formal/AxiomAudit.lean"
+      ],
+      "reviews": [],
+      "title": "All-height completeness and universal equivalence"
+    },
+    {
+      "id": "C074",
+      "status": "supported",
+      "path": "research/claims/C074.md",
+      "owner": "Codex TLCA-7-raw",
+      "next_step": "Apply the general recognizer to the joint sequence.",
+      "depends_on": [
+        "A099",
+        "C072",
+        "C073"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Raw.lean",
+        "formal/FrontierResearch/DataOrbit.lean",
+        "formal/FrontierResearch/TotalUpdate.lean"
+      ],
+      "reviews": [],
+      "title": "Completeness on every raw height in the two-counter model"
+    },
+    {
+      "id": "C075",
+      "status": "supported",
+      "path": "research/claims/C075.md",
+      "owner": "Codex TLCA-7-shared",
+      "next_step": "Use the first entry for the least representative search.",
+      "depends_on": [
+        "A101"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/UniversalOrbit.lean",
+        "formal/FrontierResearch/FirstReturn.lean"
+      ],
+      "reviews": [],
+      "title": "One interpreter for the orbits of every total CM2 function"
+    },
+    {
+      "id": "C076",
+      "status": "supported",
+      "path": "research/claims/C076.md",
+      "owner": "Codex TLCA-7-shared",
+      "next_step": "Keep the separate two-letter question open.",
+      "depends_on": [
+        "C074",
+        "C075",
+        "A106"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Combined.lean",
+        "formal/FrontierResearch/CeerUniversal.lean",
+        "formal/FrontierResearch/Ceer.lean",
+        "formal/FrontierResearch/CeerCode.lean",
+        "formal/FrontierResearch/Raw.lean"
+      ],
+      "reviews": [],
+      "title": "One three-letter sequence with universal equality and three complete tests"
     }
   ]
 }
