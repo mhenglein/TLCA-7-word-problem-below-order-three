@@ -1432,6 +1432,29 @@
       "reviews": [
         "reviews/collisions-formal.md"
       ]
+    },
+    {
+      "id": "A037",
+      "title": "Disjunction in four pages",
+      "status": "completed",
+      "path": "research/approaches/A037.md",
+      "owner": "Codex TLCA-7-disjoin-paper",
+      "next_step": "Limit merging of names to comparisons where one side can discard all but one.",
+      "depends_on": [
+        "C019",
+        "C029",
+        "C030",
+        "C031"
+      ],
+      "evidence": [
+        "paper/disjoin.tex",
+        "output/pdf/disjoin.pdf",
+        "sources/bibliography.md",
+        "results/collisions-check.json"
+      ],
+      "reviews": [
+        "reviews/disjoin-paper.md"
+      ]
     }
   ]
 }

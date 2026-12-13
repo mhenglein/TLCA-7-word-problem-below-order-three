@@ -150,6 +150,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-collisions-formal
   - Next: Test whether the examples can occur in comparisons of closed inputs.
 
+- [A037: Disjunction in four pages](../research/approaches/A037.md) (completed)
+  - Owner: Codex TLCA-7-disjoin-paper
+  - Next: Limit merging of names to comparisons where one side can discard all but one.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
