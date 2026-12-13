@@ -552,7 +552,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A137: Mixed updates and the height bound](../research/approaches/A137.md) (completed)
   - Owner: Codex TLCA-7-sole-binary
-  - Next: Test cancellation before expanding a pair of partial operators.
+  - Next: Use C088 at a matched final rank. See A141 for a one-sided expansion.
 
 - [A138: Minsky’s binary tape simulation on two counters](../research/approaches/A138.md) (completed)
   - Owner: Codex TLCA-7-minsky
@@ -561,6 +561,42 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A139: Check the machine and pair interfaces together](../research/approaches/A139.md) (completed)
   - Owner: Codex TLCA-7-composed-reader
   - Next: Keep external computability assumptions distinct.
+
+- [A140: Recover both children at equal final rank](../research/approaches/A140.md) (completed)
+  - Owner: Codex TLCA-7-sole-cancel
+  - Next: Test the remaining case of a single bare trailing argument.
+
+- [A141: Permit a large partial only at the root of a request](../research/approaches/A141.md) (active)
+  - Owner: Codex TLCA-7-mixed-release
+  - Next: Test the proposed extension and control the exceptional partial used as an operator.
+
+- [A142: Inverse shrinking and a check on η](../research/approaches/A142.md) (completed)
+  - Owner: Codex TLCA-7-sole-inverse
+  - Next: Seek a complete system beyond naive inverse shrinking.
+
+- [A143: Check the cancellation theorem independently](../research/approaches/A143.md) (completed)
+  - Owner: Codex TLCA-7-cancel-review
+  - Next: Keep equality separate from proof cost.
+
+- [A144: A finite graph for mixed updates](../research/approaches/A144.md) (completed)
+  - Owner: Codex TLCA-7-sole-mixed
+  - Next: Find a height bound beyond the permitted grammar.
+
+- [A145: Integrate the mixed decision theorem and replay the proof](../research/approaches/A145.md) (completed)
+  - Owner: Codex TLCA-7-mixed-release
+  - Next: Retain the exact public readback in issue 257 and continue Q005.
+
+- [A146: Mixed comparison paper](../research/approaches/A146.md) (completed)
+  - Owner: Codex TLCA-7-mixed-paper
+  - Next: Keep the imported trace and unary results explicit.
+
+- [A147: Read the single-letter decision theorem and dependencies](../research/approaches/A147.md) (completed)
+  - Owner: Codex TLCA-7-mixed-formal
+  - Next: Audit any future enlargement of the grammar.
+
+- [A148: Reconstruct the mixed comparison before opening Lean](../research/approaches/A148.md) (completed)
+  - Owner: Codex TLCA-7-mixed-read
+  - Next: Keep graph vertices closed.
 
 ## Claims
 
@@ -912,6 +948,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-sole-graph
   - Next: Seek a bound for nonuniform updates.
 
+- [C088: Split an application at equal final rank](../research/claims/C088.md) (established)
+  - Owner: Codex TLCA-7-sole-cancel
+  - Next: Resolve unequal final ranks with one bare input.
+
+- [C089: One comparison algorithm for a grammar of mixed updates](../research/claims/C089.md) (established)
+  - Owner: Codex TLCA-7-sole-mixed
+  - Next: Test a partial that becomes an operator.
+
 ## Experiments
 
 - [E001: Independent beta steps for the eraser comparison](../experiments/records/E001.md) (completed)
@@ -978,4 +1022,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q005: Does one fixed binary letter suffice?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-7-sole
-  - Next: Decide the remaining two-divergent cases or encode a fixed computation directly.
+  - Next: Control large partials used as operators or exhibit a computation with one fixed body.

@@ -2,11 +2,13 @@
 
 From the repository root run `python3.12 scripts/check_formal.py` with Lean and Lake 4.33.1 on PATH. This uses Lean core and the standard distribution. No external Lean package is needed.
 
-The [combined replay](../results/sole-check.json) covers 1,608 named declarations and 109 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
+The [combined replay](../results/mixed-check.json) covers 1,659 named declarations and 111 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
 
 ## One fixed letter
 
-[SoleDecide.correct](FrontierResearch/SoleDecide.lean#L133) decides full βη equality for every shape A in P x y = (x x) A(y). It includes the η case. [SoleProof](FrontierResearch/SoleProof.lean), [SoleBound](FrontierResearch/SoleBound.lean) and [SoleGraph](FrontierResearch/SoleGraph.lean) separate proof cost, finite storage and the graph clauses. [SoleClock](FrontierResearch/SoleClock.lean) also bounds the two times for certain mixed updates, using [SoleRank](FrontierResearch/SoleRank.lean). [SoleOrder](FrontierResearch/SoleOrder.lean) blocks direct expression of both letters of the pair. No declaration here decides the [general question](../research/questions/Q005.md).
+[SoleDecide.mixed_correct](FrontierResearch/SoleDecide.lean#L132) covers the entire [mixed grammar](FrontierResearch/SoleMixedBound.lean#L9). [SoleCancel.cancellation](FrontierResearch/SoleCancel.lean#L340) and [meeting](FrontierResearch/SoleCancel.lean#L287) hold for the wider class of updates starting at y at positive depth. They simplify comparisons but do not ensure termination for that class.
+
+[SoleDecide.correct](FrontierResearch/SoleDecide.lean#L153) decides full βη equality for every shape A in P x y = (x x) A(y). It includes the η case. [SoleProof](FrontierResearch/SoleProof.lean), [SoleBound](FrontierResearch/SoleBound.lean) and [SoleGraph](FrontierResearch/SoleGraph.lean) separate proof cost, finite storage and the graph clauses. [SoleClock](FrontierResearch/SoleClock.lean) also bounds the two times for certain mixed updates, using [SoleRank](FrontierResearch/SoleRank.lean). [SoleOrder](FrontierResearch/SoleOrder.lean) blocks direct expression of both letters of the pair. No declaration here decides the [general question](../research/questions/Q005.md).
 
 ## From Turing tables to comparisons
 

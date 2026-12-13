@@ -4381,7 +4381,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-7-sole",
-      "next_step": "Decide the remaining two-divergent cases or encode a fixed computation directly.",
+      "next_step": "Control large partials used as operators or exhibit a computation with one fixed body.",
       "depends_on": [
         "C005",
         "C019",
@@ -4395,7 +4395,9 @@
         "research/claims/C081.md",
         "research/claims/C085.md",
         "research/claims/C086.md",
-        "research/claims/C087.md"
+        "research/claims/C087.md",
+        "research/claims/C088.md",
+        "research/claims/C089.md"
       ],
       "reviews": []
     },
@@ -4651,7 +4653,7 @@
       "status": "completed",
       "path": "research/approaches/A137.md",
       "owner": "Codex TLCA-7-sole-binary",
-      "next_step": "Test cancellation before expanding a pair of partial operators.",
+      "next_step": "Use C088 at a matched final rank. See A141 for a one-sided expansion.",
       "depends_on": [
         "A126",
         "A129",
@@ -4809,6 +4811,225 @@
         "reviews/sole-paper.md",
         "reviews/sole-formal.md",
         "reviews/sole-orbit.md"
+      ]
+    },
+    {
+      "id": "A140",
+      "title": "Recover both children at equal final rank",
+      "status": "completed",
+      "path": "research/approaches/A140.md",
+      "owner": "Codex TLCA-7-sole-cancel",
+      "next_step": "Test the remaining case of a single bare trailing argument.",
+      "depends_on": [
+        "C019",
+        "C086",
+        "A137"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SoleCancel.lean",
+        "notes/2026-12-13-sole-cancel.md",
+        "results/mixed-check.json"
+      ],
+      "reviews": [
+        "reviews/mixed-cancel.md"
+      ]
+    },
+    {
+      "id": "A141",
+      "title": "Permit a large partial only at the root of a request",
+      "status": "active",
+      "path": "research/approaches/A141.md",
+      "owner": "Codex TLCA-7-mixed-release",
+      "next_step": "Test the proposed extension and control the exceptional partial used as an operator.",
+      "depends_on": [
+        "A137",
+        "A140",
+        "A144"
+      ],
+      "evidence": [
+        "research/approaches/A137.md",
+        "formal/FrontierResearch/SoleMixedBound.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A142",
+      "title": "Inverse shrinking and a check on η",
+      "status": "completed",
+      "path": "research/approaches/A142.md",
+      "owner": "Codex TLCA-7-sole-inverse",
+      "next_step": "Seek a complete system beyond naive inverse shrinking.",
+      "depends_on": [
+        "C001",
+        "C019"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-orbit.md",
+        "research/claims/C087.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A143",
+      "title": "Check the cancellation theorem independently",
+      "status": "completed",
+      "path": "research/approaches/A143.md",
+      "owner": "Codex TLCA-7-cancel-review",
+      "next_step": "Keep equality separate from proof cost.",
+      "depends_on": [
+        "A140"
+      ],
+      "evidence": [
+        "reviews/mixed-cancel.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A144",
+      "title": "A finite graph for mixed updates",
+      "status": "completed",
+      "path": "research/approaches/A144.md",
+      "owner": "Codex TLCA-7-sole-mixed",
+      "next_step": "Find a height bound beyond the permitted grammar.",
+      "depends_on": [
+        "A130",
+        "A140"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SoleBound.lean",
+        "formal/FrontierResearch/SoleMixedBound.lean",
+        "formal/FrontierResearch/SoleGraph.lean",
+        "formal/FrontierResearch/SoleDecide.lean",
+        "notes/2026-12-13-sole-mixed.md",
+        "results/mixed-check.json"
+      ],
+      "reviews": [
+        "reviews/mixed-formal.md"
+      ]
+    },
+    {
+      "id": "A145",
+      "title": "Integrate the mixed decision theorem and replay the proof",
+      "status": "completed",
+      "path": "research/approaches/A145.md",
+      "owner": "Codex TLCA-7-mixed-release",
+      "next_step": "Retain the exact public readback in issue 257 and continue Q005.",
+      "depends_on": [
+        "A132",
+        "A143",
+        "A144",
+        "A146",
+        "A147",
+        "A148"
+      ],
+      "evidence": [
+        "results/mixed-check.json",
+        "formal/audit.json",
+        "formal/AxiomAudit.lean"
+      ],
+      "reviews": [
+        "reviews/mixed-cancel.md",
+        "reviews/mixed-formal.md",
+        "reviews/mixed-paper.md",
+        "reviews/mixed-publication.md"
+      ]
+    },
+    {
+      "id": "A146",
+      "title": "Mixed comparison paper",
+      "status": "completed",
+      "path": "research/approaches/A146.md",
+      "owner": "Codex TLCA-7-mixed-paper",
+      "next_step": "Keep the imported trace and unary results explicit.",
+      "depends_on": [
+        "A133",
+        "A140",
+        "A144"
+      ],
+      "evidence": [
+        "paper/sole.tex",
+        "output/pdf/sole.pdf"
+      ],
+      "reviews": [
+        "reviews/mixed-paper.md",
+        "reviews/mixed-publication.md"
+      ]
+    },
+    {
+      "id": "A147",
+      "title": "Read the single-letter decision theorem and dependencies",
+      "status": "completed",
+      "path": "research/approaches/A147.md",
+      "owner": "Codex TLCA-7-mixed-formal",
+      "next_step": "Audit any future enlargement of the grammar.",
+      "depends_on": [
+        "A143",
+        "A144"
+      ],
+      "evidence": [
+        "reviews/mixed-formal.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A148",
+      "title": "Reconstruct the mixed comparison before opening Lean",
+      "status": "completed",
+      "path": "research/approaches/A148.md",
+      "owner": "Codex TLCA-7-mixed-read",
+      "next_step": "Keep graph vertices closed.",
+      "depends_on": [
+        "A146"
+      ],
+      "evidence": [
+        "reviews/mixed-paper.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C088",
+      "title": "Split an application at equal final rank",
+      "status": "established",
+      "path": "research/claims/C088.md",
+      "owner": "Codex TLCA-7-sole-cancel",
+      "next_step": "Resolve unequal final ranks with one bare input.",
+      "depends_on": [
+        "C019",
+        "C086",
+        "A140"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SoleCancel.lean",
+        "notes/2026-12-13-sole-cancel.md",
+        "results/mixed-check.json"
+      ],
+      "reviews": [
+        "reviews/mixed-cancel.md",
+        "reviews/mixed-paper.md"
+      ]
+    },
+    {
+      "id": "C089",
+      "title": "One comparison algorithm for a grammar of mixed updates",
+      "status": "established",
+      "path": "research/claims/C089.md",
+      "owner": "Codex TLCA-7-sole-mixed",
+      "next_step": "Test a partial that becomes an operator.",
+      "depends_on": [
+        "C087",
+        "C088",
+        "A144"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SoleMixedBound.lean",
+        "formal/FrontierResearch/SoleDecide.lean",
+        "formal/FrontierResearch/SoleGraph.lean",
+        "paper/sole.tex",
+        "results/mixed-check.json"
+      ],
+      "reviews": [
+        "reviews/mixed-formal.md",
+        "reviews/mixed-paper.md"
       ]
     }
   ]

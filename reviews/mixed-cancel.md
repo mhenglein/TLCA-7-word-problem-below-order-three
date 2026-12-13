@@ -1,0 +1,9 @@
+# Review of cancellation at equal rank
+
+13 December 2026 · [issue 255](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/255) · read-only independent Codex review recorded by the integrator
+
+The reader started with [the original question](../research/problem.md), [Q005](../research/questions/Q005.md) and the [ordinary proof](../notes/2026-12-13-sole-cancel.md) before inspecting [dd460b8](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/dd460b822818fa8d0de274ed4ecb58db9c52877f/formal/FrontierResearch/SoleCancel.lean) and the imported semantics. The verdict was positive for the local statements.
+
+The proof concerns arbitrary closed trees over a single letter. It assumes that the update has positive left depth to y and the two final arguments have equal rank. The J judgment has the full βη interpretation. Cost and paths only measure proofs. The reader checked that a root step raises the final rank, the first split excludes precisely the one-sided changes in the matched case, and diagonal cancellation uses cheaper premises. The rank-zero and rank-one cases rely on closed input shapes. Equal initial ranks force equal meeting times **when the states agree**, and any pair of matching ranks yields the single comparison test after advancing both calls. The offset example disproves dropping the rank premise.
+
+The proof supplies local equivalences. It leaves the case of one bare last argument, the new mixed child after a single forced expansion, and general termination. The initial contribution did not update the shared axiom inventory. The reader did not run Lean. The integrator checked the later change of imports and move of shape facts. No proof body in SoleCancel changed. The shared audit at [56e669a](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/commit/56e669a84b5278c334ebe1dc1a9697d386924ade) includes these declarations.

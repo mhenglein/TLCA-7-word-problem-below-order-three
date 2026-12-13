@@ -8,7 +8,7 @@
 
 **What changed.** [Lean now checks the simulation](formal/FrontierResearch/PairTape.lean) from any supplied binary Turing table to both two-letter comparisons. The same letter X does two jobs. With T it computes the next state. With itself it repeats the computation. Even [comparing consecutive inputs](research/claims/C082.md) is as hard as the halting problem.
 
-**What remains open.** [One fixed binary letter](research/questions/Q005.md) is the next question. We can now [decide equality](output/pdf/sole.pdf) for every letter P x y = (x x) A(y), where A is any application tree of y’s. Other non-erasing bodies still need work. The [earlier three-letter proof](output/pdf/three.pdf) also gives a forward weak reduction test and [represents every computably enumerable equivalence relation](research/claims/C076.md). We have not proved these stronger properties for the pair.
+**What remains open.** [One fixed binary letter](research/questions/Q005.md) is the next question. For P x y = (x x) B(x,y), [one algorithm](formal/FrontierResearch/SoleDecide.lean#L132) now covers any tree of y’s and [a class of mixed updates](output/pdf/sole.pdf), including (y x) y. It excludes y (y x). The main gap is comparing two divergent inputs for the remaining non-erasing letters. The [earlier three-letter proof](output/pdf/three.pdf) also gives a forward weak reduction test and [represents every computably enumerable equivalence relation](research/claims/C076.md). We have not proved these stronger properties for the pair.
 
 ## Why two letters work
 
@@ -24,7 +24,7 @@ For consecutive inputs, keep one bit different until halt. A one-instruction exa
 
 ## What is verified
 
-[Lean](formal/README.md) checks the fixed alphabet, both directions of each reduction, the two-counter diagonal argument and finite positive certificates at every height. [The simulation](notes/minsky-1967.md) implements Minsky’s Theorem 14.1-1 for a specified tape model. [Page 8](output/pdf/tlca7.pdf#page=8) explains which ordinary computability facts still enter the classical statement. Codex wrote the proofs and papers. Both the [mathematical](reviews/pair-paper.md) and [formal](reviews/pair-formal.md) reviews are internal. The same applies to the [one-letter paper review](reviews/sole-paper.md), [formal review](reviews/sole-formal.md) and [simulation audit](reviews/sole-tape.md). We make no priority claim.
+[Lean](formal/README.md) checks the fixed alphabet, both directions of each reduction, the two-counter diagonal argument and finite positive certificates at every height. [The simulation](notes/minsky-1967.md) implements Minsky’s Theorem 14.1-1 for a specified tape model. [Page 8](output/pdf/tlca7.pdf#page=8) explains which ordinary computability facts still enter the classical statement. Codex wrote the proofs and papers. Both the [mathematical](reviews/pair-paper.md) and [formal](reviews/pair-formal.md) reviews are internal. The same applies to the [one-letter paper review](reviews/mixed-paper.md), [formal review](reviews/mixed-formal.md) and [simulation audit](reviews/sole-tape.md). We make no priority claim.
 
 Use Python 3.12 and Lean with Lake 4.33.1. No external Lean packages are needed.
 
@@ -32,7 +32,7 @@ Use Python 3.12 and Lean with Lake 4.33.1. No external Lean packages are needed.
 python3.12 scripts/check_formal.py
 ```
 
-For a clean run with experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See the [receipt](results/sole-check.json) and [exact axiom sets](formal/audit.json).
+For a clean run with experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See the [receipt](results/mixed-check.json) and [exact axiom sets](formal/audit.json).
 
 ## Papers and build instructions
 
@@ -61,7 +61,7 @@ export SOURCE_DATE_EPOCH=1797120000
 tectonic -Z deterministic-mode -o "$out" paper/tlca7.tex
 ```
 
-To build all twelve, replace the last command with `for f in paper/*.tex; do tectonic -Z deterministic-mode -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. The [publication check](reviews/sole-publication.md) compares the rendered pages, text and links with the tracked PDFs.
+To build all twelve, replace the last command with `for f in paper/*.tex; do tectonic -Z deterministic-mode -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. The [publication check](reviews/mixed-publication.md) compares the rendered pages, text and links with the tracked PDFs.
 
 ## Research history
 
