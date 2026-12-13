@@ -234,6 +234,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-stack-normal
   - Next: Test mixed inputs with several different binary prefixes.
 
+- [A058: From mixed lambda normalization to products of two closed stacks](../research/approaches/A058.md) (completed)
+  - Owner: Codex TLCA-7-normal-reduction
+  - Next: Analyze a common terminal under different strings of binary prefixes.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -431,6 +435,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C049: Existence of a βη normal form for one nonerasing binary atom](../research/claims/C049.md) (supported)
   - Owner: Codex TLCA-7-stack-normal
   - Next: Classify which closed weak products a mixed normalization test needs.
+
+- [C050: Mixed nonerasing normalization reduces to closed stack products](../research/claims/C050.md) (supported)
+  - Owner: Codex TLCA-7-normal-reduction
+  - Next: Decide weak normalization of products of two arbitrary closed stacks or find a different way to decide lambda normalization.
 
 ## Experiments
 

@@ -106,3 +106,5 @@ Return to the unrestricted problem. Can full βη comparison be recast exactly a
 [C044](claims/C044.md) removes the common diagonal power by a verified cancellation theorem. If updates are arbitrary trees on the current argument, first try to recover both inputs under a common tree. Then address mismatched outer trees, where even an injective update might not reduce the base sizes.
 
 [C047](claims/C047.md) handles arbitrary unary updates when a final copy of the first argument is present. Without that copy, core comparisons may use different numbers of updates. For a different approach, study exactly when application of stacks of bare binary atoms yields another stack. This gives a concrete way to test uses of a candidate finite state space.
+
+[C048](claims/C048.md) gives the exact weak table for one nonerasing binary atom. [C049](claims/C049.md) also decides normalization below binders for one such atom. For [C050](claims/C050.md) test the closed oracle first on two stacks ending at the same binary atom with different prefixes, then on two distinct terminals. A solution of that oracle alone would still leave equality of two divergent words and erasure.
