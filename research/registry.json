@@ -1262,6 +1262,43 @@
       "reviews": [
         "reviews/common-formal.md"
       ]
+    },
+    {
+      "id": "A033",
+      "title": "Identifying passive names",
+      "status": "completed",
+      "path": "research/approaches/A033.md",
+      "owner": "Codex TLCA-7-passive",
+      "next_step": "Iterate the three-label test using ordered tags.",
+      "depends_on": [
+        "C019",
+        "C026"
+      ],
+      "evidence": [
+        "notes/2026-12-13-passive.md"
+      ],
+      "reviews": [
+        "reviews/passive.md"
+      ]
+    },
+    {
+      "id": "C028",
+      "title": "Three passive names can hide an inequality",
+      "status": "supported",
+      "path": "research/claims/C028.md",
+      "owner": "Codex TLCA-7-passive",
+      "next_step": "Test all finite bounds by combining equalities.",
+      "depends_on": [
+        "A033",
+        "C019",
+        "C026"
+      ],
+      "evidence": [
+        "notes/2026-12-13-passive.md"
+      ],
+      "reviews": [
+        "reviews/passive.md"
+      ]
     }
   ]
 }
