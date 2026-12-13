@@ -1,10 +1,9 @@
-import FrontierResearch.SoleGraph
+import FrontierResearch.SoleBound
 
 /-! For P x y = (x x) B(x,y) with a fork headed by y, a final argument
 of known rank can be recovered. Work with closed P-trees throughout. -/
 namespace FrontierResearch.SoleCancel
 open Lambda Head Traces Orbit SoleRank SoleClock SoleProof SoleBound Shape
-open SoleGraph (positive deep_word rank_one R)
 
 variable {b : Body} {s t a c : Shape} {d n : Nat} {u v x y : W}
 
