@@ -246,6 +246,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-mixed-sign
   - Next: Retain integer differences for reversal products.
 
+- [A061: Exact conversion on products of reversal stacks](../research/approaches/A061.md) (completed)
+  - Owner: Codex TLCA-7-balance
+  - Next: Generalize the length calculation to nontrivial updates.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -455,6 +459,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C052: Four states for one nonerasing binary atom and no finite bound for two](../research/claims/C052.md) (supported)
   - Owner: Codex TLCA-7-mixed-sign
   - Next: Check whether a per-pair table can avoid this uniform obstruction.
+
+- [C053: Exact βη comparison of two products of reversal stacks](../research/claims/C053.md) (established)
+  - Owner: Codex TLCA-7-balance
+  - Next: Find a positive comparison for a pair-specific finite obstruction.
 
 ## Experiments
 

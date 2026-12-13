@@ -2418,6 +2418,49 @@
       "reviews": [
         "reviews/mixed-sign.md"
       ]
+    },
+    {
+      "id": "A061",
+      "title": "Exact conversion on products of reversal stacks",
+      "status": "completed",
+      "path": "research/approaches/A061.md",
+      "owner": "Codex TLCA-7-balance",
+      "next_step": "Generalize the length calculation to nontrivial updates.",
+      "depends_on": [
+        "C002"
+      ],
+      "evidence": [
+        "notes/2026-12-13-balance.md",
+        "formal/FrontierResearch/Balance.lean",
+        "formal/FrontierResearch/FiniteBalance.lean",
+        "formal/audit.json",
+        "formal/AxiomAudit.lean"
+      ],
+      "reviews": [
+        "reviews/balance.md"
+      ]
+    },
+    {
+      "id": "C053",
+      "title": "Exact βη comparison of two products of reversal stacks",
+      "status": "established",
+      "path": "research/claims/C053.md",
+      "owner": "Codex TLCA-7-balance",
+      "next_step": "Find a positive comparison for a pair-specific finite obstruction.",
+      "depends_on": [
+        "A061",
+        "C002"
+      ],
+      "evidence": [
+        "notes/2026-12-13-balance.md",
+        "formal/FrontierResearch/Balance.lean",
+        "formal/FrontierResearch/FiniteBalance.lean",
+        "formal/audit.json",
+        "formal/AxiomAudit.lean"
+      ],
+      "reviews": [
+        "reviews/balance.md"
+      ]
     }
   ]
 }

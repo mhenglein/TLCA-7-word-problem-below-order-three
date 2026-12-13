@@ -100,6 +100,8 @@ The [four-page paper on the mixed binary family](output/pdf/tagged.pdf) proves C
 
 [C052](research/claims/C052.md) gives four states for weak and βη normalization over a single nonerasing binary atom. Two fixed nonerasing atoms suffice to defeat every such uniform finite test. [Issue 149](reviews/mixed-sign.md) also refutes two extensions of the open stopping test to closed stacks.
 
+[C053](research/claims/C053.md) decides conversion of two products of reversal stacks using one integer per product. The [formal proof](formal/FrontierResearch/Balance.lean) includes the divergent case. [Review 156](reviews/balance.md) checks the separate finite-state impossibilities too.
+
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
 The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) now proves the full unary comparison in Lean using [general βη Church-Rosser](formal/FrontierResearch/ChurchRosser.lean). The mixed specialization is a common-reduct criterion. It gives no termination test for arbitrary pairs. See [review](reviews/church-rosser.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/28).
