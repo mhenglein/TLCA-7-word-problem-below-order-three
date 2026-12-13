@@ -146,6 +146,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-disjoin
   - Next: Apply the gate to a list of name pairs.
 
+- [A036: No fixed number of replacement names](../research/approaches/A036.md) (completed)
+  - Owner: Codex TLCA-7-collisions-formal
+  - Next: Test whether the examples can occur in comparisons of closed inputs.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -267,6 +271,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C030: Disjunction on all mixed inputs in Lean](../research/claims/C030.md) (established)
   - Owner: Codex TLCA-7-disjoin
   - Next: Determine if a single closed construction can produce unboundedly many disjuncts.
+
+- [C031: No fixed range reflects equality on passive words in Lean](../research/claims/C031.md) (established)
+  - Owner: Codex TLCA-7-collisions-formal
+  - Next: Characterize which generators can appear together after a closed input acquires variable arguments.
 
 ## Experiments
 

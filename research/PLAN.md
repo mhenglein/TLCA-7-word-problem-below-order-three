@@ -80,3 +80,5 @@ Return to the unrestricted problem. Can full βη comparison be recast exactly a
 [A034](approaches/A034.md) supplies finite disjunction with only five fixed atoms beyond the original inputs. A negative solution would need to generate an unbounded family of relevant comparisons from finite data and exclude accidental conversions on diverging computations. A positive approach cannot simply identify the less active variables in all auxiliary open trees.
 
 [A035](approaches/A035.md) proves disjunction uniformly for closed and open inputs. Check whether the counterexamples obtained by combining many tests remain in the larger class of open words, even through every later weak reduction.
+
+[A036](approaches/A036.md) gives the whole family of open counterexamples. Track the origin of the closed generators in such a tree. Can two independent recursive heads occur as pieces after the terminal stacks have been removed from a single closed input? The obstruction uses two heads with different behavior.

@@ -1381,6 +1381,53 @@
       "reviews": [
         "reviews/disjoin.md"
       ]
+    },
+    {
+      "id": "A036",
+      "title": "No fixed number of replacement names",
+      "status": "completed",
+      "path": "research/approaches/A036.md",
+      "owner": "Codex TLCA-7-collisions-formal",
+      "next_step": "Test whether the examples can occur in comparisons of closed inputs.",
+      "depends_on": [
+        "C027",
+        "C029",
+        "C030"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Collisions.lean",
+        "formal/FrontierResearch/Disjoin.lean",
+        "formal/FrontierResearch/CommonName.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/collisions-formal.md"
+      ]
+    },
+    {
+      "id": "C031",
+      "title": "No fixed range reflects equality on passive words in Lean",
+      "status": "established",
+      "path": "research/claims/C031.md",
+      "owner": "Codex TLCA-7-collisions-formal",
+      "next_step": "Characterize which generators can appear together after a closed input acquires variable arguments.",
+      "depends_on": [
+        "A036",
+        "C027",
+        "C029",
+        "C030"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Collisions.lean",
+        "formal/FrontierResearch/Disjoin.lean",
+        "formal/FrontierResearch/CommonName.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/collisions-formal.md"
+      ]
     }
   ]
 }
