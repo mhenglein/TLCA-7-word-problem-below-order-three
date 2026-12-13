@@ -388,6 +388,40 @@
       "reviews": [
         "reviews/church-rosser.md"
       ]
+    },
+    {
+      "id": "A012",
+      "title": "Observable variable heads under arbitrary decoders",
+      "status": "completed",
+      "path": "research/approaches/A012.md",
+      "owner": "Codex TLCA-7-routing",
+      "next_step": "Test a machine encoding restricted to closed data.",
+      "depends_on": [
+        "A004"
+      ],
+      "evidence": [
+        "notes/2026-12-13-routing.md",
+        "sources/bibliography.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C010",
+      "title": "Bound on separately observable variable heads",
+      "status": "supported",
+      "path": "research/claims/C010.md",
+      "owner": "Codex TLCA-7-routing",
+      "next_step": "Test a machine encoding restricted to closed data.",
+      "depends_on": [
+        "A012"
+      ],
+      "evidence": [
+        "notes/2026-12-13-routing.md",
+        "sources/bibliography.md"
+      ],
+      "reviews": [
+        "reviews/routing.md"
+      ]
     }
   ]
 }

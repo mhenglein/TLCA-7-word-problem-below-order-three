@@ -50,6 +50,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-church-rosser
   - Next: Use the mixed join criterion to check any general decision argument.
 
+- [A012: Observable variable heads under arbitrary decoders](../research/approaches/A012.md) (completed)
+  - Owner: Codex TLCA-7-routing
+  - Next: Test a machine encoding restricted to closed data.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -87,6 +91,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C009: Application reversal alongside Lark and erasers](../research/claims/C009.md) (supported)
   - Owner: Codex TLCA-7-flip
   - Next: Test general two-variable bodies beyond a single incoming application.
+
+- [C010: Bound on separately observable variable heads](../research/claims/C010.md) (supported)
+  - Owner: Codex TLCA-7-routing
+  - Next: Test a machine encoding restricted to closed data.
 
 ## Experiments
 
