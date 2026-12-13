@@ -2283,6 +2283,65 @@
       "reviews": [
         "reviews/stack-normal.md"
       ]
+    },
+    {
+      "id": "A058",
+      "title": "From mixed lambda normalization to products of two closed stacks",
+      "status": "completed",
+      "path": "research/approaches/A058.md",
+      "owner": "Codex TLCA-7-normal-reduction",
+      "next_step": "Analyze a common terminal under different strings of binary prefixes.",
+      "depends_on": [
+        "C002",
+        "C049"
+      ],
+      "evidence": [
+        "notes/2026-12-13-normal-reduction.md"
+      ],
+      "reviews": [
+        "reviews/normal-reduction.md"
+      ]
+    },
+    {
+      "id": "C050",
+      "title": "Mixed nonerasing normalization reduces to closed stack products",
+      "status": "supported",
+      "path": "research/claims/C050.md",
+      "owner": "Codex TLCA-7-normal-reduction",
+      "next_step": "Decide weak normalization of products of two arbitrary closed stacks or find a different way to decide lambda normalization.",
+      "depends_on": [
+        "A058",
+        "C002",
+        "C049"
+      ],
+      "evidence": [
+        "notes/2026-12-13-normal-reduction.md"
+      ],
+      "reviews": [
+        "reviews/normal-reduction.md"
+      ]
+    },
+    {
+      "id": "E010",
+      "title": "Testing the single-atom normalization algorithm",
+      "status": "completed",
+      "path": "experiments/records/E010.md",
+      "owner": "Codex TLCA-7-stack-check",
+      "next_step": "Classify the first failing prefix index for each body.",
+      "depends_on": [
+        "C048",
+        "C049"
+      ],
+      "evidence": [
+        "experiments/stack_normal/README.md",
+        "experiments/stack_normal/stack.py",
+        "experiments/stack_normal/check_stack.py",
+        "results/stack-normal.json",
+        "results/stack-normal-check.json"
+      ],
+      "reviews": [
+        "reviews/stack-normal.md"
+      ]
     }
   ]
 }

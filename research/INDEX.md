@@ -234,6 +234,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-stack-normal
   - Next: Test mixed inputs with several different binary prefixes.
 
+- [A058: From mixed lambda normalization to products of two closed stacks](../research/approaches/A058.md) (completed)
+  - Owner: Codex TLCA-7-normal-reduction
+  - Next: Analyze a common terminal under different strings of binary prefixes.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -432,6 +436,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-stack-normal
   - Next: Classify which closed weak products a mixed normalization test needs.
 
+- [C050: Mixed nonerasing normalization reduces to closed stack products](../research/claims/C050.md) (supported)
+  - Owner: Codex TLCA-7-normal-reduction
+  - Next: Decide weak normalization of products of two arbitrary closed stacks or find a different way to decide lambda normalization.
+
 ## Experiments
 
 - [E001: Independent beta steps for the eraser comparison](../experiments/records/E001.md) (completed)
@@ -469,6 +477,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E009: Checking the finite comparison for arbitrary unary updates](../experiments/records/E009.md) (completed)
   - Owner: Codex TLCA-7-shape-check
   - Next: Test the boundary where outputs no longer end in the first argument.
+
+- [E010: Testing the single-atom normalization algorithm](../experiments/records/E010.md) (completed)
+  - Owner: Codex TLCA-7-stack-check
+  - Next: Classify the first failing prefix index for each body.
 
 ## Questions
 
