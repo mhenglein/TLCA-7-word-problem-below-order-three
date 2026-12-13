@@ -3,6 +3,7 @@ import FrontierResearch.Controls
 import FrontierResearch.ChurchRosser
 import FrontierResearch.Nonlinear
 import FrontierResearch.Traces
+import FrontierResearch.Colors
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -68,3 +69,8 @@ import FrontierResearch.Traces
 #print axioms FrontierResearch.Traces.binary_negative
 #print axioms FrontierResearch.Traces.grow
 #print axioms FrontierResearch.Traces.growing_negative
+#print axioms FrontierResearch.Colors.unequal
+#print axioms FrontierResearch.Colors.has_blocker
+#print axioms FrontierResearch.Colors.raise_pair
+#print axioms FrontierResearch.Colors.all_distances
+#print axioms FrontierResearch.Colors.no_finite_colors

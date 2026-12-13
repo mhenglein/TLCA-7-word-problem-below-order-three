@@ -477,6 +477,45 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Colors.unequal",
+      "module": "FrontierResearch.Colors",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Colors.has_blocker",
+      "module": "FrontierResearch.Colors",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Colors.raise_pair",
+      "module": "FrontierResearch.Colors",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Colors.all_distances",
+      "module": "FrontierResearch.Colors",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Colors.no_finite_colors",
+      "module": "FrontierResearch.Colors",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
