@@ -67,8 +67,12 @@ exactly the congruence of these rules, even for conversions leaving the grammar.
 Keep the atoms and $C$. Add inert symbols and inert pairs $\pair{s}{t}$,
 where $s$ must be inert and $t$ is any value. A pair reads back as application.
 Some $D$ also get a distinct value $W_D$ with $C(W_D)=W_D$.
-Always suppress that binder. These values will be justified by finite conversions.
+Always suppress that binder during construction. This is
+not an inert ground equation. These values will be justified by finite conversions.
 No infinite unfolding is used as an equality test.
+Readback of a pair is application of the two readbacks. Readback of
+a symbol will always be a specified finite raw expression. It never
+requires following the symbol's equation.
 
 \newpage
 \topline{The finite lookup for a unary head}
@@ -103,6 +107,7 @@ rules, including when no reduction to a normal form exists.
 
 \topic{4. The unary table}
 
+Here $U_x=I$. The binary $K=D_x$ has no table.
 Fix $b=U_a$ and a bound $n$. For $0\le i\le n$ let $T_i$ be unknown or a
 level $k\le i$. Evaluate a shape at level $i$ by putting $i$ at every leaf.
 At a fork with left and right results $p,q$ use
@@ -175,7 +180,8 @@ peel it and then form pairs. Thus $E(a,d_i)$ is inert since $\ell\ge i+2$.
 Impose $Z_i=E(a,d_i)$.
 
 At $i=j$ in the finite case, the same induction bounds inert depths by two.
-Only a leaf gives $d_j$. A non-leaf either gives a lower level or reaches
+Only a leaf gives $d_j$. No lookup can produce $W$ here:
+indices stay at most $j$ and all those entries are finite. A non-leaf either gives a lower level or reaches
 $D$, which gives depth at most two by the table and the depth formula.
 We need $D$ on $E(r,d_j)$ to give exactly one binder. For $\ell\ge2$
 this follows from $r\ne x$ and the formula. For $\ell=1$, any shape giving
@@ -191,9 +197,21 @@ cases $v$ represents $a[r[d_j]]$. In the infinite case $E(a,d_j)=W_D$:
 the last argument is a leaf, or the first fork of the right comb returns
 $W_D$ and $D$ preserves it. No equation on inert symbols is needed there.
 
+
 \newpage
 \topline{Ground equations and the decision procedure}
 \topic{6. Correctness and finiteness}
+
+First check readback without any circular use of the equations.
+Induct on each local shape traversal. A direct lookup reads as the
+application by the raw identities in Sections 4 and 5. In particular
+a critical finite $Z_j$ reads as the fixed tree $a[r[d_j]]$, even if
+the computed $v$ contains $Z_j$ again. Peeling contracts a constant
+function, pairing preserves application, and a call on an inert tower
+is justified by induction on its separate traversal using just these
+two cases. A call on $W$ uses $C(W)=W$ and the fact that applying
+$W$ returns $W$. Thus $E(a,t)$ represents substitution of the readback
+of $t$ into $a$, and the equations are sound by finite conversion.
 
 Evaluate inputs bottom up by $C$ and $\star$. Write $\sim$ for congruence
 of the ground equations under $C$ and pairing. Each equation replaces an
@@ -209,7 +227,9 @@ operator strips one binder. For a fixed atom only arguments over inert cores
 can change. On equivalent such arguments, induction on the shape gives
 equivalent results of equal depth. At a fork strip the two positive left
 results or pair both children at depth zero. Also $C$ respects equivalence
-since only $W$ suppresses a binder. All raw rules hold modulo $\sim$ by
+since only $W$ suppresses a binder. In particular $C(t)\,u\to t$
+still holds when $t$ evaluates to $W$, since then $W\ap u=W$.
+All raw rules hold modulo $\sim$ by
 the table checks. Hence convertible inputs give equivalent values.
 Conversely each evaluated value reads back to a convertible word, and each
 ground equation respects readback. This proves the converse.
@@ -225,8 +245,9 @@ a common forward reduct.
 Only finitely many equations are reachable from the two values by the unary
 index bound and the finite eraser tables. To list them, start with
 the symbols in the two values. Add the equation of each unvisited
-symbol and enqueue any further symbols in its right side. No path can
-introduce a new atom label or a larger unary index. In particular an
+symbol and enqueue any further symbols in its right side. No ground expansion can
+introduce a new table label or raise its unary symbol index.
+This bound concerns equations after evaluation. Appendix C gives the count. In particular an
 unreachable equation cannot be needed to witness the join.
 
 On their subterms and the input
@@ -238,10 +259,70 @@ if absent. Stability gives well-defined operations, so distinct classes are
 separated. This ground test may treat pairing and $C$ as unrestricted tree
 constructors. Each equation replaces an inert expression by an inert
 expression, so every step from a well-formed value preserves the
-pair constraint and cannot create an explicit $C(W_D)$.
+pair constraint and cannot create an explicit $C(W_D)$. Distinct $W$ symbols are different leaves with no ground rule, so cannot
+join. Their raw representatives also cannot join. Each uses a single
+$D$ label, preserved by every raw step since the grammar has no empty term.
 
 {\small\textbf{Checks.} \code{experiments/erasing/README.md}{Executable comparison}
 and \code{results/erasing.json}{finite tests}. The
 \code{formal/FrontierResearch/Lambda.lean}{Lean comparator proof} covers the unary
 control only. For Church-Rosser see Hindley and Seldin (2008), Corollary 7.16.1.}
+\newpage
+\topline{Appendix \quad / \quad Detailed induction and bounds}
+\topic{A. The traversal invariant}
+
+Fix a base $b$ and evaluate an arbitrary shape by structural recursion.
+We first justify termination given the direct entries, without using
+their correctness. For $b=K$ track the nonnegative depth of each subtree.
+At a fork with depths $p,q$ return $p-1$ if $p>0$ and $q+1$ otherwise.
+With $i$ initial binders and $n$ forks the depth is at most $i+n$ by
+induction. For inert base, peeling or pairing keeps the base inert.
+On $W$ the leaf and every fork give $W$.
+
+Now let $b$ be unary or a nontrivial eraser. For a leaf $C^i(b)$ the
+only atom at its base is $b$. Assume both children give towers over $b$,
+towers over inert cores, or the single $W_b$ when defined. At a fork a
+positive left depth peels, an inert left root pairs, and $W_b$ persists.
+A bare $b$ on a tower over $b$ uses the stated lookup. Its output belongs
+to the same list by construction. On an inert tower or $W_b$, use the
+preceding separate traversal and add a binder for an eraser. No new
+atom can head a result. This proves the invariant. In particular when
+applying a different atom to this input, the traversal uses only $b$'s
+direct entries. Every call finishes by the two structural recursions.
+
+\topic{B. Critical-depth lemma}
+
+For $i<j$ set $m=1$. For $i=j$ in the finite case set $m=2$.
+For every shape $s$ of left length $h$, $E(s,d_i)$ is $d_{i-h}$ if
+$h\le i$. Otherwise it is a tower over an inert core of depth at most
+$\max(0,m-(h-i-1))$. In particular no $W$ occurs.
+
+Induct on the number of leaves. The leaf gives $d_i$. Write a larger
+shape as $x\,s_1\cdots s_h$. Peeling proves the first case. Otherwise
+the argument at the next fork is $E(s_{i+1},d_i)$. By induction this
+is $d_k$ for $k\le i$ or an inert tower of depth $p\le m$.
+The former lookup gives a positive depth at most $m$ over an inert
+core. In the latter case $1+\max(0,p-\ell)\le m$. The remaining
+$h-i-1$ forks remove binders down to zero and then pair, as required.
+For $\ell=1$, $i=0$, $m=2$, a second induction proves depth two forces
+a right comb. The bound forces $h=1$. Its sole argument is a leaf or,
+by the displayed depth formula, a smaller shape giving depth two.
+This proves the claim and excludes the non-comb $r$ in Section 5.
+
+\topic{C. Congruence and the finite signature}
+
+If the operator changes by $\sim$, it remains inert, or the same bare atom
+or $W$, or a binder with equivalent child. These cases respectively pair,
+use the unchanged operation, or peel. If only the argument changes,
+$K$ constructs a binder, $W$ and a binder ignore the argument, and an
+inert value pairs. For a remaining atom use the two-child induction of
+Section 6. This covers replacements even inside nested inert pairs.
+
+After evaluation use at most $1+\max i$ ground symbols for each unary label
+seen on an $X$ with index $i$ (take the maximum per label) and at most
+$\ell$ per eraser seen on a $Z$. Take the finite subterms of both values
+and these equations, with pairing, $C$ and their leaf symbols. No value
+evaluation occurs in the merge test. Two listed constructor instances on
+the same final child classes were merged by stability. Thus their result
+class is unique, and induction gives every listed tree its own class.
 \end{document}

@@ -176,10 +176,13 @@
         "A006"
       ],
       "evidence": [
-        "notes/2026-12-13-erasing.md"
+        "notes/2026-12-13-erasing.md",
+        "paper/erasing.tex",
+        "output/pdf/erasing.pdf"
       ],
       "reviews": [
-        "reviews/erasing.md"
+        "reviews/erasing.md",
+        "reviews/eraser-paper.md"
       ]
     },
     {
