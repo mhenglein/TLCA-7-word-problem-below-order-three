@@ -1542,6 +1542,45 @@
       "reviews": [
         "reviews/three-formal.md"
       ]
+    },
+    {
+      "id": "A040",
+      "title": "An erasure test and two variable names",
+      "status": "completed",
+      "path": "research/approaches/A040.md",
+      "owner": "Codex TLCA-7-two",
+      "next_step": "Check the erasure proof and two-name comparison in Lean.",
+      "depends_on": [
+        "C019",
+        "C025",
+        "C031",
+        "C032"
+      ],
+      "evidence": [
+        "notes/2026-12-13-two.md"
+      ],
+      "reviews": [
+        "reviews/two.md"
+      ]
+    },
+    {
+      "id": "C034",
+      "title": "Two names with a one-word test",
+      "status": "supported",
+      "path": "research/claims/C034.md",
+      "owner": "Codex TLCA-7-two",
+      "next_step": "Determine what protects a variable from erasure under an arbitrary application.",
+      "depends_on": [
+        "A040",
+        "C019",
+        "C025"
+      ],
+      "evidence": [
+        "notes/2026-12-13-two.md"
+      ],
+      "reviews": [
+        "reviews/two.md"
+      ]
     }
   ]
 }

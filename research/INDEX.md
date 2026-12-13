@@ -162,6 +162,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-three-formal
   - Next: Check a separate test for loss of unneeded variables.
 
+- [A040: An erasure test and two variable names](../research/approaches/A040.md) (completed)
+  - Owner: Codex TLCA-7-two
+  - Next: Check the erasure proof and two-name comparison in Lean.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -295,6 +299,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C033: A finite set of variable names in the Lean comparison](../research/claims/C033.md) (established)
   - Owner: Codex TLCA-7-three-formal
   - Next: Test whether a finite relation on states can certify every failed comparison.
+
+- [C034: Two names with a one-word test](../research/claims/C034.md) (supported)
+  - Owner: Codex TLCA-7-two
+  - Next: Determine what protects a variable from erasure under an arbitrary application.
 
 ## Experiments
 

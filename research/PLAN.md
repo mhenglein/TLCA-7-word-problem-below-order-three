@@ -88,3 +88,5 @@ Return to the unrestricted problem. Can full βη comparison be recast exactly a
 [A038](approaches/A038.md) removes unbounded variable names from the proof search by requiring three premises only at a ready side. The covering question is now whether a finite table can express a suitable negative relation on that fixed alphabet. This changes the opening rule, so it leaves Q002 open.
 
 [A039](approaches/A039.md) checks the guard and every permitted variable label. A further approach separates the task of proving an old variable irrelevant from the task of comparing the words after that variable has been merged. See [issue 104](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/104).
+
+[A040](approaches/A040.md) reduces the alphabet to two variable names at the cost of a separate erasure judgment. Determine whether it suffices to track the arguments that can erase a variable. An exact rule for a divergent self-application would test how much this simplifies failure search.
