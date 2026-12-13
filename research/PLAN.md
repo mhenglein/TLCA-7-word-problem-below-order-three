@@ -76,3 +76,5 @@ Return to the unrestricted problem. Can full βη comparison be recast exactly a
 [A032](approaches/A032.md) checks that one choice works at every later weak reduct. To transfer information about the other names to full equality, first decide whether a common surrounding term can be cancelled when it never loses its argument entirely. A negative test should include a recursive duplicator as the surrounding term and arguments equal to their own self-applications.
 
 [A033](approaches/A033.md) refutes two-color reflection using two different shifts in a depth-three tree. Test the resulting three-label operation on closed ordered pairs. This would let one comparison stand for a disjunction without free variables.
+
+[A034](approaches/A034.md) supplies finite disjunction with only five fixed atoms beyond the original inputs. A negative solution would need to generate an unbounded family of relevant comparisons from finite data and exclude accidental conversions on diverging computations. A positive approach cannot simply identify the less active variables in all auxiliary open trees.

@@ -138,6 +138,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-passive
   - Next: Iterate the three-label test using ordered tags.
 
+- [A034: Disjunction and collisions](../research/approaches/A034.md) (completed)
+  - Owner: Codex TLCA-7-collision
+  - Next: Investigate unbounded disjunction under a single recursive operation.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -251,6 +255,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C028: Three passive names can hide an inequality](../research/claims/C028.md) (supported)
   - Owner: Codex TLCA-7-passive
   - Next: Test all finite bounds by combining equalities.
+
+- [C029: Disjunction of two word equalities](../research/claims/C029.md) (supported)
+  - Owner: Codex TLCA-7-collision
+  - Next: Separate the closed operation from the unbounded open relabeling result in Lean.
 
 ## Experiments
 

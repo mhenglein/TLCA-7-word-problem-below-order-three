@@ -1299,6 +1299,44 @@
       "reviews": [
         "reviews/passive.md"
       ]
+    },
+    {
+      "id": "A034",
+      "title": "Disjunction and collisions",
+      "status": "completed",
+      "path": "research/approaches/A034.md",
+      "owner": "Codex TLCA-7-collision",
+      "next_step": "Investigate unbounded disjunction under a single recursive operation.",
+      "depends_on": [
+        "C028",
+        "C019"
+      ],
+      "evidence": [
+        "notes/2026-12-13-collision.md"
+      ],
+      "reviews": [
+        "reviews/collision.md"
+      ]
+    },
+    {
+      "id": "C029",
+      "title": "Disjunction of two word equalities",
+      "status": "supported",
+      "path": "research/claims/C029.md",
+      "owner": "Codex TLCA-7-collision",
+      "next_step": "Separate the closed operation from the unbounded open relabeling result in Lean.",
+      "depends_on": [
+        "A034",
+        "C028",
+        "C019"
+      ],
+      "evidence": [
+        "notes/2026-12-13-collision.md",
+        "notes/2026-12-13-passive.md"
+      ],
+      "reviews": [
+        "reviews/collision.md"
+      ]
     }
   ]
 }
