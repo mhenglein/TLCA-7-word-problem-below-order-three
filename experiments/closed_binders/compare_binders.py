@@ -37,6 +37,12 @@ HOLE = "z"
 
 
 @dataclass(frozen=True)
+class Constant:
+    """A closed inert symbol with no rewrite rule."""
+    name: object
+
+
+@dataclass(frozen=True)
 class InertCall:
     left: int
     right: int
@@ -66,6 +72,8 @@ def heads(bodies):
              for v in [None, *range(len(bodies))]}
 
     def evaluate(t, arg):
+        if isinstance(t, Constant):
+            return None
         if t == HOLE:
             return arg
         if isinstance(t, int):
@@ -157,6 +165,8 @@ class Alphabet:
         return i
 
     def name(self, term, inside=False):
+        if isinstance(term, Constant):
+            return term
         if isinstance(term, int):
             if inside and term == 0:
                 return HOLE
