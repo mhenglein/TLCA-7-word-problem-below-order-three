@@ -338,13 +338,49 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-two-bases
   - Next: Test standalone D separately.
 
+- [A084: Arithmetic blocks in the original source language](../research/approaches/A084.md) (completed)
+  - Owner: Codex TLCA-7-blocks
+  - Next: Use positive paths for each continuation.
+
+- [A085: Prime-exponent registers](../research/approaches/A085.md) (completed)
+  - Owner: Codex TLCA-7-registers
+  - Next: Use pairwise coprimality to test for zero.
+
+- [A086: From finite command evaluations to a faithful simulation](../research/approaches/A086.md) (completed)
+  - Owner: Codex TLCA-7-assembler
+  - Next: Apply the criterion to one universal loop.
+
 - [A087: Review and replay the decision procedure for the data grammar](../research/approaches/A087.md) (completed)
   - Owner: Codex TLCA-7-data-integrate
   - Next: See issue 192 for the remote readback.
 
+- [A088: One fixed step interpreter for every partial CM2](../research/approaches/A088.md) (completed)
+  - Owner: Codex TLCA-7-interpreter
+  - Next: Supply live and missing instruction cases to A090.
+
+- [A089: Command-level height reductions](../research/approaches/A089.md) (completed)
+  - Owner: Codex TLCA-7-prelude
+  - Next: See the shared calculation in A094.
+
+- [A090: A fixed source interpreter and diagonal obstruction](../research/approaches/A090.md) (completed)
+  - Owner: Codex TLCA-7-cm2-universal
+  - Next: Separate the upper bound in A092.
+
 - [A091: Editable papers on the public default branch](../research/approaches/A091.md) (completed)
   - Owner: Codex TLCA-7-latex
   - Next: Repeat the publication check on every future paper revision.
+
+- [A092: A complete unary family with a CM2 upper bound](../research/approaches/A092.md) (completed)
+  - Owner: Codex TLCA-7-packed
+  - Next: Preserve the distinction from all raw heights.
+
+- [A094: Share the arithmetic used by fixed and diagonal inputs](../research/approaches/A094.md) (completed)
+  - Owner: Codex TLCA-7-short-prelude
+  - Next: Recheck the endpoints in the combined replay.
+
+- [A095: Integrated replay of the fixed interpreter and reductions](../research/approaches/A095.md) (active)
+  - Owner: Codex TLCA-7-cm2-integrate
+  - Next: Record exact replay, reviews, clean LaTeX build and remote checks.
 
 ## Claims
 
@@ -627,6 +663,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C070: Equality is decidable on the data grammar](../research/claims/C070.md) (established)
   - Owner: Codex TLCA-7-two-bases
   - Next: Study words outside the grammar.
+
+- [C071: A single physical interpreter for arbitrary two-counter programs](../research/claims/C071.md) (supported)
+  - Owner: Codex TLCA-7-cm2-universal
+  - Next: Check that program is closed before supplying its encoded input.
+
+- [C072: Hardness and no complement recognizer on raw heights](../research/claims/C072.md) (supported)
+  - Owner: Codex TLCA-7-cm2-universal
+  - Next: Study CM2 recognition at arbitrary raw heights.
+
+- [C073: Complete unary tests at computably selected heights](../research/claims/C073.md) (supported)
+  - Owner: Codex TLCA-7-packed
+  - Next: Review the pairing and check the upper bound on the entire input domain.
 
 ## Experiments
 

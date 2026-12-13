@@ -3339,6 +3339,207 @@
       "reviews": [
         "reviews/latex.md"
       ]
+    },
+    {
+      "id": "A084",
+      "title": "Arithmetic blocks in the original source language",
+      "status": "completed",
+      "path": "research/approaches/A084.md",
+      "owner": "Codex TLCA-7-blocks",
+      "next_step": "Use positive paths for each continuation.",
+      "depends_on": [],
+      "evidence": [
+        "formal/FrontierResearch/Block.lean",
+        "formal/FrontierResearch/Factors.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A085",
+      "title": "Prime-exponent registers",
+      "status": "completed",
+      "path": "research/approaches/A085.md",
+      "owner": "Codex TLCA-7-registers",
+      "next_step": "Use pairwise coprimality to test for zero.",
+      "depends_on": [],
+      "evidence": [
+        "formal/FrontierResearch/Registers.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A086",
+      "title": "From finite command evaluations to a faithful simulation",
+      "status": "completed",
+      "path": "research/approaches/A086.md",
+      "owner": "Codex TLCA-7-assembler",
+      "next_step": "Apply the criterion to one universal loop.",
+      "depends_on": [
+        "A084",
+        "A085"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Emulate.lean",
+        "formal/FrontierResearch/Virtual.lean",
+        "formal/FrontierResearch/Assembler.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A088",
+      "title": "One fixed step interpreter for every partial CM2",
+      "status": "completed",
+      "path": "research/approaches/A088.md",
+      "owner": "Codex TLCA-7-interpreter",
+      "next_step": "Supply live and missing instruction cases to A090.",
+      "depends_on": [
+        "A086"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Frame.lean",
+        "formal/FrontierResearch/Decoder.lean",
+        "formal/FrontierResearch/Interpreter.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A089",
+      "title": "Command-level height reductions",
+      "status": "completed",
+      "path": "research/approaches/A089.md",
+      "owner": "Codex TLCA-7-prelude",
+      "next_step": "See the shared calculation in A094.",
+      "depends_on": [
+        "A088"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PreludeCode.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A090",
+      "title": "A fixed source interpreter and diagonal obstruction",
+      "status": "completed",
+      "path": "research/approaches/A090.md",
+      "owner": "Codex TLCA-7-cm2-universal",
+      "next_step": "Separate the upper bound in A092.",
+      "depends_on": [
+        "A086",
+        "A088",
+        "A089",
+        "C065"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Universal.lean",
+        "formal/FrontierResearch/Hardness.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A092",
+      "title": "A complete unary family with a CM2 upper bound",
+      "status": "completed",
+      "path": "research/approaches/A092.md",
+      "owner": "Codex TLCA-7-packed",
+      "next_step": "Preserve the distinction from all raw heights.",
+      "depends_on": [
+        "A090"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Numbering.lean",
+        "formal/FrontierResearch/Packed.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A094",
+      "title": "Share the arithmetic used by fixed and diagonal inputs",
+      "status": "completed",
+      "path": "research/approaches/A094.md",
+      "owner": "Codex TLCA-7-short-prelude",
+      "next_step": "Recheck the endpoints in the combined replay.",
+      "depends_on": [
+        "A089",
+        "A092"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PreludeCode.lean",
+        "formal/FrontierResearch/Packed.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A095",
+      "title": "Integrated replay of the fixed interpreter and reductions",
+      "status": "active",
+      "path": "research/approaches/A095.md",
+      "owner": "Codex TLCA-7-cm2-integrate",
+      "next_step": "Record exact replay, reviews, clean LaTeX build and remote checks.",
+      "depends_on": [
+        "A094"
+      ],
+      "evidence": [
+        "formal/audit.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C071",
+      "title": "A single physical interpreter for arbitrary two-counter programs",
+      "status": "supported",
+      "path": "research/claims/C071.md",
+      "owner": "Codex TLCA-7-cm2-universal",
+      "next_step": "Check that program is closed before supplying its encoded input.",
+      "depends_on": [
+        "A086",
+        "A088",
+        "A090"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Universal.lean",
+        "formal/FrontierResearch/Interpreter.lean",
+        "formal/FrontierResearch/Emulate.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C072",
+      "title": "Hardness and no complement recognizer on raw heights",
+      "status": "supported",
+      "path": "research/claims/C072.md",
+      "owner": "Codex TLCA-7-cm2-universal",
+      "next_step": "Study CM2 recognition at arbitrary raw heights.",
+      "depends_on": [
+        "C071",
+        "C065",
+        "A089",
+        "A090"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hardness.lean",
+        "formal/FrontierResearch/PreludeCode.lean",
+        "formal/FrontierResearch/Compact.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C073",
+      "title": "Complete unary tests at computably selected heights",
+      "status": "supported",
+      "path": "research/claims/C073.md",
+      "owner": "Codex TLCA-7-packed",
+      "next_step": "Review the pairing and check the upper bound on the entire input domain.",
+      "depends_on": [
+        "C072",
+        "A092",
+        "A094"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Numbering.lean",
+        "formal/FrontierResearch/Packed.lean"
+      ],
+      "reviews": []
     }
   ]
 }
