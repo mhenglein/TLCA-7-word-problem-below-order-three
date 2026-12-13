@@ -315,6 +315,55 @@
         "results/lark.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A010",
+      "title": "The incoming argument as operator",
+      "status": "completed",
+      "path": "research/approaches/A010.md",
+      "owner": "Codex TLCA-7-flip",
+      "next_step": "Test general two-variable bodies beyond a single incoming application.",
+      "depends_on": [
+        "C008"
+      ],
+      "evidence": [
+        "notes/2026-12-13-flip.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C009",
+      "title": "Application reversal alongside Lark and erasers",
+      "status": "supported",
+      "path": "research/claims/C009.md",
+      "owner": "Codex TLCA-7-flip",
+      "next_step": "Test general two-variable bodies beyond a single incoming application.",
+      "depends_on": [
+        "A010"
+      ],
+      "evidence": [
+        "notes/2026-12-13-flip.md"
+      ],
+      "reviews": [
+        "reviews/flip.md"
+      ]
+    },
+    {
+      "id": "E003",
+      "title": "Independent beta steps with application reversal",
+      "status": "completed",
+      "path": "experiments/records/E003.md",
+      "owner": "Codex TLCA-7-flip-check",
+      "next_step": "Check two live occurrences on the left spine.",
+      "depends_on": [
+        "C009"
+      ],
+      "evidence": [
+        "experiments/flip/compare_flip.py",
+        "experiments/flip/check_flip.py",
+        "results/flip.json"
+      ],
+      "reviews": []
     }
   ]
 }

@@ -18,6 +18,15 @@
         "experiments/lark/check_lark.py"
       ],
       "timeout_seconds": 120
+    },
+    {
+      "id": "E003",
+      "mode": "acceptance",
+      "command": [
+        "{python}",
+        "experiments/flip/check_flip.py"
+      ],
+      "timeout_seconds": 120
     }
   ]
 }

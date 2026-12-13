@@ -131,6 +131,11 @@ class Partition:
 
 
 def same_value(s, t):
+    return close(s, t, parts, expansion)
+
+
+def close(s, t, parts, expansion):
+    """Congruence closure with diagonal components for O (A009, section 6)."""
     if s == t:
         return True
     nodes, equations, todo = {}, [], [s, t]
