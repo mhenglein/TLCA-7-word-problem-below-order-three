@@ -1,6 +1,6 @@
 # A discount on squares of higher rank
 
-13 December 2026 · [A161](../research/approaches/A161.md) · ordinary proof for review
+13 December 2026 · [A161](../research/approaches/A161.md) · [ordinary proof, independently reviewed](../reviews/edge-square.md)
 
 **Claim.** Let m≥1, B(x,y)=y (x^m (y y)) and P x y=(x x) B(x,y). Write x^0 t=t and x^(i+1) t=x (x^i t). One algorithm decides unrestricted untyped βη conversion of arbitrary closed P-trees, uniformly in m.
 
@@ -14,13 +14,13 @@ A square means a **literal** tree D(b), detected by syntactic identity of its ch
 
 ## Algorithm
 
-As in [the first weight argument](2026-12-13-sole-weight.md), accept identical trees and reject rank or class mismatches. Split partials by injectivity. Split saturated words with two saturated operators. Above rank two, if both operators are partial, take the unexpanded split. To see necessity, step on both sides. The new operators are saturated. Thus the updates are equal. An update at P is partial and one at a non-bare state is saturated. In the first case the old endings were both P, in the second they have equal rank since each update added one. Apply cancellation at equal final rank to the original pair. Sufficiency is congruence.
+As in [the first weight argument](2026-12-13-sole-weight.md), accept identical trees and reject rank or class mismatches of the two **whole words**. Both calls R u and R v are saturated of rank two. Compare the classes of their states only after aligning the ranks, even if the original states u and v are in different classes. Split partials by injectivity. Split saturated words with two saturated operators. Above rank two, if both operators are partial, take the unexpanded split. To see necessity, step on both sides. The new operators are saturated. Thus the updates are equal. An update at P is partial and one at a non-bare state is saturated. In the first case the old endings were both P, in the second they have equal rank since each update added one. Apply cancellation at equal final rank to the original pair. Sufficiency is congruence.
 
 For calls R u, R v, compare at the earliest common state rank. The update on P gives S^(m+2)(P), a partial of rank m+2. On any non-bare w it gives the saturated word w S^m(D(w)) of rank r(w)+1. Thus there is always a common state rank. Equal initial ranks need no advance. For two unequal positive ranks advance just the smaller one. Against P, advance P to the other rank if that rank is at least m+2. Otherwise advance both to m+2 and reject since a partial cannot equal a saturated word. These decisions use the [matched-time equivalence](../formal/FrontierResearch/SoleCancel.lean#L287).
 
-If just one side advances and its result is saturated of rank d, require a saturated unchanged state of that rank. **Reject if the unchanged state is a square and d≥4.** Indeed the advanced word is F(w) with r(w)=d−1. Its final rank is d+m, so the two-element test separates it from a square with final rank d−1. In all surviving cases compare the aligned states. As elsewhere reject class or rank mismatches before recursion.
+If just one side advances and its result is saturated of rank d, require a saturated unchanged state of that rank. **Reject if the unchanged state is a square and d≥4.** Indeed the advanced word is F(w) with r(w)=d−1. Its last argument S^m(D(w)) has rank d+m, since each P prefix adds one. Thus the two-element test separates it from a square with last argument of rank d−1. In all surviving cases compare the aligned states. As elsewhere reject class or rank mismatches before recursion.
 
-The remaining case above rank two is P a u against h v with h saturated, in either order. Step on the left and split. Compare D(a) with h and B(a,u) with v. Write k for the original rank and d for the common rank of B(a,u),v after testing classes and ranks. If u is non-bare, **reject when v is a square and d≥k+2**. Indeed r(a)=k−2≥1, so the final argument a^m D(u) of B(a,u) has rank k−1. Its possible final ranks are k−1 and k. The square has possible final ranks d−1 and d. They are disjoint. All rejection tests are necessary conditions for equality.
+The remaining case above rank two is P a u against h v with h saturated, in either order. Step on the left and split. Compare D(a) with h and B(a,u) with v. Write k for the original rank and d for the common rank of B(a,u),v after testing classes and ranks. If u is non-bare, **reject when v is a square and d≥k+2**. Indeed r(a)=k−2≥1, so the final argument a^m D(u) of B(a,u) has rank k−1. Its outermost operator a is non-bare. The rank therefore depends only on a, independently of m. Its possible final ranks are k−1 and k. The square has possible final ranks d−1 and d. They are disjoint. All rejection tests are necessary conditions for equality.
 
 ## Descent
 

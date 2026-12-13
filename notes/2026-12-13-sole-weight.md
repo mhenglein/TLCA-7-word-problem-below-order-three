@@ -1,17 +1,17 @@
 # A decreasing weight for y (x^m z)
 
-13 December 2026 · [A158](../research/approaches/A158.md) · ordinary proof for review
+13 December 2026 · [A158](../research/approaches/A158.md) · [ordinary proof, independently reviewed](../reviews/edge-weight.md)
 
-**Claim.** Fix P x y = (x x) B(x,y), with B(x,y)=y (x^m z), m≥1 and z either x or y. The notation x^m z puts m copies of x as nested operators around z. One procedure decides unrestricted βη equality of any two closed words over this P, uniformly in both parameters.
+**Claim.** Fix P x y = (x x) B(x,y), with B(x,y)=y (x^m z), m≥1 and z either x or y. Write x^0 t=t and x^(i+1) t=x (x^i t). One procedure decides unrestricted βη equality of any two closed words over this P, uniformly in both parameters.
 
 Write R=P P, S(a)=P a, D(a)=a a and F(u)=B(P,u). Use [the previous paper](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/200cee47331e9cee14e6a052d25677b4d2ec52fc/paper/sole.tex), Sections 2–4, for the rank r, the invariant classes (bare P, partial S(a), saturated), cancellation at equal final ranks and the exact test at any matched pair of times. All apply since the update starts with y at positive depth. They are full-conversion results. This proof does not need a cost estimate on their derivations.
 
 ## Algorithm
 
-Reject unequal ranks or different classes. Accept identical trees. Compare partials by comparing their arguments. To compare saturated words of common rank k there are three cases.
+Reject unequal ranks or different classes of the whole words. For calls, test the states themselves only after alignment. Accept identical trees. Compare partials by comparing their arguments. To compare saturated words of common rank k there are three cases.
 
 1. When k=2 both are calls R u, R v. At equal state ranks compare u and v. Otherwise proceed as in the next section.
-2. For k>2, if both operators are saturated, split into the two child comparisons. If both are partial the unexpanded split also suffices. Indeed such words are P a u and P c v with a,c non-bare. Take a root step on each. The operators D(a), D(c) are saturated. Equality implies B(a,u) ≡ B(c,v). The update on P is partial and the update on any non-bare argument is saturated. Thus u,v are both bare or both non-bare. In the latter case their ranks agree because each update adds one. Use cancellation at equal final ranks. The converse is congruence.
+2. For k>2, if both operators are saturated, split into the two child comparisons. If both are partial the unexpanded split also suffices. Indeed such words are P a u and P c v with a,c non-bare. Take a root step on each. The operators D(a), D(c) are saturated. Equality implies B(a,u) ≡ B(c,v). The update on P is partial and the update on any non-bare argument is saturated. If u and v are bare, both have rank zero. Otherwise both are non-bare and their ranks agree because each update adds one. Apply [cancellation](../research/claims/C088.md) to the original applications P a u and P c v at these equal final ranks. The converse is congruence.
 3. Otherwise compare P a u against h v with a non-bare and h saturated, interchanging sides as necessary. Step on the left. The resulting operators are both saturated. Compare D(a) with h and B(a,u) with v. Before recurring, reject if the latter two words have different classes or ranks.
 
 ## Aligning calls
@@ -43,7 +43,7 @@ For detail, W(j)≥N and m<N/16, so the sum is at most (17/16) W(d) N/(N−1). A
 
 **The forced step of case 3.** We have r(a)=k−2≥1. The root of D(a) costs at most W(k−1)+2W(k−2)<W(k), so the left comparison decreases. For the right comparison put s=r(u), d=r(v). The parent on the left charges at least W(k). The parent on the right charges at least W(k), plus 2W(d) when v is saturated. Put Z=a if z=x, Z=u otherwise.
 
-Inside a^m Z all m new roots have rank k−1. All their final arguments except possibly Z also have rank k−1. Thus their total charge is at most 3m W(k−1)+2W(s). This estimate also covers Z=a, since r(a)=k−2. Their leaves are copies of a and possibly u.
+Inside a^m Z all m new roots have rank k−1. Each contributes W(k−1). The m−1 outer nodes each add at most 2W(k−1) for their last argument. The innermost adds at most 2W(r(Z)). Thus the total is at most (3m−2)W(k−1)+2W(r(Z)). If Z=a, then r(Z)=k−2 and the total is at most 3m W(k−1), even when s=0. If Z=u, then r(Z)=s. Both cases give the bound 3m W(k−1)+2W(s). Their leaves are copies of a and possibly u.
 
 If u=P, then B(a,u) is partial with charge 1. The added weight is at most 1+3m W(k−1)+2, less than W(k). If u is non-bare, the test has guaranteed a saturated v of rank d=s+1. The new root costs at most W(d)+2W(k−1). Including the inner chain, the total added to max(H(a),H(u)) is at most
 

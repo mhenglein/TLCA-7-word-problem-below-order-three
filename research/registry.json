@@ -4381,7 +4381,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-7-sole",
-      "next_step": "Handle updates where x acts on an argument containing y, or find an undecidable computation with one letter.",
+      "next_step": "Control more general mixed right subtrees on forced expansion, or find a one-letter undecidability reduction.",
       "depends_on": [
         "C005",
         "C019",
@@ -4402,7 +4402,9 @@
         "research/claims/C091.md",
         "research/approaches/A155.md",
         "research/approaches/A158.md",
-        "research/claims/C092.md"
+        "research/claims/C092.md",
+        "research/claims/C093.md",
+        "research/claims/C094.md"
       ],
       "reviews": []
     },
@@ -4845,7 +4847,7 @@
       "status": "active",
       "path": "research/approaches/A141.md",
       "owner": "Codex TLCA-7-mixed-release",
-      "next_step": "Use C090 and A155 for two cases with a large operator. Seek a more general criterion.",
+      "next_step": "Use C093 and C094 to test whether one-sided expansion descends for arbitrary right subtrees.",
       "depends_on": [
         "A137",
         "A140",
@@ -5261,7 +5263,7 @@
       "status": "completed",
       "path": "research/approaches/A158.md",
       "owner": "Codex TLCA-7-sole-weight",
-      "next_step": "Test a y-headed application inside an x argument.",
+      "next_step": "C094 covers a square in place of the final leaf. Find a structural condition for other endings.",
       "depends_on": [
         "C088"
       ],
@@ -5275,10 +5277,10 @@
     {
       "id": "A159",
       "title": "Test the weighted comparison independently",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A159.md",
       "owner": "Codex TLCA-7-weight-read",
-      "next_step": "Record the independent verdict and any remaining objections.",
+      "next_step": "Recheck the cost of new inner terms if the last leaf is replaced by a tree.",
       "depends_on": [
         "A158"
       ],
@@ -5306,6 +5308,104 @@
       ],
       "reviews": [
         "reviews/edge-guard.md"
+      ]
+    },
+    {
+      "id": "A160",
+      "title": "Integrate the two weight arguments and their reviews",
+      "status": "completed",
+      "path": "research/approaches/A160.md",
+      "owner": "Codex TLCA-7-weight-release",
+      "next_step": "Record the integrated SHA and public checks in issue 272. Keep Q005 open.",
+      "depends_on": [
+        "A152",
+        "A158",
+        "A159",
+        "A161",
+        "A162"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-weight.md",
+        "notes/2026-12-13-sole-square-weight.md",
+        "results/edge-check.json"
+      ],
+      "reviews": [
+        "reviews/edge-weight.md",
+        "reviews/edge-square.md"
+      ]
+    },
+    {
+      "id": "A161",
+      "title": "Discount squares that cannot match",
+      "status": "completed",
+      "path": "research/approaches/A161.md",
+      "owner": "Codex TLCA-7-square-weight",
+      "next_step": "Test whether an extra internal application in the square invalidates the weight estimate.",
+      "depends_on": [
+        "C088",
+        "A158"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-square-weight.md"
+      ],
+      "reviews": [
+        "reviews/edge-square.md"
+      ]
+    },
+    {
+      "id": "A162",
+      "title": "Test the square charges and both rejection rules",
+      "status": "completed",
+      "path": "research/approaches/A162.md",
+      "owner": "Codex TLCA-7-square-reader",
+      "next_step": "Preserve both tests when changing the charges.",
+      "depends_on": [
+        "A161"
+      ],
+      "evidence": [
+        "reviews/edge-square.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C093",
+      "title": "Decide a chain of first inputs ending at either leaf",
+      "status": "established",
+      "path": "research/claims/C093.md",
+      "owner": "Codex TLCA-7-sole-weight",
+      "next_step": "Keep this ordinary result separate from the Lean graph algorithms.",
+      "depends_on": [
+        "C088",
+        "A158",
+        "A159"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-weight.md",
+        "research/approaches/A158.md"
+      ],
+      "reviews": [
+        "reviews/edge-weight.md"
+      ]
+    },
+    {
+      "id": "C094",
+      "title": "Decide a chain ending in the square of the second input",
+      "status": "established",
+      "path": "research/claims/C094.md",
+      "owner": "Codex TLCA-7-square-weight",
+      "next_step": "Seek a criterion for a larger tree in place of the square.",
+      "depends_on": [
+        "C088",
+        "C093",
+        "A161",
+        "A162"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-square-weight.md",
+        "research/approaches/A161.md"
+      ],
+      "reviews": [
+        "reviews/edge-square.md"
       ]
     }
   ]

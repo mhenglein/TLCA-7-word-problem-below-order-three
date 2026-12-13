@@ -568,7 +568,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A141: Permit a large partial only at the root of a request](../research/approaches/A141.md) (active)
   - Owner: Codex TLCA-7-mixed-release
-  - Next: Use C090 and A155 for two cases with a large operator. Seek a more general criterion.
+  - Next: Use C093 and C094 to test whether one-sided expansion descends for arbitrary right subtrees.
 
 - [A142: Inverse shrinking and a check on η](../research/approaches/A142.md) (completed)
   - Owner: Codex TLCA-7-sole-inverse
@@ -636,11 +636,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A158: A weighted path for applications of the stored input](../research/approaches/A158.md) (completed)
   - Owner: Codex TLCA-7-sole-weight
-  - Next: Test a y-headed application inside an x argument.
+  - Next: C094 covers a square in place of the final leaf. Find a structural condition for other endings.
 
-- [A159: Test the weighted comparison independently](../research/approaches/A159.md) (active)
+- [A159: Test the weighted comparison independently](../research/approaches/A159.md) (completed)
   - Owner: Codex TLCA-7-weight-read
-  - Next: Record the independent verdict and any remaining objections.
+  - Next: Recheck the cost of new inner terms if the last leaf is replaced by a tree.
+
+- [A160: Integrate the two weight arguments and their reviews](../research/approaches/A160.md) (completed)
+  - Owner: Codex TLCA-7-weight-release
+  - Next: Record the integrated SHA and public checks in issue 272. Keep Q005 open.
+
+- [A161: Discount squares that cannot match](../research/approaches/A161.md) (completed)
+  - Owner: Codex TLCA-7-square-weight
+  - Next: Test whether an extra internal application in the square invalidates the weight estimate.
+
+- [A162: Test the square charges and both rejection rules](../research/approaches/A162.md) (completed)
+  - Owner: Codex TLCA-7-square-reader
+  - Next: Preserve both tests when changing the charges.
 
 ## Claims
 
@@ -1012,6 +1024,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-sole-guard
   - Next: Test a condition allowing y x with a modified invariant.
 
+- [C093: Decide a chain of first inputs ending at either leaf](../research/claims/C093.md) (established)
+  - Owner: Codex TLCA-7-sole-weight
+  - Next: Keep this ordinary result separate from the Lean graph algorithms.
+
+- [C094: Decide a chain ending in the square of the second input](../research/claims/C094.md) (established)
+  - Owner: Codex TLCA-7-square-weight
+  - Next: Seek a criterion for a larger tree in place of the square.
+
 ## Experiments
 
 - [E001: Independent beta steps for the eraser comparison](../experiments/records/E001.md) (completed)
@@ -1078,4 +1098,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q005: Does one fixed binary letter suffice?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-7-sole
-  - Next: Handle updates where x acts on an argument containing y, or find an undecidable computation with one letter.
+  - Next: Control more general mixed right subtrees on forced expansion, or find a one-letter undecidability reduction.
