@@ -82,3 +82,11 @@ Return to the unrestricted problem. Can full βη comparison be recast exactly a
 [A035](approaches/A035.md) proves disjunction uniformly for closed and open inputs. Check whether the counterexamples obtained by combining many tests remain in the larger class of open words, even through every later weak reduction.
 
 [A036](approaches/A036.md) gives the whole family of open counterexamples. Track the origin of the closed generators in such a tree. Can two independent recursive heads occur as pieces after the terminal stacks have been removed from a single closed input? The obstruction uses two heads with different behavior.
+
+[A037](approaches/A037.md) explains the collision construction. [Issue 100](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/100) tests a different use of renaming, restricted to times when one side is ready. This avoids assuming that arbitrary open terms can always be tested with a fixed set of names.
+
+[A038](approaches/A038.md) removes unbounded variable names from the proof search by requiring three premises only at a ready side. The covering question is now whether a finite table can express a suitable negative relation on that fixed alphabet. This changes the opening rule, so it leaves Q002 open.
+
+[A039](approaches/A039.md) checks the guard and every permitted variable label. A further approach separates the task of proving an old variable irrelevant from the task of comparing the words after that variable has been merged. See [issue 104](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/104).
+
+[A040](approaches/A040.md) reduces the alphabet to two variable names at the cost of a separate erasure judgment. Determine whether it suffices to track the arguments that can erase a variable. An exact rule for a divergent self-application would test how much this simplifies failure search.

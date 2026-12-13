@@ -1,0 +1,11 @@
+# Independent reconstruction of the four-page disjunction paper
+
+13 December 2026 · [issue 99](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/99) · [draft 8788276](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/8788276789f098731064661fb0d697ee3ad85af3/output/pdf/disjoin.pdf)
+
+A new reader received the original statement, the paper, and permission to use the separate four-rule paper as a theorem. The reader did not open Lean. They reconstructed component recovery at Ω, the bit readings at h, the independent shifts at g and the three letter equalities. The reader checked all three orders on the shift counts and concluded the disjunction proof was sound under the imported criterion. The separate [formal](disjoin.md) and [collision](collisions-formal.md) audits cover the Lean statements.
+
+**Objection to page 4.** The reader understood the ready-subword assertion to extend to all open substitutions. Substituting A x, with A binary, indeed introduces a nonclosed ready occurrence. The mathematical argument in the draft starts with “Before substitution” and the Lean statement covers the constructed words before substitution. The heading had no such qualification. The revision narrows the heading explicitly, adds the counterexample and separates this assertion from the earlier equation, which does hold after arbitrary substitutions. The objection to the stronger reading stands.
+
+**Necessity in the tree proof.** The reader asked how the fresh-variable rule is excluded. I added the explicit obstruction to rule 4 in the label and shift arguments. Every intermediate form there still has an available head step, so none is ready. The label versus tree proof now repeats this at the split. These changes do not alter any proof interface.
+
+I separately checked the displayed table against all eight paths and the two examples. In a balanced tree the copying factor per level is at most 16 since each of the 16 labels between both outputs contains at most one copy of each input position. The height bound is logarithmic in the number of tests. The list fold in Lean proves the logical conclusion with no corresponding size bound. The paper makes no decision or priority claim.
