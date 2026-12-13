@@ -422,6 +422,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-ceer-code
   - Next: Use the total transformation in A106.
 
+- [A105: Recognition at every height and a universal equivalence](../research/approaches/A105.md) (completed)
+  - Owner: Codex TLCA-7-raw-paper
+  - Next: Keep the source, PDF and declaration links synchronized.
+
 - [A106: One alphabet for both kinds of universality](../research/approaches/A106.md) (completed)
   - Owner: Codex TLCA-7-shared
   - Next: Read the simultaneous quantifiers in C076.
@@ -430,9 +434,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-time-pairs
   - Next: Combine trial semantics with the outer search in A099.
 
-- [A108: All-height completeness and universal equivalence](../research/approaches/A108.md) (active)
+- [A108: All-height completeness and universal equivalence](../research/approaches/A108.md) (completed)
   - Owner: Codex TLCA-7-all-integrate
-  - Next: Audit, replay, review and verify the public release.
+  - Next: Preserve the replay and test any new two-letter approach against C078.
 
 - [A109: Can a word over T and D equal the recursive letter?](../research/approaches/A109.md) (completed)
   - Owner: Codex TLCA-7-multiplicity
@@ -736,23 +740,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-packed
   - Next: Extend the upper bound to the raw predicates.
 
-- [C074: Completeness on every raw height in the two-counter model](../research/claims/C074.md) (supported)
+- [C074: Completeness on every raw height in the two-counter model](../research/claims/C074.md) (established)
   - Owner: Codex TLCA-7-raw
   - Next: Apply the general recognizer to the joint sequence.
 
-- [C075: One interpreter for the orbits of every total CM2 function](../research/claims/C075.md) (supported)
+- [C075: One interpreter for the orbits of every total CM2 function](../research/claims/C075.md) (established)
   - Owner: Codex TLCA-7-shared
   - Next: Use the first entry for the least representative search.
 
-- [C076: One three-letter sequence with universal equality and three complete tests](../research/claims/C076.md) (supported)
+- [C076: One three-letter sequence with universal equality and three complete tests](../research/claims/C076.md) (established)
   - Owner: Codex TLCA-7-shared
   - Next: Keep the separate two-letter question open.
 
-- [C077: No word over unrestricted T and D expresses the recursive letter](../research/claims/C077.md) (supported)
+- [C077: No word over unrestricted T and D expresses the recursive letter](../research/claims/C077.md) (established)
   - Owner: Codex TLCA-7-multiplicity
   - Next: Use the open obstruction at the head of a call.
 
-- [C078: Every call of the recursive loop is outside the T,D fragment](../research/claims/C078.md) (supported)
+- [C078: Every call of the recursive loop is outside the T,D fragment](../research/claims/C078.md) (established)
   - Owner: Codex TLCA-7-spine-barrier
   - Next: Keep the distinct two-letter question open.
 

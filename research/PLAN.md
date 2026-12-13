@@ -148,11 +148,11 @@ The one-count grammar in [C056](claims/C056.md) is decidable. Test whether arbit
 
 ## Checked outcomes and remaining questions
 
-[C065](claims/C065.md) through [C069](claims/C069.md) and [A081](approaches/A081.md) record the fixed comparisons, representation, upper bound and checks. Preserve the [original theorem](claims/C064.md). [C071](claims/C071.md) through [C073](claims/C073.md) supply the fixed interpreter, effective reductions and diagonal argument in the specified two-counter model. The stage routine for [A080](approaches/A080.md) still needs a verified implementation preserving first returns.
+[C065](claims/C065.md) through [C069](claims/C069.md) and [A081](approaches/A081.md) record the fixed comparisons, representation, upper bound and checks. Preserve the [original theorem](claims/C064.md). [C071](claims/C071.md) through [C073](claims/C073.md) supply the fixed interpreter, effective reductions and diagonal argument in the specified two-counter model. [C074](claims/C074.md) adds recognition on every height. [C075](claims/C075.md) supplies exact first returns for the interpreter, and [C076](claims/C076.md) uses the same table for universal equality and three complete tests. The [original uniform construction](../notes/2026-12-13-universal.md) on canonical indices has a different scope.
 
-For an upper bound at every height, track whether an iterate ends in T or in G. A single numerical code can carry both this bit and the height. Prove the update eventually follows an affine rule in each residue, compile it and search all independent pairs of times. The acceptance test must work even when a small input changes base. See [203](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/203), [204](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/204) and [205](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/205).
+[A108](approaches/A108.md) tracks [integration and public verification](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/217). Preserve the exact audits, separate formal and ordinary statements, and review changes to the machine or word definitions against both first-return and two-clock arguments.
 
-[C070](claims/C070.md) decides all trees over T and D T. This rules out obtaining a universal program by inlining a fixed expression in that grammar. The next case permits D anywhere. The wider two-letter existence question allows a different pair of proper binary bodies.
+[C070](claims/C070.md) decides all trees over T and D T. [C077](claims/C077.md) and [C078](claims/C078.md) exclude any expression for this operator or its calls using unrestricted T and D. [Q004](questions/Q004.md) separates that limit from undecidability for two letters. Try a non-erasing pair with a parameter occurring twice, or an encoding whose words need not be convertible to these ones.
 
 ## Publication maintenance
 

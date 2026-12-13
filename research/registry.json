@@ -3611,7 +3611,10 @@
       "evidence": [
         "formal/FrontierResearch/AffineCode.lean"
       ],
-      "reviews": [],
+      "reviews": [
+        "reviews/all-formal.md",
+        "reviews/all-paper.md"
+      ],
       "title": "A finite-prefix affine recurrence on one virtual register"
     },
     {
@@ -3628,7 +3631,10 @@
         "formal/FrontierResearch/DataOrbit.lean",
         "formal/FrontierResearch/TotalUpdate.lean"
       ],
-      "reviews": [],
+      "reviews": [
+        "reviews/all-formal.md",
+        "reviews/all-paper.md"
+      ],
       "title": "Remove the lower bound on heights"
     },
     {
@@ -3643,7 +3649,10 @@
       "evidence": [
         "formal/FrontierResearch/Search.lean"
       ],
-      "reviews": [],
+      "reviews": [
+        "reviews/all-formal.md",
+        "reviews/all-paper.md"
+      ],
       "title": "Enumerate independent times for a virtual orbit"
     },
     {
@@ -3661,7 +3670,10 @@
       "evidence": [
         "formal/FrontierResearch/Raw.lean"
       ],
-      "reviews": [],
+      "reviews": [
+        "reviews/all-formal.md",
+        "reviews/all-paper.md"
+      ],
       "title": "Complete raw tests at all heights"
     },
     {
@@ -3676,7 +3688,10 @@
       "evidence": [
         "formal/FrontierResearch/FirstReturn.lean"
       ],
-      "reviews": [],
+      "reviews": [
+        "reviews/all-formal.md",
+        "reviews/all-paper.md"
+      ],
       "title": "First return for the compiled command"
     },
     {
@@ -3693,7 +3708,10 @@
       "evidence": [
         "formal/FrontierResearch/UniversalOrbit.lean"
       ],
-      "reviews": [],
+      "reviews": [
+        "reviews/all-formal.md",
+        "reviews/all-paper.md"
+      ],
       "title": "Represent all total two-counter function orbits at once"
     },
     {
@@ -3708,7 +3726,10 @@
       "evidence": [
         "formal/FrontierResearch/Ceer.lean"
       ],
-      "reviews": [],
+      "reviews": [
+        "reviews/all-formal.md",
+        "reviews/all-paper.md"
+      ],
       "title": "One candidate per stage"
     },
     {
@@ -3724,7 +3745,10 @@
         "formal/FrontierResearch/Budget.lean",
         "formal/FrontierResearch/CeerCode.lean"
       ],
-      "reviews": [],
+      "reviews": [
+        "reviews/all-formal.md",
+        "reviews/all-paper.md"
+      ],
       "title": "Compile the bounded search for representatives"
     },
     {
@@ -3742,7 +3766,10 @@
         "formal/FrontierResearch/Combined.lean",
         "formal/FrontierResearch/CeerUniversal.lean"
       ],
-      "reviews": [],
+      "reviews": [
+        "reviews/all-formal.md",
+        "reviews/all-paper.md"
+      ],
       "title": "One alphabet for both kinds of universality"
     },
     {
@@ -3759,30 +3786,43 @@
         "formal/FrontierResearch/Search.lean",
         "formal/FrontierResearch/TimePairs.lean"
       ],
-      "reviews": [],
+      "reviews": [
+        "reviews/all-formal.md",
+        "reviews/all-paper.md"
+      ],
       "title": "One enumeration for three input forms"
     },
     {
       "id": "A108",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A108.md",
       "owner": "Codex TLCA-7-all-integrate",
-      "next_step": "Audit, replay, review and verify the public release.",
+      "next_step": "Preserve the replay and test any new two-letter approach against C078.",
       "depends_on": [
         "C074",
         "C075",
-        "C076"
+        "C076",
+        "C077",
+        "C078",
+        "A105"
       ],
       "evidence": [
         "formal/audit.json",
-        "formal/AxiomAudit.lean"
+        "formal/AxiomAudit.lean",
+        "results/all-check.json",
+        "results/latex-check.json"
       ],
-      "reviews": [],
+      "reviews": [
+        "reviews/all-formal.md",
+        "reviews/all-paper.md",
+        "reviews/multiplicity.md",
+        "reviews/latex.md"
+      ],
       "title": "All-height completeness and universal equivalence"
     },
     {
       "id": "C074",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C074.md",
       "owner": "Codex TLCA-7-raw",
       "next_step": "Apply the general recognizer to the joint sequence.",
@@ -3794,14 +3834,19 @@
       "evidence": [
         "formal/FrontierResearch/Raw.lean",
         "formal/FrontierResearch/DataOrbit.lean",
-        "formal/FrontierResearch/TotalUpdate.lean"
+        "formal/FrontierResearch/TotalUpdate.lean",
+        "paper/tlca7.tex",
+        "results/all-check.json"
       ],
-      "reviews": [],
+      "reviews": [
+        "reviews/all-formal.md",
+        "reviews/all-paper.md"
+      ],
       "title": "Completeness on every raw height in the two-counter model"
     },
     {
       "id": "C075",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C075.md",
       "owner": "Codex TLCA-7-shared",
       "next_step": "Use the first entry for the least representative search.",
@@ -3810,14 +3855,19 @@
       ],
       "evidence": [
         "formal/FrontierResearch/UniversalOrbit.lean",
-        "formal/FrontierResearch/FirstReturn.lean"
+        "formal/FrontierResearch/FirstReturn.lean",
+        "paper/tlca7.tex",
+        "results/all-check.json"
       ],
-      "reviews": [],
+      "reviews": [
+        "reviews/all-formal.md",
+        "reviews/all-paper.md"
+      ],
       "title": "One interpreter for the orbits of every total CM2 function"
     },
     {
       "id": "C076",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C076.md",
       "owner": "Codex TLCA-7-shared",
       "next_step": "Keep the separate two-letter question open.",
@@ -3831,9 +3881,14 @@
         "formal/FrontierResearch/CeerUniversal.lean",
         "formal/FrontierResearch/Ceer.lean",
         "formal/FrontierResearch/CeerCode.lean",
-        "formal/FrontierResearch/Raw.lean"
+        "formal/FrontierResearch/Raw.lean",
+        "paper/tlca7.tex",
+        "results/all-check.json"
       ],
-      "reviews": [],
+      "reviews": [
+        "reviews/all-formal.md",
+        "reviews/all-paper.md"
+      ],
       "title": "One three-letter sequence with universal equality and three complete tests"
     },
     {
@@ -3850,7 +3905,10 @@
       "evidence": [
         "formal/FrontierResearch/Multiplicity.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/multiplicity.md",
+        "reviews/all-paper.md"
+      ]
     },
     {
       "id": "A110",
@@ -3865,12 +3923,15 @@
       "evidence": [
         "formal/FrontierResearch/SpineBarrier.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/multiplicity.md",
+        "reviews/all-paper.md"
+      ]
     },
     {
       "id": "C077",
       "title": "No word over unrestricted T and D expresses the recursive letter",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C077.md",
       "owner": "Codex TLCA-7-multiplicity",
       "next_step": "Use the open obstruction at the head of a call.",
@@ -3878,14 +3939,19 @@
         "A109"
       ],
       "evidence": [
-        "formal/FrontierResearch/Multiplicity.lean"
+        "formal/FrontierResearch/Multiplicity.lean",
+        "paper/tlca7.tex",
+        "results/all-check.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/multiplicity.md",
+        "reviews/all-paper.md"
+      ]
     },
     {
       "id": "C078",
       "title": "Every call of the recursive loop is outside the T,D fragment",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C078.md",
       "owner": "Codex TLCA-7-spine-barrier",
       "next_step": "Keep the distinct two-letter question open.",
@@ -3894,9 +3960,14 @@
         "A110"
       ],
       "evidence": [
-        "formal/FrontierResearch/SpineBarrier.lean"
+        "formal/FrontierResearch/SpineBarrier.lean",
+        "paper/tlca7.tex",
+        "results/all-check.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/multiplicity.md",
+        "reviews/all-paper.md"
+      ]
     },
     {
       "id": "Q004",
@@ -3913,6 +3984,28 @@
         "research/claims/C078.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "A105",
+      "title": "Recognition at every height and a universal equivalence",
+      "status": "completed",
+      "path": "research/approaches/A105.md",
+      "owner": "Codex TLCA-7-raw-paper",
+      "next_step": "Keep the source, PDF and declaration links synchronized.",
+      "depends_on": [
+        "C074",
+        "C076",
+        "C078"
+      ],
+      "evidence": [
+        "paper/tlca7.tex",
+        "output/pdf/tlca7.pdf",
+        "results/latex-check.json"
+      ],
+      "reviews": [
+        "reviews/all-paper.md",
+        "reviews/latex.md"
+      ]
     }
   ]
 }

@@ -2,23 +2,25 @@
 
 **Undecidable, even with three fixed binary letters and one fixed comparison word.**
 
-[Read the paper (PDF)](output/pdf/tlca7.pdf) · [Editable LaTeX](paper/tlca7.tex) · [Lean proof](formal/README.md) · [Reviews and evidence](research/approaches/A095.md)
+[Read the paper (PDF)](output/pdf/tlca7.pdf) · [Editable LaTeX](paper/tlca7.tex) · [Lean proof](formal/FrontierResearch/CeerUniversal.lean) · [Reproduce the checks](#what-is-verified)
 
-[Richard Statman asked](https://tlca.di.unito.it/opltlca/problem7.pdf) whether one algorithm can decide βη equality of all applicative words over proper unary and binary combinators. Order counts arguments. The [original question](research/problem.md) allows erasure and duplication. Statman gave a decision procedure for the unary case. Our proof uses Minsky's two-register simulation and Dudenhefner's instruction convention. See [sources and prior work](sources/bibliography.md).
+[Richard Statman asked](https://tlca.di.unito.it/opltlca/problem7.pdf) whether one algorithm can decide βη equality of all applicative words over proper unary and binary combinators. Order counts arguments. The [question](research/problem.md) allows erasure and duplication. Statman established the unary case. We use Minsky’s register simulation and Dudenhefner’s machine convention. [Sources and prior work](sources/bibliography.md).
 
-**What changed.** All three letters use both arguments. Only the number of prefixes varies. Even comparing two consecutive lengths is as hard as the halting problem. The [three tests](research/claims/C066.md) have computably enumerable positive cases and are complete under computable many-one reductions.
+**What changed.** All three letters use both arguments. Only the number of prefixes varies. Comparing consecutive heights is already as hard as the halting problem. The [same sequence](research/claims/C076.md) represents every computably enumerable equivalence relation. For each such relation, one computable map sends each input to a height. Two inputs are related exactly when their words are equal. This uses an orbit description credited to [Ershov](notes/2026-12-13-universal.md).
 
-**Open question.** Can two fixed binary letters suffice? [Equality is decidable for trees over T and the composite D T](research/claims/C070.md). This leaves D in other positions open.
+**Still open.** [Do two letters suffice?](research/questions/Q004.md) No word over T and D can equal [the recursive operator or any of its calls](research/claims/C078.md). A different encoding might work.
 
 ## What one prefix can do
 
-Let T x y = y x, G = D T and Gₙ₊₁ = T Gₙ with G₀ = G. Set P x y = (x x) A(y) and W(n) = (P P) Gₙ. A tree of copies of y computes one arithmetic step. The recursive head repeats it. [Above an explicit threshold](research/claims/C067.md), equality means the trajectories meet, possibly at different times.
+Let T x y = y x, G = D T and Gₙ₊₁ = T Gₙ with G₀ = G. Set P x y = (x x) A(y) and W(n) = (P P) Gₙ. A tree of copies of y computes [one arithmetic step](research/claims/C067.md). The recursive head repeats it. Equality means the two trajectories meet, possibly at different times. Tracking the base as well as the height makes this true [at every input](formal/FrontierResearch/DataOrbit.lean).
+
+All three tests are [computably enumerable complete](research/claims/C074.md) under computable many-one reductions.
 
 * Is W(n) βη-equal to a fixed W(H)?
 * Is W(n) βη-equal to W(n+1)?
 * Can W(n) reach W(H) by forward weak steps?
 
-Weak steps alone can miss η. The proof treats the third test separately.
+Weak steps alone can miss η. The third test uses a stationary target.
 
 ## A small example
 
@@ -28,7 +30,7 @@ A one-instruction machine decrements its first counter and jumps back on success
 
 ## What is verified
 
-Lean checks [the original reduction](research/claims/C064.md), [one fixed interpreter](formal/FrontierResearch/Universal.lean), [hardness on all heights](formal/FrontierResearch/Hardness.lean) and [completeness on selected heights](formal/FrontierResearch/Packed.lean). The [change of machine model](notes/2026-12-13-fixed-sources.md) and [full universality for enumerable equivalence relations](notes/2026-12-13-universal.md) use ordinary mathematical arguments. The [remaining formal work](STATE.md) includes a two-counter recognizer for every height.
+Lean checks [the original reduction](research/claims/C064.md), [all three tests on every height](formal/FrontierResearch/Raw.lean) and [universality on one alphabet](formal/FrontierResearch/CeerUniversal.lean). It proves recognition, reductions and the diagonal argument in one two-counter model. The [change to Turing machines](notes/2026-12-13-fixed-sources.md) and [uniform indexing argument](notes/2026-12-13-universal.md) are ordinary mathematics. See the [Lean guide](formal/README.md).
 
 Use Python 3.12 and Lean with Lake 4.33.1. No external Lean packages are needed.
 
@@ -36,13 +38,13 @@ Use Python 3.12 and Lean with Lake 4.33.1. No external Lean packages are needed.
 python3.12 scripts/check_formal.py
 ```
 
-For a clean run including tests and experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See [the receipt](results/universal-check.json) and [exact axiom sets](formal/audit.json).
+For a clean run including tests and experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See [the receipt](results/all-check.json) and [exact axiom sets](formal/audit.json).
 
-Codex developed the proof, paper and Lean code. The [mathematical](reviews/fixed-paper.md) and [formal](reviews/universal-formal.md) reviews are internal. No priority or external peer-review claim is made.
+Codex developed the proof, paper and Lean code. The [mathematical](reviews/all-paper.md) and [formal](reviews/all-formal.md) reviews are internal. No priority or external peer-review claim is made.
 
 ## Papers and build instructions
 
-The first paper gives the current answer. The earlier papers record separate results and attempts. Statements there about the main problem being open describe that earlier stage.
+The first four pages of the main paper give the answer. Appendices A–G give the construction, stronger results and limits. The earlier papers record separate results and attempts. Statements there about the main problem being open describe that earlier stage.
 
 | Paper | Editable source | Typeset paper |
 | --- | --- | --- |

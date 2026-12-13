@@ -1,5 +1,5 @@
 {
-  "revision": "4c43f8b8ab534801fce1a842cd2ea4b7ae855019",
+  "revision": "4cf268fd25ffc37c1523cc137d4e3abc360867f2",
   "source": "git archive HEAD paper",
   "engine": "Tectonic 0.17.0",
   "renderer": "pdftoppm version 26.11.0",
@@ -90,15 +90,15 @@
     },
     {
       "name": "tlca7",
-      "pages": 8,
-      "source_sha256": "cfc278e471d5e546d3f29ec3f4307a893ea99fa27a45970494ecaaec7135ceff",
-      "published_pdf_sha256": "6aafe42a372393cb33e6779439e4882a3f7eb680a3646fd3320068064cf3604d",
-      "pixels_96dpi_sha256": "b52faacb096615f46ed82dd13e8cea7adee2044a618171a53c1fef9ea34c82ea",
+      "pages": 12,
+      "source_sha256": "5e083aeb71b7c05b80cdb88139e12db2323a5706b92cd3185c2606733ef496f4",
+      "published_pdf_sha256": "01d72cdb132774f4e5dc46ab55c2eff21bcacfaf2e0b68a89c16436d16f0a30b",
+      "pixels_96dpi_sha256": "6a4266e475e8a3087a149f934fa9a3c6c830fe1b60fa79a8499ae26043d006a5",
       "pages_equal": true,
       "text_equal": true,
       "pixels_equal": true,
       "annotations_equal": true,
-      "links": 42,
+      "links": 73,
       "warnings": 0
     },
     {
