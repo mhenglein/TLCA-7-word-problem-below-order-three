@@ -10,7 +10,7 @@
 \setlength{\belowdisplayskip}{5pt}
 \newcommand{\parthead}[1]{\vspace{3pt}{\large\bfseries\color{ink}#1}\par}
 \newcommand{\runhead}[1]{{\small\color{ink} TLCA 7 \quad / \quad #1 \hfill 13 December 2026}\par\vspace{4pt}}
-\newcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/02854011993d9f30367d308fe82974df7c467f41}
+\newcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/8f0b9c19a80f7cec73da151b92ff6b466bbd69b0}
 \newcommand{\lean}[3]{\href{\src/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
 \newcommand{\checks}[1]{\par\vfill{\small\color{ink}Lean\quad #1}\par}
 \newcommand{\be}{\beta\eta}
@@ -71,7 +71,7 @@ The key calculation is that $G\,G_{n+6}$ reduces to seven prefixes around
 $G\,G_n$ for $n\ge2$. The base left after iteration reveals a residue.
 Page 4 proves this. The appendix constructs the tree and bounds every use
 of subtraction. No constant is hidden inside $A$.
-\checks{\lean{Lambda}{70}{Equal}, \lean{ReductionOrbit}{74}{word\_letters},
+\checks{\lean{Lambda}{70}{Equal}, \lean{Reduction}{12}{reduce}, \lean{ReductionOrbit}{74}{word\_letters},
 \lean{GateCompiler}{97}{compile\_ok}.}
 \newpage
 \runhead{WHY FULL CONVERSION CANNOT ADD A COLLISION}
@@ -175,7 +175,7 @@ induction, copying the path at each leaf. At a halt one further step gives
 identical heights. Without a halt their parities differ at \emph{all} pairs of
 times. Page 2 now proves the equation on page 1 exactly for halting.
 All choices are finite and effective. A decision procedure for the words would decide Problem 5.
-\checks{\lean{ReductionOrbit}{40}{orbit\_iff}. The machine proof and external Theorem 6 are separate.}
+\checks{\lean{ReductionOrbit}{40}{orbit\_iff}, \lean{ReductionSource}{8}{step}, \lean{ReductionSource}{59}{halts\_iff}, \lean{Machine}{508}{meets\_iff}, \lean{Reduction}{22}{reduction\_iff}. Theorem 6 is external.}
 \newpage
 \runhead{THE CALCULATION BEHIND THE TABLE}
 \parthead{How six extra prefixes give seven}
