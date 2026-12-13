@@ -1,0 +1,220 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{125870}
+\usepackage[colorlinks,urlcolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Two names for equality below order three}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\parthead}[1]{\vspace{3pt}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\runhead}[1]{{\small\color{ink} TLCA 7 \quad / \quad #1 \hfill 13 December 2026}\par\vspace{5pt}}
+\newcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/9b7a6cb73c9e5f5dd2ec7e7849c33acfeaa5d3fc}
+\newcommand{\lean}[3]{\href{\src/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\be}{\beta\eta}
+\newcommand{\sq}[1]{\delta(#1)}
+\begin{document}
+\fontsize{12}{15}\selectfont
+\runhead{THE TWO TESTS}
+{\LARGE\bfseries Two names for equality below order three}
+
+Applying both words to a fresh variable can expose an equality. Repeating
+the test seems to need a growing list of names. We show how to reuse
+just two. Before each new test we prove that both words can forget
+all but the same one of the old names.
+
+\textbf{Theorem.} For all inputs $s,t$ of
+\href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Statman's TLCA 7},
+their lambda translations are $\be$-convertible if and only if $D(s,t)$
+has a finite proof by the rules below. Every premise uses only the
+variable names $0,1$ and atoms of the inputs. This does not decide
+whether a proof exists. The application trees can still grow without bound.
+
+An input is a finite application tree of proper atoms. Each atom abstracts
+one or two arguments from an application tree of those arguments alone.
+Arguments may repeat or be absent. Juxtaposition associates to the left.
+We also use open words, with variables as extra leaves.
+
+A \emph{head step} applies when the far left leaf is an atom with enough
+arguments. Contract it, keeping any extra arguments. A \emph{ready} word is a bare atom or a
+binary atom supplied with one argument. Use each list below as alternative
+ways to finish a proof or obtain its required premises.
+
+\parthead{One marked word \quad $E(w)$}
+Mark a variable with 1 if it is allowed to remain, and 0 otherwise.
+Write $m_d(w)$ for the word in which only name $d$ gets mark 1.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item Finish at variable 1.
+\item For an application, prove $E$ of both children.
+\item Take a head step and prove $E$ of the result.
+\item If $w$ is ready, prove $E(w\,1)$.
+\end{enumerate}
+
+\parthead{Two words \quad $D(s,t)$}
+Let $q(w)$ replace all old variables by 1 and then append variable 0.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+\item Finish at two copies of the same variable.
+\item For two applications, compare both pairs of corresponding children.
+\item Take a head step on either side and compare again.
+\item If either side is ready, choose $d\in\{0,1\}$. Prove all three judgments
+\[
+ E(m_d(s)),\qquad E(m_d(t)),\qquad D(q(s),q(t)).
+\]
+\end{enumerate}
+\textbf{Example.} Let $K x y=x$. Compare $K(K\,0\,1)$ with $K\,0$.
+Choose $d=0$. The marked inner argument $K\,1\,0$ steps to 1.
+The bare $K$ passes by supplying two allowed arguments. Thus both
+marked words pass by splitting. Both $q$ images step to 1, one via $K\,1\,1$.
+\newpage
+\runhead{THE RESTRICTION ON A READY WORD}
+\parthead{Only one old name needs to survive}
+A \emph{weak step} contracts a saturated atom anywhere in a word. Call
+a word \emph{reached} if, starting from some closed input, we can take
+any finite sequence of the following operations. Take a weak step,
+select either child of an application, rename variables by any function
+or append one variable as a new argument.
+
+\textbf{Lemma.} Every reached ready word has a weak reduct containing at
+most one distinct variable. Zero steps are allowed. A fair search through weak steps therefore finds such a reduct. See
+\lean{ReadyBound}{339}{ReadyBound.ready\_small}.
+
+Write $S_i$ for the words with a weak reduct using at most the name $i$.
+Call a word \emph{small} if it belongs to some $S_i$.
+Write $T(u)$ if $u$ weakly reduces to a stack, meaning a bare binary
+atom or a binary atom applied to a stack. Every stack is closed.
+
+We use \lean{WeakOpen}{155}{confluence of weak steps} on open words.
+Two weak paths from a word have a common continuation. To see this,
+allow a parallel step to act independently in both children or to fire a
+saturated root after parallel steps in its arguments. Atoms and variables
+may stay put. Develop every original redex recursively. By induction each
+parallel successor can reach that development in one parallel step.
+If the root fired, copy the joining steps into the body. If it was skipped,
+its proper prefixes could not fire, so contract it now. Otherwise join in
+the children. This gives the diamond property. Parallel steps are finite
+weak paths and include all single steps, so iterating the diamonds suffices.
+
+\parthead{An invariant at every application}
+Fix $i$. Both $S_i$ and the class $P_i$ defined below are closed under
+application, weak steps and removing a binary prefix $C$ from $C x$.
+For $S_i$, reduce each child independently. To preserve a witness after
+a step use confluence, since steps introduce no variables. A partial
+$C x$ can step only inside $x$, giving prefix removal.
+
+Let $P_i$ consist of trees over individual variables of any name and
+pieces $u\in S_i$ lacking $T(u)$. No such tree is a bare binary atom.
+Thus $C x\in P_i$ must be a single piece. Its tail $x$ is in $S_i$ and
+lacks $T$, since $T(C x)$ is equivalent to $T(x)$. This proves prefix
+removal. Application just forms a fork. Within a piece, a weak step
+preserves membership since a step cannot create a path to a stack.
+At a unary root across a fork, copy the right child. At $(C x)y$ use
+prefix removal on the left child. The body is a tree over $x,y$, so
+closure follows by induction in both children.
+
+Require at each application that its two children belong to the
+\emph{same} $S_i$ or the \emph{same} $P_i$, with $i$ chosen locally.
+\newpage
+\runhead{PROVING THE MARKED TEST}
+Closed words satisfy the invariant. Selection preserves it. Renaming
+carries each witness to the corresponding new name. Even if names are
+identified, it cannot create a path to a stack. Any such path lifts at
+the same positions, since renaming changes no application or atom.
+
+The whole word $w$ belongs to some $S_i$ or $P_i$ by closure, or directly
+at a leaf. When appending a variable $a$, a $P_i$ choice persists.
+For $w\in S_i$ with $T(w)$ we have $w\in S_a$ by the closed reduct.
+Otherwise $w$ itself qualifies as a piece in $P_i$.
+
+A weak step in a child preserves the parent's choice by closure.
+At a root contraction use the family shared by its two children.
+For $(C x)y$ it contains $x$ by prefix removal and $y$ directly.
+Every new application in the body meets the condition by closure.
+The unary case only copies one argument. Copied subwords retain their
+own choices. Thus the invariant holds by induction.
+
+In a ready application $C x$ the left child $C$ cannot belong to any
+$P_i$. Hence $x$ is small, so $C x$ is small. A bare atom is already
+closed. This proves the lemma. \hfill$\square$
+
+\parthead{Relating a marking to conversion}
+Use the \href{\src/output/pdf/head.pdf}{four-rule criterion}
+(\lean{Traces}{177}{Traces.open\_iff}). On arbitrary open words the
+relation $J$ of $\be$ conversion has exactly the finite proofs with
+the first three comparison rules of page 1 and the following fourth rule.
+At either ready side, compare both words applied to a common fresh
+variable $z$. We use ordinary names. Lean raises old indices and uses
+0 for $z$, the same convention up to a permutation. One may remove a
+fresh argument from both sides of $J$ by abstraction and $\eta$.
+Every weak step gives $J$ by $\beta$ conversion. A common renaming,
+even identifying variables, preserves $J$ by capture-avoiding substitution.
+
+Write $m_S$ for marking members of a set $S$ with 1 and all other names
+with 0. First, $E(w\,1)$ implies $E(w)$ without readiness. Induct on the
+proof. A split gives the left premise. A step inside $w$ uses induction
+then the head rule. At a root step $w$ was ready, so use the given proof
+as the premise of rule 4. Likewise if $w\,1$ itself is ready. The variable
+case is impossible. See \lean{Erasure}{16}{Erasure.remove}.
+
+\textbf{Extraction.} If $J(u,w)$ and $u$ uses only names in $S$, then
+$E(m_S(w))$. Induct on the $J$ proof. Identical variables give mark 1.
+At a split use both inductions. A step on $u$ adds no name. A step on
+$w$ survives marking. At a probe enlarge $S$ by the fresh $z$. Induction
+gives $E(m_S(w)\,1)$. Remove the final 1 as above. This is needed
+when only $u$ was ready.
+\newpage
+\runhead{WHY THE NAMES CAN BE REUSED}
+\textbf{Restoration.} Let $f,g$ agree on $S$. If $E(m_S(w))$, then
+$J(fw,gw)$. Induct on the marked proof. A permitted
+variable uses agreement. A split uses both inductions. A head step
+lifts to the same position in $w$ since marking leaves every atom
+and application intact. Its result commutes with both maps, so use
+induction and step on both sides.
+
+In the ready case take a new variable $z$ for the original word and
+extend $S$ by $z$. Marking $w z$ now gives $m_S(w)\,1$. Extend both maps
+at $z$ to the same variable fresh for both images. Induction compares
+$fw$ and $gw$ applied to that fresh variable. Remove it by $\eta$.
+This proves restoration. See \lean{Erasure}{49}{restore} and
+\lean{Erasure}{78}{extract}.
+
+Let $c_d(w)$ replace every name by $d$. Taking the identity and this
+constant map in restoration, and using extraction for the converse, gives
+\[
+ E(m_d(w))\qquad\Longleftrightarrow\qquad J(w,c_d(w)).
+\]
+Indeed $c_d(w)$ uses only $d$. See \lean{Erasure}{126}{mark\_iff}.
+
+\parthead{Proof of the theorem}
+\textbf{Soundness.} Induct on $D$. Only the last rule is new.
+The comparison premise gives $J(c_1(s)\,0,c_1(t)\,0)$. Since 0 is
+fresh for both prefixes, remove it and rename 1 to $d$. The two marked
+premises and the displayed equivalence give $J(s,t)$ by transitivity.
+
+\textbf{Completeness.} If both words are reached and $J(s,t)$, we prove
+$D(ks,kt)$ for every name map $k$ into $\{0,1\}$. Induct on the $J$
+proof. The first three rules map directly and all premises have reached
+sides. At a probe suppose $s$ is ready, exchanging the roles if needed.
+By the lemma take a weak reduct $u$ of $s$ with at most one name.
+Choose its image under $k$ as $d$, or choose 0 if $u$ is closed.
+
+Now $J(ku,ks)$ and $J(ku,kt)$ by conversion and renaming. Extraction
+gives both marked premises since $ku$ uses only $d$. For the comparison
+premise apply induction to $J(s z,t z)$ with $z$ mapped to 0 and every
+old name to 1. This gives exactly $D(q(ks),q(kt))$. Closed inputs are
+unchanged by $k$. Every rule stays within the two names. \hfill$\square$
+
+\textbf{Limits.} Omitting the marks would identify $K\,0$ and $K\,1$.
+Conversely $A(0\,1)\equiv 0\,1$ for $A x y=x y$, but a split would
+identify $A$ with 0. Applying both to a fresh $z$ would give $z\equiv 0 z$,
+impossible by the four rules. Neither mark choice works for $0\,1$.
+The ready left word is outside the reached class by the lemma.
+
+{\small \lean{Two}{128}{Two.mixed\_iff}\quad
+\lean{Two}{200}{illegal\_merge}\quad
+\lean{Two}{231}{open\_counterexample}\quad
+\href{\src/formal/README.md}{Lean 4.33.1}\par}
+{\small Run \texttt{python3.12 scripts/check\_formal.py} from the repository root.}
+\end{document}
