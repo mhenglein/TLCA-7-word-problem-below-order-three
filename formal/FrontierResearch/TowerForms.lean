@@ -5,7 +5,7 @@ variable makes the argument visible even if it has no normal form. -/
 namespace FrontierResearch.TowerForms
 open Lambda Head Traces TowerProducts
 
-private theorem cancelT {a b} (h : J (.ap T a) (.ap T b)) : J a b := by
+theorem cancelT {a b} (h : J (.ap T a) (.ap T b)) : J a b := by
   have p := J.split h (.var 0)
   have q : J (.ap (.var 0) a) (.ap (.var 0) b) :=
     chain (Traces.flip (WeakOpen.path (turn a (.var 0))))
@@ -15,7 +15,7 @@ private theorem cancelT {a b} (h : J (.ap T a) (.ap T b)) : J a b := by
   | first m | second m => cases m with | left l => cases l
   | test r => cases r <;> rename_i s <;> cases s
 
-private theorem heads {x y} :
+theorem heads {x y} :
     ¬ J (.ap (.var 1) y) (.ap (.ap (.var 0) x) (.var 1)) := by
   intro h
   cases h with
