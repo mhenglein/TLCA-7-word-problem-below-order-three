@@ -1931,7 +1931,8 @@
         "formal/FrontierResearch/Orbit.lean",
         "formal/FrontierResearch/History.lean",
         "formal/audit.json",
-        "formal/AxiomAudit.lean"
+        "formal/AxiomAudit.lean",
+        "results/history-check.json"
       ],
       "reviews": [
         "reviews/history-formal.md"
@@ -1954,7 +1955,8 @@
         "formal/FrontierResearch/Orbit.lean",
         "formal/FrontierResearch/History.lean",
         "formal/audit.json",
-        "formal/AxiomAudit.lean"
+        "formal/AxiomAudit.lean",
+        "results/history-check.json"
       ],
       "reviews": [
         "reviews/history-formal.md"

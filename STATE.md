@@ -68,6 +68,8 @@ The [four-page two-name paper](output/pdf/two.pdf) gives the exact comparison, t
 
 [C042](research/claims/C042.md) verifies the [empty](formal/FrontierResearch/Orbit.lean) and [nonempty](formal/FrontierResearch/History.lean) cases in Lean. The input arguments are arbitrary mixed words. The [review](reviews/history-formal.md) checks the reversed list convention, the exception where a partial root equals a call and the controls.
 
+[Fresh reproduction of 9ad7bd4](results/history-check.json) passed 35 tooling tests, all eight experiments, 195 exact axiom checks and kernel replay of 22 modules. All 313 source checksums and all eight saved experiment outputs matched. Run `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-history-replay` with an unused output path.
+
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
 The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) now proves the full unary comparison in Lean using [general βη Church-Rosser](formal/FrontierResearch/ChurchRosser.lean). The mixed specialization is a common-reduct criterion. It gives no termination test for arbitrary pairs. See [review](reviews/church-rosser.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/28).
