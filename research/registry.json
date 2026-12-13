@@ -665,6 +665,25 @@
       "reviews": [
         "reviews/repeat.md"
       ]
+    },
+    {
+      "id": "E005",
+      "title": "Direct checks of the repeated argument comparison",
+      "status": "completed",
+      "path": "experiments/records/E005.md",
+      "owner": "Codex TLCA-7-repeat-check",
+      "next_step": "Test the transformed argument in issue 54 independently of the period table.",
+      "depends_on": [
+        "C016",
+        "E004"
+      ],
+      "evidence": [
+        "experiments/repeat/compare_repeat.py",
+        "experiments/repeat/check_repeat.py",
+        "experiments/closed_binders/check_binders.py",
+        "results/repeat.json"
+      ],
+      "reviews": []
     }
   ]
 }

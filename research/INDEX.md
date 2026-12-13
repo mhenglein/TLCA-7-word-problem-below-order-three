@@ -166,6 +166,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-binders-check
   - Next: Check a freely supplied binary argument.
 
+- [E005: Direct checks of the repeated argument comparison](../experiments/records/E005.md) (completed)
+  - Owner: Codex TLCA-7-repeat-check
+  - Next: Test the transformed argument in issue 54 independently of the period table.
+
 ## Questions
 
 No records yet.

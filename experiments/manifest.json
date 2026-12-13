@@ -36,6 +36,15 @@
         "experiments/closed_binders/check_binders.py"
       ],
       "timeout_seconds": 120
+    },
+    {
+      "id": "E005",
+      "mode": "acceptance",
+      "command": [
+        "{python}",
+        "experiments/repeat/check_repeat.py"
+      ],
+      "timeout_seconds": 120
     }
   ]
 }

@@ -88,3 +88,5 @@ The [four-page paper](output/pdf/numerals.pdf) gives the example P F for one, th
 ## Passing repeated arguments as values
 
 [C016](research/claims/C016.md) proposes a comparison when all Wₘ x y = x followed by m copies of y, m ≥ 2, are freely passed alongside K and the expressions of C012. In [the argument](notes/2026-12-13-repeat.md), W₄ W₄ W₄ agrees with itself followed by two W₄ arguments and differs from itself followed by one. See [review](reviews/repeat.md) and [issue 50](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/50). This leaves out freely passing B x y = x (y y) y, among other cases. It is outside Lean.
+
+[E005](experiments/records/E005.md) tests the [executable comparison](experiments/repeat/README.md). The entire one-step table matched direct de Bruijn contraction in 1,260 cases. All 6,561 comparisons on representatives of 81 normal forms passed. Of 3,968 product checks, 152 reached a cutoff on both sides and remain inconclusive. No completeness follows from this corpus. [Issue 53](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/53) records the combined checkout.
