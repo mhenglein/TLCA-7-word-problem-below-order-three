@@ -1,0 +1,9 @@
+# Review of the four states and mixed obstructions
+
+13 December 2026 · [A060](../research/approaches/A060.md) · [issue 156](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/156)
+
+The independent reader checked [the classification](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/a449d3e7f6d68a9881e7edb77eb7500a9ba8e6f6/notes/2026-12-13-mixed-sign.md) using C048 and assuming the cutoff of [issue 150](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/150). They confirmed the one-state exceptions, the disjoint body cases, the lower bound 2 for defined positive-left products in the other cases and the use of C049 at representatives 1 and 2. [Review 151](threshold.md) separately records the cutoff and its clarifications.
+
+The reader checked both distinct mixed obstructions, including the boundary i = j+1. They stressed that no single common table for the whole language is a different assertion from excluding a table chosen after fixing a particular inequality. [The formal reading](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/156) covered the mixed obstructions. No Lean proof of the four-state upper bound is asserted.
+
+After that reading the integrator added [Section 5](../notes/2026-12-13-mixed-sign.md#5-equal-suffixes-do-not-give-a-monotone-stopping-rule) from the independent search in [issue 149](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/149). Substituting T and J at each displayed step gives a forced cycle and a successful product. In particular E E takes two steps to D D. The two comparisons concern active ancestors, with the D V evaluation finished at the second call. These checks refute those two stopping tests, leaving general termination open.

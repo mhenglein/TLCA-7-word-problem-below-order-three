@@ -2379,6 +2379,45 @@
       "reviews": [
         "reviews/threshold.md"
       ]
+    },
+    {
+      "id": "A060",
+      "title": "Finite tests for normalization with a mixed alphabet",
+      "status": "completed",
+      "path": "research/approaches/A060.md",
+      "owner": "Codex TLCA-7-mixed-sign",
+      "next_step": "Retain integer differences for reversal products.",
+      "depends_on": [
+        "C048",
+        "C049",
+        "C051"
+      ],
+      "evidence": [
+        "notes/2026-12-13-mixed-sign.md"
+      ],
+      "reviews": [
+        "reviews/mixed-sign.md"
+      ]
+    },
+    {
+      "id": "C052",
+      "title": "Four states for one nonerasing binary atom and no finite bound for two",
+      "status": "supported",
+      "path": "research/claims/C052.md",
+      "owner": "Codex TLCA-7-mixed-sign",
+      "next_step": "Check whether a per-pair table can avoid this uniform obstruction.",
+      "depends_on": [
+        "A060",
+        "C048",
+        "C049",
+        "C051"
+      ],
+      "evidence": [
+        "notes/2026-12-13-mixed-sign.md"
+      ],
+      "reviews": [
+        "reviews/mixed-sign.md"
+      ]
     }
   ]
 }

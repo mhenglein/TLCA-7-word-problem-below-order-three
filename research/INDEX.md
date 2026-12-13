@@ -242,6 +242,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-threshold
   - Next: Test a finite quotient of the closed calculation.
 
+- [A060: Finite tests for normalization with a mixed alphabet](../research/approaches/A060.md) (completed)
+  - Owner: Codex TLCA-7-mixed-sign
+  - Next: Retain integer differences for reversal products.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -447,6 +451,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C051: A sharp cutoff at the second closed prefix](../research/claims/C051.md) (supported)
   - Owner: Codex TLCA-7-threshold
   - Next: Check how many states are sufficient to evaluate the whole tree.
+
+- [C052: Four states for one nonerasing binary atom and no finite bound for two](../research/claims/C052.md) (supported)
+  - Owner: Codex TLCA-7-mixed-sign
+  - Next: Check whether a per-pair table can avoid this uniform obstruction.
 
 ## Experiments
 
