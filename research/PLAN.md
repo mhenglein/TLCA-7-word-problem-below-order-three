@@ -12,3 +12,7 @@ No finite cutoff proves a negative answer. Test weak comparison against A and I 
 ## 13 December 2026
 
 [A002](approaches/A002.md) completes the unary control. The test fails to generalize by simply freezing partial heads. [A003](approaches/A003.md) rules out recovering distinct bare atoms by weak steps from one generator. Literal atom labels are lost under η. Next test whether one generator can give both projections under βη by applying open inputs. Even a negative result leaves other encodings and the decision route open.
+
+[A004](approaches/A004.md) tests a single generator producing K and I. The observation replaces literal labels by a fresh variable and uses head normalization. Next compare the separate [constant-function route](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/9) with the unrestricted target.
+
+[A005](approaches/A005.md) reduces unary shapes with constant functions to finite ground congruence. The critical next case is a binary atom that ignores its second argument but duplicates the first. An unresolved equation can now start with a binder, as in D D = C(D D) when D x y = x x. [Issue 11](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/11) tests how to represent these values.

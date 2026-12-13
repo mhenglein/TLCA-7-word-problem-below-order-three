@@ -18,6 +18,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-origins
   - Next: Test fresh variables in place of terminal labels.
 
+- [A004: Two projection tests for a single generator](../research/approaches/A004.md) (completed)
+  - Owner: Codex TLCA-7-projection
+  - Next: Test encodings with separate data and control.
+
+- [A005: Constant functions and unary shapes](../research/approaches/A005.md) (completed)
+  - Owner: Codex TLCA-7-constants
+  - Next: Test the omitted erasers and infinite constant chains.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -27,6 +35,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C002: Terminal atoms under mixed weak reduction](../research/claims/C002.md) (established)
   - Owner: Codex TLCA-7-origins
   - Next: Test fresh variables in place of terminal labels.
+
+- [C003: Projection obstruction for one generator](../research/claims/C003.md) (established)
+  - Owner: Codex TLCA-7-projection
+  - Next: Test encodings with separate data and control.
+
+- [C004: Constant-function fragment](../research/claims/C004.md) (established)
+  - Owner: Codex TLCA-7-constants
+  - Next: Test the omitted erasers and infinite constant chains.
 
 ## Experiments
 
