@@ -26,6 +26,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-constants
   - Next: Test the omitted erasers and infinite constant chains.
 
+- [A006: All binary erasers](../research/approaches/A006.md) (completed)
+  - Owner: Codex TLCA-7-constants
+  - Next: Handle residual functions with a live argument.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -43,6 +47,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C004: Constant-function fragment](../research/claims/C004.md) (established)
   - Owner: Codex TLCA-7-constants
   - Next: Test the omitted erasers and infinite constant chains.
+
+- [C005: Unary and erasing binary atoms together](../research/claims/C005.md) (supported)
+  - Owner: Codex TLCA-7-constants
+  - Next: Handle residual functions with a live argument.
 
 ## Experiments
 

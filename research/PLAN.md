@@ -16,3 +16,7 @@ No finite cutoff proves a negative answer. Test weak comparison against A and I 
 [A004](approaches/A004.md) tests a single generator producing K and I. The observation replaces literal labels by a fresh variable and uses head normalization. Next compare the separate [constant-function route](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/9) with the unrestricted target.
 
 [A005](approaches/A005.md) reduces unary shapes with constant functions to finite ground congruence. The critical next case is a binary atom that ignores its second argument but duplicates the first. An unresolved equation can now start with a binder, as in D D = C(D D) when D x y = x x. [Issue 11](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/11) tests how to represent these values.
+
+[A006](approaches/A006.md) classifies both kinds of erasure. Test the table independently by direct contractions. For the general problem, isolate what happens when an applied binary head has a live last variable. The constant-depth proof depends on erasing that variable.
+
+[Issue 16](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/16) isolates Lark mixed with erasing heads. Treat the known single-head theorem as a control. For a basis containing L, L L translates to λx y.(x x)(y y). If G = L L then G G converts to λy.(G G)(y y). This is a concrete test for an extension with a live last argument.

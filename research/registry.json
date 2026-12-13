@@ -149,6 +149,38 @@
       "reviews": [
         "reviews/constants.md"
       ]
+    },
+    {
+      "id": "A006",
+      "title": "All binary erasers",
+      "status": "completed",
+      "path": "research/approaches/A006.md",
+      "owner": "Codex TLCA-7-constants",
+      "next_step": "Handle residual functions with a live argument.",
+      "depends_on": [
+        "C004"
+      ],
+      "evidence": [
+        "notes/2026-12-13-erasing.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C005",
+      "title": "Unary and erasing binary atoms together",
+      "status": "supported",
+      "path": "research/claims/C005.md",
+      "owner": "Codex TLCA-7-constants",
+      "next_step": "Handle residual functions with a live argument.",
+      "depends_on": [
+        "A006"
+      ],
+      "evidence": [
+        "notes/2026-12-13-erasing.md"
+      ],
+      "reviews": [
+        "reviews/erasing.md"
+      ]
     }
   ]
 }

@@ -20,3 +20,11 @@
 ## Constant functions
 
 [C004](research/claims/C004.md) gives a mathematical comparison for the union of all unary heads, K and binary heads ignoring their first argument. It uses finite tables and ground equations. The Lean comparator remains unary. [Issue 9](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/9) tracks integration. The next case is [other erasing heads](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/11).
+
+## Erasers on either side
+
+[C005](research/claims/C005.md) extends the mathematical comparison to simultaneous arbitrary erasers. The [critical case](notes/2026-12-13-erasing.md) includes infinite chains of constants. It is not a formal verification. [Issue 11](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/11) covers the proof and file release. [Issue 13](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/13) covers the finite checks.
+
+**Remaining gap.** Even after contracting trivial η expansions, a partial binary head can retain a live argument. For L x y = x (y y), L t translates to λy.t (y y). This is neither an ignored argument nor just an inert application. A full algorithm must compare all such residuals in arbitrary mixtures, or a reduction must exploit them to simulate an undecidable problem.
+
+[First test of a live argument](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/16). With G = L L, the term G G converts to λy.(G G)(y y). The last variable survives, so the equation for an infinite constant cannot simply be reused.
