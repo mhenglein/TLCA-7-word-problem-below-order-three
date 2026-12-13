@@ -1024,6 +1024,41 @@
       "reviews": [
         "reviews/names.md"
       ]
+    },
+    {
+      "id": "A027",
+      "title": "When does the whole comparison graph close?",
+      "status": "completed",
+      "path": "research/approaches/A027.md",
+      "owner": "Codex TLCA-7-bounded-reducts",
+      "next_step": "Test which previously supplied variables can survive at a return to a ready word.",
+      "depends_on": [
+        "C019",
+        "C022"
+      ],
+      "evidence": [
+        "notes/2026-12-13-bounded-reducts.md"
+      ],
+      "reviews": [
+        "reviews/bounded-reducts.md"
+      ]
+    },
+    {
+      "id": "C023",
+      "title": "A finite comparison when beta reduct sizes are bounded",
+      "status": "supported",
+      "path": "research/claims/C023.md",
+      "owner": "Codex TLCA-7-bounded-reducts",
+      "next_step": "Test which previously supplied variables can survive at a return to a ready word.",
+      "depends_on": [
+        "A027"
+      ],
+      "evidence": [
+        "notes/2026-12-13-bounded-reducts.md"
+      ],
+      "reviews": [
+        "reviews/bounded-reducts.md"
+      ]
     }
   ]
 }

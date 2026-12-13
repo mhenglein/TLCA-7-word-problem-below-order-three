@@ -110,6 +110,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-names
   - Next: Test whether repeated returns to a ready word can accumulate arbitrarily many essential names.
 
+- [A027: When does the whole comparison graph close?](../research/approaches/A027.md) (completed)
+  - Owner: Codex TLCA-7-bounded-reducts
+  - Next: Test which previously supplied variables can survive at a return to a ready word.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -199,6 +203,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C022: Exact verification when states carry names](../research/claims/C022.md) (supported)
   - Owner: Codex TLCA-7-names
   - Next: Test whether repeated returns to a ready word can accumulate arbitrarily many essential names.
+
+- [C023: A finite comparison when beta reduct sizes are bounded](../research/claims/C023.md) (supported)
+  - Owner: Codex TLCA-7-bounded-reducts
+  - Next: Test which previously supplied variables can survive at a return to a ready word.
 
 ## Experiments
 
