@@ -116,3 +116,5 @@ Return to the unrestricted problem. Can full βη comparison be recast exactly a
 ## Beyond finite failure tables
 
 [C054](claims/C054.md) closes [Q002](questions/Q002.md) and [Q003](questions/Q003.md). The three-name table has the same obstruction. The earlier successful tests for particular inputs and the positive derivation criteria still hold. Try arbitrary one-variable updates on T, K T and B (K T). Retain an unbounded index for the number of T prefixes. Test whether the index eventually changes by a constant amount or resets, and whether that suffices to compare two orbits.
+
+The one-count grammar in [C056](claims/C056.md) is decidable. Test whether arbitrary closed data can change a count by a variable amount with a finite residue test.
