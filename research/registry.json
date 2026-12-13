@@ -49,7 +49,8 @@
         "formal/audit.json",
         "results/unary-check.json",
         "formal/FrontierResearch/Substitution.lean",
-        "formal/FrontierResearch/ChurchRosser.lean"
+        "formal/FrontierResearch/ChurchRosser.lean",
+        "results/church-rosser-check.json"
       ],
       "reviews": [
         "reviews/unary.md",
@@ -381,7 +382,8 @@
       ],
       "evidence": [
         "formal/FrontierResearch/Substitution.lean",
-        "formal/FrontierResearch/ChurchRosser.lean"
+        "formal/FrontierResearch/ChurchRosser.lean",
+        "results/church-rosser-check.json"
       ],
       "reviews": [
         "reviews/church-rosser.md"
