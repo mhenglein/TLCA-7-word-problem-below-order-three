@@ -118,6 +118,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-ready
   - Next: Analyze comparisons that do not return to readiness.
 
+- [A029: Confluence on open weak words](../research/approaches/A029.md) (completed)
+  - Owner: Codex TLCA-7-weak-open
+  - Next: Use confluence in the preservation of one-variable reducts.
+
+- [A030: One variable at a ready head](../research/approaches/A030.md) (completed)
+  - Owner: Codex TLCA-7-ready-formal
+  - Next: Identify which names unready comparisons can distinguish.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -214,7 +222,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C024: At most one variable survives at readiness](../research/claims/C024.md) (supported)
   - Owner: Codex TLCA-7-ready
-  - Next: Check the full branch invariant in Lean, separating the stronger unsplit conclusion.
+  - Next: Use C025 for arbitrary paths. Keep the additional unsplit assertion separate.
+
+- [C025: The one-variable theorem on all comparison branches in Lean](../research/claims/C025.md) (established)
+  - Owner: Codex TLCA-7-ready-formal
+  - Next: Investigate whether comparisons on unready terms can use two names at a time.
 
 ## Experiments
 
@@ -258,4 +270,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q002: Can every inequality be certified by a table with shared names?](../research/questions/Q002.md) (open)
   - Owner: Codex TLCA-7-names
-  - Next: Test whether repeated returns to a ready word can accumulate arbitrarily many essential names.
+  - Next: Test whether two colors suffice for comparing unready words despite unbounded numbers of variables.

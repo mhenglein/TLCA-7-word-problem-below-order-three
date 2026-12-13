@@ -1013,7 +1013,7 @@
       "status": "open",
       "path": "research/questions/Q002.md",
       "owner": "Codex TLCA-7-names",
-      "next_step": "Test whether repeated returns to a ready word can accumulate arbitrarily many essential names.",
+      "next_step": "Test whether two colors suffice for comparing unready words despite unbounded numbers of variables.",
       "depends_on": [
         "A026",
         "C022"
@@ -1108,7 +1108,7 @@
       "status": "supported",
       "path": "research/claims/C024.md",
       "owner": "Codex TLCA-7-ready",
-      "next_step": "Check the full branch invariant in Lean, separating the stronger unsplit conclusion.",
+      "next_step": "Use C025 for arbitrary paths. Keep the additional unsplit assertion separate.",
       "depends_on": [
         "A028",
         "C002",
@@ -1119,6 +1119,65 @@
       ],
       "reviews": [
         "reviews/ready.md"
+      ]
+    },
+    {
+      "id": "A029",
+      "title": "Confluence on open weak words",
+      "status": "completed",
+      "path": "research/approaches/A029.md",
+      "owner": "Codex TLCA-7-weak-open",
+      "next_step": "Use confluence in the preservation of one-variable reducts.",
+      "depends_on": [
+        "C002",
+        "C019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/WeakOpen.lean"
+      ],
+      "reviews": [
+        "reviews/ready-formal.md"
+      ]
+    },
+    {
+      "id": "A030",
+      "title": "One variable at a ready head",
+      "status": "completed",
+      "path": "research/approaches/A030.md",
+      "owner": "Codex TLCA-7-ready-formal",
+      "next_step": "Identify which names unready comparisons can distinguish.",
+      "depends_on": [
+        "C024",
+        "A029"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ReadyBound.lean",
+        "formal/FrontierResearch/WeakOpen.lean"
+      ],
+      "reviews": [
+        "reviews/ready-formal.md"
+      ]
+    },
+    {
+      "id": "C025",
+      "title": "The one-variable theorem on all comparison branches in Lean",
+      "status": "established",
+      "path": "research/claims/C025.md",
+      "owner": "Codex TLCA-7-ready-formal",
+      "next_step": "Investigate whether comparisons on unready terms can use two names at a time.",
+      "depends_on": [
+        "A030",
+        "A029",
+        "C019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ReadyBound.lean",
+        "formal/FrontierResearch/WeakOpen.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/ready-formal.md"
       ]
     }
   ]
