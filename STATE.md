@@ -16,6 +16,8 @@
 
 The next question is how to recognize positive instances at **every** height in this same model. [Issue 204](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/204) tracks both possible bases at low heights. [Issue 203](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/203) compiles the resulting arithmetic. [Issue 205](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/205) searches pairs of times. The [plan](research/PLAN.md#checked-outcomes-and-remaining-questions) keeps the separate two-letter question open.
 
+[Publication review](reviews/publication.md) · [Branch inventory](results/branch-review.json) · [Earlier results and failed approaches](notes/README.md#guide-to-earlier-work)
+
 ## Research history
 
 The entries below describe earlier attempts. C064 supersedes the earlier open status for the combined word problem. [C019](research/claims/C019.md) gives an exact four-rule proof criterion for **all** inputs. [The proof](notes/2026-12-13-extensional.md) and [review](reviews/extensional.md) cover arbitrary conversion below binders. A fair search finds proofs of equality. By C064 it cannot decide every input. [Issue 62](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/62) records this distinction.

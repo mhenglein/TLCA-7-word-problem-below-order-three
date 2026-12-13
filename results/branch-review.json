@@ -1,0 +1,695 @@
+{
+  "date": "2026-12-13",
+  "main": "397bf42496bc00ba873ac2cee1eb6c197a751c7b",
+  "public_heads_before": 111,
+  "open_pull_requests": 0,
+  "issues_reviewed": 209,
+  "issue_comments_reviewed": 324,
+  "active_issues_at_review": [
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209
+  ],
+  "merged_heads_retired": 108,
+  "retired": {
+    "codex/tlca-7-assembler": {
+      "sha": "1e506579c25c716d767be28f2e3c2c1079aa4fa8",
+      "issues": [
+        191
+      ]
+    },
+    "codex/tlca-7-balance": {
+      "sha": "aa66d2f71ca09cbbafcffcce6f7114de80023935",
+      "issues": [
+        153
+      ]
+    },
+    "codex/tlca-7-bare-k": {
+      "sha": "3e1917ba8368b4861924d94808ae25b428e0b1b3",
+      "issues": [
+        39,
+        40
+      ]
+    },
+    "codex/tlca-7-binders-check": {
+      "sha": "399bdcc717b92698487319752558b00c31661fb9",
+      "issues": [
+        38
+      ]
+    },
+    "codex/tlca-7-blocks": {
+      "sha": "50e7b3643cec92fb7a1e32bb54d2b3fd3adc0434",
+      "issues": [
+        189
+      ]
+    },
+    "codex/tlca-7-bounded-reducts": {
+      "sha": "1144f43ac8decf8e30e4139a5aec775a86a90c98",
+      "issues": [
+        78,
+        79
+      ]
+    },
+    "codex/tlca-7-checkpoint": {
+      "sha": "dd4d9621e0baa476706ee399f2b31c89f055d637",
+      "issues": [
+        184
+      ]
+    },
+    "codex/tlca-7-church-rosser": {
+      "sha": "18dc4c08ad77543c5d088a2fb0839f3b0ef3aa90",
+      "issues": [
+        28,
+        29
+      ]
+    },
+    "codex/tlca-7-closed-binders": {
+      "sha": "e83edc52a78ec084235557bd42ebd575ad10af07",
+      "issues": [
+        35,
+        36,
+        37
+      ]
+    },
+    "codex/tlca-7-cm2": {
+      "sha": "b1580069ff80de92b54618fed62742ecbd2a238d",
+      "issues": [
+        166
+      ]
+    },
+    "codex/tlca-7-cm2-integrate": {
+      "sha": "397bf42496bc00ba873ac2cee1eb6c197a751c7b",
+      "issues": [
+        202
+      ]
+    },
+    "codex/tlca-7-cm2-universal": {
+      "sha": "8eeec15374cee0d8ffd2a063945edd65c9efeaac",
+      "issues": [
+        195
+      ]
+    },
+    "codex/tlca-7-collision": {
+      "sha": "e5f2eae2fdc71acc8ecc40e12434847d0a3750a5",
+      "issues": [
+        92
+      ]
+    },
+    "codex/tlca-7-collisions-formal": {
+      "sha": "f7397650411fc3475095b919b5a85776603c2fad",
+      "issues": [
+        95
+      ]
+    },
+    "codex/tlca-7-colors": {
+      "sha": "05d68d7c559e50aed073c8dba70c0491ea9d27ac",
+      "issues": [
+        73,
+        74
+      ]
+    },
+    "codex/tlca-7-common-formal": {
+      "sha": "42fc0db064274f26e18b544662a6aeb7186e967e",
+      "issues": [
+        89
+      ]
+    },
+    "codex/tlca-7-common-name": {
+      "sha": "f7bc19d407ca4b0d8035accf08beaf289847983b",
+      "issues": [
+        86
+      ]
+    },
+    "codex/tlca-7-compact": {
+      "sha": "b19ec13ef77e3a4d3dbc9c4e2b95679046f87f53",
+      "issues": [
+        178
+      ]
+    },
+    "codex/tlca-7-constants": {
+      "sha": "337d6fb7f4f7b8972df9e26ba4fb10e378b84905",
+      "issues": [
+        9,
+        10
+      ]
+    },
+    "codex/tlca-7-counter": {
+      "sha": "b415f3bc9aa4e4af384adccb6f807cc44a26e9c1",
+      "issues": [
+        154
+      ]
+    },
+    "codex/tlca-7-counter-formal": {
+      "sha": "6d891b3ae78ea2440d370001cb9531edd420367e",
+      "issues": [
+        157
+      ]
+    },
+    "codex/tlca-7-counter-paper": {
+      "sha": "8cc809521e2ef084e2d1f397e4b558cbe6d7e9f4",
+      "issues": [
+        158
+      ]
+    },
+    "codex/tlca-7-data-integrate": {
+      "sha": "24370bf134c47688f3b589751b0aa36e215c9101",
+      "issues": [
+        192
+      ]
+    },
+    "codex/tlca-7-diagonal-paper": {
+      "sha": "4e7858ba6be57cb879c53adb263bdb70b9e1524e",
+      "issues": [
+        199
+      ]
+    },
+    "codex/tlca-7-disjoin": {
+      "sha": "3a9e1df708955b6cec98578b2045a68fed55022f",
+      "issues": [
+        94
+      ]
+    },
+    "codex/tlca-7-disjoin-paper": {
+      "sha": "ffaab852eab8de2330581307a333b031fbe1e2fb",
+      "issues": [
+        97
+      ]
+    },
+    "codex/tlca-7-drift": {
+      "sha": "df4d58f9f0ac75b0763bd93d66c6bd25ca2958fc",
+      "issues": [
+        161
+      ]
+    },
+    "codex/tlca-7-enumerate": {
+      "sha": "e3f35cc43eed9a0079532c4ccd5d800def1aabd8",
+      "issues": [
+        186
+      ]
+    },
+    "codex/tlca-7-eraser-check": {
+      "sha": "110650003f42a172d420fad6e488f3228c291890",
+      "issues": [
+        13
+      ]
+    },
+    "codex/tlca-7-eraser-paper": {
+      "sha": "ca9d69ed56a96685007896d210c08acbbff45e15",
+      "issues": [
+        14,
+        15
+      ]
+    },
+    "codex/tlca-7-erasing": {
+      "sha": "22d816e6dcbfe9384f442fa38bd46e5a21db4718",
+      "issues": [
+        11,
+        12
+      ]
+    },
+    "codex/tlca-7-extensional": {
+      "sha": "3591ecf0118bd8299537692b16dfa5fa4c5e24e9",
+      "issues": [
+        62
+      ]
+    },
+    "codex/tlca-7-fixed": {
+      "sha": "0614dbf81d56e0c00d3c4a51d0291ad409b4674e",
+      "issues": [
+        177
+      ]
+    },
+    "codex/tlca-7-fixed-paper": {
+      "sha": "454fa31d01125478ba94c69165ee428b50c97c15",
+      "issues": [
+        181
+      ]
+    },
+    "codex/tlca-7-flip": {
+      "sha": "f688701e0ca866a9a45cf8feb220ac0f682e9f43",
+      "issues": [
+        23,
+        26
+      ]
+    },
+    "codex/tlca-7-flip-check": {
+      "sha": "4e572e4962aecb009c1817ff89b6a6a8d37bb756",
+      "issues": [
+        27
+      ]
+    },
+    "codex/tlca-7-gates": {
+      "sha": "a3790747eb3fd2fa7711d78cc0f34328e2b3ebb0",
+      "issues": [
+        170
+      ]
+    },
+    "codex/tlca-7-ground": {
+      "sha": "84b80192ab4c5e2415238e0454a801087fc9289f",
+      "issues": [
+        57
+      ]
+    },
+    "codex/tlca-7-history": {
+      "sha": "f0b71452becfaf00619d07f29b02abb6debb7412",
+      "issues": [
+        119
+      ]
+    },
+    "codex/tlca-7-history-formal": {
+      "sha": "f8a1d55e6ff4710b76f048c155fdf474be544500",
+      "issues": [
+        120
+      ]
+    },
+    "codex/tlca-7-interpreter": {
+      "sha": "2eb6062b0750089d7eaf9ad41ee1c393354476e2",
+      "issues": [
+        193
+      ]
+    },
+    "codex/tlca-7-lark": {
+      "sha": "e627a2aa5447233b189e08a0424fc944d2af9f7b",
+      "issues": [
+        16,
+        21
+      ]
+    },
+    "codex/tlca-7-lark-check": {
+      "sha": "439be81d6120609c6c87b01d37befbe9b3e34e3b",
+      "issues": [
+        22
+      ]
+    },
+    "codex/tlca-7-latex": {
+      "sha": "46d1dc70a474a76e4f44e5a035b5bc9b9e34dea3",
+      "issues": [
+        196
+      ]
+    },
+    "codex/tlca-7-lift-tables": {
+      "sha": "3e462eb8fe818b7d7a45c390d036901a437ac463",
+      "issues": [
+        116
+      ]
+    },
+    "codex/tlca-7-live-input": {
+      "sha": "bb01499b58340d879a74038f5db1ef9f6ff2fe1d",
+      "issues": [
+        41,
+        42
+      ]
+    },
+    "codex/tlca-7-machine": {
+      "sha": "ea07c9e0f54da33d1d6c6355bead10471be00028",
+      "issues": [
+        169
+      ]
+    },
+    "codex/tlca-7-marked-orbit": {
+      "sha": "38f361d4ab109759ecb213d16639b67a439f9c17",
+      "issues": [
+        110
+      ]
+    },
+    "codex/tlca-7-mixed-sign": {
+      "sha": "69e0dc823c8bd9e47699b6b40b2a36214af7096f",
+      "issues": [
+        152
+      ]
+    },
+    "codex/tlca-7-names": {
+      "sha": "9d8b5fa44990a9c163559870c55dd9a54fb1f4d8",
+      "issues": [
+        75
+      ]
+    },
+    "codex/tlca-7-names-check": {
+      "sha": "be799f70bebc6cb10927288fee44d4427eb60248",
+      "issues": [
+        80
+      ]
+    },
+    "codex/tlca-7-nonlinear": {
+      "sha": "c9f54701c36c37de70aa3038f75f4228cdfb5de3",
+      "issues": [
+        48
+      ]
+    },
+    "codex/tlca-7-normal-reduction": {
+      "sha": "cc27da77ec118b7ab1a5e9b810e49b59d98ad3f2",
+      "issues": [
+        146
+      ]
+    },
+    "codex/tlca-7-numeral": {
+      "sha": "67e2607516eb2a914a856951b4ba11cf3e9780c8",
+      "issues": [
+        43
+      ]
+    },
+    "codex/tlca-7-numeral-paper": {
+      "sha": "77efdc53cd2a502ae9817cb6339bfa3d28256ec4",
+      "issues": [
+        46
+      ]
+    },
+    "codex/tlca-7-orbit": {
+      "sha": "8f54a421d7a93031522a7df58e1b47a2d3761fe1",
+      "issues": [
+        17,
+        18
+      ]
+    },
+    "codex/tlca-7-origins": {
+      "sha": "1d693fbc9ac80876517d84c088aa93778057d18b",
+      "issues": [
+        5,
+        6
+      ]
+    },
+    "codex/tlca-7-packed": {
+      "sha": "fa1b1bffedd630d7928145f0f50af2b62ced88c7",
+      "issues": [
+        198
+      ]
+    },
+    "codex/tlca-7-paper": {
+      "sha": "b581a0f36837becabb8639b8bfe942ceb205b2b9",
+      "issues": [
+        173,
+        174
+      ]
+    },
+    "codex/tlca-7-passive": {
+      "sha": "30aaeab04bcc27e844725c782e369c80bad87f6e",
+      "issues": [
+        91
+      ]
+    },
+    "codex/tlca-7-prelude": {
+      "sha": "eca0bad9f755cc9f6811ab60a900cc264cb3b57c",
+      "issues": [
+        194
+      ]
+    },
+    "codex/tlca-7-projection": {
+      "sha": "727d9af8cdc4a2ba073d93ffa0045b6d7139fbf5",
+      "issues": [
+        7,
+        8
+      ]
+    },
+    "codex/tlca-7-ready": {
+      "sha": "b60fa48eb7bc1c439e0926454296c79f1669002d",
+      "issues": [
+        81
+      ]
+    },
+    "codex/tlca-7-ready-formal": {
+      "sha": "1c649f6e2aa1a137cd2dbd36f22cc628aa363a7e",
+      "issues": [
+        84
+      ]
+    },
+    "codex/tlca-7-reduction": {
+      "sha": "f8b3628270550a1022d24cdabbae649442eb1cf6",
+      "issues": [
+        172
+      ]
+    },
+    "codex/tlca-7-registers": {
+      "sha": "8f1857072a9870e5fd24718313909457bfc4a827",
+      "issues": [
+        190
+      ]
+    },
+    "codex/tlca-7-repeat": {
+      "sha": "83a3fe1f929e40466741536d04115ca2d3bab48a",
+      "issues": [
+        50
+      ]
+    },
+    "codex/tlca-7-repeat-check": {
+      "sha": "bfb4f6c7da563bf16191558562e46da94ec619b0",
+      "issues": [
+        53
+      ]
+    },
+    "codex/tlca-7-replay": {
+      "sha": "f935d20a35697ca8cbe31d435b560ea134a98c12",
+      "issues": [
+        175,
+        176
+      ]
+    },
+    "codex/tlca-7-representation": {
+      "sha": "886b5a96b5bfa98ecdd9a685117526985438b4d5",
+      "issues": [
+        180
+      ]
+    },
+    "codex/tlca-7-routing": {
+      "sha": "5e55aed5bc0efc901c33ccc1f04b1222cc3b57f2",
+      "issues": [
+        30,
+        31
+      ]
+    },
+    "codex/tlca-7-rule-paper": {
+      "sha": "3476a52ecd7da03fb71dd1900840a8a735528fc7",
+      "issues": [
+        67
+      ]
+    },
+    "codex/tlca-7-scope": {
+      "sha": "3c16b2f23f72214d2130e7ad696f13e5622ff699",
+      "issues": [
+        1
+      ]
+    },
+    "codex/tlca-7-shape-check": {
+      "sha": "174460c367f715342b68b0fe5c00dfa87a5c0eda",
+      "issues": [
+        139
+      ]
+    },
+    "codex/tlca-7-shape-decision": {
+      "sha": "9efc4cdd8eb3910adfb2ce190a54dee9cdee8ff7",
+      "issues": [
+        137
+      ]
+    },
+    "codex/tlca-7-shape-recovery": {
+      "sha": "00855ebd4ff53d1c1d5f225a862fe2167b74a0e0",
+      "issues": [
+        132
+      ]
+    },
+    "codex/tlca-7-shape-reduction": {
+      "sha": "ea1e1138e920b38b1de590214576113a1bf29255",
+      "issues": [
+        135
+      ]
+    },
+    "codex/tlca-7-short-prelude": {
+      "sha": "9cf0964328ec29703057ae402d777dff5ff7d1c5",
+      "issues": [
+        200
+      ]
+    },
+    "codex/tlca-7-six": {
+      "sha": "b7f72b6ef81d0bb02a369b2d926cc2254e4de565",
+      "issues": [
+        165
+      ]
+    },
+    "codex/tlca-7-source": {
+      "sha": "93b76a99cddffb889e76874085235f752801a2d8",
+      "issues": [
+        108
+      ]
+    },
+    "codex/tlca-7-stack-check": {
+      "sha": "4651d7b31f33a168cef47a20ea51e26ee210a81c",
+      "issues": [
+        148
+      ]
+    },
+    "codex/tlca-7-stack-domain": {
+      "sha": "794e30888c57bfe013cc9b47ebdbdabc57a54f69",
+      "issues": [
+        141
+      ]
+    },
+    "codex/tlca-7-stack-normal": {
+      "sha": "c69f78bdd90afc8dadfebc68c7613f62afaec4c9",
+      "issues": [
+        143
+      ]
+    },
+    "codex/tlca-7-states": {
+      "sha": "e976089b22257d5e6e2e8669b088df0c59dcb0a2",
+      "issues": [
+        69
+      ]
+    },
+    "codex/tlca-7-states-check": {
+      "sha": "902234693cd829a33ce7e8f2d85b56ae83b19f17",
+      "issues": [
+        72
+      ]
+    },
+    "codex/tlca-7-strengthen": {
+      "sha": "c22bcca994d50351e21402b7c7b06af3258c64dd",
+      "issues": [
+        185
+      ]
+    },
+    "codex/tlca-7-stride": {
+      "sha": "87fcb7a810700b9ef338510d365c0972780dd1aa",
+      "issues": [
+        118
+      ]
+    },
+    "codex/tlca-7-sync": {
+      "sha": "ea643fd5008a39be4b2937a979af73e379568841",
+      "issues": [
+        32,
+        34
+      ]
+    },
+    "codex/tlca-7-tagged": {
+      "sha": "3ac2f1816dae952e35fd2b11d1211aa210ecd0c3",
+      "issues": [
+        123
+      ]
+    },
+    "codex/tlca-7-tagged-formal": {
+      "sha": "27479b5ad4af9b4cb4bb870052ee8387edb9bac3",
+      "issues": [
+        126
+      ]
+    },
+    "codex/tlca-7-tagged-paper": {
+      "sha": "4fbdf5f36899f483a22aa4f5b244ca7c8d71068d",
+      "issues": [
+        130
+      ]
+    },
+    "codex/tlca-7-three": {
+      "sha": "f1ba4263ebbe7383ada8ff413af72af6f408a297",
+      "issues": [
+        100
+      ]
+    },
+    "codex/tlca-7-three-formal": {
+      "sha": "dbc8e2f572fca5603626963abb9d6616b10275b0",
+      "issues": [
+        102
+      ]
+    },
+    "codex/tlca-7-threshold": {
+      "sha": "81f5ae1ea548d4e733ccbd99990171af334b31f2",
+      "issues": [
+        150
+      ]
+    },
+    "codex/tlca-7-thrush": {
+      "sha": "19e60399542b596e5d7f366e59cf918e69291e29",
+      "issues": [
+        164
+      ]
+    },
+    "codex/tlca-7-towers": {
+      "sha": "65c737466edb35187bedbf8f1db7e90b3210fefa",
+      "issues": [
+        168
+      ]
+    },
+    "codex/tlca-7-traces": {
+      "sha": "c426fb1065277887b94078476f80d8c6a5c5a83e",
+      "issues": [
+        65
+      ]
+    },
+    "codex/tlca-7-transform": {
+      "sha": "3a63eee19cc08c8d96c5ea0b1e2dbc2f2c0d1d92",
+      "issues": [
+        54
+      ]
+    },
+    "codex/tlca-7-transform-check": {
+      "sha": "137355a8d86803c805c104e1d03327088dfd5fd0",
+      "issues": [
+        61
+      ]
+    },
+    "codex/tlca-7-two": {
+      "sha": "5f0cb17be050e50bea18f5f020d13c60bba1534d",
+      "issues": [
+        104
+      ]
+    },
+    "codex/tlca-7-two-bases": {
+      "sha": "8e6b7b6ab4d568bdd309eae61c2d93cb6e04fd62",
+      "issues": [
+        187
+      ]
+    },
+    "codex/tlca-7-two-formal": {
+      "sha": "2deef986135bb81b718dbcee8dcbc1bfd746ed54",
+      "issues": [
+        106
+      ]
+    },
+    "codex/tlca-7-two-paper": {
+      "sha": "a15c93080388d76daf4a188b699344dde0695ee8",
+      "issues": [
+        112
+      ]
+    },
+    "codex/tlca-7-two-tables": {
+      "sha": "ee07b3d155b3125bda4662eb5b53ccb43008b675",
+      "issues": [
+        114
+      ]
+    },
+    "codex/tlca-7-unary": {
+      "sha": "9c7ccc9523e172bbe3fdd7da6c2b07c5018f284e",
+      "issues": [
+        2,
+        3,
+        4
+      ]
+    },
+    "codex/tlca-7-unary-orbits": {
+      "sha": "01e2ee27c557c328dc2edd9569f03d997fffb2d7",
+      "issues": [
+        19,
+        20
+      ]
+    },
+    "codex/tlca-7-universality": {
+      "sha": "b4faec80f868493635c84f8caa2e56252d641c27",
+      "issues": [
+        179
+      ]
+    },
+    "codex/tlca-7-weak-open": {
+      "sha": "1df787e71780bd9cf7def322aa97d7e377ce5e6d",
+      "issues": [
+        83
+      ]
+    }
+  },
+  "public_heads_after": {
+    "codex/tlca-7-affine-code": "673e69f2746f0c47e9018b0b648c7f3fc08d5a3c",
+    "codex/tlca-7-data-orbit": "97f309d261afa6274daa3fac7fb0bca32b4c497e",
+    "main": "397bf42496bc00ba873ac2cee1eb6c197a751c7b"
+  }
+}

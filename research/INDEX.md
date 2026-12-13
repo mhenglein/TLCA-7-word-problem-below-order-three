@@ -386,6 +386,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-cm2-integrate
   - Next: Check every raw height with no input promise.
 
+- [A102: Publication and branch inventory](../research/approaches/A102.md) (completed)
+  - Owner: Codex TLCA-7-tidy
+  - Next: Keep the canonical PDF and its sources together.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)

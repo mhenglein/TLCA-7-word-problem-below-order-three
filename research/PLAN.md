@@ -153,3 +153,7 @@ The one-count grammar in [C056](claims/C056.md) is decidable. Test whether arbit
 For an upper bound at every height, track whether an iterate ends in T or in G. A single numerical code can carry both this bit and the height. Prove the update eventually follows an affine rule in each residue, compile it and search all independent pairs of times. The acceptance test must work even when a small input changes base. See [203](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/203), [204](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/204) and [205](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/205).
 
 [C070](claims/C070.md) decides all trees over T and D T. This rules out obtaining a universal program by inlining a fixed expression in that grammar. The next case permits D anywhere. The wider two-letter existence question allows a different pair of proper binary bodies.
+
+## Publication maintenance
+
+[A102](approaches/A102.md) records the first branch inventory. After integrating related work, recheck exact tips, active ownership, open issues, unmerged contributions and links before retiring any branch. Keep the canonical reading link [output/pdf/tlca7.pdf](../output/pdf/tlca7.pdf) and its [editable source](../paper/tlca7.tex). Keep distinct supporting evidence and credit earlier results.
