@@ -2589,6 +2589,240 @@
         "reviews/counter-paper.md",
         "reviews/counter-formal.md"
       ]
+    },
+    {
+      "id": "A065",
+      "title": "Decide recursive calls by tracking one unbounded length",
+      "status": "completed",
+      "path": "research/approaches/A065.md",
+      "owner": "Codex TLCA-7-drift",
+      "next_step": "Check what changes when an additional fixed binary letter is partly applied.",
+      "depends_on": [
+        "C041",
+        "C042",
+        "C054"
+      ],
+      "evidence": [
+        "notes/2026-12-13-drift.md"
+      ],
+      "reviews": [
+        "reviews/drift.md"
+      ]
+    },
+    {
+      "id": "C056",
+      "title": "Eventually periodic or steadily growing argument values on a restricted grammar",
+      "status": "supported",
+      "path": "research/claims/C056.md",
+      "owner": "Codex TLCA-7-drift",
+      "next_step": "Test a new base whose height changes by a nonconstant amount.",
+      "depends_on": [
+        "A065",
+        "C041",
+        "C042",
+        "C054"
+      ],
+      "evidence": [
+        "notes/2026-12-13-drift.md"
+      ],
+      "reviews": [
+        "reviews/drift.md"
+      ]
+    },
+    {
+      "id": "A066",
+      "title": "Test an arbitrary binary context applied to reversal",
+      "status": "completed",
+      "path": "research/approaches/A066.md",
+      "owner": "Codex TLCA-7-thrush",
+      "next_step": "Use the recurrence as arithmetic.",
+      "depends_on": [
+        "C048",
+        "C056"
+      ],
+      "evidence": [
+        "notes/2026-12-13-thrush.md"
+      ],
+      "reviews": [
+        "reviews/thrush.md"
+      ]
+    },
+    {
+      "id": "C057",
+      "title": "A definite change of six prefixes into seven and two output bases",
+      "status": "supported",
+      "path": "research/claims/C057.md",
+      "owner": "Codex TLCA-7-thrush",
+      "next_step": "Construct arbitrary residue tests and conditional arithmetic from a single placeholder.",
+      "depends_on": [
+        "A066",
+        "C048",
+        "C056"
+      ],
+      "evidence": [
+        "notes/2026-12-13-thrush.md"
+      ],
+      "reviews": [
+        "reviews/thrush.md"
+      ]
+    },
+    {
+      "id": "A067",
+      "title": "Synthesize arithmetic from copies of one stack",
+      "status": "completed",
+      "path": "research/approaches/A067.md",
+      "owner": "Codex TLCA-7-six",
+      "next_step": "Apply the table to a machine program.",
+      "depends_on": [
+        "C057"
+      ],
+      "evidence": [
+        "notes/2026-12-13-six.md"
+      ],
+      "reviews": [
+        "reviews/six.md"
+      ]
+    },
+    {
+      "id": "C058",
+      "title": "Every finite base-six quotient table with positive coefficients is realizable above a bound",
+      "status": "supported",
+      "path": "research/claims/C058.md",
+      "owner": "Codex TLCA-7-six",
+      "next_step": "Check the threshold on the two whole machine runs.",
+      "depends_on": [
+        "A067",
+        "C057"
+      ],
+      "evidence": [
+        "notes/2026-12-13-six.md"
+      ],
+      "reviews": [
+        "reviews/six.md"
+      ]
+    },
+    {
+      "id": "A068",
+      "title": "Encode two counters and an extra bit in the stack height",
+      "status": "completed",
+      "path": "research/approaches/A068.md",
+      "owner": "Codex TLCA-7-cm2",
+      "next_step": "Verify the machine and full composition in Lean.",
+      "depends_on": [
+        "C042",
+        "C057",
+        "C058"
+      ],
+      "evidence": [
+        "notes/2026-12-13-cm2.md"
+      ],
+      "reviews": [
+        "reviews/cm2.md"
+      ]
+    },
+    {
+      "id": "C059",
+      "title": "A reduction from the CM2 halting problem to unrestricted mixed equality",
+      "status": "supported",
+      "path": "research/claims/C059.md",
+      "owner": "Codex TLCA-7-cm2",
+      "next_step": "Check source equivalence, independent reconstruction and replay.",
+      "depends_on": [
+        "A068",
+        "C042",
+        "C057",
+        "C058"
+      ],
+      "evidence": [
+        "notes/2026-12-13-cm2.md"
+      ],
+      "reviews": [
+        "reviews/cm2.md"
+      ]
+    },
+    {
+      "id": "A069",
+      "title": "Verify directed stack products and conversion in Lean",
+      "status": "completed",
+      "path": "research/approaches/A069.md",
+      "owner": "Codex TLCA-7-towers",
+      "next_step": "Combine with the compiler and simulation.",
+      "depends_on": [
+        "C019",
+        "C057"
+      ],
+      "evidence": [
+        "notes/2026-12-13-thrush.md",
+        "formal/FrontierResearch/Heights.lean",
+        "formal/FrontierResearch/TowerProducts.lean",
+        "formal/FrontierResearch/TowerForms.lean"
+      ],
+      "reviews": [
+        "reviews/towers.md"
+      ]
+    },
+    {
+      "id": "C060",
+      "title": "A verified residue test and injectivity of every stack under full conversion",
+      "status": "established",
+      "path": "research/claims/C060.md",
+      "owner": "Codex TLCA-7-towers",
+      "next_step": "Use the separation result for unequal machine states.",
+      "depends_on": [
+        "A069",
+        "C019",
+        "C057"
+      ],
+      "evidence": [
+        "notes/2026-12-13-thrush.md",
+        "formal/FrontierResearch/Heights.lean",
+        "formal/FrontierResearch/TowerProducts.lean",
+        "formal/FrontierResearch/TowerForms.lean"
+      ],
+      "reviews": [
+        "reviews/towers.md"
+      ]
+    },
+    {
+      "id": "A070",
+      "title": "Compile the machine transition into one arithmetic table",
+      "status": "completed",
+      "path": "research/approaches/A070.md",
+      "owner": "Codex TLCA-7-machine",
+      "next_step": "Check the literal partial source semantics and compose.",
+      "depends_on": [
+        "C059",
+        "C060"
+      ],
+      "evidence": [
+        "notes/2026-12-13-cm2.md",
+        "formal/FrontierResearch/Machine.lean",
+        "formal/FrontierResearch/Heights.lean"
+      ],
+      "reviews": [
+        "reviews/machine.md"
+      ]
+    },
+    {
+      "id": "C061",
+      "title": "Adjacent height orbits meet exactly for a halting run with clipped addresses",
+      "status": "established",
+      "path": "research/claims/C061.md",
+      "owner": "Codex TLCA-7-machine",
+      "next_step": "Instantiate the cap with the table compiler limit.",
+      "depends_on": [
+        "A070",
+        "C059",
+        "C060"
+      ],
+      "evidence": [
+        "notes/2026-12-13-cm2.md",
+        "formal/FrontierResearch/Machine.lean",
+        "formal/FrontierResearch/Heights.lean"
+      ],
+      "reviews": [
+        "reviews/machine.md"
+      ]
     }
   ]
 }
