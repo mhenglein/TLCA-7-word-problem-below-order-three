@@ -1793,6 +1793,47 @@
       "reviews": [
         "reviews/two-tables.md"
       ]
+    },
+    {
+      "id": "A046",
+      "title": "Carrying a finite table through recursive calls",
+      "status": "completed",
+      "path": "research/approaches/A046.md",
+      "owner": "Codex TLCA-7-lift-tables",
+      "next_step": "Replace the synchronized comparison by an independent one at a suitable stride.",
+      "depends_on": [
+        "C006",
+        "C011",
+        "C035",
+        "C038"
+      ],
+      "evidence": [
+        "notes/2026-12-13-lift-tables.md"
+      ],
+      "reviews": [
+        "reviews/lift-tables.md"
+      ]
+    },
+    {
+      "id": "C039",
+      "title": "Finite certificates lift through two recursive heads",
+      "status": "supported",
+      "path": "research/claims/C039.md",
+      "owner": "Codex TLCA-7-lift-tables",
+      "next_step": "Look for pairs of iterates that no one finite table can separate.",
+      "depends_on": [
+        "A046",
+        "C006",
+        "C011",
+        "C035",
+        "C038"
+      ],
+      "evidence": [
+        "notes/2026-12-13-lift-tables.md"
+      ],
+      "reviews": [
+        "reviews/lift-tables.md"
+      ]
     }
   ]
 }

@@ -186,6 +186,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-two-tables
   - Next: Study one table on infinitely many comparisons of arguments.
 
+- [A046: Carrying a finite table through recursive calls](../research/approaches/A046.md) (completed)
+  - Owner: Codex TLCA-7-lift-tables
+  - Next: Replace the synchronized comparison by an independent one at a suitable stride.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -339,6 +343,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C038: Finite verification of both failures and a necessary infinite path](../research/claims/C038.md) (supported)
   - Owner: Codex TLCA-7-two-tables
   - Next: Test whether the path obstruction can occur on closed words.
+
+- [C039: Finite certificates lift through two recursive heads](../research/claims/C039.md) (supported)
+  - Owner: Codex TLCA-7-lift-tables
+  - Next: Look for pairs of iterates that no one finite table can separate.
 
 ## Experiments
 
