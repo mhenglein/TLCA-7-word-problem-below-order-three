@@ -18,14 +18,14 @@ Use [C019](../research/claims/C019.md) on open words, including arbitrary proper
 
 It suffices to treat a simultaneous contraction of any finite collection of pairwise disjoint marked redexes on each side. Disjoint means their subtree positions are incomparable. Each single contraction is a special case and the conclusion can be iterated backwards.
 
-Induct lexicographically on the total number of nodes in the given proof and then the total number of marks on both original words. A mark on the left spine is precisely a head step, including any trailing arguments. Perform this step first. The other marks are disjoint and give exactly the same targets. The induction with fewer marks and the same proof applies. Prefix the head step for free.
+Induct lexicographically on the total number of nodes in the given proof and then the total number of marks on both original words. A mark on the left spine is precisely a head step, including any trailing arguments. Perform this step first. Since the marked positions are pairwise incomparable, **no mark lies inside either supplied argument of that marked redex**. Any other mark on this side is inside a trailing argument. Thus the marked head cannot duplicate or erase another mark. The remaining marks give exactly the same targets. The induction with fewer marks and the same proof applies. Prefix the head step for free.
 
 Otherwise every mark lies inside an argument of the head. The head and the number of arguments are unchanged. Induct on the given proof as follows.
 
 * A variable match is unchanged.
 * For a split the marks distribute to the two children. Apply induction to each smaller premise and split.
 * For a test, rename its fresh variable to avoid the original words as well as the reducts. This is possible even if some original variables were erased. Readiness is unchanged. Append that variable on both sides, use induction on the smaller proof and test.
-* For a head step of a target word, take the same step on its source. Marks in each supplied argument now have one copy at each occurrence of its parameter in the body. Some can disappear. Copies remain disjoint, as do marks in trailing arguments. Contracting these marks gives exactly the target after its step. Use induction on the smaller proof, regardless of the new number of marks, and prefix the head step.
+* For a head step of a target word, take the same step on its source. Here the head redex was **unmarked**. Marks in each supplied argument now have one copy at each occurrence of its parameter in the body. Some can disappear. Copies remain disjoint, as do marks in trailing arguments. Contracting these marks gives exactly the target after its step. Use induction on the smaller proof, regardless of the new number of marks, and prefix the head step.
 
 All costs are preserved or reduced. No assumption on a reverse conversion path, normalization or confluence of weak contraction is needed.
 
@@ -41,7 +41,7 @@ At a comparison R u against R v, [the bounded call lemma](../formal/FrontierRese
 
     r(u)+r(v)+r(F(u))+r(F(v))+1,
 
-where r is the invariant [rank](../formal/FrontierResearch/SoleRank.lean#L16). Indeed B starts at y at left depth one. Pull the proof back to Cᵢ(u),Cⱼ(v) by the lemma, preserving strict decrease from the call comparison. Conversely equality of compressed states gives equality of actual states by finite β steps and hence of calls. No circular equality has been assumed.
+where r is the invariant [rank](../formal/FrontierResearch/SoleRank.lean#L16). Indeed B starts at y at left depth one. In [SoleProof.calls](../formal/FrontierResearch/SoleProof.lean#L134), a derivation at index n gives [Less n](../formal/FrontierResearch/SoleProof.lean#L56) on the two chosen states. This means a derivation at some index strictly below n. Pull the proof back to Cᵢ(u),Cⱼ(v) by the lemma, preserving strict decrease from the call comparison. Conversely equality of compressed states gives equality of actual states by finite β steps and hence of calls. No circular equality has been assumed.
 
 ## A finite domain
 
