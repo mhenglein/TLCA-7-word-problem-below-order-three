@@ -9,6 +9,15 @@
         "experiments/erasing/check.py"
       ],
       "timeout_seconds": 60
+    },
+    {
+      "id": "E002",
+      "mode": "acceptance",
+      "command": [
+        "{python}",
+        "experiments/lark/check_lark.py"
+      ],
+      "timeout_seconds": 120
     }
   ]
 }

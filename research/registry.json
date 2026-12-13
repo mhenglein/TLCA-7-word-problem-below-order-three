@@ -298,6 +298,23 @@
       "reviews": [
         "reviews/lark.md"
       ]
+    },
+    {
+      "id": "E002",
+      "title": "Independent beta steps for mixed Lark comparison",
+      "status": "completed",
+      "path": "experiments/records/E002.md",
+      "owner": "Codex TLCA-7-lark-check",
+      "next_step": "Check an extension with the new argument in operator position.",
+      "depends_on": [
+        "C008"
+      ],
+      "evidence": [
+        "experiments/lark/compare_lark.py",
+        "experiments/lark/check_lark.py",
+        "results/lark.json"
+      ],
+      "reviews": []
     }
   ]
 }

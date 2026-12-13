@@ -46,3 +46,5 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 ## Lark at arbitrary depth
 
 [C008](research/claims/C008.md) proposes a decision procedure when L x y = x (y y) can occur anywhere together with all unary and erasing binary atoms. The [argument](notes/2026-12-13-lark.md) extends the eraser tables. [Issue 16](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/16) and [issue 21](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/21) track the proof and its reading. This is outside Lean. The earlier G G test is now a special case for a = y y. General two-variable heads remain open here, even the extension of this method by F x y = y x.
+
+[The executable Lark comparison](experiments/lark/README.md) passed [E002](experiments/records/E002.md) on 10,711 one-step contractions and 484 normal pairs. This is finite evidence for C008. [Issue 22](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/22) records the clean run. The [next test](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/23) places the new argument in operator position.

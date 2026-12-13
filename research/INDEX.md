@@ -82,6 +82,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-eraser-check
   - Next: Test residual functions outside the erasing fragment.
 
+- [E002: Independent beta steps for mixed Lark comparison](../experiments/records/E002.md) (completed)
+  - Owner: Codex TLCA-7-lark-check
+  - Next: Check an extension with the new argument in operator position.
+
 ## Questions
 
 No records yet.
