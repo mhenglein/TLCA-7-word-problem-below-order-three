@@ -4624,6 +4624,97 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Enumerate.root",
+      "module": "FrontierResearch.Enumerate",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Enumerate.moves",
+      "module": "FrontierResearch.Enumerate",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Enumerate.moves_iff",
+      "module": "FrontierResearch.Enumerate",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Enumerate.ready",
+      "module": "FrontierResearch.Enumerate",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Enumerate.ready_iff",
+      "module": "FrontierResearch.Enumerate",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Enumerate.parts",
+      "module": "FrontierResearch.Enumerate",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Enumerate.check",
+      "module": "FrontierResearch.Enumerate",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Enumerate.one_more",
+      "module": "FrontierResearch.Enumerate",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Enumerate.sound",
+      "module": "FrontierResearch.Enumerate",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Enumerate.eventual",
+      "module": "FrontierResearch.Enumerate",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Enumerate.accepts",
+      "module": "FrontierResearch.Enumerate",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Enumerate.equal_iff",
+      "module": "FrontierResearch.Enumerate",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Enumerate.eta",
+      "module": "FrontierResearch.Enumerate",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Enumerate.never",
+      "module": "FrontierResearch.Enumerate",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

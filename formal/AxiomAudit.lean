@@ -43,6 +43,7 @@ import FrontierResearch.Representation
 import FrontierResearch.Compact
 import FrontierResearch.Meeting
 import FrontierResearch.Checkpoint
+import FrontierResearch.Enumerate
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -703,3 +704,17 @@ import FrontierResearch.Checkpoint
 #print axioms FrontierResearch.Checkpoint.pair
 #print axioms FrontierResearch.Checkpoint.tick_returns
 #print axioms FrontierResearch.Checkpoint.tick_iff
+#print axioms FrontierResearch.Enumerate.root
+#print axioms FrontierResearch.Enumerate.moves
+#print axioms FrontierResearch.Enumerate.moves_iff
+#print axioms FrontierResearch.Enumerate.ready
+#print axioms FrontierResearch.Enumerate.ready_iff
+#print axioms FrontierResearch.Enumerate.parts
+#print axioms FrontierResearch.Enumerate.check
+#print axioms FrontierResearch.Enumerate.one_more
+#print axioms FrontierResearch.Enumerate.sound
+#print axioms FrontierResearch.Enumerate.eventual
+#print axioms FrontierResearch.Enumerate.accepts
+#print axioms FrontierResearch.Enumerate.equal_iff
+#print axioms FrontierResearch.Enumerate.eta
+#print axioms FrontierResearch.Enumerate.never
