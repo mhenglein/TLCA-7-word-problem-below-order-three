@@ -9,6 +9,7 @@ import FrontierResearch.ReadyBound
 import FrontierResearch.CommonName
 import FrontierResearch.Shift
 import FrontierResearch.Disjoin
+import FrontierResearch.Collisions
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -122,3 +123,12 @@ import FrontierResearch.Disjoin
 #print axioms FrontierResearch.Disjoin.mixed_gate
 #print axioms FrontierResearch.Disjoin.eta_control
 #print axioms FrontierResearch.Disjoin.no_control
+#print axioms FrontierResearch.Collisions.substitution
+#print axioms FrontierResearch.Collisions.renamed_iff
+#print axioms FrontierResearch.Collisions.unequal
+#print axioms FrontierResearch.Collisions.repeat_in
+#print axioms FrontierResearch.Collisions.no_terminal_head
+#print axioms FrontierResearch.Collisions.plain_compile
+#print axioms FrontierResearch.Collisions.Plain.passive
+#print axioms FrontierResearch.Collisions.bounded
+#print axioms FrontierResearch.Collisions.no_fixed_range
