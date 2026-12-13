@@ -2,17 +2,19 @@
 
 **TLCA 7 has a negative answer.** [C064](research/claims/C064.md) records the [original answer](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/b581a0f36837becabb8639b8bfe942ceb205b2b9/output/pdf/tlca7.pdf). The [stronger theorem](research/claims/C066.md) fixes all three binary letters and one comparison word. Both the fixed-target and adjacent tests are computably enumerable complete.
 
-[Paper](output/pdf/tlca7.pdf) · [Machine source check](notes/2026-12-13-fixed-sources.md) · [Blind reconstruction](reviews/fixed-paper.md) · [Formal review](reviews/fixed-formal.md) · [Kernel replay](results/fixed-check.json)
+[Paper](output/pdf/tlca7.pdf) · [Machine source check](notes/2026-12-13-fixed-sources.md) · [Blind reconstruction](reviews/fixed-paper.md) · [Formal review](reviews/fixed-formal.md) · [Kernel replay](results/universal-check.json)
 
 ## Strengthenings
 
 * [C065](research/claims/C065.md) gives the fixed comparison per program. [A076](research/approaches/A076.md) proves the smaller base, the fixed multiplier 1441 and the linear row bound. [C067](research/claims/C067.md) isolates arithmetic and equality by orbit intersection. [C069](research/claims/C069.md) checks positive witnesses for all mixed inputs.
-* [C068](research/claims/C068.md) gives a computable reduction of each enumerable equivalence relation to one fixed sequence. [A080](research/approaches/A080.md) verifies the transfer in Lean assuming a local return condition. The stage machine and the universal fixed-program argument remain ordinary mathematical proofs.
+* [C068](research/claims/C068.md) gives a computable reduction of each enumerable equivalence relation to one fixed sequence. [A080](research/approaches/A080.md) verifies the transfer in Lean assuming a local return condition. The combined stage machine remains an ordinary mathematical construction.
 * [A081](research/approaches/A081.md) records fresh checks of 673 declarations across 50 modules. The verification and reviews are internal. No priority claim is made.
 
-[C070](research/claims/C070.md) decides equality for all trees over T and the composite D T. It excludes a standalone D. [A087](research/approaches/A087.md) records the latest [clean replay](results/data-check.json) of 699 declarations in 51 modules.
+[C070](research/claims/C070.md) decides equality for all trees over T and the composite D T. It excludes a standalone D. [A087](research/approaches/A087.md) records the [clean replay](results/data-check.json) of 699 declarations in 51 modules.
 
-The next formal question is a source compiler with a proved simulation and a formal model of computable reductions. See [the plan](research/PLAN.md#stronger-questions).
+[C071](research/claims/C071.md) gives a literal program for all two-counter programs. [C072](research/claims/C072.md) proves all three raw lower bounds and excludes a recognizer for each complement. [C073](research/claims/C073.md) includes recognition on the selected heights. All reductions have verified two-counter outputs. [A095](research/approaches/A095.md) records the [clean replay of 889 declarations in 65 modules](results/universal-check.json), the [paper review](reviews/diagonal-paper.md) and the [source review](reviews/universal-formal.md).
+
+The next question is how to recognize positive instances at **every** height in this same model. [Issue 204](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/204) tracks both possible bases at low heights. [Issue 203](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/203) compiles the resulting arithmetic. [Issue 205](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/205) searches pairs of times. The [plan](research/PLAN.md#checked-outcomes-and-remaining-questions) keeps the separate two-letter question open.
 
 ## Research history
 

@@ -374,13 +374,17 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-packed
   - Next: Preserve the distinction from all raw heights.
 
+- [A093: A direct diagonal proof for the fixed machine](../research/approaches/A093.md) (completed)
+  - Owner: Codex TLCA-7-diagonal-paper
+  - Next: Keep the ordinary and internal upper bounds distinct.
+
 - [A094: Share the arithmetic used by fixed and diagonal inputs](../research/approaches/A094.md) (completed)
   - Owner: Codex TLCA-7-short-prelude
   - Next: Recheck the endpoints in the combined replay.
 
-- [A095: Integrated replay of the fixed interpreter and reductions](../research/approaches/A095.md) (active)
+- [A095: Integrated replay of the fixed interpreter and reductions](../research/approaches/A095.md) (completed)
   - Owner: Codex TLCA-7-cm2-integrate
-  - Next: Record exact replay, reviews, clean LaTeX build and remote checks.
+  - Next: Check every raw height with no input promise.
 
 ## Claims
 
@@ -664,17 +668,17 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-two-bases
   - Next: Study words outside the grammar.
 
-- [C071: A single physical interpreter for arbitrary two-counter programs](../research/claims/C071.md) (supported)
+- [C071: A single physical interpreter for arbitrary two-counter programs](../research/claims/C071.md) (established)
   - Owner: Codex TLCA-7-cm2-universal
   - Next: Check that program is closed before supplying its encoded input.
 
-- [C072: Hardness and no complement recognizer on raw heights](../research/claims/C072.md) (supported)
+- [C072: Hardness and no complement recognizer on raw heights](../research/claims/C072.md) (established)
   - Owner: Codex TLCA-7-cm2-universal
   - Next: Study CM2 recognition at arbitrary raw heights.
 
-- [C073: Complete unary tests at computably selected heights](../research/claims/C073.md) (supported)
+- [C073: Complete unary tests at computably selected heights](../research/claims/C073.md) (established)
   - Owner: Codex TLCA-7-packed
-  - Next: Review the pairing and check the upper bound on the entire input domain.
+  - Next: Extend the upper bound to the raw predicates.
 
 ## Experiments
 

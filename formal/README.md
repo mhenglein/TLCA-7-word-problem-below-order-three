@@ -2,12 +2,21 @@
 
 From the repository root run `python3.12 scripts/check_formal.py` with Lean and Lake 4.33.1 on PATH. This uses Lean core and the standard distribution. No external Lean package is needed.
 
+## Computability inside the two-counter model
+
+The [joint replay](../results/universal-check.json) covers 889 declarations in 65 modules. Read [the independent review](../reviews/universal-formal.md) for the model boundary and a size check.
+
+1. [Block](FrontierResearch/Block.lean) and [Factors](FrontierResearch/Factors.lean) multiply and divide with one physical scratch counter. [Registers](FrontierResearch/Registers.lean) gives ten virtual registers as prime exponents. [Virtual](FrontierResearch/Virtual.lean) defines finite command evaluations. [Assembler](FrontierResearch/Assembler.lean) compiles them to the original instruction set. [Emulate](FrontierResearch/Emulate.lean) proves reflection using strictly positive paths.
+2. [Frame](FrontierResearch/Frame.lean), [Decoder](FrontierResearch/Decoder.lean) and [Interpreter](FrontierResearch/Interpreter.lean) implement one simulated instruction or a missing address. [Universal.universal](FrontierResearch/Universal.lean) uses the same list for every marked program and configuration.
+3. [PreludeCode](FrontierResearch/PreludeCode.lean) computes the reduction and diagonal inputs. [Hardness](FrontierResearch/Hardness.lean) defines recognition, total output and hardness on naturals. Its `fixed_target`, `weak_target` and `adjacent_pair` give hardness and rule out complement recognizers.
+4. [Numbering](FrontierResearch/Numbering.lean) supplies all programs and pairs. [Packed](FrontierResearch/Packed.lean) adds positive recognition to each result when a natural selects a program and a datum. The input selects the first height before taking its neighbor.
+
 ## Stronger results
 
 * [Representation.represent](FrontierResearch/Representation.lean) packages the arithmetic tree, positive exact updates, the three permitted letters, orbit intersection and common weak reducts. Both trajectories must stay high.
 * [Compact.fixed](FrontierResearch/Compact.lean) specializes the comparisons in the paper to fixed multiplier 1441. The starting configuration is unrestricted. [Compact.reduction_iff](FrontierResearch/Compact.lean) also gives the adjacent control without cleanup. The original executable reduction remains available with its larger padding choice.
 * [Enumerate.equal_iff](FrontierResearch/Enumerate.lean) relates arbitrary mixed equations to a total Boolean test with an existential depth. It covers small heights. No depth is asserted sufficient for a negative answer.
-* [Meeting.meet_iff](FrontierResearch/Meeting.lean) reflects arbitrary clipped machine meetings. [Checkpoint.transfer](FrontierResearch/Checkpoint.lean) verifies the implication from the explicit local first-return specification. The construction of a universal simulator and its computability are external. See [the formal boundary](../notes/2026-12-13-fixed-sources.md).
+* [Meeting.meet_iff](FrontierResearch/Meeting.lean) reflects arbitrary clipped machine meetings. [Checkpoint.transfer](FrontierResearch/Checkpoint.lean) verifies the implication from the explicit local first-return specification. The construction of the combined stage simulator and the equivalence with Turing computability remain external. See [the formal boundary](../notes/2026-12-13-fixed-sources.md).
 
 [DataWords.compare_iff](FrontierResearch/DataWords.lean) gives a total comparison for trees built from T and D T. It does not handle a bare D. See the [51-module replay](../results/data-check.json).
 

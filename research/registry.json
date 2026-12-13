@@ -3472,22 +3472,29 @@
     {
       "id": "A095",
       "title": "Integrated replay of the fixed interpreter and reductions",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A095.md",
       "owner": "Codex TLCA-7-cm2-integrate",
-      "next_step": "Record exact replay, reviews, clean LaTeX build and remote checks.",
+      "next_step": "Check every raw height with no input promise.",
       "depends_on": [
-        "A094"
+        "A094",
+        "A093"
       ],
       "evidence": [
-        "formal/audit.json"
+        "formal/audit.json",
+        "results/universal-check.json",
+        "results/latex-check.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/universal-formal.md",
+        "reviews/diagonal-paper.md",
+        "reviews/latex.md"
+      ]
     },
     {
       "id": "C071",
       "title": "A single physical interpreter for arbitrary two-counter programs",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C071.md",
       "owner": "Codex TLCA-7-cm2-universal",
       "next_step": "Check that program is closed before supplying its encoded input.",
@@ -3499,14 +3506,18 @@
       "evidence": [
         "formal/FrontierResearch/Universal.lean",
         "formal/FrontierResearch/Interpreter.lean",
-        "formal/FrontierResearch/Emulate.lean"
+        "formal/FrontierResearch/Emulate.lean",
+        "results/universal-check.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/universal-formal.md",
+        "reviews/diagonal-paper.md"
+      ]
     },
     {
       "id": "C072",
       "title": "Hardness and no complement recognizer on raw heights",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C072.md",
       "owner": "Codex TLCA-7-cm2-universal",
       "next_step": "Study CM2 recognition at arbitrary raw heights.",
@@ -3519,17 +3530,21 @@
       "evidence": [
         "formal/FrontierResearch/Hardness.lean",
         "formal/FrontierResearch/PreludeCode.lean",
-        "formal/FrontierResearch/Compact.lean"
+        "formal/FrontierResearch/Compact.lean",
+        "results/universal-check.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/universal-formal.md",
+        "reviews/diagonal-paper.md"
+      ]
     },
     {
       "id": "C073",
       "title": "Complete unary tests at computably selected heights",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C073.md",
       "owner": "Codex TLCA-7-packed",
-      "next_step": "Review the pairing and check the upper bound on the entire input domain.",
+      "next_step": "Extend the upper bound to the raw predicates.",
       "depends_on": [
         "C072",
         "A092",
@@ -3537,9 +3552,33 @@
       ],
       "evidence": [
         "formal/FrontierResearch/Numbering.lean",
-        "formal/FrontierResearch/Packed.lean"
+        "formal/FrontierResearch/Packed.lean",
+        "results/universal-check.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/universal-formal.md",
+        "reviews/diagonal-paper.md"
+      ]
+    },
+    {
+      "id": "A093",
+      "title": "A direct diagonal proof for the fixed machine",
+      "status": "completed",
+      "path": "research/approaches/A093.md",
+      "owner": "Codex TLCA-7-diagonal-paper",
+      "next_step": "Keep the ordinary and internal upper bounds distinct.",
+      "depends_on": [
+        "A090",
+        "A092"
+      ],
+      "evidence": [
+        "paper/tlca7.tex",
+        "output/pdf/tlca7.pdf",
+        "results/latex-check.json"
+      ],
+      "reviews": [
+        "reviews/diagonal-paper.md"
+      ]
     }
   ]
 }

@@ -33,7 +33,7 @@ A step consumes the unit. The next reaches the missing address. The final step c
 ## What is verified
 
 * [Lean](formal/README.md) checks the reduction for every finite program and initial configuration. The input type allows erasure and duplication. All three constructed letters use both arguments. [Compact.fixed](formal/FrontierResearch/Compact.lean) proves the three equivalences on the same inputs. [Enumerate.equal_iff](formal/FrontierResearch/Enumerate.lean) gives a total test of finite witnesses for every pair of mixed words.
-* The [fixed-program argument](notes/2026-12-13-fixed-sources.md) uses Minsky's two-register simulation and Dudenhefner's branch translation in ordinary mathematics. The Lean code does not postulate or formalize that universal simulation.
+* Lean builds [one two-counter interpreter](formal/FrontierResearch/Universal.lean) and proves [hardness and the diagonal argument](research/claims/C072.md) for all three tests. It checks both directions of [completeness at selected heights](research/claims/C073.md). Appendix D gives the direct proof. The [change from two counters to ordinary computability](notes/2026-12-13-fixed-sources.md) uses Minsky's simulation and the branch convention in Dudenhefner.
 * [Representing every enumerable equivalence relation](notes/2026-12-13-universal.md) uses a second entry into the same machine. Lean verifies the [transfer from a return-state condition](formal/FrontierResearch/Checkpoint.lean). The program implementing the universal stage routine is described mathematically.
 
 With Python 3.12, Lean and Lake 4.33.1 installed, run the following from the repository root. No external Lean package is required.
@@ -42,9 +42,9 @@ With Python 3.12, Lean and Lake 4.33.1 installed, run the following from the rep
 python3.12 scripts/check_formal.py
 ```
 
-For fresh sources, all experiments and the formal checks, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)` with a new output directory. See the [clean receipt](results/fixed-check.json), [check scope](research/approaches/A081.md) and [exact axiom inventory](formal/audit.json). The expanded words can be enormous.
+For fresh sources, all experiments and the formal checks, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)` with a new output directory. See the [clean receipt](results/universal-check.json), [check scope](research/approaches/A095.md) and [exact axiom inventory](formal/audit.json). The expanded words can be enormous.
 
-Codex developed the construction, Lean proof and paper. The [blind mathematical reading](reviews/fixed-paper.md) and [formal review](reviews/fixed-formal.md) are internal. We make no priority or external peer-review claim.
+Codex developed the construction, Lean proof and paper. Internal readers checked the [main paper](reviews/fixed-paper.md), [formal reduction](reviews/fixed-formal.md), [diagonal appendix](reviews/diagonal-paper.md) and [source machine](reviews/universal-formal.md). We make no priority or external peer-review claim.
 
 ## Papers and build instructions
 

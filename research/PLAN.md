@@ -148,6 +148,8 @@ The one-count grammar in [C056](claims/C056.md) is decidable. Test whether arbit
 
 ## Checked outcomes and remaining questions
 
-[C065](claims/C065.md) through [C069](claims/C069.md) and [A081](approaches/A081.md) record the fixed comparisons, representation, upper bound and checks. Preserve the [original theorem](claims/C064.md). The next priority is to prove the source simulation and effective reductions in a specified model of computation in Lean. A compiler must preserve genuine returns before it can also discharge the first-return premise in [A080](approaches/A080.md).
+[C065](claims/C065.md) through [C069](claims/C069.md) and [A081](approaches/A081.md) record the fixed comparisons, representation, upper bound and checks. Preserve the [original theorem](claims/C064.md). [C071](claims/C071.md) through [C073](claims/C073.md) supply the fixed interpreter, effective reductions and diagonal argument in the specified two-counter model. The stage routine for [A080](approaches/A080.md) still needs a verified implementation preserving first returns.
+
+For an upper bound at every height, track whether an iterate ends in T or in G. A single numerical code can carry both this bit and the height. Prove the update eventually follows an affine rule in each residue, compile it and search all independent pairs of times. The acceptance test must work even when a small input changes base. See [203](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/203), [204](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/204) and [205](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/205).
 
 [C070](claims/C070.md) decides all trees over T and D T. This rules out obtaining a universal program by inlining a fixed expression in that grammar. The next case permits D anywhere. The wider two-letter existence question allows a different pair of proper binary bodies.
