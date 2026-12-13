@@ -1,3 +1,4 @@
+import FrontierResearch.Origins
 import FrontierResearch.Controls
 
 #print axioms FrontierResearch.compare_iff
@@ -16,3 +17,9 @@ import FrontierResearch.Controls
 #print axioms FrontierResearch.Controls.copied
 #print axioms FrontierResearch.Controls.distinct
 #print axioms FrontierResearch.Controls.distinctAtoms
+#print axioms FrontierResearch.Origins.origin
+#print axioms FrontierResearch.Origins.one_label
+#print axioms FrontierResearch.Origins.weak_separation
+#print axioms FrontierResearch.Origins.classify
+#print axioms FrontierResearch.Origins.unique_nf
+#print axioms FrontierResearch.Origins.Stack.normal

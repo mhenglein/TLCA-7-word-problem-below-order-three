@@ -119,6 +119,50 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Origins.origin",
+      "module": "FrontierResearch.Origins",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Origins.one_label",
+      "module": "FrontierResearch.Origins",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Origins.weak_separation",
+      "module": "FrontierResearch.Origins",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Origins.classify",
+      "module": "FrontierResearch.Origins",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Origins.unique_nf",
+      "module": "FrontierResearch.Origins",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Origins.Stack.normal",
+      "module": "FrontierResearch.Origins",
+      "allowed_axioms": []
     }
   ]
 }
