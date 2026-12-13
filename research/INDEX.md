@@ -40,7 +40,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-projection
   - Next: Test encodings with separate data and control.
 
-- [C004: Constant-function fragment](../research/claims/C004.md) (supported)
+- [C004: Constant-function fragment](../research/claims/C004.md) (established)
   - Owner: Codex TLCA-7-constants
   - Next: Test the omitted erasers and infinite constant chains.
 

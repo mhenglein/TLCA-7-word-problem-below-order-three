@@ -1,6 +1,6 @@
 # A finite comparison with constant functions
 
-13 December 2026 · proof candidate · [A005](../research/approaches/A005.md)
+13 December 2026 · ordinary proof · [A005](../research/approaches/A005.md)
 
 **Proposed theorem.** Allow every unary atom a = λx.a[x], where a[x] is any nonempty application tree on x. Also allow K = λx y.x and every binary atom λx y.a[y]. Arbitrary closed application trees over this joint alphabet have decidable βη equality.
 
@@ -10,7 +10,17 @@ Write C(t) for λz.t with t closed. Thus a binary atom ignoring its first argume
 
     a t → a[t]       K t → C(t)       C(t) u → t.
 
-This translation is injective up to bound names. At a lambda, a closed body identifies C. Otherwise an inner lambda identifies K, and a tree of the bound variable identifies the unary shape. A C binder cannot be an η redex since its body is closed. The other atoms admit no internal βη steps. Every forward step therefore stays in this grammar and is one of the displayed rules. By untyped βη Church-Rosser, equality of translations is exactly the congruence of these equations. Here is the explicit closure argument. Decode a translated application by decoding both children. Decode a lambda by the body test just given, recursively decoding the closed body in the C case. This is a left inverse by induction. To reflect a single forward step, induct on the raw expression. At atoms there is no step. At C(t) the only possibility is a step inside t. The induction hypothesis supplies its raw successor, still closed, so put C back. At an application, steps inside a child lift by induction. At its root the translated operator must be a lambda. The only possible source operators are a unary atom, K or C(t), and their capture-avoiding substitutions give precisely the three displayed rules. No η step is possible in any of these cases. Conversely each raw step translates to a β step. Inducting on path length, any forward reduct has a unique decoding and is η-normal. For arbitrary conversions, even with η expansions, use the common forward reduct given by Church-Rosser (Hindley and Seldin, 2008, Corollary 7.16.1). Both paths decode to raw paths ending at that same expression. In particular a weak treatment that leaves K t opaque would be inadequate.
+**Closed image lemma.** For any raw expression w, every finite sequence of forward β or η contractions from its translation lifts to a raw reduction of the same length from w, with a unique decoding at each vertex. All those vertices are η-normal.
+
+**Proof.** This translation is injective up to bound names. At a lambda, a closed body identifies C. Otherwise an inner lambda identifies K, and a tree of the bound variable identifies the unary shape. Decode a translated application by decoding both children. Decode a lambda by the body test just given, recursively decoding the closed body in the C case. This is a left inverse by induction.
+
+First, structural induction proves that every translation is closed and η-normal. Unary atoms have nonempty operator subtrees containing the bound variable, so they cannot η-contract. Neither binder of K has an application body. In C(t) the induction hypothesis gives a closed η-normal body, which cannot end in a free occurrence of the new variable. At application the only possible η redexes are in the children, excluded by induction.
+
+To reflect a single forward step, induct on the raw expression. At atoms there is no step. At C(t) the only possibility is a step inside t. The induction hypothesis supplies its raw successor, still closed, so put C back. At an application, steps inside a child lift by induction. At its root the translated operator must be a lambda. The only possible source operators are a unary atom, K or C(t), and their capture-avoiding substitutions give precisely the three displayed rules. No η step is possible in any of these cases. Conversely each raw step translates to a β step.
+
+Finally, induct on the number of steps. At length zero take w. At length m+1 apply the induction hypothesis to the first m steps, obtaining a raw endpoint v. The one-step result at v supplies the last raw contraction. Its target is a raw expression, so the first structural induction gives η-normality there, and injectivity gives uniqueness. This proves the lemma.
+
+For arbitrary conversions, even with η expansions, use the common forward reduct given by Church-Rosser (Hindley and Seldin, 2008, Corollary 7.16.1). Both paths decode to the same raw endpoint up to bound names. Therefore βη equality on this image is exactly the raw congruence.
 
 ## 2. A finite table with a symbolic value for a cycle
 
@@ -51,7 +61,13 @@ On values use the following operation s * t.
 
 Evaluate raw inputs bottom up, retaining C and using * for application. Readback of every result is convertible to its input, by the local rules and the table interpretation. In particular the exceptional table lookup is sound even at an unresolved index, by definition of the symbol.
 
-Let ≈ be the congruence on values generated by all the ground equations under C and pairing. Equivalently use one-step rewrites of X to its right side in any value context, and their symmetric transitive reflexive closure. Each step replaces an inert value by an inert value. Neither a tower over K nor a tower over a unary atom can change. The depth of outer C binders over an inert base is invariant. A chain between C-values strips to a chain between their children. These facts imply * respects ≈. For step 1 use compatibility of the constructors and stripping. For step 2 the inputs are identical. In step 3 the K case has identical inputs. With an inert base use induction on the shape, since decrement strips one C and the other operation is pairing.
+Let ≈ be the congruence on values generated by all the ground equations under C and pairing. Equivalently use one-step rewrites of X to its right side in any value context, and their symmetric transitive reflexive closure. Each step replaces an inert value by an inert value.
+
+**Stripping lemma.** If v ≈ w then their maximal outer C depths are equal. If v = C(s) and w = C(t) then s ≈ t. Removing all such binders leaves either the same bare atom or two inert bases.
+
+**Proof.** For a single equation step, neither side of the equation has outer C, and both sides are inert by section 3. If a step changes a C-rooted value it is therefore strictly below that root and removing one C leaves exactly the same step in a smaller context. Repeat for all initial C constructors. At depth zero a bare atom admits no step in either direction, and an inert pair can change at its root only to another inert expression. A step strictly within a pair leaves its root in place. These arguments work in both directions. Induction on the length of the conversion gives identical depths at every vertex and allows the whole chain to be stripped one binder at a time, proving the lemma.
+
+These facts imply * respects ≈. For step 1 use compatibility of the constructors and stripping. For step 2 the inputs are identical. In step 3 the K case has identical inputs. With an inert base use induction on the shape, since decrement strips one C and the other operation is pairing.
 
 More explicitly, suppose t ≈ u, both towers over inert values. For each shape s the two evaluations on t and u yield equivalent towers over inert values of the same depth. This includes depth zero. At a leaf this is the hypothesis. At a fork apply induction to both children. If the left results have positive depth, strip the first C from both left results, preserving equivalence by projecting their conversion chain. The right results are dropped. At depth zero both left results are inert. Form a pair using the two child equivalences, lifting the first chain in the left position and then the second chain in the right. This closes the induction without unfolding any cyclic symbol. For a change in the operator itself an inert operator stays inert, hence pairs as above. A C operator stays a C with equivalent child, so dropping the argument gives equivalent children. Bare operators cannot change. Lifting through raw contexts follows by induction over application and C.
 

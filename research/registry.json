@@ -136,7 +136,7 @@
     {
       "id": "C004",
       "title": "Constant-function fragment",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C004.md",
       "owner": "Codex TLCA-7-constants",
       "next_step": "Test the omitted erasers and infinite constant chains.",
