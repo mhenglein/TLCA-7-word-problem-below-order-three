@@ -4381,7 +4381,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-7-sole",
-      "next_step": "Control large partials used as operators or exhibit a computation with one fixed body.",
+      "next_step": "Handle updates where x acts on an argument containing y, or find an undecidable computation with one letter.",
       "depends_on": [
         "C005",
         "C019",
@@ -4397,7 +4397,11 @@
         "research/claims/C086.md",
         "research/claims/C087.md",
         "research/claims/C088.md",
-        "research/claims/C089.md"
+        "research/claims/C089.md",
+        "research/claims/C090.md",
+        "research/claims/C091.md",
+        "research/approaches/A155.md",
+        "research/approaches/A158.md"
       ],
       "reviews": []
     },
@@ -4653,7 +4657,7 @@
       "status": "completed",
       "path": "research/approaches/A137.md",
       "owner": "Codex TLCA-7-sole-binary",
-      "next_step": "Use C088 at a matched final rank. See A141 for a one-sided expansion.",
+      "next_step": "C090 resolves the whole growing example. Its unrestricted graph still has infinitely many optional requests.",
       "depends_on": [
         "A126",
         "A129",
@@ -4819,7 +4823,7 @@
       "status": "completed",
       "path": "research/approaches/A140.md",
       "owner": "Codex TLCA-7-sole-cancel",
-      "next_step": "Test the remaining case of a single bare trailing argument.",
+      "next_step": "C091 gives a concrete collision outside matched ranks.",
       "depends_on": [
         "C019",
         "C086",
@@ -4840,7 +4844,7 @@
       "status": "active",
       "path": "research/approaches/A141.md",
       "owner": "Codex TLCA-7-mixed-release",
-      "next_step": "Test the proposed extension and control the exceptional partial used as an operator.",
+      "next_step": "Use C090 and A155 for two cases with a large operator. Seek a more general criterion.",
       "depends_on": [
         "A137",
         "A140",
@@ -4992,7 +4996,7 @@
       "status": "established",
       "path": "research/claims/C088.md",
       "owner": "Codex TLCA-7-sole-cancel",
-      "next_step": "Resolve unequal final ranks with one bare input.",
+      "next_step": "Preserve the rank hypothesis. See C091 for a collision.",
       "depends_on": [
         "C019",
         "C086",
@@ -5031,6 +5035,256 @@
         "reviews/mixed-formal.md",
         "reviews/mixed-paper.md"
       ]
+    },
+    {
+      "id": "A149",
+      "title": "Can an update identify a bare state with an application?",
+      "status": "completed",
+      "path": "research/approaches/A149.md",
+      "owner": "Codex TLCA-7-bare",
+      "next_step": "Use the common reduct to test any claim of cancellation without a rank hypothesis.",
+      "depends_on": [
+        "C086",
+        "C088"
+      ],
+      "evidence": [
+        "research/approaches/A149.md",
+        "paper/sole.tex",
+        "formal/FrontierResearch/SoleTower.lean"
+      ],
+      "reviews": [
+        "reviews/edge-paper.md"
+      ]
+    },
+    {
+      "id": "A150",
+      "title": "Bound tall partials by matching final ranks",
+      "status": "completed",
+      "path": "research/approaches/A150.md",
+      "owner": "Codex TLCA-7-sole-edge",
+      "next_step": "Explore updates that change the trailing y.",
+      "depends_on": [
+        "A137",
+        "C088",
+        "C089"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SoleTower.lean",
+        "formal/FrontierResearch/SoleEdge.lean",
+        "formal/FrontierResearch/SoleEdgeDecide.lean",
+        "formal/FrontierResearch/SoleGraph.lean",
+        "formal/FrontierResearch/SoleDecide.lean",
+        "notes/2026-12-13-sole-edge.md",
+        "results/edge-check.json"
+      ],
+      "reviews": [
+        "reviews/edge-paper.md",
+        "reviews/edge-formal.md"
+      ]
+    },
+    {
+      "id": "A151",
+      "title": "Reconstruct the growing case from the paper",
+      "status": "completed",
+      "path": "research/approaches/A151.md",
+      "owner": "Codex TLCA-7-edge-read",
+      "next_step": "Distinguish permissive search from necessary comparison.",
+      "depends_on": [
+        "A150",
+        "A154"
+      ],
+      "evidence": [
+        "reviews/edge-paper.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A152",
+      "title": "Integrate the decision at all prefix lengths",
+      "status": "completed",
+      "path": "research/approaches/A152.md",
+      "owner": "Codex TLCA-7-edge-release",
+      "next_step": "Record readback at issue 264 and continue Q005.",
+      "depends_on": [
+        "A145",
+        "A149",
+        "A150",
+        "A151",
+        "A153",
+        "A154",
+        "A155"
+      ],
+      "evidence": [
+        "results/edge-check.json",
+        "formal/audit.json",
+        "formal/AxiomAudit.lean"
+      ],
+      "reviews": [
+        "reviews/edge-paper.md",
+        "reviews/edge-formal.md",
+        "reviews/edge-publication.md",
+        "reviews/edge-guard.md"
+      ]
+    },
+    {
+      "id": "A153",
+      "title": "Audit the growing-prefix theorem and shared proof",
+      "status": "completed",
+      "path": "research/approaches/A153.md",
+      "owner": "Codex TLCA-7-edge-formal",
+      "next_step": "Retain exact named dependencies and proof costs.",
+      "depends_on": [
+        "A150"
+      ],
+      "evidence": [
+        "reviews/edge-formal.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A154",
+      "title": "Explain the opposite-argument bound and its limit",
+      "status": "completed",
+      "path": "research/approaches/A154.md",
+      "owner": "Codex TLCA-7-edge-paper",
+      "next_step": "Keep both statements separate from Q005.",
+      "depends_on": [
+        "A146",
+        "A149",
+        "A150"
+      ],
+      "evidence": [
+        "paper/sole.tex",
+        "output/pdf/sole.pdf"
+      ],
+      "reviews": [
+        "reviews/edge-paper.md",
+        "reviews/edge-publication.md"
+      ]
+    },
+    {
+      "id": "A155",
+      "title": "Bound the stored input only at a bare ending",
+      "status": "completed",
+      "path": "research/approaches/A155.md",
+      "owner": "Codex TLCA-7-sole-guard",
+      "next_step": "Test the hypotheses for enlargements of the grammar.",
+      "depends_on": [
+        "A149",
+        "C089"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-guard.md"
+      ],
+      "reviews": [
+        "reviews/edge-guard.md"
+      ]
+    },
+    {
+      "id": "A156",
+      "title": "Check closure at a bare ending",
+      "status": "active",
+      "path": "research/approaches/A156.md",
+      "owner": "Codex TLCA-7-guard-reader",
+      "next_step": "Record the independent verdict and any remaining objections.",
+      "depends_on": [
+        "A155"
+      ],
+      "evidence": [
+        "reviews/edge-guard.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C090",
+      "title": "Decide all instances of the growing-prefix family",
+      "status": "established",
+      "path": "research/claims/C090.md",
+      "owner": "Codex TLCA-7-sole-edge",
+      "next_step": "Study updates in which a new bare state can collide with a non-bare one.",
+      "depends_on": [
+        "C088",
+        "C089",
+        "A150"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SoleTower.lean",
+        "formal/FrontierResearch/SoleEdge.lean",
+        "formal/FrontierResearch/SoleEdgeDecide.lean",
+        "paper/sole.tex",
+        "results/edge-check.json"
+      ],
+      "reviews": [
+        "reviews/edge-paper.md",
+        "reviews/edge-formal.md"
+      ]
+    },
+    {
+      "id": "C091",
+      "title": "A mixed update can identify a bare state with an application",
+      "status": "established",
+      "path": "research/claims/C091.md",
+      "owner": "Codex TLCA-7-bare",
+      "next_step": "Do not generalize the bare-state exclusion without further assumptions.",
+      "depends_on": [
+        "A149",
+        "C086"
+      ],
+      "evidence": [
+        "research/approaches/A149.md",
+        "paper/sole.tex"
+      ],
+      "reviews": [
+        "reviews/edge-paper.md"
+      ]
+    },
+    {
+      "id": "A157",
+      "title": "Count the identical letter at cost zero",
+      "status": "completed",
+      "path": "research/approaches/A157.md",
+      "owner": "Codex TLCA-7-sole-cost",
+      "next_step": "Audit this provisional proof separately before relying on it.",
+      "depends_on": [
+        "C086",
+        "C088"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-cost.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A158",
+      "title": "A weighted path for applications of the stored input",
+      "status": "completed",
+      "path": "research/approaches/A158.md",
+      "owner": "Codex TLCA-7-sole-weight",
+      "next_step": "Test a y-headed application inside an x argument.",
+      "depends_on": [
+        "C088"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-weight.md"
+      ],
+      "reviews": [
+        "reviews/edge-weight.md"
+      ]
+    },
+    {
+      "id": "A159",
+      "title": "Test the weighted comparison independently",
+      "status": "active",
+      "path": "research/approaches/A159.md",
+      "owner": "Codex TLCA-7-weight-read",
+      "next_step": "Record the independent verdict and any remaining objections.",
+      "depends_on": [
+        "A158"
+      ],
+      "evidence": [
+        "reviews/edge-weight.md"
+      ],
+      "reviews": []
     }
   ]
 }

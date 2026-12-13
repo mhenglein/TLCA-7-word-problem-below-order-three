@@ -552,7 +552,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A137: Mixed updates and the height bound](../research/approaches/A137.md) (completed)
   - Owner: Codex TLCA-7-sole-binary
-  - Next: Use C088 at a matched final rank. See A141 for a one-sided expansion.
+  - Next: C090 resolves the whole growing example. Its unrestricted graph still has infinitely many optional requests.
 
 - [A138: Minsky’s binary tape simulation on two counters](../research/approaches/A138.md) (completed)
   - Owner: Codex TLCA-7-minsky
@@ -564,11 +564,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A140: Recover both children at equal final rank](../research/approaches/A140.md) (completed)
   - Owner: Codex TLCA-7-sole-cancel
-  - Next: Test the remaining case of a single bare trailing argument.
+  - Next: C091 gives a concrete collision outside matched ranks.
 
 - [A141: Permit a large partial only at the root of a request](../research/approaches/A141.md) (active)
   - Owner: Codex TLCA-7-mixed-release
-  - Next: Test the proposed extension and control the exceptional partial used as an operator.
+  - Next: Use C090 and A155 for two cases with a large operator. Seek a more general criterion.
 
 - [A142: Inverse shrinking and a check on η](../research/approaches/A142.md) (completed)
   - Owner: Codex TLCA-7-sole-inverse
@@ -597,6 +597,50 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A148: Reconstruct the mixed comparison before opening Lean](../research/approaches/A148.md) (completed)
   - Owner: Codex TLCA-7-mixed-read
   - Next: Keep graph vertices closed.
+
+- [A149: Can an update identify a bare state with an application?](../research/approaches/A149.md) (completed)
+  - Owner: Codex TLCA-7-bare
+  - Next: Use the common reduct to test any claim of cancellation without a rank hypothesis.
+
+- [A150: Bound tall partials by matching final ranks](../research/approaches/A150.md) (completed)
+  - Owner: Codex TLCA-7-sole-edge
+  - Next: Explore updates that change the trailing y.
+
+- [A151: Reconstruct the growing case from the paper](../research/approaches/A151.md) (completed)
+  - Owner: Codex TLCA-7-edge-read
+  - Next: Distinguish permissive search from necessary comparison.
+
+- [A152: Integrate the decision at all prefix lengths](../research/approaches/A152.md) (completed)
+  - Owner: Codex TLCA-7-edge-release
+  - Next: Record readback at issue 264 and continue Q005.
+
+- [A153: Audit the growing-prefix theorem and shared proof](../research/approaches/A153.md) (completed)
+  - Owner: Codex TLCA-7-edge-formal
+  - Next: Retain exact named dependencies and proof costs.
+
+- [A154: Explain the opposite-argument bound and its limit](../research/approaches/A154.md) (completed)
+  - Owner: Codex TLCA-7-edge-paper
+  - Next: Keep both statements separate from Q005.
+
+- [A155: Bound the stored input only at a bare ending](../research/approaches/A155.md) (completed)
+  - Owner: Codex TLCA-7-sole-guard
+  - Next: Test the hypotheses for enlargements of the grammar.
+
+- [A156: Check closure at a bare ending](../research/approaches/A156.md) (active)
+  - Owner: Codex TLCA-7-guard-reader
+  - Next: Record the independent verdict and any remaining objections.
+
+- [A157: Count the identical letter at cost zero](../research/approaches/A157.md) (completed)
+  - Owner: Codex TLCA-7-sole-cost
+  - Next: Audit this provisional proof separately before relying on it.
+
+- [A158: A weighted path for applications of the stored input](../research/approaches/A158.md) (completed)
+  - Owner: Codex TLCA-7-sole-weight
+  - Next: Test a y-headed application inside an x argument.
+
+- [A159: Test the weighted comparison independently](../research/approaches/A159.md) (active)
+  - Owner: Codex TLCA-7-weight-read
+  - Next: Record the independent verdict and any remaining objections.
 
 ## Claims
 
@@ -950,11 +994,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C088: Split an application at equal final rank](../research/claims/C088.md) (established)
   - Owner: Codex TLCA-7-sole-cancel
-  - Next: Resolve unequal final ranks with one bare input.
+  - Next: Preserve the rank hypothesis. See C091 for a collision.
 
 - [C089: One comparison algorithm for a grammar of mixed updates](../research/claims/C089.md) (established)
   - Owner: Codex TLCA-7-sole-mixed
   - Next: Test a partial that becomes an operator.
+
+- [C090: Decide all instances of the growing-prefix family](../research/claims/C090.md) (established)
+  - Owner: Codex TLCA-7-sole-edge
+  - Next: Study updates in which a new bare state can collide with a non-bare one.
+
+- [C091: A mixed update can identify a bare state with an application](../research/claims/C091.md) (established)
+  - Owner: Codex TLCA-7-bare
+  - Next: Do not generalize the bare-state exclusion without further assumptions.
 
 ## Experiments
 
@@ -1022,4 +1074,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q005: Does one fixed binary letter suffice?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-7-sole
-  - Next: Control large partials used as operators or exhibit a computation with one fixed body.
+  - Next: Handle updates where x acts on an argument containing y, or find an undecidable computation with one letter.
