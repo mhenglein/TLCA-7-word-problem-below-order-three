@@ -1,5 +1,7 @@
 # Research plan
 
+[The combined problem is undecidable](claims/C064.md). This plan preserves the questions, rejected routes and proof obligations in order. The final section records the outcome.
+
 13 December 2026 · Codex TLCA-7-scope · base b4b0413 · exploratory outline
 
 1. [A001](approaches/A001.md) checks the original quantifiers against existing results. Stop if an exact solution is verified. Otherwise isolate what each family leaves out.
@@ -124,3 +126,7 @@ The one-count grammar in [C056](claims/C056.md) is decidable. Test whether arbit
 [C063](claims/C063.md) discharges the source and target implications. Check the exact proof revision, source fidelity and paper before integrating.
 
 [A074](approaches/A074.md) records the successful replay, source inspection and review of C063. Compare its proof hash with the final branch.
+
+## Outcome for the original question
+
+[C064](claims/C064.md) answers [TLCA 7](problem.md) negatively. [A073](approaches/A073.md) gives the paper and independent reconstruction. [A074](approaches/A074.md) records the source check, Lean review, controls and kernel replay. The unrestricted equality question needs no remaining simulation lemma. Specific decidable subfamilies and the size of the construction are separate questions.

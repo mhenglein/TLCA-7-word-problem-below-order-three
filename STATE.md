@@ -1,10 +1,16 @@
 # Research state
 
-**A candidate negative solution is under verification.** See [C059](research/claims/C059.md). [C019](research/claims/C019.md) gives an exact four-rule proof criterion for **all** inputs. [The proof](notes/2026-12-13-extensional.md) and [review](reviews/extensional.md) cover arbitrary conversion below binders. A fair search finds proofs of equality. The proposed reduction would rule out a decision procedure. [Issue 62](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/62) records this distinction.
+**TLCA 7 has a negative answer.** [C064](research/claims/C064.md) derives undecidability for the combined alphabet from [the reduction in Lean](formal/FrontierResearch/Reduction.lean) and [Dudenhefner, Theorem 6](https://doi.org/10.4230/LIPIcs.FSCD.2022.16). Both arguments occur in each of the three binary letters. Two letters are fixed and one depends on the program.
+
+Start with the [paper](output/pdf/tlca7.pdf). The [source check](reviews/resolution-sources.md), [independent reconstruction](reviews/tlca7-paper.md), [formal reading](reviews/resolution-formal.md) and [clean replay](results/resolution-check.json) cover different parts of the result. The replay at [8f0b9c1](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/8f0b9c19a80f7cec73da151b92ff6b466bbd69b0/formal) covers 575 declarations in 43 modules. These are internal checks. There is no claim of priority or external review. [Issue 173](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/173) tracks final integration and path release.
+
+## Research history
+
+The entries below describe earlier attempts. C064 supersedes the earlier open status for the combined word problem. [C019](research/claims/C019.md) gives an exact four-rule proof criterion for **all** inputs. [The proof](notes/2026-12-13-extensional.md) and [review](reviews/extensional.md) cover arbitrary conversion below binders. A fair search finds proofs of equality. By C064 it cannot decide every input. [Issue 62](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/62) records this distinction.
 
 [The four-page counterexample](output/pdf/counter.pdf) has a [blind reconstruction](reviews/counter-paper.md), a [formal audit](reviews/counter-formal.md) and a [clean kernel replay](results/counter-check.json) covering 341 declarations in 30 modules. [C055](research/claims/C055.md) gives the precise formal statement.
 
-[C054](research/claims/C054.md) answers [Q002](research/questions/Q002.md) and [Q003](research/questions/Q003.md) negatively. Two fixed unequal closed words defeat **every** finite bottom-up failure table. The [argument](notes/2026-12-13-counter.md) also covers the three-name variant. The unresolved step now needs a different description of failure or an undecidability proof.
+[C054](research/claims/C054.md) answers [Q002](research/questions/Q002.md) and [Q003](research/questions/Q003.md) negatively. Two fixed unequal closed words defeat **every** finite bottom-up failure table. The [argument](notes/2026-12-13-counter.md) also covers the three-name variant. The general undecidability proof uses a different construction.
 
 The [four-page paper](output/pdf/head.pdf) and [Lean equivalence](formal/FrontierResearch/Traces.lean) give the result. The [blind reader](reviews/head-paper.md) and [definition reviewer](reviews/traces.md) checked the argument separately. [Fresh replay of f5ca2e0](results/traces-check.json) passed all 64 exact axiom checks, kernel replay of nine modules, 35 tooling tests and six experiments. See [issue 65](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/65) for integration.
 
@@ -120,7 +126,7 @@ The [four-page argument](output/pdf/counter.pdf) uses a direct closure proof und
 
 [C058](research/claims/C058.md) gives a table compiler using application of the same argument alone. [Section 6](notes/2026-12-13-six.md#6-explicit-bound-for-the-formal-implementation) supplies all bounds for the version used in Lean.
 
-[C059](research/claims/C059.md) gives a candidate negative answer by [a reduction from two-counter halting](notes/2026-12-13-cm2.md). The three letters use both arguments. The [source audit](sources/bibliography.md#the-source-problem-and-arithmetic-precedents) identifies the external undecidability result. Formal verification and independent reading remain to be checked.
+[C059](research/claims/C059.md) records the original argument by [a reduction from two-counter halting](notes/2026-12-13-cm2.md). The three letters use both arguments. The [source audit](sources/bibliography.md#the-source-problem-and-arithmetic-precedents) identifies the external undecidability result. See C063 for the verified reduction and C064 for the conclusion after review.
 
 [C060](research/claims/C060.md) verifies the full stack recurrence and injectivity by two open tests. The [formal account](reviews/towers.md) separates directed paths from unrestricted equality.
 
@@ -141,13 +147,13 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 - [Clean run of 60756ea](results/nonlinear-check.json) passed 35 tooling tests, 44 Lean axiom audits, kernel replay and four finite experiments. [A018](research/approaches/A018.md) proves the nonlinear case of the identity lemma for C015. See [review](reviews/nonlinear.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/48). The remaining numeral argument is outside Lean.
 - [Clean run of 59c1f99](results/church-rosser-check.json) passed all 33 named axiom audits, kernel replay and all three finite experiments. The Lean result concerns the unary comparison and the general conversion criterion. The Python fragments have no Lean verification.
 - [First clean proof run](results/unary-check.json) at [2243878](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/224387892de893f0c1d108e8d7ad947c313a50e5) passed 35 tests, 16 exact axiom checks and kernel replay. No registered experiments ran.
-- [Plan](research/PLAN.md) and [index](research/INDEX.md). The missing decision procedure must handle unrestricted binary atoms passed as arguments. The iteration route also lacks a machine encoding.
+- [Plan](research/PLAN.md) and [index](research/INDEX.md). The iteration route eventually led to the machine encoding in C061.
 
 [Issue 2](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/2) tracks integration from 3c16b2f. See its latest comment for the integrated SHA and release of shared paths.
 
 ## Mixed weak reductions
 
-[C002](research/claims/C002.md) proves a terminal atom restriction for arbitrary mixtures, including erasure and duplication. [Clean replay](results/origins-check.json) of fe02425 passed all 22 named audits. This restricts weak extraction of constants. The full βη problem remains open. [Issue 5](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/5) records integration and ownership. [Issue 7](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/7) tests a βη version for projections.
+[C002](research/claims/C002.md) proves a terminal atom restriction for arbitrary mixtures, including erasure and duplication. [Clean replay](results/origins-check.json) of fe02425 passed all 22 named audits. This restricts weak extraction of constants. This restriction alone does not decide βη equality. [Issue 5](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/5) records integration and ownership. [Issue 7](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/7) tests a βη version for projections.
 
 ## One generator
 
@@ -171,7 +177,7 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 
 ## A recursive head that uses both arguments
 
-[C006](research/claims/C006.md) characterises equality of P P u and P P v for P x y = x x (B[x,y]). Iterate t ↦ B[P,t] on u and v. Equality holds exactly when the two sequences meet up to βη, possibly at different times. [Review and integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/17). The comparison of the iterates is still open in general. [Issue 19](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/19) tests updates using just y on the erasing fragment.
+[C006](research/claims/C006.md) characterises equality of P P u and P P v for P x y = x x (B[x,y]). Iterate t ↦ B[P,t] on u and v. Equality holds exactly when the two sequences meet up to βη, possibly at different times. [Review and integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/17). C064 shows that in general the comparison is undecidable. [Issue 19](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/19) tests updates using just y on the erasing fragment.
 
 ## Unary updates on erasing inputs
 
@@ -179,13 +185,13 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 
 ## Lark at arbitrary depth
 
-[C008](research/claims/C008.md) proposes a decision procedure when L x y = x (y y) can occur anywhere together with all unary and erasing binary atoms. The [argument](notes/2026-12-13-lark.md) extends the eraser tables. [Issue 16](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/16) and [issue 21](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/21) track the proof and its reading. This is outside Lean. The earlier G G test is now a special case for a = y y. General two-variable heads remain open. See C009 below for the later extension by F x y = y x.
+[C008](research/claims/C008.md) proposes a decision procedure when L x y = x (y y) can occur anywhere together with all unary and erasing binary atoms. The [argument](notes/2026-12-13-lark.md) extends the eraser tables. [Issue 16](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/16) and [issue 21](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/21) track the proof and its reading. This is outside Lean. The earlier G G test is now a special case for a = y y. This procedure covers only the stated heads. See C009 below for the later extension by F x y = y x.
 
 [The executable Lark comparison](experiments/lark/README.md) passed [E002](experiments/records/E002.md) on 10,711 one-step contractions and 484 normal pairs. This is finite evidence for C008. [Issue 22](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/22) records the clean run. The [next test](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/23) places the new argument in operator position.
 
 ## Application reversal
 
-[C009](research/claims/C009.md) proposes a comparison for arbitrary mixtures with F x y = y x and Lark. It replaces the previous lookup with an induction on the number of V wrappers and the leading constant depth. For b x = x x x and w = λy.y (λz.b), w w reduces to b. Thus b w may call itself. The [argument](notes/2026-12-13-flip.md) handles this cycle by an inert equation. See [review](reviews/flip.md) and [issue 23](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/23). This is a mathematical proof candidate. It leaves arbitrary two-variable bodies open.
+[C009](research/claims/C009.md) proposes a comparison for arbitrary mixtures with F x y = y x and Lark. It replaces the previous lookup with an induction on the number of V wrappers and the leading constant depth. For b x = x x x and w = λy.y (λz.b), w w reduces to b. Thus b w may call itself. The [argument](notes/2026-12-13-flip.md) handles this cycle by an inert equation. See [review](reviews/flip.md) and [issue 23](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/23). This is a mathematical proof candidate. The procedure does not cover arbitrary two-variable bodies.
 
 [E003](experiments/records/E003.md) exercises the [stack comparator](experiments/flip/README.md). The direct lambda check covers 16,352 contractions and 961 normal pairs. The table check covers 5,120 stack entries and shares operations with the implementation. These are finite tests. [Issue 27](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/27) records clean verification.
 
@@ -195,7 +201,7 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 
 ## Equality at a common step
 
-[C011](research/claims/C011.md) counts recursive updates by leaving one extra argument after each step. The [proof](notes/2026-12-13-sync.md) works for any body B over x,y. For example, the sequences K, K K, K, ... and K K, K, K K, ... meet at different times but never at the same time. The new comparison separates them. See [review](reviews/sync.md) and [issue 32](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/32). Whether these updates can simulate an undecidable computation is open here.
+[C011](research/claims/C011.md) counts recursive updates by leaving one extra argument after each step. The [proof](notes/2026-12-13-sync.md) works for any body B over x,y. For example, the sequences K, K K, K, ... and K K, K, K K, ... meet at different times but never at the same time. The new comparison separates them. See [review](reviews/sync.md) and [issue 32](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/32). C063 uses a different construction, with independent times.
 
 ## Every binary occurrence has a first argument
 
@@ -231,6 +237,6 @@ The [four-page paper](output/pdf/numerals.pdf) gives the example P F for one, th
 
 [C017](research/claims/C017.md) allows K, all the closed abstraction terms of C012 and all B(n,m) at once. Each B applies its first argument to its second argument squared n times, then to m further copies of the second argument. Here n ≥ 0 and m ≥ 1. The [proof](notes/2026-12-13-transform.md) includes C016 and handles the eight-step cycle in [issue 54](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/54). It uses C018 for different recurrent calls. See the [two readers](reviews/transform.md).
 
-The [single-generator obstruction](research/approaches/A020.md) shows that the protected tower representation alone cannot handle arbitrary binary atoms. The unrestricted problem remains open here. These arguments are outside Lean.
+The [single-generator obstruction](research/approaches/A020.md) shows that the protected tower representation alone cannot handle arbitrary binary atoms. C064 resolves the unrestricted problem by a separate construction. These arguments are outside Lean.
 
 [E006](experiments/records/E006.md) checks the [comparison code](experiments/transform/README.md) against direct de Bruijn reductions. All single steps matched for 4,180 listed cases. Of 16,360 product checks, 15,000 reached matching normal forms and 415 more shared a reduct. The other 945 were inconclusive. See [issue 61](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/61) for verification. Finite tests do not establish the comparison theorem.

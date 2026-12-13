@@ -264,39 +264,43 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A065: Decide recursive calls by tracking one unbounded length](../research/approaches/A065.md) (completed)
   - Owner: Codex TLCA-7-drift
-  - Next: Check what changes when an additional fixed binary letter is partly applied.
+  - Next: See C057 for a new base outside the restricted grammar.
 
 - [A066: Test an arbitrary binary context applied to reversal](../research/approaches/A066.md) (completed)
   - Owner: Codex TLCA-7-thrush
-  - Next: Use the recurrence as arithmetic.
+  - Next: See A067 for the construction from one placeholder.
 
 - [A067: Synthesize arithmetic from copies of one stack](../research/approaches/A067.md) (completed)
   - Owner: Codex TLCA-7-six
-  - Next: Apply the table to a machine program.
+  - Next: See C062 for the verified construction.
 
 - [A068: Encode two counters and an extra bit in the stack height](../research/approaches/A068.md) (completed)
   - Owner: Codex TLCA-7-cm2
-  - Next: Verify the machine and full composition in Lean.
+  - Next: See C063 for the completed Lean reduction and C064 for its consequence.
 
 - [A069: Verify directed stack products and conversion in Lean](../research/approaches/A069.md) (completed)
   - Owner: Codex TLCA-7-towers
-  - Next: Combine with the compiler and simulation.
+  - Next: See C063 for the two-stack application.
 
 - [A070: Compile the machine transition into one arithmetic table](../research/approaches/A070.md) (completed)
   - Owner: Codex TLCA-7-machine
-  - Next: Check the literal partial source semantics and compose.
+  - Next: See C063 for equivalence with the original partial semantics.
 
 - [A071: Verify a one-leaf finite table compiler](../research/approaches/A071.md) (completed)
   - Owner: Codex TLCA-7-gates
-  - Next: Connect to the machine and equation.
+  - Next: See C063 for the connection to the machine and lambda equation.
 
 - [A072: Reduce the original machine problem to full mixed equality](../research/approaches/A072.md) (completed)
   - Owner: Codex TLCA-7-reduction
-  - Next: Recheck the complete proof independently.
+  - Next: See A074 for the independent review and replay.
+
+- [A073: Write and independently reconstruct the full argument](../research/approaches/A073.md) (completed)
+  - Owner: Codex TLCA-7-paper
+  - Next: See C064 for the exact scope and issue 173 for integration evidence.
 
 - [A074: Audit the reduction and replay the kernel checks in a fresh checkout](../research/approaches/A074.md) (completed)
   - Owner: Codex TLCA-7-replay
-  - Next: Compare the combined tree with the audited sources before integration.
+  - Next: See A073 and issue 173 for the combined paper and final checks.
 
 ## Claims
 
@@ -522,35 +526,39 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C056: Eventually periodic or steadily growing argument values on a restricted grammar](../research/claims/C056.md) (supported)
   - Owner: Codex TLCA-7-drift
-  - Next: Test a new base whose height changes by a nonconstant amount.
+  - Next: The shifting-height test leads to the concrete counterexample C057.
 
 - [C057: A definite change of six prefixes into seven and two output bases](../research/claims/C057.md) (supported)
   - Owner: Codex TLCA-7-thrush
-  - Next: Construct arbitrary residue tests and conditional arithmetic from a single placeholder.
+  - Next: See C060 for verification and C058 for the arithmetic.
 
 - [C058: Every finite base-six quotient table with positive coefficients is realizable above a bound](../research/claims/C058.md) (supported)
   - Owner: Codex TLCA-7-six
-  - Next: Check the threshold on the two whole machine runs.
+  - Next: Use the uniform bound proved in C061 and instantiated in C063.
 
-- [C059: A reduction from the CM2 halting problem to unrestricted mixed equality](../research/claims/C059.md) (supported)
+- [C059: A reduction from the CM2 halting problem to unrestricted mixed equality](../research/claims/C059.md) (established)
   - Owner: Codex TLCA-7-cm2
-  - Next: Check source equivalence, independent reconstruction and replay.
+  - Next: See C063 for both directions and C064 for the ordinary conclusion.
 
 - [C060: A verified residue test and injectivity of every stack under full conversion](../research/claims/C060.md) (established)
   - Owner: Codex TLCA-7-towers
-  - Next: Use the separation result for unequal machine states.
+  - Next: Use the height separation in the unrestricted orbit equivalence of C063.
 
 - [C061: Adjacent height orbits meet exactly for a halting run with clipped addresses](../research/claims/C061.md) (established)
   - Owner: Codex TLCA-7-machine
-  - Next: Instantiate the cap with the table compiler limit.
+  - Next: See C063 for specialization at the computed threshold.
 
 - [C062: Verified construction of circuits computing all high table transitions](../research/claims/C062.md) (established)
   - Owner: Codex TLCA-7-gates
-  - Next: Check bound preservation under iteration.
+  - Next: See C061 and C063 for preservation of the bound under iteration.
 
 - [C063: Halting iff unrestricted beta-eta equality of two computed words](../research/claims/C063.md) (established)
   - Owner: Codex TLCA-7-reduction
-  - Next: Verify the combined source, kernel replay and paper and retain the external theorem boundary.
+  - Next: Apply the external undecidability theorem as in C064.
+
+- [C064: The combined word problem below order three is undecidable](../research/claims/C064.md) (established)
+  - Owner: Codex TLCA-7-paper
+  - Next: No remaining proof obligation for the combined question. Keep the source theorem attribution explicit.
 
 ## Experiments
 

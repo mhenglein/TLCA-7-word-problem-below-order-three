@@ -2596,7 +2596,7 @@
       "status": "completed",
       "path": "research/approaches/A065.md",
       "owner": "Codex TLCA-7-drift",
-      "next_step": "Check what changes when an additional fixed binary letter is partly applied.",
+      "next_step": "See C057 for a new base outside the restricted grammar.",
       "depends_on": [
         "C041",
         "C042",
@@ -2615,7 +2615,7 @@
       "status": "supported",
       "path": "research/claims/C056.md",
       "owner": "Codex TLCA-7-drift",
-      "next_step": "Test a new base whose height changes by a nonconstant amount.",
+      "next_step": "The shifting-height test leads to the concrete counterexample C057.",
       "depends_on": [
         "A065",
         "C041",
@@ -2635,7 +2635,7 @@
       "status": "completed",
       "path": "research/approaches/A066.md",
       "owner": "Codex TLCA-7-thrush",
-      "next_step": "Use the recurrence as arithmetic.",
+      "next_step": "See A067 for the construction from one placeholder.",
       "depends_on": [
         "C048",
         "C056"
@@ -2653,7 +2653,7 @@
       "status": "supported",
       "path": "research/claims/C057.md",
       "owner": "Codex TLCA-7-thrush",
-      "next_step": "Construct arbitrary residue tests and conditional arithmetic from a single placeholder.",
+      "next_step": "See C060 for verification and C058 for the arithmetic.",
       "depends_on": [
         "A066",
         "C048",
@@ -2672,7 +2672,7 @@
       "status": "completed",
       "path": "research/approaches/A067.md",
       "owner": "Codex TLCA-7-six",
-      "next_step": "Apply the table to a machine program.",
+      "next_step": "See C062 for the verified construction.",
       "depends_on": [
         "C057"
       ],
@@ -2689,7 +2689,7 @@
       "status": "supported",
       "path": "research/claims/C058.md",
       "owner": "Codex TLCA-7-six",
-      "next_step": "Check the threshold on the two whole machine runs.",
+      "next_step": "Use the uniform bound proved in C061 and instantiated in C063.",
       "depends_on": [
         "A067",
         "C057"
@@ -2707,7 +2707,7 @@
       "status": "completed",
       "path": "research/approaches/A068.md",
       "owner": "Codex TLCA-7-cm2",
-      "next_step": "Verify the machine and full composition in Lean.",
+      "next_step": "See C063 for the completed Lean reduction and C064 for its consequence.",
       "depends_on": [
         "C042",
         "C057",
@@ -2723,10 +2723,10 @@
     {
       "id": "C059",
       "title": "A reduction from the CM2 halting problem to unrestricted mixed equality",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C059.md",
       "owner": "Codex TLCA-7-cm2",
-      "next_step": "Check source equivalence, independent reconstruction and replay.",
+      "next_step": "See C063 for both directions and C064 for the ordinary conclusion.",
       "depends_on": [
         "A068",
         "C042",
@@ -2734,10 +2734,14 @@
         "C058"
       ],
       "evidence": [
-        "notes/2026-12-13-cm2.md"
+        "notes/2026-12-13-cm2.md",
+        "output/pdf/tlca7.pdf",
+        "formal/FrontierResearch/Reduction.lean"
       ],
       "reviews": [
-        "reviews/cm2.md"
+        "reviews/cm2.md",
+        "reviews/tlca7-paper.md",
+        "reviews/resolution-sources.md"
       ]
     },
     {
@@ -2746,7 +2750,7 @@
       "status": "completed",
       "path": "research/approaches/A069.md",
       "owner": "Codex TLCA-7-towers",
-      "next_step": "Combine with the compiler and simulation.",
+      "next_step": "See C063 for the two-stack application.",
       "depends_on": [
         "C019",
         "C057"
@@ -2767,7 +2771,7 @@
       "status": "established",
       "path": "research/claims/C060.md",
       "owner": "Codex TLCA-7-towers",
-      "next_step": "Use the separation result for unequal machine states.",
+      "next_step": "Use the height separation in the unrestricted orbit equivalence of C063.",
       "depends_on": [
         "A069",
         "C019",
@@ -2777,10 +2781,12 @@
         "notes/2026-12-13-thrush.md",
         "formal/FrontierResearch/Heights.lean",
         "formal/FrontierResearch/TowerProducts.lean",
-        "formal/FrontierResearch/TowerForms.lean"
+        "formal/FrontierResearch/TowerForms.lean",
+        "results/resolution-check.json"
       ],
       "reviews": [
-        "reviews/towers.md"
+        "reviews/towers.md",
+        "reviews/resolution-formal.md"
       ]
     },
     {
@@ -2789,7 +2795,7 @@
       "status": "completed",
       "path": "research/approaches/A070.md",
       "owner": "Codex TLCA-7-machine",
-      "next_step": "Check the literal partial source semantics and compose.",
+      "next_step": "See C063 for equivalence with the original partial semantics.",
       "depends_on": [
         "C059",
         "C060"
@@ -2809,7 +2815,7 @@
       "status": "established",
       "path": "research/claims/C061.md",
       "owner": "Codex TLCA-7-machine",
-      "next_step": "Instantiate the cap with the table compiler limit.",
+      "next_step": "See C063 for specialization at the computed threshold.",
       "depends_on": [
         "A070",
         "C059",
@@ -2818,10 +2824,12 @@
       "evidence": [
         "notes/2026-12-13-cm2.md",
         "formal/FrontierResearch/Machine.lean",
-        "formal/FrontierResearch/Heights.lean"
+        "formal/FrontierResearch/Heights.lean",
+        "results/resolution-check.json"
       ],
       "reviews": [
-        "reviews/machine.md"
+        "reviews/machine.md",
+        "reviews/resolution-formal.md"
       ]
     },
     {
@@ -2830,7 +2838,7 @@
       "status": "completed",
       "path": "research/approaches/A071.md",
       "owner": "Codex TLCA-7-gates",
-      "next_step": "Connect to the machine and equation.",
+      "next_step": "See C063 for the connection to the machine and lambda equation.",
       "depends_on": [
         "C058",
         "C060"
@@ -2854,7 +2862,7 @@
       "status": "established",
       "path": "research/claims/C062.md",
       "owner": "Codex TLCA-7-gates",
-      "next_step": "Check bound preservation under iteration.",
+      "next_step": "See C061 and C063 for preservation of the bound under iteration.",
       "depends_on": [
         "A071",
         "C058",
@@ -2867,10 +2875,12 @@
         "formal/FrontierResearch/GateReference.lean",
         "formal/FrontierResearch/GateChoice.lean",
         "formal/FrontierResearch/GateRow.lean",
-        "formal/FrontierResearch/GateCompiler.lean"
+        "formal/FrontierResearch/GateCompiler.lean",
+        "results/resolution-check.json"
       ],
       "reviews": [
-        "reviews/gates.md"
+        "reviews/gates.md",
+        "reviews/resolution-formal.md"
       ]
     },
     {
@@ -2879,7 +2889,7 @@
       "status": "completed",
       "path": "research/approaches/A072.md",
       "owner": "Codex TLCA-7-reduction",
-      "next_step": "Recheck the complete proof independently.",
+      "next_step": "See A074 for the independent review and replay.",
       "depends_on": [
         "C019",
         "C042",
@@ -2905,7 +2915,7 @@
       "status": "established",
       "path": "research/claims/C063.md",
       "owner": "Codex TLCA-7-reduction",
-      "next_step": "Verify the combined source, kernel replay and paper and retain the external theorem boundary.",
+      "next_step": "Apply the external undecidability theorem as in C064.",
       "depends_on": [
         "A072",
         "C019",
@@ -2920,10 +2930,12 @@
         "formal/FrontierResearch/Reduction.lean",
         "formal/FrontierResearch/ReductionSource.lean",
         "formal/FrontierResearch/ReductionOrbit.lean",
-        "sources/bibliography.md"
+        "sources/bibliography.md",
+        "results/resolution-check.json"
       ],
       "reviews": [
-        "reviews/reduction.md"
+        "reviews/reduction.md",
+        "reviews/resolution-formal.md"
       ]
     },
     {
@@ -2932,7 +2944,7 @@
       "status": "completed",
       "path": "research/approaches/A074.md",
       "owner": "Codex TLCA-7-replay",
-      "next_step": "Compare the combined tree with the audited sources before integration.",
+      "next_step": "See A073 and issue 173 for the combined paper and final checks.",
       "depends_on": [
         "C059",
         "C060",
@@ -2948,6 +2960,56 @@
         "sources/bibliography.md"
       ],
       "reviews": [
+        "reviews/resolution-formal.md",
+        "reviews/resolution-sources.md"
+      ]
+    },
+    {
+      "id": "A073",
+      "title": "Write and independently reconstruct the full argument",
+      "status": "completed",
+      "path": "research/approaches/A073.md",
+      "owner": "Codex TLCA-7-paper",
+      "next_step": "See C064 for the exact scope and issue 173 for integration evidence.",
+      "depends_on": [
+        "C059",
+        "C063",
+        "A074"
+      ],
+      "evidence": [
+        "paper/tlca7.tex",
+        "output/pdf/tlca7.pdf",
+        "sources/bibliography.md",
+        "formal/FrontierResearch/Reduction.lean"
+      ],
+      "reviews": [
+        "reviews/tlca7-paper.md",
+        "reviews/resolution-formal.md"
+      ]
+    },
+    {
+      "id": "C064",
+      "title": "The combined word problem below order three is undecidable",
+      "status": "established",
+      "path": "research/claims/C064.md",
+      "owner": "Codex TLCA-7-paper",
+      "next_step": "No remaining proof obligation for the combined question. Keep the source theorem attribution explicit.",
+      "depends_on": [
+        "A073",
+        "C063",
+        "A074"
+      ],
+      "evidence": [
+        "paper/tlca7.tex",
+        "output/pdf/tlca7.pdf",
+        "formal/FrontierResearch/Reduction.lean",
+        "formal/FrontierResearch/ReductionSource.lean",
+        "formal/FrontierResearch/Lambda.lean",
+        "results/resolution-check.json",
+        "sources/bibliography.md"
+      ],
+      "reviews": [
+        "reviews/tlca7-paper.md",
         "reviews/resolution-formal.md",
         "reviews/resolution-sources.md"
       ]
