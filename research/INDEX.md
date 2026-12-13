@@ -82,6 +82,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-repeat
   - Next: Test a bare binary atom receiving different expressions of its second argument.
 
+- [A021: Equations on inert constant trees](../research/approaches/A021.md) (completed)
+  - Owner: Codex TLCA-7-ground
+  - Next: Test replacing actual recursive calls by their inert equations.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -147,6 +151,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C016: Freely passing K and repeated arguments](../research/claims/C016.md) (supported)
   - Owner: Codex TLCA-7-repeat
   - Next: Test a bare binary atom receiving different expressions of its second argument.
+
+- [C018: Closed abstractions modulo inert ground equations](../research/claims/C018.md) (supported)
+  - Owner: Codex TLCA-7-ground
+  - Next: Test replacing actual recursive calls by their inert equations.
 
 ## Experiments
 
