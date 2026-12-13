@@ -53,20 +53,13 @@ theorem load_ok (m : Nat) (p : List Instr) (e : Interpreter.code p = (parts m).1
   rw [write4,e]
   rfl
 
-def toHeight (B : Nat) : Cmd :=
-  .seq split (.seq pow2 (.seq pow2 (.seq (.loop 1 (scale0 7))
-    (.seq (scale0 11) (.seq pow2 (scale0 B))))))
+def toHeight (B : Nat) : Cmd := .seq split (compute B)
 
 def input (m : Nat) := height (scaleFor Universal.program) (parts m).1 (parts m).2
 
-theorem input_computable : Computes input := by
-  apply arithmetic (c:=toHeight (scaleFor Universal.program))
-  intro m
-  refine .seq (split_ok m) (.seq pow2_ok (.seq pow2_ok (.seq (loop_scale1 _ _)
-    (.seq (scale0_ok _) (.seq pow2_ok ?_)))))
-  unfold input height single
-  rw [← Nat.mul_assoc (2^(2^(parts m).2)) _ 11, Nat.mul_comm (scaleFor _) _]
-  exact scale0_ok _
+theorem input_computable : Computes input :=
+  arithmetic (c:=toHeight (scaleFor Universal.program))
+    (fun m => .seq (split_ok m) (compute_ok _ _ _))
 
 def pred0 : Cmd := .test 0 .skip .skip
 
