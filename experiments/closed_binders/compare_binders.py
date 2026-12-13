@@ -128,12 +128,21 @@ def congruent(x, y, equations):
             return find(x) == find(y)
 
 
+def constant_tree(t):
+    """An equation may mention only constants and application."""
+    return isinstance(t, Constant) or (
+        isinstance(t, tuple) and len(t) == 2 and all(map(constant_tree, t)))
+
+
 class Alphabet:
-    def __init__(self):
+    def __init__(self, ground=()):
         self.bodies = []
         self.table = {}
         self.templates = []
-        self.equations = []
+        self.ground = list(ground)
+        if any(not constant_tree(l) or not constant_tree(r) for l, r in self.ground):
+            raise ValueError("expected equations between constant trees")
+        self.equations = self.ground
 
     def evaluate(self, t):
         if not isinstance(t, tuple):
@@ -158,7 +167,7 @@ class Alphabet:
         self.bodies.append(body)
         self.templates.append(v)
         self.table = heads(self.bodies)
-        self.equations = [
+        self.equations = self.ground + [
             (InertCall(f, a), self.evaluate(plug(self.bodies[f], a)))
             for (f, a), r in self.table.items() if a is not None and r is None
         ]
@@ -177,8 +186,8 @@ class Alphabet:
         return self.name(l, inside), self.name(r, inside)
 
 
-def equal_closed(s, t):
-    alphabet = Alphabet()
+def equal_closed(s, t, ground=()):
+    alphabet = Alphabet(ground)
     l = alphabet.name(s)
     r = alphabet.name(t)
     return congruent(alphabet.evaluate(l), alphabet.evaluate(r), alphabet.equations)
