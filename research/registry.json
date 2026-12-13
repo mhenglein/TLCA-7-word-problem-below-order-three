@@ -2192,6 +2192,26 @@
       "reviews": [
         "reviews/shape-decision.md"
       ]
+    },
+    {
+      "id": "E009",
+      "title": "Checking the finite comparison for arbitrary unary updates",
+      "status": "completed",
+      "path": "experiments/records/E009.md",
+      "owner": "Codex TLCA-7-shape-check",
+      "next_step": "Test the boundary where outputs no longer end in the first argument.",
+      "depends_on": [
+        "C045",
+        "C046",
+        "C047"
+      ],
+      "evidence": [
+        "experiments/shapes/README.md",
+        "experiments/shapes/compare.py",
+        "experiments/shapes/check_shapes.py",
+        "results/shapes.json"
+      ],
+      "reviews": []
     }
   ]
 }

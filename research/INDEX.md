@@ -450,6 +450,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-names-check
   - Next: Test new examples that require information at unready applications.
 
+- [E009: Checking the finite comparison for arbitrary unary updates](../experiments/records/E009.md) (completed)
+  - Owner: Codex TLCA-7-shape-check
+  - Next: Test the boundary where outputs no longer end in the first argument.
+
 ## Questions
 
 - [Q001: Does each unequal pair admit a finite table?](../research/questions/Q001.md) (resolved)

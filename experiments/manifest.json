@@ -72,6 +72,15 @@
         "experiments/names/check_names.py"
       ],
       "timeout_seconds": 120
+    },
+    {
+      "id": "E009",
+      "mode": "acceptance",
+      "command": [
+        "{python}",
+        "experiments/shapes/check_shapes.py"
+      ],
+      "timeout_seconds": 120
     }
   ]
 }
