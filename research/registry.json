@@ -181,6 +181,23 @@
       "reviews": [
         "reviews/erasing.md"
       ]
+    },
+    {
+      "id": "E001",
+      "title": "Independent beta steps for the eraser comparison",
+      "status": "completed",
+      "path": "experiments/records/E001.md",
+      "owner": "Codex TLCA-7-eraser-check",
+      "next_step": "Test residual functions outside the erasing fragment.",
+      "depends_on": [
+        "C005"
+      ],
+      "evidence": [
+        "experiments/erasing/check.py",
+        "experiments/erasing/compare.py",
+        "results/erasing.json"
+      ],
+      "reviews": []
     }
   ]
 }

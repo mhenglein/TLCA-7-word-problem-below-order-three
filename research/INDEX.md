@@ -54,7 +54,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Experiments
 
-No records yet.
+- [E001: Independent beta steps for the eraser comparison](../experiments/records/E001.md) (completed)
+  - Owner: Codex TLCA-7-eraser-check
+  - Next: Test residual functions outside the erasing fragment.
 
 ## Questions
 

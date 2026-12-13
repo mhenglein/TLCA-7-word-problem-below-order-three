@@ -28,3 +28,7 @@
 **Remaining gap.** Even after contracting trivial η expansions, a partial binary head can retain a live argument. For L x y = x (y y), L t translates to λy.t (y y). This is neither an ignored argument nor just an inert application. A full algorithm must compare all such residuals in arbitrary mixtures, or a reduction must exploit them to simulate an undecidable problem.
 
 [First test of a live argument](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/16). With G = L L, the term G G converts to λy.(G G)(y y). The last variable survives, so the equation for an infinite constant cannot simply be reused.
+
+## Finite cross-check
+
+[E001](experiments/records/E001.md) checks the [Python comparator](experiments/erasing/README.md) against 6,094 beta steps and 1,296 comparisons of normal inputs. These are finite controls. [Issue 13](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/13) records the clean checkout and integration.
