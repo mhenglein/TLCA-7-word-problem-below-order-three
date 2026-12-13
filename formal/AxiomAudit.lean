@@ -14,6 +14,8 @@ import FrontierResearch.Separate
 import FrontierResearch.Three
 import FrontierResearch.Erasure
 import FrontierResearch.Two
+import FrontierResearch.Orbit
+import FrontierResearch.History
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -185,3 +187,28 @@ import FrontierResearch.Two
 #print axioms FrontierResearch.Two.illegal_merge
 #print axioms FrontierResearch.Two.bad_marks
 #print axioms FrontierResearch.Two.open_counterexample
+#print axioms FrontierResearch.Orbit.Agree.length_eq
+#print axioms FrontierResearch.Orbit.Agree.apply
+#print axioms FrontierResearch.Orbit.blocks
+#print axioms FrontierResearch.Orbit.Program.emit_length
+#print axioms FrontierResearch.Orbit.Program.log_length
+#print axioms FrontierResearch.Orbit.Program.log_iff
+#print axioms FrontierResearch.Orbit.Program.step
+#print axioms FrontierResearch.Orbit.Program.step_list
+#print axioms FrontierResearch.Orbit.Program.advance
+#print axioms FrontierResearch.Orbit.Program.empty_step
+#print axioms FrontierResearch.Orbit.Program.independent
+#print axioms FrontierResearch.Orbit.Program.empty_iff
+#print axioms FrontierResearch.Orbit.Program.independent_mixed
+#print axioms FrontierResearch.History.last
+#print axioms FrontierResearch.History.returns
+#print axioms FrontierResearch.History.injective
+#print axioms FrontierResearch.History.match_lists
+#print axioms FrontierResearch.History.history_iff
+#print axioms FrontierResearch.History.emit_iff
+#print axioms FrontierResearch.History.history_mixed
+#print axioms FrontierResearch.History.constant_output
+#print axioms FrontierResearch.History.earlier_output
+#print axioms FrontierResearch.History.absorbs_example
+#print axioms FrontierResearch.History.delayed
+#print axioms FrontierResearch.History.different_times
