@@ -114,6 +114,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-bounded-reducts
   - Next: Test which previously supplied variables can survive at a return to a ready word.
 
+- [A028: Which probe names survive at a ready word?](../research/approaches/A028.md) (completed)
+  - Owner: Codex TLCA-7-ready
+  - Next: Analyze comparisons that do not return to readiness.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -207,6 +211,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C023: A finite comparison when beta reduct sizes are bounded](../research/claims/C023.md) (supported)
   - Owner: Codex TLCA-7-bounded-reducts
   - Next: Test which previously supplied variables can survive at a return to a ready word.
+
+- [C024: At most one variable survives at readiness](../research/claims/C024.md) (supported)
+  - Owner: Codex TLCA-7-ready
+  - Next: Check the full branch invariant in Lean, separating the stronger unsplit conclusion.
 
 ## Experiments
 

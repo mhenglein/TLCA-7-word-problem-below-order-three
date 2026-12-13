@@ -1083,6 +1083,43 @@
         "results/names.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A028",
+      "title": "Which probe names survive at a ready word?",
+      "status": "completed",
+      "path": "research/approaches/A028.md",
+      "owner": "Codex TLCA-7-ready",
+      "next_step": "Analyze comparisons that do not return to readiness.",
+      "depends_on": [
+        "C002",
+        "C019"
+      ],
+      "evidence": [
+        "notes/2026-12-13-ready.md"
+      ],
+      "reviews": [
+        "reviews/ready.md"
+      ]
+    },
+    {
+      "id": "C024",
+      "title": "At most one variable survives at readiness",
+      "status": "supported",
+      "path": "research/claims/C024.md",
+      "owner": "Codex TLCA-7-ready",
+      "next_step": "Check the full branch invariant in Lean, separating the stronger unsplit conclusion.",
+      "depends_on": [
+        "A028",
+        "C002",
+        "C019"
+      ],
+      "evidence": [
+        "notes/2026-12-13-ready.md"
+      ],
+      "reviews": [
+        "reviews/ready.md"
+      ]
     }
   ]
 }
