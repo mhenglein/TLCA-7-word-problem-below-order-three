@@ -1,5 +1,6 @@
 import FrontierResearch.Counter
 import FrontierResearch.Two
+import FrontierResearch.Three
 
 /-! No finite table, even one picked after the inputs are fixed, can
 separate the resulting head orbit from the target's weak predecessors. -/
@@ -108,5 +109,14 @@ theorem witnesses :
   refine ⟨?_, (Two.blocked_iff left.mix right.mix).mp unequal⟩
   rw [Traces.blocked_iff, Head.closed_term, Head.closed_term]
   exact unequal
+
+/-- Changing the ready rule to three tests also leaves the obstruction intact. -/
+theorem no_three_table (q : Table n) (bad : Fin n → Prop)
+    (b : Three.Blocks F) (col : Column q bad F) :
+    ¬ F (Head.closed left.mix) (Head.closed right.mix) := by
+  intro start
+  apply no_barrier q bad ((col left).mp start)
+  · exact fun {x y} hx m => (col y).mp (b.first ((col x).mpr hx) m)
+  · exact fun x eq hx => b.excludes ((Three.mixed_iff _ _).mp eq) ((col x).mpr hx)
 
 end FrontierResearch.CounterTables
