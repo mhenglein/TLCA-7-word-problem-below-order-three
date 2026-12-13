@@ -39,6 +39,7 @@ import FrontierResearch.ReductionSource
 import FrontierResearch.Reduction
 import FrontierResearch.Drain
 import FrontierResearch.Fixed
+import FrontierResearch.Representation
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -166,7 +167,7 @@ import FrontierResearch.Fixed
 #print axioms FrontierResearch.Separate.ready
 #print axioms FrontierResearch.Separate.move
 #print axioms FrontierResearch.Separate.lift
-#print axioms FrontierResearch.Separate.weak
+#print axioms FrontierResearch.WeakOpen.weak
 #print axioms FrontierResearch.Separate.after
 #print axioms FrontierResearch.Three.mapped
 #print axioms FrontierResearch.Three.of_J
@@ -624,7 +625,7 @@ import FrontierResearch.Fixed
 #print axioms FrontierResearch.Drain.drain
 #print axioms FrontierResearch.Drain.reaches
 #print axioms FrontierResearch.Drain.clean_iff
-#print axioms FrontierResearch.Fixed.advance
+#print axioms FrontierResearch.ReductionOrbit.advance
 #print axioms FrontierResearch.Fixed.stationary
 #print axioms FrontierResearch.Fixed.goal
 #print axioms FrontierResearch.Fixed.input
@@ -643,3 +644,17 @@ import FrontierResearch.Fixed
 #print axioms FrontierResearch.Fixed.overshoot
 #print axioms FrontierResearch.Fixed.initially_missing
 #print axioms FrontierResearch.Fixed.divergent
+#print axioms FrontierResearch.Representation.High
+#print axioms FrontierResearch.Representation.Common
+#print axioms FrontierResearch.Representation.arithmetic
+#print axioms FrontierResearch.Representation.common_iff
+#print axioms FrontierResearch.Representation.represent
+#print axioms FrontierResearch.Representation.drops
+#print axioms FrontierResearch.Representation.successor
+#print axioms FrontierResearch.Representation.count
+#print axioms FrontierResearch.Representation.distinct_times
+#print axioms FrontierResearch.Traces.same
+#print axioms FrontierResearch.Traces.flip
+#print axioms FrontierResearch.Traces.chain
+#print axioms FrontierResearch.WeakOpen.path
+#print axioms FrontierResearch.TowerProducts.recurTo

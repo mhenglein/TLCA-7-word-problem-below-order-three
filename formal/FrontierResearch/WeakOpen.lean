@@ -1,4 +1,4 @@
-import FrontierResearch.Head
+import FrontierResearch.Traces
 
 /-! Confluence for the weak reduction on open applicative words. -/
 namespace FrontierResearch.WeakOpen
@@ -46,6 +46,20 @@ theorem body (hs : Path s t) (hu : Path u v) (b : Lambda.Body) :
   | fork _ _ il ir => exact (il.left _).trans (ir.right _)
 
 end Path
+
+open Traces in
+theorem weak (m : Weak s t) : J s t := by
+  induction m with
+  | one => exact .first (.one _ _) (same _)
+  | two => exact .first (.two _ _ _) (same _)
+  | left _ ih => exact .split ih (same _)
+  | right _ ih => exact .split (same _) ih
+
+open Traces in
+theorem path (p : Path s t) : J s t := by
+  induction p with
+  | refl => exact same _
+  | step m _ ih => exact chain (weak m) ih
 
 inductive Parallel : W → W → Prop where
   | var (i) : Parallel (.var i) (.var i)

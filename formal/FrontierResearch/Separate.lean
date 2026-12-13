@@ -124,17 +124,7 @@ theorem lift (p : J a b) (l : rename f s = a) (r : rename f t = b)
     exact ih ((rename_probe f s).trans (congrArg probe l))
       ((rename_probe f t).trans (congrArg probe r)) (safe_probe h)
 
-theorem weak (m : Weak s t) : J s t := by
-  induction m with
-  | one => exact .first (.one _ _) (same _)
-  | two => exact .first (.two _ _ _) (same _)
-  | left _ ih => exact .split ih (same _)
-  | right _ ih => exact .split (same _) ih
-
-theorem path (p : Path s t) : J s t := by
-  induction p with
-  | refl => exact same _
-  | step m _ ih => exact chain (weak m) ih
+export WeakOpen (weak path)
 
 theorem after (p : Path s u) (h : Uses (SafeAt f) u)
     (e : J (rename f s) (rename f t)) : J s t := by

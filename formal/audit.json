@@ -935,8 +935,8 @@
       ]
     },
     {
-      "name": "FrontierResearch.Separate.weak",
-      "module": "FrontierResearch.Separate",
+      "name": "FrontierResearch.WeakOpen.weak",
+      "module": "FrontierResearch.WeakOpen",
       "allowed_axioms": [
         "propext",
         "Quot.sound"
@@ -4062,8 +4062,8 @@
       ]
     },
     {
-      "name": "FrontierResearch.Fixed.advance",
-      "module": "FrontierResearch.Fixed",
+      "name": "FrontierResearch.ReductionOrbit.advance",
+      "module": "FrontierResearch.ReductionOrbit",
       "allowed_axioms": [
         "propext",
         "Classical.choice",
@@ -4203,6 +4203,111 @@
     {
       "name": "FrontierResearch.Fixed.divergent",
       "module": "FrontierResearch.Fixed",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Representation.High",
+      "module": "FrontierResearch.Representation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Representation.Common",
+      "module": "FrontierResearch.Representation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Representation.arithmetic",
+      "module": "FrontierResearch.Representation",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Representation.common_iff",
+      "module": "FrontierResearch.Representation",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Representation.represent",
+      "module": "FrontierResearch.Representation",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Representation.drops",
+      "module": "FrontierResearch.Representation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Representation.successor",
+      "module": "FrontierResearch.Representation",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Representation.count",
+      "module": "FrontierResearch.Representation",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Representation.distinct_times",
+      "module": "FrontierResearch.Representation",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Traces.same",
+      "module": "FrontierResearch.Traces",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Traces.flip",
+      "module": "FrontierResearch.Traces",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Traces.chain",
+      "module": "FrontierResearch.Traces",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.WeakOpen.path",
+      "module": "FrontierResearch.WeakOpen",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TowerProducts.recurTo",
+      "module": "FrontierResearch.TowerProducts",
       "allowed_axioms": [
         "propext",
         "Classical.choice",

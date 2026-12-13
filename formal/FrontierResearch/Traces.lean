@@ -182,6 +182,10 @@ theorem mixed_iff (s t : Mix) : Equal s t ↔ J (closed s) (closed t) := by
   rw [open_iff, closed_term, closed_term]
   rfl
 
+theorem same (s : W) : J s s := complete (.path (.refl _))
+theorem flip (p : J s t) : J t s := complete (.symm p.sound)
+theorem chain (p : J s t) (q : J t u) : J s u := complete (.trans p.sound q.sound)
+
 /-- The dual conditions for rejecting a pair. No finiteness or effectiveness
 is implied by the mere existence of such a relation. -/
 structure Blocks (F : W → W → Prop) : Prop where

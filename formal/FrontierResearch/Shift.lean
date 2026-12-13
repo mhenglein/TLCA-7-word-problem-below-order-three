@@ -5,9 +5,7 @@ the entire argument. Finite head proofs force alignment of bit streams. -/
 namespace FrontierResearch.Shift
 open Lambda Head Traces
 
-theorem same (s : W) : J s s := complete (.path (.refl _))
-theorem flip (p : J s t) : J t s := complete (.symm p.sound)
-theorem chain (p : J s t) (q : J t u) : J s u := complete (.trans p.sound q.sound)
+export Traces (same flip chain)
 
 def D (s : W) := W.ap s s
 def loop := D (.one (.fork .x .x))

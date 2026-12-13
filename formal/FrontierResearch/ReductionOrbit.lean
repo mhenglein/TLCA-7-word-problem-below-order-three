@@ -36,21 +36,37 @@ theorem simulate {t : Table} {n : Nat} (h : ∀ i, GateCompiler.limit t ≤ t.or
     rw [show (program t).update = (GateCompiler.compile t).fill Body.fork .y from rfl, substitute]
     exact (ih.fill _).trans (GateCompiler.compile_ok _ _ (h i))
 
+/-- The weak path keeps the same recursive head, including at time zero. -/
+theorem advance {t : Table} {a : Nat} (h : ∀ i, GateCompiler.limit t ≤ t.orbit a i) (i : Nat) :
+    Path (closed (word t a)) (closed (word t (t.orbit a i))) := by
+  let p := program t
+  have go (j : Nat) : Path (p.call (closed (seed a)))
+      (p.call (p.state j (closed (seed a)))) := by
+    induction j with
+    | zero => exact .refl _
+    | succ j ih =>
+      rw [last]
+      exact ih.trans (.step (.two p.code p.atom _) (.refl _))
+  change Path _ (p.call (closed (seed _)))
+  rw [closed_seed]
+  exact (go i).trans ((simulate h i).right p.root)
+
 /-- Arbitrary intermediate lambda terms, and two independent iteration counts. -/
 theorem orbit_iff {t : Table} {a b : Nat}
     (ha : ∀ i, GateCompiler.limit t ≤ t.orbit a i) (hb : ∀ j, GateCompiler.limit t ≤ t.orbit b j) :
     Equal (word t a) (word t b) ↔ ∃ i j, t.orbit a i = t.orbit b j := by
-  unfold word
-  rw [(program t).independent_mixed rfl]
+  rw [Traces.mixed_iff]
+  change J ((program t).call (closed (seed a))) ((program t).call (closed (seed b))) ↔ _
+  rw [(program t).empty_iff rfl]
   apply exists_congr
   intro i
   apply exists_congr
   intro j
-  have l := Separate.path (simulate ha i)
-  have r := Separate.path (simulate hb j)
-  rw [← Traces.open_iff, ← heights]
-  exact ⟨fun h => Shift.chain (Shift.flip l) (Shift.chain h r),
-    fun h => Shift.chain l (Shift.chain h (Shift.flip r))⟩
+  have l := WeakOpen.path (simulate ha i)
+  have r := WeakOpen.path (simulate hb j)
+  rw [← heights]
+  exact ⟨fun h => Traces.chain (Traces.flip l) (Traces.chain h r),
+    fun h => Traces.chain l (Traces.chain h (Traces.flip r))⟩
 
 /-- Every leaf in a word is one of three binary letters with both
 formal arguments present. Check variable occurrence in the actual body. -/

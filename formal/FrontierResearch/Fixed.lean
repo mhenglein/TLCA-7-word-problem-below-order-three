@@ -5,22 +5,7 @@ import FrontierResearch.Reduction
 A positive instance reaches that literal word by forward weak steps.
 The converse holds even for unrestricted lambda conversion. -/
 namespace FrontierResearch.Fixed
-open Head Lambda Heights WeakOpen TowerProducts ReductionOrbit Machine Drain ReductionSource
-
-/-- The weak path keeps the same recursive head, including at time zero. -/
-theorem advance {t : Table} {a : Nat} (h : ∀ i, GateCompiler.limit t ≤ t.orbit a i) (i : Nat) :
-    Path (closed (word t a)) (closed (word t (t.orbit a i))) := by
-  let p := program t
-  have go (j : Nat) : Path (p.call (closed (seed a)))
-      (p.call (p.state j (closed (seed a)))) := by
-    induction j with
-    | zero => exact .refl _
-    | succ j ih =>
-      rw [last]
-      exact ih.trans (.step (.two p.code p.atom _) (.refl _))
-  change Path _ (p.call (closed (seed _)))
-  rw [closed_seed]
-  exact (go i).trans ((simulate h i).right p.root)
+open Head Lambda Heights WeakOpen ReductionOrbit Machine Drain ReductionSource
 
 /-- When the right orbit is stationary the second clock disappears. -/
 theorem stationary {t : Table} {a b : Nat}
@@ -92,7 +77,7 @@ theorem fixed_iff {p cap} (h : Safe p cap) (s : Config) :
 theorem forward_iff {p cap} (h : Safe p cap) (s : Config) :
     Path (closed (W p (input p cap s))) (closed (W p (goal p cap))) ↔ Terminates p s := by
   constructor
-  · exact fun q => (fixed_iff h s).mp ((Traces.mixed_iff _ _).mpr (Separate.path q))
+  · exact fun q => (fixed_iff h s).mp ((Traces.mixed_iff _ _).mpr (WeakOpen.path q))
   · intro e
     obtain ⟨i,hi⟩ := (hit_iff p cap s).mpr e
     rw [← hi]

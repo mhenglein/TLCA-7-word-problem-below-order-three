@@ -1,16 +1,15 @@
 import FrontierResearch.TowerProducts
-import FrontierResearch.Separate
 
 /-! Distinguish stack heights against *all* lambda conversions. A test
 variable makes the argument visible even if it has no normal form. -/
 namespace FrontierResearch.TowerForms
-open Lambda Head Traces Shift TowerProducts
+open Lambda Head Traces TowerProducts
 
 private theorem cancelT {a b} (h : J (.ap T a) (.ap T b)) : J a b := by
   have p := J.split h (.var 0)
   have q : J (.ap (.var 0) a) (.ap (.var 0) b) :=
-    chain (Shift.flip (Separate.path (turn a (.var 0))))
-      (chain p (Separate.path (turn b (.var 0))))
+    chain (Traces.flip (WeakOpen.path (turn a (.var 0))))
+      (chain p (WeakOpen.path (turn b (.var 0))))
   cases q with
   | split _ e => exact e
   | first m | second m => cases m with | left l => cases l
@@ -35,7 +34,7 @@ theorem distinct (x) : ¬ J G (.ap T x) := by
   have p := J.split (J.split h (.var 0)) (.var 1)
   have left := ((unfoldG (.var 0)).left (.var 1)).trans (turn _ _)
   have right := (turn x (.var 0)).left (.var 1)
-  exact heads (chain (Shift.flip (Separate.path left)) (chain p (Separate.path right)))
+  exact heads (chain (Traces.flip (WeakOpen.path left)) (chain p (WeakOpen.path right)))
 
 theorem heights (i j) : J (g i) (g j) ↔ i = j := by
   refine ⟨?_, by rintro rfl; exact same _⟩
@@ -46,7 +45,7 @@ theorem heights (i j) : J (g i) (g j) ↔ i = j := by
     | succ j => exact fun h => (distinct (g j) h).elim
   | succ i ih =>
     cases j with
-    | zero => exact fun h => (distinct (g i) (Shift.flip h)).elim
+    | zero => exact fun h => (distinct (g i) (Traces.flip h)).elim
     | succ j => exact fun h => congrArg Nat.succ (ih j (cancelT h))
 
 theorem seed_iff (i j) : Equal (seed i) (seed j) ↔ i = j := by

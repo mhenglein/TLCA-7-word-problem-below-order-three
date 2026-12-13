@@ -103,8 +103,12 @@ theorem gT (n) : Path (.ap G (t n)) (t (d n)) := by
   exact (((tt n 7).left _).trans (tt _ n) |>.left _).trans (tt _ _)
 
 theorem dHigh {n} (h : 8 ≤ n) : d n = n+6 := by
-  unfold d mul
-  split <;> split <;> split <;> omega
+  have first : mul n 7 = n - 7 := if_neg (by omega)
+  have second : mul (n-7) n = 8 := by
+    rw [mul, if_pos (by omega)]
+    omega
+  rw [d, first, second, mul, if_pos (by omega)]
+  omega
 
 theorem gt {i j} (h : i ≤ j) :
     Path (.ap (g i) (t j)) (t (d (j-i))) :=
@@ -161,6 +165,11 @@ theorem recur {n} (h : 2 ≤ n) : Path (F (n+6)) (tower 7 (F n)) := by
   rw [show n+6+6-12 = n by omega]
   exact .refl _
 
+theorem recurTo {n k : Nat} {b : W} (h : 2 ≤ n) (p : Path (F n) (tower k b)) :
+    Path (F (n+6)) (tower (k+7) b) := by
+  rw [← join 7]
+  exact (recur h).trans (under 7 p)
+
 /-- The two progressions used for growth and for copying a height. -/
 theorem mulSix (m : Nat) (h : 1 ≤ m) : Path (F (6*m)) (g (7*m+1)) := by
   induction m with
@@ -169,10 +178,7 @@ theorem mulSix (m : Nat) (h : 1 ≤ m) : Path (F (6*m)) (g (7*m+1)) := by
     by_cases z : m = 0
     · subst m; exact six
     rw [Nat.mul_succ, Nat.mul_succ, show 7*m+7+1 = 7*m+1+7 by omega]
-    apply (recur (by omega : 2 ≤ 6*m)).trans
-    unfold g
-    rw [← join 7]
-    exact under 7 (ih (by omega))
+    exact recurTo (by omega : 2 ≤ 6*m) (ih (by omega))
 
 theorem mulSixTwo (m : Nat) : Path (F (6*m+2)) (t (7*m+23)) := by
   induction m with
@@ -180,10 +186,7 @@ theorem mulSixTwo (m : Nat) : Path (F (6*m+2)) (t (7*m+23)) := by
   | succ m ih =>
     rw [Nat.mul_succ, Nat.mul_succ, show 6*m+6+2 = 6*m+2+6 by omega,
       show 7*m+7+23 = 7*m+23+7 by omega]
-    apply (recur (by omega : 2 ≤ 6*m+2)).trans
-    unfold t
-    rw [← join 7]
-    exact under 7 ih
+    exact recurTo (by omega : 2 ≤ 6*m+2) ih
 
 def base (n : Nat) := if n % 6 ≤ 1 then G else T
 
@@ -201,10 +204,8 @@ theorem kind (n : Nat) (h : 2 ≤ n) : ∃ k, Path (F n) (tower k (base n)) := b
   have e : base (n-6) = base n := by unfold base; rw [show (n-6)%6 = n%6 by omega]
   rw [e] at p
   refine ⟨k+7, ?_⟩
-  have a := recur (by omega : 2 ≤ n-6)
-  rw [show n-6+6 = n by omega] at a
-  rw [← join]
-  exact a.trans (under 7 p)
+  have a := recurTo (by omega : 2 ≤ n-6) p
+  rwa [show n-6+6 = n by omega] at a
 termination_by n
 
 /-- Only the shared base survives cancellation of these two stacks. -/

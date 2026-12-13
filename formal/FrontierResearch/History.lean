@@ -1,3 +1,4 @@
+import FrontierResearch.Shift
 import FrontierResearch.Orbit
 
 /-! Equality of two recursive calls with at least one output per update.

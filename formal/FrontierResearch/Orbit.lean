@@ -1,10 +1,10 @@
-import FrontierResearch.Shift
+import FrontierResearch.Traces
 
 /-! Each update leaves a fixed number of additional arguments. Lists are
 outermost first, so a split reads their heads. The newly produced block
 is inside all earlier arguments and is appended at the end of the list. -/
 namespace FrontierResearch.Orbit
-open Lambda Head Traces Shift
+open Lambda Head Traces
 
 def attach (s : W) : List W → W
   | [] => s
