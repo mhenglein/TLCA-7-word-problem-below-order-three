@@ -270,6 +270,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-thrush
   - Next: Use the recurrence as arithmetic.
 
+- [A067: Synthesize arithmetic from copies of one stack](../research/approaches/A067.md) (completed)
+  - Owner: Codex TLCA-7-six
+  - Next: Apply the table to a machine program.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -499,6 +503,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C057: A definite change of six prefixes into seven and two output bases](../research/claims/C057.md) (supported)
   - Owner: Codex TLCA-7-thrush
   - Next: Construct arbitrary residue tests and conditional arithmetic from a single placeholder.
+
+- [C058: Every finite base-six quotient table with positive coefficients is realizable above a bound](../research/claims/C058.md) (supported)
+  - Owner: Codex TLCA-7-six
+  - Next: Check the threshold on the two whole machine runs.
 
 ## Experiments
 

@@ -2665,6 +2665,41 @@
       "reviews": [
         "reviews/thrush.md"
       ]
+    },
+    {
+      "id": "A067",
+      "title": "Synthesize arithmetic from copies of one stack",
+      "status": "completed",
+      "path": "research/approaches/A067.md",
+      "owner": "Codex TLCA-7-six",
+      "next_step": "Apply the table to a machine program.",
+      "depends_on": [
+        "C057"
+      ],
+      "evidence": [
+        "notes/2026-12-13-six.md"
+      ],
+      "reviews": [
+        "reviews/six.md"
+      ]
+    },
+    {
+      "id": "C058",
+      "title": "Every finite base-six quotient table with positive coefficients is realizable above a bound",
+      "status": "supported",
+      "path": "research/claims/C058.md",
+      "owner": "Codex TLCA-7-six",
+      "next_step": "Check the threshold on the two whole machine runs.",
+      "depends_on": [
+        "A067",
+        "C057"
+      ],
+      "evidence": [
+        "notes/2026-12-13-six.md"
+      ],
+      "reviews": [
+        "reviews/six.md"
+      ]
     }
   ]
 }
