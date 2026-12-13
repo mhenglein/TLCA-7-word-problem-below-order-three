@@ -472,6 +472,7 @@ the model. The upper bound for $R$ on page 4 uses enumeration.
 \lean{Packed}{120}{weak\_target}.}
 \newpage
 \renewcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/2bce36fa819ad16d46757223650ff83f5b36a5bb}
+\setlength{\parskip}{4.5pt}
 \runhead{APPENDIX E \quad / \quad RECOGNITION AT EVERY HEIGHT}
 \parthead{Keep one more bit of data}
 \textbf{Theorem.} For each compiled table, a two-counter program recognizes
@@ -483,12 +484,13 @@ has a directed path to one of these stacks. Evaluate from the leaves using
 Appendix A. For $G_i\,G_j$ use $F(j-i)$ if $i\le j$, and $F(i-j-1)$ otherwise.
 The recursion for $F$ subtracts six until the index is at most seven.
 
-These codes distinguish full conversion classes. Cancel common prefixes as
-on page 2. Both $G\,a\,b$ and $T\,a\,b$ have head $b$, unlike $(T\,u)\,a\,b$.
-To separate $G,T$, cancel one prefix from $G\,a$ and $T\,a$. This would
-equate a stack with six prefixes to $a$. Applying each to fresh $b$ gives
-different heads. This also decides equality of arbitrary trees on $T,D\,T$.
-It leaves open what happens when $D$ can occur by itself.
+Cancel equal prefixes by page 2. If only one side has prefixes left,
+apply both to fresh $a,b$. Both bare bases give head $b$, whereas
+$(T\,u)\,a\,b$ gives head $a$. At equal heights only $G$ versus $T$ needs
+a test. From $G\,a\equiv T\,a$ cancel one prefix, using Appendix A.
+This would give $T^6v\equiv a$ for some $v$. Applying both to $b$ again
+gives heads $b$ and $a$. Thus codes decide conversion. No bare $D$ is
+needed since the seeds use $G=D\,T$ and updates only copy and apply.
 
 For the update tree $A$ let $u(c)$ be the code obtained by evaluating $A$
 on stack $c$. Even $A(y)=y\,y$ can switch bases, sending $0$ to $51$, then
@@ -513,7 +515,10 @@ constant height or $n-a$ for fixed $a\ge0$. Start with $a=0$. For two children
 with constants or shifts indexed by $a,b$, the four products on page 5
 give $a*b,n-(a+b-1),n-(a+b),b*a$ respectively, once $n>a+b+1$ and
 both child rules hold. In the second case $a>0$. Thus odd slopes are zero
-or $L$. Choose $C$ large enough for both proofs.
+or $L$. At each fork take the maximum of both child bounds and $a+b+2$,
+starting at zero. Let $C/2$ exceed the resulting bound, the last offset
+and $N$. Evaluate every code below $C+L$ by Appendix A. Subtract
+$u(C+r)$ from $u(C+r+L)$ to compute $s_r$ by the same method.
 
 Test and decrement the input up to $C$ times, using fixed outputs for early
 zeros. Then count full groups of $L$ in scratch. The remainder $r$ selects
@@ -560,43 +565,105 @@ $\langle y,j\rangle$ with enough time to force a decrease. Thus related inputs
 meet at their class minimum at a common late stage. Conversely any meeting
 implies relatedness.
 
-Keep $z,t,y$ in registers 3, 4, 8. Build the input power by doubling.
-Use 0--2 for the counters and address, 9 for the budget, 7 for success
-and 5, 6 for scratch. With budget left, consume a unit, then scan the fixed
-list by decrementing the address. Execute at zero. Running out of list
-sets success and clears the budget. Take the minimum by simultaneous
-decrements on success. Repack in register zero and clear all others.
+\parthead{A total program for one stage}
+Use Appendix D with registers numbered from zero. The input is a single
+number $\langle t,z\rangle$ held in the first virtual register. Divide its
+successor by two until odd to recover $t$ and $z$. Do the same on a copy
+of $t+1$ to recover $y$. Keep $z,t,y$ in registers 3, 4, 8. Make $2y+1$, multiply it by two $z$ times and subtract one.
+This forms $\langle z,y\rangle$. Starting with one, double that many times
+to get the simulated first counter.
 
-\parthead{One repeating interpreter}
-For any program $q$ computing a total function $f$, mark input $m$ at
-address zero in the interpreter state of Appendix D with $e=\mathrm{code}(q)$
-and $x=m$. Run to a missing instruction, clear the simulated address,
-restore the guard and return to zero. The output convention makes the next
-mark exactly that for $f(m)$.
+Registers 0--2 now hold $2^{\langle z,y\rangle},0,0$ for the two counters
+and the address. Put a copy of $t$ in register 9. Keep 5, 6 for scratch
+and 7 for a success bit, initially zero. While there is budget, consume
+one unit and dispatch down the fixed list $p$ by testing and decrementing
+the address. At zero, execute the selected instruction and write its new
+address. If the list runs out first, clear address and budget and set
+success. Thus $t=0$ never accepts, even on an empty list. A halt after
+$r$ live steps is detected for every $t\ge r+1$.
 
-To certify the \emph{first} return, start the compiled command at address 2
-with continuation 0. Put two decrements of the empty physical scratch
-counter at 0 and 1, each jumping to 0 on success. Temporarily replace the
-first by an increment. Now every visit to 0 repeats the same state every
-two steps. The command from 2 reaches the specified output at 0, so its
-first visit already has that output. Restoring the first instruction
-preserves the run through that visit. Any meeting between marks advances
-to a common future mark. Marks determine $m$ by prime factorization.
-Thus machine meetings are exactly intersections of $f$-orbits.
+Clear the simulation registers. On success count simultaneous decrements
+of $z,y$ to obtain the minimum. On failure use $z$. Pair the new value
+with $t+1$ as before. Clear all but register zero. Every loop is bounded
+by a finite value at entry or by the decreasing budget.
 
-\textbf{Share the letters.} Append the halting interpreter at address $j$
-and clean once. Returning runs never leave the first part. The second uses
-$h(e,x)+2j$ with the joint $B$, even on the diagonal. For $g(x)$ use
-$h(\mathrm{code}(q),2x)$ with $q$ computing the update, since
-$\langle 0,x\rangle=2x$. Lean uses $6N+1$ in place of $1441$ here, with $N$
-the joint cutoff. Both preserve the zero tests. States are recovered by
-residue and prime factorization, so the orbit lemma gives the result. \hfill$\square$
-\checks{\lean{Ceer}{129}{meeting}, \lean{Budget}{150}{check\_ok},
-\lean{CeerCode}{163}{computable}, \lean{FirstReturn}{166}{first},
-\lean{UniversalOrbit}{156}{universal}, \lean{Combined}{137}{all\_tests},
+The blocks of Appendix D implement these operations by the four physical
+instructions. Assign block addresses in sequence. A block exits to its
+continuation, a test branches to its two blocks and a loop body returns
+to the guard. Use the jump on page 4 for transfers. Induction on the
+command evaluation gives a positive finite path to the continuation,
+with scratch zero. Use list length for the outer continuation. Thus the
+program $q$ for one stage sends $(0,2^m,0)$ to $(|q|,2^{f(m)},0)$ for
+every $m$, where $f$ is this total update. The list $q$ depends only on $p$.
+\checks{\lean{Ceer}{61}{fair}, \lean{Ceer}{120}{least},
+\lean{Ceer}{129}{meeting}, \lean{Budget}{150}{check\_ok},
+\lean{CeerCode}{158}{round\_ok}, \lean{CeerCode}{163}{computable},
+\lean{Assembler}{100}{compiled}.}
+\newpage
+\runhead{APPENDIX F \quad / \quad RETURNING TO THE SAME ADDRESS}
+\parthead{One interpreter for every total function}
+Take any $q$ with the output convention on the previous page. Put
+$e=\mathrm{code}(q)$ and $V(e,m)=2^{2^m}\cdot7^e\cdot11$.
+The \emph{mark} for $m$ is the physical state $(0,V(e,m),0)$.
+The ten exponents start with $(2^m,0,0,e,1)$ followed by zeros.
+
+Use the interpreter of Appendix D to run $q$ until a missing instruction.
+At that point the first five exponents are $(2^{f(m)},0,|q|,e,0)$ and
+the others are zero. Clear the simulated address, restore the guard and
+return to physical address zero. The resulting state is exactly the mark
+for $f(m)$. This command is fixed. Only the initial counter contains $e$.
+
+\parthead{Why this is the first return}
+Start the compiled command at address 2 with continuation 0. At addresses
+0 and 1 put decrements of the physical scratch counter, each jumping to 0
+on success. From a mark both see zero and fall through to 2.
+
+For the proof only, replace instruction 0 by an increment of scratch.
+Starting at 2, the compiled command still reaches the prescribed output
+at 0. Its block proof uses only the instructions within that block.
+But once this modified run hits 0 it alternates between
+$(0,a,b)$ and $(1,a,b+1)$ for fixed $a,b$. Its first hit is therefore
+already the prescribed output. The real run from 2 agrees through that
+first hit since the two lists differ only at 0.
+
+It follows by iteration that all visits to address 0 from a mark are
+successive marks and occur arbitrarily late. If two runs meet anywhere,
+follow their identical futures to the next such visit. Their marks agree,
+so the corresponding iterates agree by injectivity of $V(e,\cdot)$.
+Conversely equal iterates give a meeting at the respective visits.
+
+\parthead{One table, two entries}
+Let $j$ be the length of this returning program. Append a second copy of
+the halting interpreter, starting at $j$ with continuation at the joint end.
+Redirect exits and add the two clearing loops of page 4 just once.
+A returning run never leaves its original list. A missing address there
+would block its next return. Thus neither the appended code nor cleanup
+changes any of its steps. The second entry stays in its own blocks until
+it exits to cleanup. It halts at the new length $\ell$ with both counters
+zero exactly when its simulated program halts.
+
+Use the joint $B$ and $N=1440B$ from page 3. Encode both starts with bit zero.
+\[
+\begin{array}{ll}
+ \text{Returning entry }0:&g(x)=B(6N+1)\,2^{V(\mathrm{code}(q),2x)},\\
+ \text{Halting entry }j:&h(e,x)+2j=1441B\,2^{V(e,x)}+2j .
+\end{array}
+\]
+Throughout either run the factor multiplying $B$ is its fixed padding
+times $2^a3^b$. Both paddings are one modulo six and at least $1441$,
+so every transient height exceeds $N$. Within each family read the
+control by residue and the counters by prime factorization. Page 2 now
+identifies conversion with machine meetings. In the first line use the
+stage program and $\langle0,x\rangle=2x$. In the second line the same
+fixed offset applies to the reduction and diagonal of Appendix D.
+All new constants are fixed before the input. \hfill$\square$
+\checks{\lean{FirstReturn}{166}{first}, \lean{UniversalOrbit}{94}{cycle\_ok},
+\lean{UniversalOrbit}{55}{transfer}, \lean{Combined}{28}{preserve},
+\lean{Combined}{93}{arithmetic\_eq}, \lean{Combined}{137}{all\_tests},
 \lean{CeerUniversal}{44}{together}.}
 \newpage
 \renewcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/9448f59915dd579b73e05c0bc29e8bd491ef02ef}
+\setlength{\parskip}{6pt}
 \runhead{APPENDIX G \quad / \quad A LIMIT ON TWO LETTERS}
 \parthead{Can we remove the third letter?}
 \textbf{Theorem.} Allow $T$ and $D$ in arbitrary positions. No such word
