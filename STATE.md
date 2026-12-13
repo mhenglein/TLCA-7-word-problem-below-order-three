@@ -1,6 +1,8 @@
 # Research state
 
-**The mixed βη problem remains open here.** The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) separates the formal common-reduct theorem from the general Church-Rosser result used in the paper.
+**The mixed βη problem remains open here.** The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
+
+The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) separates the formal common-reduct theorem from the general Church-Rosser result used in the paper.
 
 - [Exact question](research/problem.md) and [source audit](sources/bibliography.md). The larger HOT language permits constants in bodies.
 - [Lean definitions](formal/FrontierResearch/Lambda.lean) include all mixed inputs. K I is a weak normal form that still consumes an argument. The unary procedure cannot simply freeze such expressions.
@@ -20,3 +22,15 @@
 ## Constant functions
 
 [C004](research/claims/C004.md) gives a mathematical comparison for the union of all unary heads, K and binary heads ignoring their first argument. It uses finite tables and ground equations. The Lean comparator remains unary. [Issue 9](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/9) tracks integration. The next case is [other erasing heads](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/11).
+
+## Erasers on either side
+
+[C005](research/claims/C005.md) extends the mathematical comparison to simultaneous arbitrary erasers. The [critical case](notes/2026-12-13-erasing.md) includes infinite chains of constants. It is not a formal verification. [Issue 11](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/11) covers the proof and file release. [Issue 13](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/13) covers the finite checks.
+
+**Remaining gap.** Even after contracting trivial η expansions, a partial binary head can retain a live argument. For L x y = x (y y), L t translates to λy.t (y y). This is neither an ignored argument nor just an inert application. A full algorithm must compare all such residuals in arbitrary mixtures, or a reduction must exploit them to simulate an undecidable problem.
+
+[First test of a live argument](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/16). With G = L L, the term G G converts to λy.(G G)(y y). The last variable survives, so the equation for an infinite constant cannot simply be reused.
+
+## Finite cross-check
+
+[E001](experiments/records/E001.md) checks the [Python comparator](experiments/erasing/README.md) against 6,094 beta steps and 1,296 comparisons of normal inputs. These are finite controls. [Issue 13](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/13) records the clean checkout and integration.

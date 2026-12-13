@@ -4,6 +4,12 @@ Can one algorithm decide βη equality of **all mixtures** of proper unary and b
 
 [Original statement](https://tlca.di.unito.it/opltlca/problem7.pdf) · [Definitions](research/problem.md) · [State](STATE.md) · [Sources](sources/bibliography.md) · [Index](research/INDEX.md)
 
+## Partial results
+
+The [four-page paper and proof appendix](output/pdf/erasing.pdf) give a mathematical decision procedure for all unary atoms together with all binary atoms that ignore one argument. The procedure handles divergent inputs. See the [independent reading](reviews/eraser-paper.md) and [Python comparator](experiments/erasing/README.md). The finite tests cover examples. This extension has no Lean proof yet.
+
+A missing case is L x y = x (y y) mixed with erasers. L t keeps the new variable alive in λy.t (y y). The proof for constant functions no longer applies.
+
 ## A checked control
 
 [Read the three-page note](output/pdf/unary.pdf) on deciding the known unary case, including divergent words. The [Lean comparator](formal/FrontierResearch.lean) folds self-application. The [lambda proof](formal/FrontierResearch/Lambda.lean) verifies equivalence with having a common βη reduct. The paper invokes general Church-Rosser to cover arbitrary conversion paths.
