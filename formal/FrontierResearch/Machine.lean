@@ -66,11 +66,20 @@ def eRun (p : List Instr) (s : EConfig) : Nat → EConfig
 /-! The low digits hold the address and bit. One additional digit tests
 both divisibilities of the register product. -/
 
-def exponent (p : List Instr) : Nat := 2 * p.length + 1
+/-! Choose the least useful power of six without a logarithm or a search.  The
+recursive depth keeps `6 * 6^(depth n)` just above `2*n+1` and within one
+factor of it. -/
+def depth : Nat → Nat
+  | 0 => 0
+  | n + 1 =>
+      let d := depth n
+      if 2 * (n + 1) + 1 < 6 * 6 ^ d then d else d + 1
+
+def exponent (p : List Instr) : Nat := depth p.length + 1
 
 def digits (p : List Instr) : Nat := exponent p + 1
 
-def scale (p : List Instr) : Nat := 6 ^ (2 * p.length)
+def scale (p : List Instr) : Nat := 6 ^ depth p.length
 
 def base (p : List Instr) : Nat := 6 * scale p
 
@@ -145,6 +154,36 @@ theorem six_pow_succ_le (n : Nat) : n + 1 ≤ 6 ^ n := by
         _ ≤ 6 * 6 ^ n := Nat.mul_le_mul_left 6 ih
         _ = 6 ^ (n + 1) := by simp [Nat.pow_succ, Nat.mul_comm]
 
+theorem depth_bounds (n : Nat) :
+    2 * n + 1 < 6 * 6 ^ depth n ∧
+      6 * 6 ^ depth n ≤ 6 * (2 * n + 1) := by
+  induction n with
+  | zero => simp [depth]
+  | succ n ih =>
+    let d := depth n
+    let b := 6 * 6 ^ d
+    have hi : 2 * n + 1 < b ∧ b ≤ 6 * (2 * n + 1) := by
+      simpa [d, b] using ih
+    have hb : 0 < b := by
+      dsimp [b]
+      exact Nat.mul_pos (by decide) (Nat.pow_pos (by decide))
+    by_cases h : 2 * (n + 1) + 1 < b
+    · have hd : depth (n + 1) = d := by simp [depth, d, h, b]
+      rw [hd]
+      constructor
+      · simpa [b] using h
+      · dsimp [b] at hi ⊢
+        omega
+    · have hle : b ≤ 2 * (n + 1) + 1 := by omega
+      have hd : depth (n + 1) = d + 1 := by simp [depth, d, h, b]
+      rw [hd]
+      rw [Nat.pow_succ']
+      constructor
+      · dsimp [b] at hi hb ⊢
+        omega
+      · dsimp [b] at hle ⊢
+        omega
+
 theorem scale_pos (p : List Instr) : 0 < scale p := by
   unfold scale
   exact Nat.pow_pos (by omega)
@@ -154,14 +193,19 @@ theorem base_pos (p : List Instr) : 0 < base p := by
   exact Nat.mul_pos (by omega) (scale_pos p)
 
 theorem base_eq_pow (p : List Instr) : base p = 6 ^ exponent p := by
-  exact (Nat.pow_succ' (m := 6) (n := 2 * p.length)).symm
+  exact (Nat.pow_succ' (m := 6) (n := depth p.length)).symm
 
 theorem modulus_eq_six_base (p : List Instr) : modulus p = 6 * base p := by
   rw [base_eq_pow, modulus, digits, Nat.pow_succ']
 
 theorem base_large (p : List Instr) : 2 * p.length + 1 < base p := by
   rw [base_eq_pow]
-  exact Nat.lt_of_lt_of_le (Nat.lt_succ_self _) (six_pow_succ_le (exponent p))
+  simpa [exponent, Nat.pow_succ'] using (depth_bounds p.length).1
+
+theorem base_upper (p : List Instr) :
+    base p ≤ 6 * (2 * p.length + 1) := by
+  rw [base_eq_pow]
+  simpa [exponent, Nat.pow_succ'] using (depth_bounds p.length).2
 
 theorem clip_le (p : List Instr) (n : Nat) : clip p n ≤ p.length := by
   exact Nat.min_le_right _ _
@@ -193,8 +237,8 @@ theorem bit_toNat_le (b : Bool) : b.toNat ≤ 1 := by
   cases b <;> simp
 
 theorem code_le (p : List Instr) (x : EConfig) (h : x.cfg.pc ≤ p.length) :
-    code x ≤ exponent p := by
-  unfold code exponent
+    code x ≤ 2 * p.length + 1 := by
+  unfold code
   cases x.bit <;> simp
   · omega
   · omega
