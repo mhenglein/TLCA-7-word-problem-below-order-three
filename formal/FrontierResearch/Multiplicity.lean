@@ -1,4 +1,5 @@
 import FrontierResearch.ReductionOrbit
+import FrontierResearch.Erasure
 
 /-! A necessary condition for expressing a letter with few repeated
 variables. A target with no atoms lets us control every head proof,
@@ -114,31 +115,41 @@ theorem pure (u : Shape) :
   | x => exact ⟨trivial,rfl⟩
   | fork _ _ a b => exact ⟨⟨a.1,b.1⟩,by simp only [Shape.fill,count,a.2,b.2]⟩
 
-theorem absent (w : Mix) (i : Nat) : count i (closed w) = 0 := by
-  induction w with
-  | unary | binary => rfl
-  | app _ _ a b => simp [closed,count,a,b]
-
 def letter (u : Shape) := Mix.binary (.fork (.fork .x .x) (u.fill Body.fork .y))
 
-theorem obstruction (w : Mix) (a : allowed 2 (closed w)) (u : Shape) :
-    ¬ Equal w (letter u) := by
+/-- Even an open left term cannot equal the recursive letter. Rename
+all old variables to zero, leaving index one free for counting. -/
+theorem open_obstruction (a : allowed 2 s) (u : Shape) :
+    ¬ J s (closed (letter u)) := by
   intro eq
-  have h := J.split (J.split ((mixed_iff _ _).mp eq) (.var 1)) (.var 0)
+  let r := ReadyBound.rename (fun _ => 0)
+  have old : allowed 2 (r s) ∧ count 1 (r s) = 0 := by
+    clear eq
+    induction s with
+    | var => exact ⟨trivial,rfl⟩
+    | one | two => exact ⟨a,rfl⟩
+    | ap x y l g =>
+      refine ⟨⟨(l a.1).1,(g a.2).1⟩,?_⟩
+      change count 1 (r x) + count 1 (r y) = 0
+      rw [(l a.1).2,(g a.2).2]
+  have renamed : J (r s) (closed (letter u)) := Erasure.renamed eq (fun _ => 0)
+  have h := J.split (J.split renamed (.var 1)) (.var 0)
   have h' := chain h (J.first (.two _ _ _) (same _))
   change J _ (.ap (.ap (.var 1) (.var 1)) (body _ _ (u.fill Body.fork .y))) at h'
   rw [ReductionOrbit.substitute] at h'
-  have e := small h' (k:=2) ⟨⟨a,trivial⟩,trivial⟩
+  have e := small h' (k:=2) ⟨⟨old.1,trivial⟩,trivial⟩
     ⟨⟨trivial,trivial⟩,(pure u).1⟩ 1 (by simp [count,(pure u).2])
-  simp [count,absent,(pure u).2] at e
+  simp [count,old.2,(pure u).2] at e
+
+theorem obstruction (w : Mix) (a : allowed 2 (closed w)) (u : Shape) :
+    ¬ Equal w (letter u) := fun e => open_obstruction a u ((mixed_iff _ _).mp e)
 
 def overTD : Mix → Prop
   | .unary _ => False
   | .binary b => b = reverseBody ∨ b = sevenBody
   | .app l r => overTD l ∧ overTD r
 
-theorem no_macro (w : Mix) (h : overTD w) (u : Shape) : ¬ Equal w (letter u) := by
-  apply obstruction
+theorem permitted (w : Mix) (h : overTD w) : allowed 2 (closed w) := by
   induction w with
   | unary => exact h.elim
   | binary b =>
@@ -146,6 +157,9 @@ theorem no_macro (w : Mix) (h : overTD w) (u : Shape) : ¬ Equal w (letter u) :=
     · exact ⟨.inl rfl,.inl rfl⟩
     · exact ⟨.inr (by decide),.inr (by decide)⟩
   | app _ _ l r => exact ⟨l h.1,r h.2⟩
+
+theorem no_macro (w : Mix) (h : overTD w) (u : Shape) : ¬ Equal w (letter u) :=
+  obstruction _ (permitted w h) u
 
 theorem unrestricted : overTD (.app (.binary sevenBody) (.binary sevenBody)) ∧
     ¬ Equal (.app (.binary sevenBody) (.binary sevenBody)) (letter .x) := by
