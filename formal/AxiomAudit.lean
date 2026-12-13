@@ -22,6 +22,8 @@ import FrontierResearch.Describe
 import FrontierResearch.DecideTagged
 import FrontierResearch.Balance
 import FrontierResearch.FiniteBalance
+import FrontierResearch.Counter
+import FrontierResearch.CounterTables
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -306,3 +308,60 @@ import FrontierResearch.FiniteBalance
 #print axioms FrontierResearch.FiniteBalance.weak_diagonal
 #print axioms FrontierResearch.FiniteBalance.weak_above
 #print axioms FrontierResearch.FiniteBalance.no_finite_weak
+#print axioms FrontierResearch.Counter.Tree
+#print axioms FrontierResearch.Counter.program
+#print axioms FrontierResearch.Counter.Tree.mix
+#print axioms FrontierResearch.Counter.Tree.term
+#print axioms FrontierResearch.Counter.c
+#print axioms FrontierResearch.Counter.h
+#print axioms FrontierResearch.Counter.v
+#print axioms FrontierResearch.Counter.root
+#print axioms FrontierResearch.Counter.call
+#print axioms FrontierResearch.Counter.next
+#print axioms FrontierResearch.Counter.iter
+#print axioms FrontierResearch.Counter.g
+#print axioms FrontierResearch.Counter.Goes
+#print axioms FrontierResearch.Counter.Goes.refl
+#print axioms FrontierResearch.Counter.Goes.trans
+#print axioms FrontierResearch.Counter.Goes.ap
+#print axioms FrontierResearch.Counter.seed
+#print axioms FrontierResearch.Counter.diagonal
+#print axioms FrontierResearch.Counter.off_diagonal
+#print axioms FrontierResearch.Counter.growing
+#print axioms FrontierResearch.Counter.stationary
+#print axioms FrontierResearch.Counter.Goes.steps
+#print axioms FrontierResearch.Counter.cForm
+#print axioms FrontierResearch.Counter.hForm
+#print axioms FrontierResearch.Counter.vForm
+#print axioms FrontierResearch.Counter.gForm
+#print axioms FrontierResearch.Counter.g_path
+#print axioms FrontierResearch.Counter.v_normal
+#print axioms FrontierResearch.Counter.g_normal
+#print axioms FrontierResearch.Counter.forms_differ
+#print axioms FrontierResearch.Counter.separated
+#print axioms FrontierResearch.Counter.state
+#print axioms FrontierResearch.Counter.unequal
+#print axioms FrontierResearch.Counter.advance
+#print axioms FrontierResearch.Counter.changed
+#print axioms FrontierResearch.Counter.altered
+#print axioms FrontierResearch.Counter.changed_path
+#print axioms FrontierResearch.Counter.altered_path
+#print axioms FrontierResearch.Counter.altered_call
+#print axioms FrontierResearch.Counter.altered_control
+#print axioms FrontierResearch.Counter.unchanged_control
+#print axioms FrontierResearch.CounterTables.Table
+#print axioms FrontierResearch.CounterTables.Table.read
+#print axioms FrontierResearch.CounterTables.left
+#print axioms FrontierResearch.CounterTables.right
+#print axioms FrontierResearch.CounterTables.stage
+#print axioms FrontierResearch.CounterTables.Heads
+#print axioms FrontierResearch.CounterTables.stages
+#print axioms FrontierResearch.CounterTables.stages_weak
+#print axioms FrontierResearch.CounterTables.same_state
+#print axioms FrontierResearch.CounterTables.inseparable
+#print axioms FrontierResearch.CounterTables.no_barrier
+#print axioms FrontierResearch.CounterTables.no_separator
+#print axioms FrontierResearch.CounterTables.Column
+#print axioms FrontierResearch.CounterTables.no_trace_table
+#print axioms FrontierResearch.CounterTables.no_two_table
+#print axioms FrontierResearch.CounterTables.witnesses
