@@ -20,6 +20,7 @@
 \newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/formal/FrontierResearch/#1.lean\#L#3}{\textnormal{\ttfamily #1.#2}}}
 \newcommand{\now}[3]{\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/56e669a84b5278c334ebe1dc1a9697d386924ade/formal/FrontierResearch/#1.lean\#L#3}{\textnormal{\ttfamily #1.#2}}}
 \newcommand{\edge}[3]{\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/1ecb2d7f8275602cf07e39666b125e6ae4e034a0/formal/FrontierResearch/#1.lean\#L#3}{\textnormal{\ttfamily #1.#2}}}
+\newcommand{\site}[3]{\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/c5cb6f116ec142c5d61a81e356fca10c7096df20/formal/FrontierResearch/#1.lean\#L#3}{\textnormal{\ttfamily #1.#2}}}
 \newcommand{\eqb}{\mathrel{\equiv}}
 
 \title{Comparing one recursive binary combinator}
@@ -29,7 +30,7 @@
 \begin{document}
 \maketitle
 
-\section{Two decision theorems for one letter}
+\section{Three decision theorems for one letter}
 
 A word is a nonempty finite application tree over one fixed letter
 \[
@@ -40,25 +41,25 @@ leaf of a word by $P$. Write $\eqb$ for unrestricted untyped $\beta\eta$
 conversion of these translations, including under binders.
 
 \begin{theorem}\label{decision}
-One algorithm decides equality for all words and all updates generated as follows.
-\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}
-\item Any tree of $y$ leaves is allowed, including the single leaf.
-\item $y\,x$ is allowed.
-\item If $L$ is an allowed application, append $x$ or any allowed tree $T$.
-Thus $L\,x$ and $L\,T$ are allowed.
-\end{enumerate}
-There is no normalization assumption. The update is part of the input and is
-the same throughout both words.
+One algorithm decides equality for the least class containing every tree
+of $y$ leaves (including $y$) and $y\,x$, closed under appending $x$ or
+any allowed tree $T$ to an allowed application $L$. Thus $L\,x,L\,T$
+are allowed. The same update is input for both words. Neither word needs
+to normalize.
 \end{theorem}
 
-For example, $(y\,x)\,y$ and $(y\,x)((y\,y)\,x)$ are allowed.
-They exclude $y\,(y\,x)$ since its outer operator is a leaf.
+This includes $(y\,x)\,y$ and $(y\,x)((y\,y)\,x)$ but excludes $y\,(y\,x)$
+since its outer operator is a leaf.
 
 \begin{theorem}\label{growth}
 The same search, with a different height bound, decides equality for
 $B(x,y)=(y\,(y^m x))\,y$ for every $m\ge0$. Here $y^0x=x$ and
-$y^{m+1}x=y\,(y^m x)$. One value of $m$ is used throughout.
+$y^{m+1}x=y\,(y^m x)$. Fix $m$ throughout.
 \end{theorem}
+
+Theorem~\ref{site} gives three syntax tests covering, in particular,
+$y\,(x^m G(y))$ for all $m\ge1$ and every application tree $G$ of $y$
+leaves. The new bound relates argument height to operator height.
 
 These are partial answers to the one-letter question. For
 \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Statman's original problem},
@@ -444,9 +445,128 @@ Whether a single binary letter can have an undecidable word problem
 remains open here.
 
 \clearpage
+\section{Where can an argument change?}\label{active}
+
+The previous arguments control every partial $P\,a$. A large partial may
+be harmless. Among saturated words, only those with a partial operator
+can change their last argument by head steps before splitting. We call such an application an
+\emph{active site}. It has the literal form $S(a)\,u$, including $R\,u$.
+
+\begin{theorem}\label{site}
+Suppose $B$ is an application with leftmost leaf $y$ and passes these
+three tests on its literal subtrees.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+\item Neither $x\,y$ nor $y\,x$ occurs.
+\item Neither $(x\,T)\,U$ nor $(y\,y)\,x$ occurs, for any $T,U$.
+\item In every \emph{proper} subtree $y\,T$ of $B$, $T$ uses only $y$.
+\end{enumerate}
+One algorithm decides equality for all such updates and all closed input
+pairs over the corresponding single letter.
+\end{theorem}
+
+For example, $B=y\,(x^m G(y))$ passes for any $m\ge1$ and any tree $G$
+of $y$ leaves with at least one application. Here $x^0 t=t$ and
+$x^{i+1}t=x\,(x^i t)$. The outermost $y$ is exempt from the third test.
+Another example is $(y\,y)\,(x\,(y\,y))$.
+
+\begin{example}\label{inside}
+Take $G(y)=(y\,y)\,y$ and $m=1$. For a non-bare $u$, $B(a,u)$ has rank
+$r(u)+1$ but contains $(u\,u)\,u$ of rank $r(u)+2$. Now let $a=R$,
+$u=R\,P$. The site $S(R)\,u$ has height three and its new child
+$u\,(R\,G(u))$ has height six. The newly formed site $R\,G(u)$ has
+height five. Its operator has height one, down from two. The bound below uses this drop
+to allow the extra levels.
+\end{example}
+
+\paragraph{A local bound.}
+Write $b=h(B)$. Let $M$ be the maximum of $b+1$ and the two input
+heights. Set $J=M+b$ and $L=J+b+bJ$. Call a word admissible if
+\emph{every} active site $l\,u$ in it satisfies
+\[
+ \begin{split}
+ h(l)&\le J,\qquad h(l\,u)+b\,h(l)\le L,\\
+ h(u)&\le J\quad\text{if $u$ is partial},\\
+ h(u)&\le M\quad\text{if $u$ is partial and $l=R$}.
+ \end{split}
+\]
+Both inputs are admissible. Subtrees inherit the bounds. Any new site
+of height at most $J+b$ with operator height at most $J$ satisfies the
+weighted inequality.
+
+\begin{lemma}\label{local}
+If $S(a)\,u$ is admissible and $a\ne P$, then $D(a)$ and $B(a,u)$
+are admissible.
+\end{lemma}
+\begin{proof}
+We have $h(a)+1\le J$. This handles $D(a)$, since a new call at its
+root requires $a=R$. First let $u\ne P$. Every new application in
+$B(a,u)$ is saturated. A new partial operator or a partial last argument
+at a new site must therefore come from a leaf. If both are partial,
+test 1 forces two copies of the same word. Thus the last argument of
+a new call, when partial, is $R$ itself.
+
+\newpage
+For partial $u$, both substituted heights are at most $J$, so the new
+height is at most $J+b$. For saturated $u$, every new site $w$ has
+operator $a$. Thus
+\[
+ h(w)+b\,h(a)
+ \le h(S(a)\,u)+b+b\,h(a)
+ = h(S(a)\,u)+b\,h(S(a))\le L.
+\]
+Finally let $u=P$. The new height is at most $J+b$. A partial used as
+a child of a new site comes either from $x$, giving $a$, or from a proper
+subtree $y\,T$, of height at most $b$ after substitution by test 3.
+If $x$ supplies the argument of a new call, the operator giving $R$ is
+either $x$ with $a=R$, or $y\,y$. Test 2 excludes the latter.
+\end{proof}
+
+\begin{lemma}\label{iterate}
+For admissible $R\,u$, every $F^i(u)$ is admissible and has height
+at most $L+ib$.
+\end{lemma}
+\begin{proof}
+Initially $h(u)\le L$, and $h(u)\le M$ if partial. Each step adds at
+most $b$. From $P$ the next height is $b$. From a partial of height
+at most $M$ the next height is at most $J$. A new call in that step must
+have operator $y$ with input $R$, or $x\,x$. Test 2 excludes $x\,x$
+as operator. With input $R$ the whole height is at most $1+b\le M$.
+Every non-bare input gives a saturated output.
+
+From a saturated input there are no new active sites. Neither leaf
+becomes a partial. For an application to become a partial operator we
+would need $(x\,T)\,U$, excluded by test 2. This proves the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{site}]
+The clock bound in Section~\ref{clauses} is at most
+$N_*=4L+2b+\ell$ for two admissible calls since rank never exceeds
+height. At a non-call site, $D(a)$ and $B(a,u)$ have height at
+most $L+b$. By Lemma~\ref{iterate} the required call states have height
+at most $H=L+N_* b$. Since all other direct requests are subtrees,
+these bounds cover all required choices except possibly the double
+alternative for partials. We show it is dispensable.
+
+Certify a pair $s,t$ at cost $n$ by a proof at that cost of either
+$s\eqb t$ or $D(s)\eqb D(t)$. Lemma~\ref{copies} makes the second
+sufficient. Accept identical trees. For a direct proof on distinct
+partials, Lemma~\ref{copies} gives a cheaper certificate for their stored
+arguments. For a direct proof on saturated words use Section~\ref{clauses}.
+
+For a proof on the doubles, $s,t$ have equal rank, above one since they
+differ. By Lemma~\ref{both} there is a cheaper direct proof on $s,t$,
+or $s=S(a),t=S(c)$ with a cheaper proof on $D(a),D(c)$. In the latter
+case request just $a,c$. Thus minimum certificate costs decrease along
+one successful choice. Taking $K=H$ in the search below keeps these
+choices inside the bounds. Indeed a required vertex has rank at most
+$H$, so the preliminary split above rank $K+1$ is never needed on
+these paths. Other successes are sound as before.
+\end{proof}
+
+\clearpage
 \section*{The finite search}
-For a fork update use $K$ from Section~\ref{finite} for Theorem~\ref{decision}
-or $K=2M$ for Theorem~\ref{growth}. Start with $\operatorname{visit}(s,t,\varnothing)$.
+For a fork update use $K$ from Section~\ref{finite} for Theorem~\ref{decision},
+$K=2M$ for Theorem~\ref{growth}, or $K=H$ for Theorem~\ref{site}. Start with $\operatorname{visit}(s,t,\varnothing)$.
 Here $A$ stores ordered pairs of literal closed trees on the current path.
 \begin{quote}
 \small
@@ -472,7 +592,7 @@ exact. Every high-rank split decreases height, even outside the bounds.
 Only bounded pairs can extend the path.
 
 \section*{Lean verification}
-\raggedright
+\raggedright\small
 \now{SoleDecide}{mixed\_correct}{132} proves Theorem~\ref{decision} for
 \now{SoleMixedBound}{Safe}{9}. The \now{SoleDecide}{visit}{38} procedure
 uses the original bounded alternatives. In particular, soundness of the
@@ -493,6 +613,15 @@ and \edge{SoleEdge}{Fits}{9}. The two controls
 \edge{SoleEdgeDecide}{grow\_no}{118} give Example~\ref{growingexample}.
 Both proofs share \edge{SoleGraph}{Domain}{121} and
 \edge{SoleDecide}{completeOn}{79}.
+
+For Theorem~\ref{site}, \site{SoleSiteDecide}{correct}{73} uses
+\site{SoleSite}{Clean}{28}, \site{SoleSite}{nonbare}{116} and
+\site{SoleSiteEnds}{advance}{93}. The proof of
+\site{SoleSiteGraph}{complete}{133} uses the alternative
+\site{SoleSiteGraph}{Cert}{17}. In \site{SoleSiteDecide}{uniform}{122}
+the parameter $m$ counts $m+1$ prefixes. The controls
+\site{SoleSiteDecide}{yes}{138} and \site{SoleSiteDecide}{no}{147}
+use the letter of Example~\ref{inside}.
 
 Run
 \texttt{python3.12 scripts/check\_formal.py} from the repository root
