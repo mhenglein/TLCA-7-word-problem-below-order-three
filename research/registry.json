@@ -13,6 +13,41 @@
         "sources/bibliography.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "A002",
+      "title": "Unary control by folding self-application",
+      "status": "completed",
+      "path": "research/approaches/A002.md",
+      "owner": "Codex TLCA-7-unary",
+      "next_step": "Test the partial binary head obstruction.",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [
+        "notes/2026-12-13-tests.md",
+        "paper/unary.tex"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C001",
+      "title": "Unary comparison by canonical folding",
+      "status": "supported",
+      "path": "research/claims/C001.md",
+      "owner": "Codex TLCA-7-unary",
+      "next_step": "Test the partial binary head obstruction.",
+      "depends_on": [
+        "A002"
+      ],
+      "evidence": [
+        "formal/FrontierResearch.lean",
+        "formal/FrontierResearch/Lambda.lean",
+        "formal/FrontierResearch/Controls.lean",
+        "output/pdf/unary.pdf",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

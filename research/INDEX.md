@@ -10,9 +10,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-scope
   - Next: Recheck sources before a priority claim.
 
+- [A002: Unary control by folding self-application](../research/approaches/A002.md) (completed)
+  - Owner: Codex TLCA-7-unary
+  - Next: Test the partial binary head obstruction.
+
 ## Claims
 
-No records yet.
+- [C001: Unary comparison by canonical folding](../research/claims/C001.md) (supported)
+  - Owner: Codex TLCA-7-unary
+  - Next: Test the partial binary head obstruction.
 
 ## Experiments
 
