@@ -794,18 +794,54 @@
     {
       "id": "C019",
       "title": "Four proof rules on the full mixed alphabet",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C019.md",
       "owner": "Codex TLCA-7-extensional",
-      "next_step": "Test effective certificates covering infinite families of failed pairs.",
+      "next_step": "Test whether finite automata can certify every inequality under the four rules.",
       "depends_on": [
+        "A022",
+        "A023"
+      ],
+      "evidence": [
+        "notes/2026-12-13-extensional.md",
+        "formal/FrontierResearch/Head.lean",
+        "formal/FrontierResearch/Traces.lean",
+        "formal/FrontierResearch/ChurchRosser.lean",
+        "formal/FrontierResearch/Lambda.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "results/traces-check.json",
+        "paper/head.tex",
+        "output/pdf/head.pdf"
+      ],
+      "reviews": [
+        "reviews/extensional.md",
+        "reviews/head-paper.md",
+        "reviews/traces.md"
+      ]
+    },
+    {
+      "id": "A023",
+      "title": "Verify the head comparison for every mixed word",
+      "status": "completed",
+      "path": "research/approaches/A023.md",
+      "owner": "Codex TLCA-7-traces",
+      "next_step": "Test whether finite automata can certify every inequality under the four rules.",
+      "depends_on": [
+        "A011",
         "A022"
       ],
       "evidence": [
-        "notes/2026-12-13-extensional.md"
+        "formal/FrontierResearch/Head.lean",
+        "formal/FrontierResearch/Traces.lean",
+        "formal/FrontierResearch/ChurchRosser.lean",
+        "formal/FrontierResearch/Lambda.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "results/traces-check.json"
       ],
       "reviews": [
-        "reviews/extensional.md"
+        "reviews/traces.md"
       ]
     }
   ]

@@ -94,6 +94,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-extensional
   - Next: Test effective certificates covering infinite families of failed pairs.
 
+- [A023: Verify the head comparison for every mixed word](../research/approaches/A023.md) (completed)
+  - Owner: Codex TLCA-7-traces
+  - Next: Test whether finite automata can certify every inequality under the four rules.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -168,9 +172,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-ground
   - Next: Test replacing actual recursive calls by their inert equations.
 
-- [C019: Four proof rules on the full mixed alphabet](../research/claims/C019.md) (supported)
+- [C019: Four proof rules on the full mixed alphabet](../research/claims/C019.md) (established)
   - Owner: Codex TLCA-7-extensional
-  - Next: Test effective certificates covering infinite families of failed pairs.
+  - Next: Test whether finite automata can certify every inequality under the four rules.
 
 ## Experiments
 
