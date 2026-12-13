@@ -1,42 +1,55 @@
+% Standalone source. From the repository root, run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode -o OUTPUT paper/sole.tex
 \documentclass[11pt,a4paper]{article}
-\usepackage{amsmath,amssymb,xcolor}
-\usepackage[margin=25mm,top=23mm,bottom=24mm]{geometry}
-\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
-\definecolor{teal}{HTML}{125870}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
 \hypersetup{pdftitle={Comparing one recursive binary combinator},pdfauthor={TLCA 7 project}}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt plus 1pt minus 1pt}
-\setlength{\abovedisplayskip}{6pt}
-\setlength{\belowdisplayskip}{6pt}
-\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{teal}#1}\par}
-\newcommand{\pt}[1]{\par\textbf{#1.}\ }
-\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#1.#2}}}
-\newcommand{\eqb}{\mathrel{\equiv}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
 \raggedbottom
-\begin{document}
-\fontsize{12}{15}\selectfont
-{\LARGE\bfseries Comparing one recursive binary combinator\par}
-{\small TLCA 7 project \quad 13 December 2026 \quad Working paper on the one-letter question}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/formal/FrontierResearch/#1.lean\#L#3}{\textnormal{\ttfamily #1.#2}}}
+\newcommand{\eqb}{\mathrel{\equiv}}
 
-\pt{Theorem}Let $A$ be any nonempty tree of applications with the same variable at every leaf. Fix
+\title{Comparing one recursive binary combinator}
+\author{TLCA 7 project}
+\date{13 December 2026\\[3pt]\normalsize\itshape Working paper on the one-letter question}
+
+\begin{document}
+\maketitle
+
+\section{The decision problem}\label{sole:17}
+
+\begin{theorem}\label{result:21}
+Let $A$ be any nonempty tree of applications with the same variable at every leaf. Fix
 \[
                    P=\lambda x\,y.\,(x\,x)\,A(y).
 \]
 Given $A$ and any two finite application trees of $P$'s, one algorithm decides whether their untyped lambda terms are $\beta\eta$-convertible. The trees may have no normal form. This is \lean{SoleDecide}{correct}{133}.
+\end{theorem}
 
-\pt{Why it works}Write $R=P\,P$, $S(u)=P\,u$ and $D(u)=u\,u$. The computation
+\paragraph{Why it works.} Write $R=P\,P$, $S(u)=P\,u$ and $D(u)=u\,u$. The computation
 \[
      R\,u\longrightarrow R\,A(u)\longrightarrow R\,A^2(u)\longrightarrow\cdots
 \]
 can grow forever. Two such computations can agree after different numbers of steps. We assign each state a rank. The rank of a call ignores its state, but the state itself gains rank after each update. We can bound the two times to try. A second bound makes the recursive comparisons of the resulting states finite.
 
-\pt{Example}Take $A=D$. Then $R\,P\eqb R\,R$ in one step. But
+\paragraph{Example.} Take $A=D$. Then $R\,P\eqb R\,R$ in one step. But
 \[
                          R\,R\ \not\eqb\ R\,S(R).
 \]
-Both calls have rank two. Their state ranks start at one and two and then increase by one. Thus the first run must take one more step than the second. We will see on page~3 why even that cannot make these two states equal.
+Both calls have rank two. Their state ranks start at one and two and then increase by one. Thus the first run must take one more step than the second. We will see in Section~3 why even that cannot make these two states equal.
 
-\pt{Setting}Application associates to the left. The notation $\eqb$ allows arbitrary conversion, including under binders. If $A$ is a leaf, $P$ contracts by $\eta$ to $\lambda x.x\,x$. Apply the \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/output/pdf/unary.pdf}{unary procedure}, following Statman's unary result. In what follows $A$ has at least one fork.
+\paragraph{Setting.} Application associates to the left. The notation $\eqb$ allows arbitrary conversion, including under binders. If $A$ is a leaf, $P$ contracts by $\eta$ to $\lambda x.x\,x$. Apply the \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/output/pdf/unary.pdf}{unary procedure}, following Statman's unary result. In what follows $A$ has at least one fork.
 
 We use the \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/output/pdf/head.pdf}{four comparison rules} (\lean{Traces}{open\_iff}{177}). Two open words are equal exactly when they have a finite proof using these rules.
 \begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
@@ -47,36 +60,44 @@ We use the \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-th
 \end{enumerate}
 Other than fresh variables no new letters occur. The cost of a proof is the maximum number of splits and fresh tests on a branch. Head steps cost zero. Finiteness of the proof is still essential.
 
-\newpage
-\head{1.\quad What survives a head step?}
+Here we invoke the full equivalence, proved in the cited companion paper, including completeness under binders. For clarity, its proof uses Church--Rosser to join the translations. It records the two reductions to the common term by traces, with a fresh name for each binder. Pairing traces at the common term gives a finite comparison. An unguarded fresh test is admissible by induction on its premise. Thus no restriction on intermediate lambda terms is being added. Open words are also needed inside the proofs about partials. The graph itself never contains a free variable.
+
+\section{What survives a head step?}\label{sole:51}
 Define the rank on all words, with $z$ any variable, by
 \[
  r(P)=r(z)=0,\qquad
  r(s\,t)=1+\begin{cases}r(t)&r(s)=0,\\r(s)&r(s)>0.\end{cases}
 \]
-\pt{Rank is invariant}Both $P\,u\,v$ and $D(u)\,A(v)$ have rank $r(u)+2$. This calculation does not depend on the final argument of the contractum. The formula respects splitting, and application to a fresh variable always adds one. Induction on proofs gives the assertion, even with an arbitrary last tree $B(u,v)$ in place of $A(v)$. See \lean{SoleRank}{invariant}{60}.
+\paragraph{Rank is invariant.} Both $P\,u\,v$ and $D(u)\,A(v)$ have rank $r(u)+2$. This calculation does not depend on the final argument of the contractum. The formula respects splitting, and application to a fresh variable always adds one. Induction on proofs gives the assertion, even with an arbitrary last tree $B(u,v)$ in place of $A(v)$. See \lean{SoleRank}{invariant}{60}.
 
 Call a word \emph{saturated} when its left child is itself an application. Every head step yields such a word. Two saturated words admit no fresh test. In any finite proof comparing them a first split must therefore occur.
 
-\pt{Splitting}For saturated $h,k$,
+\begin{lemma}[Splitting]\label{result:61}
+For saturated $h,k$,
 \[
                     h\,u\eqb k\,v\quad\Longleftrightarrow\quad
                     h\eqb k\ \text{ and }\ u\eqb v .
 \]
-Until the first split, steps can only affect $h,k$ and keep them saturated. Restore these steps to the left premise. Both comparisons now have strictly lower cost. The converse is congruence. See \lean{SoleProof}{children}{89}.
+\end{lemma}
 
-\pt{Three classes}A closed word is bare $P$, partial $S(a)$, or saturated. Rank separates the bare word. A partial cannot equal a saturated word $h$, even an open one. Otherwise choose a least-cost proof. Rank forces $a$ to be an application. Steps on $h$ preserve saturation. A split would compare $P$ with an application, so we must test on a fresh $z$. At the first split of
+\begin{proof}
+Until the first split, steps can only affect $h,k$ and keep them saturated. Restore these steps to the left premise. Both comparisons now have strictly lower cost. The converse is congruence. See \lean{SoleProof}{children}{89}.
+\end{proof}
+
+\paragraph{Three classes.} A closed word is bare $P$, partial $S(a)$, or saturated. Rank separates the bare word. A partial cannot equal a saturated word $h$, even an open one. Otherwise choose a least-cost proof. Rank forces $a$ to be an application. Steps on $h$ preserve saturation. A split would compare $P$ with an application, so we must test on a fresh $z$. At the first split of
 \[
                           S(a)\,z\quad\text{and}\quad h'\,z
 \]
 the left side has either stayed put or stepped to $D(a)\,A(z)$ and then moved only in $D(a)$. In the first case we recover a cheaper counterexample. In the second, $A(z)$ must equal $z$, impossible by rank.
 
-\pt{Partials}To compare $S(a)$ with $S(c)$, accept identical words. Otherwise try either $a\eqb c$ or $D(a)\eqb D(c)$. Both suffice. For the second, a fresh test gives identical final arguments after one step on each side. Conversely rank makes both $a,c$ non-bare in a positive, nonidentical case. A split gives the first alternative. After a fresh test, one stepped side alone would force $A(z)\eqb z$. If both step, restore the prefix moves to obtain the second alternative. If neither steps, repeat on the cheaper partial comparison. Thus some sufficient alternative has lower cost. This eliminates all probes from the actual search. See \lean{SoleProof}{partials}{212}.
-\newpage
-\head{2.\quad How many updates must we try?}
+\paragraph{Partials.} To compare $S(a)$ with $S(c)$, accept identical words. Otherwise try either $a\eqb c$ or $D(a)\eqb D(c)$. Both suffice. For the second, a fresh test gives $D(a)\,A(z)$ and $D(c)\,A(z)$ after one step on each side. Conversely rank makes both $a,c$ non-bare in a positive, nonidentical case. A split gives the first alternative. The remaining case is a fresh test. See \lean{SoleProof}{partials}{212}.
+
+In detail, the partial comparison just used has \emph{closed} inputs. Rank zero for either stored word forces both to be the single letter $P$. Otherwise both are applications. The partials admit no head step. In the fresh-test case look at the \emph{first} split of $S(a)\,z$ and $S(c)\,z$. The right children at that point are $z$ or $A(z)$ according as the corresponding side stayed put or took its root step. Once a side has stepped, its prefix $D(a)$ or $D(c)$ is saturated and remains so. No later head step affects that right child. If just one side had stepped we would have $A(z)\eqb z$. This contradicts $r(A(z))>0=r(z)$, so the two choices must coincide. Restoring any later prefix steps costs zero. In the unmoved case the left premise repeats the partial comparison at strictly smaller cost. Induction on that cost proves the assertion without assuming normalization.
+
+\section{How many updates must we try?}\label{sole:76}
 On \emph{closed} words a saturated term has rank two exactly when it has the form $R\,u$. Indeed the left child must have rank one and the only closed word of rank one is $P\,P$. On open words $P\,z\,z$ would be a counterexample.
 
-\pt{Calls}Until their first split, two calls can only advance their states. Thus
+\paragraph{Calls.} Until their first split, two calls can only advance their states. Thus
 \[
           R\,u\eqb R\,v
           \quad\Longleftrightarrow\quad
@@ -90,21 +111,22 @@ Let $\ell>0$ be the number of left edges from the root of $A$ to its leftmost le
 \]
 Indeed every operator on that path has positive rank. On a bare argument the first image may have a different rank, but it is always non-bare. Subsequent ranks increase by $\ell$. In particular $r(A^i(w))\ge i$ for every $w$.
 
-One update gives an application. Substituting that application into a fork gives a saturated term. If $h,k$ are saturated then $A(h)\eqb A(k)$ implies $h\eqb k$ at no higher cost. Follow the left children and use splitting at each fork. Consequently we can cancel common outer updates until $\min(i,j)\le2$. The rank on that shorter side is bounded, and the other time cannot exceed the same rank. A sufficient bound for both is
+One update gives an application. Substituting that application into a fork gives a saturated term. If $h,k$ are saturated then $A(h)\eqb A(k)$ implies $h\eqb k$ at no higher cost. Induct on the shape. The leaf is immediate. At a fork both instantiated left subshapes are saturated, since adding arguments preserves saturation. Splitting gives the comparison of these subshapes at lower cost. Apply induction there. Consequently we can cancel common outer updates until $\min(i,j)\le2$. The rank on that shorter side is bounded, and the other time cannot exceed the same rank. A sufficient bound for both is
 \[
        N=r(u)+r(v)+r(A(u))+r(A(v))+\ell .
 \]
 Try all $0\le i,j\le N$. This proves \lean{SoleProof}{calls}{134}. It also explains why this argument is valid with $A(w)$ replaced by $B(P,w)$ whenever the leftmost leaf of $B$ is the second parameter and $\ell>0$. Only this part of the argument extends immediately. See \lean{SoleClock}{comparison}{143}.
 
-\pt{The example revisited}For $D(w)=w\,w$ we must compare $D^{j+1}(R)$ with $D^j(S(R))$. At $j=0$ the first is saturated and the second partial. At $j=1$ the first is $D(R)\,D(R)$. The second contracts in one step to $D(R)\,D(S(R))$. Both prefixes are saturated. Splitting would equate $D(R)$ and $D(S(R))$, of ranks two and three. For $j>1$ cancel the common doubling steps down to $j=1$. So there is no meeting.
+\paragraph{The example revisited.} For $D(w)=w\,w$ we must compare $D^{j+1}(R)$ with $D^j(S(R))$. At $j=0$ the first is saturated and the second partial. At $j=1$ the first is $D(R)\,D(R)$. The second contracts in one step to $D(R)\,D(S(R))$. Both prefixes are saturated. Splitting would equate $D(R)$ and $D(S(R))$, of ranks two and three. For $j>1$ cancel the common doubling steps down to $j=1$. So there is no meeting.
 
-\pt{Other saturated terms}Above rank two, for each saturated side $l\,b$ allow the pair $(l,b)$. If $l=P\,a$ with $a$ non-bare, also allow $(D(a),A(b))$. Try one pair on each side and compare the two operators and the two arguments. These tests suffice by one root step or none. Conversely follow a proof to its first split. A root step, when available, leaves a saturated prefix. Restore later steps on that prefix. This gives one of the listed choices with both proofs cheaper.
+\paragraph{Other saturated terms.} Above rank two, for each saturated side $l\,b$ allow the pair $(l,b)$. If $l=P\,a$ with $a$ non-bare, also allow $(D(a),A(b))$. Try one pair on each side and compare the two operators and the two arguments. These tests suffice by one root step or none. Conversely follow a proof to its first split. A root step, when available, leaves a saturated prefix. Restore later steps on that prefix. This gives one of the listed choices with both proofs cheaper.
 
-\newpage
-\head{3.\quad A finite search for arbitrary input trees}
-Reject unequal ranks or different classes and accept identical words. Use the alternatives on pages~2--3. When calling a rule, pass only its requested children to the search. In particular the intermediate contractum $D(a)\,A(b)$ is split \emph{before} storage. Each requested side is built by taking subtrees and substituting a single word into $A$ or $D$, possibly repeatedly.
+\section{Finite search on arbitrary input trees}\label{sole:104}
+Reject unequal ranks or different classes and accept identical words. Use the alternatives in Sections~2--3. When calling a rule, pass only its requested children to the search. In particular the intermediate contractum $D(a)\,A(b)$ is split \emph{before} storage. Each requested side is built by taking subtrees and substituting a single word into $A$ or $D$, possibly repeatedly.
 
-\pt{Bounding the stored words}Let height count edges on a longest root-to-leaf path. Put $K$ equal to the largest of the two input heights and the height of $A$. Thus $K\ge1$. Include all words of height at most $K$. Close this set under $T(w)$ for $T$ of height at most $K$ and $w$ already included and non-bare. This set is closed under subtrees. A subtree of $T(w)$ is either a subtree of $w$ or has the form $T'(w)$ for a subtree $T'$ of $T$. Substitution on bare $P$ gives a small word already included. This accounts for every generated request.
+\paragraph{Bounding the stored words.} Let height count edges on a longest root-to-leaf path. Put $K$ equal to the largest of the two input heights and the height of $A$. Thus $K\ge1$. For the proof only, take the least class containing all words of height at most $K$ and closed under $T(w)$ for $T$ of height at most $K$ and $w$ already included and non-bare. This class can be infinite. It is closed under subtrees by induction on its construction. A subtree of $T(w)$ is either a subtree of $w$ or has the form $T'(w)$ for a subtree $T'$ of $T$. Substitution on bare $P$ gives a small word already included. This accounts for every generated request.
+
+Here $T$ is a tree \emph{all of whose leaves are the placeholder}. In particular, $P\,w$ with a fixed left leaf is not an operation $T(w)$. The only constructors requested by the rules are substitution into $A$ and $D$, taking subtrees, and iteration of the first substitution. The larger collection of uniform shapes of height at most $K$ is convenient because it contains their subshapes.
 
 Every word $w$ in this set satisfies
 \[
@@ -114,7 +136,22 @@ In the initial set the inequality is immediate. For a non-leaf $T$, substitution
 
 Therefore if the common rank exceeds $K+1$, both left children are saturated. A bare or partial word has rank at most its height, and an application with partial operator adds just one to that operator's rank. Split such large pairs at once. These splits decrease actual height. All remaining vertices have both heights at most $K(K+2)$. This proves finiteness without bounding the set of reducts. See \lean{SoleBound}{height\_bound}{148}.
 
-\pt{Cycles}Store the current pair on the current path. If it is already there, fail that alternative. Otherwise try the finitely many alternatives, requiring success for every child of one alternative. Termination follows by counting unused bounded pairs, then tree height for the intervening splits. Soundness follows by rebuilding a proof from successes. For completeness choose a least-cost proof at each positive vertex. The necessary children of one alternative have strictly smaller minimum cost, so none can revisit an ancestor. This proves the theorem. The \lean{SoleDecide}{visit}{38} implementation stores only a path.
+There are only finitely many ordered binary trees on one letter of that bounded height. A call requests only finitely many pairs by the time bound. Before any such pair is stored, the forced splits decrease height and hence form a finite tree. We need no bound on the heights of arbitrary reducts.
 
-\pt{Scope}The \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{original problem of Richard Statman} allows mixtures. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/output/pdf/tlca7.pdf}{Two letters suffice} for undecidability. For a single letter, erasing bodies are covered by a \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/output/pdf/erasing.pdf}{separate argument}. A general $B(a,b)$ can combine two unrelated subtrees. The height argument above no longer applies. Whether one fixed binary letter suffices remains open here.
+\begin{proof}[Proof of Theorem~1]
+Store the current pair on the current path. If it is already there, fail that alternative. Otherwise try the finitely many alternatives, requiring success for every child of one alternative. Termination follows by counting unused bounded pairs, then tree height for the intervening splits. Soundness follows by rebuilding a proof from successes. For completeness choose a least-cost proof at each positive vertex. The necessary children of one alternative have strictly smaller minimum cost, so none can revisit an ancestor. This proves the theorem. The \lean{SoleDecide}{visit}{38} implementation stores only a path.
+\end{proof}
+
+\paragraph{Scope.} The \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{original problem of Richard Statman} allows mixtures. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/output/pdf/tlca7.pdf}{Two letters suffice} for undecidability. For a single letter, erasing bodies are covered by a \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/output/pdf/erasing.pdf}{separate argument}. A general $B(a,b)$ can combine two unrelated subtrees. The height argument above no longer applies. Whether one fixed binary letter suffices remains open here.
+
+\section*{Lean verification}
+\lean{SoleDecide}{correct}{133} identifies the Boolean test with full conversion for every update shape and both input shapes. It includes the leaf by $\eta$. The program may try an extra split when class separation already excludes a match. This does not affect its answers. The fork case uses the bound in \lean{SoleBound}{height\_bound}{148}, together with the proof-cost statements on splitting, partials and calls. The mixed update statement in \lean{SoleClock}{comparison}{143} bounds a disjunction of residual comparisons. It does not decide those comparisons.
+
+Run \texttt{python3.12 scripts/check\_formal.py} from the repository root with Lean 4.33.1 to check the formal results and replay the compiled modules.
+
+\begin{thebibliography}{9}
+\bibitem{statman} R. Statman. \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Problem 7}. TLCA list of open problems.
+\bibitem{hs} J. R. Hindley and J. P. Seldin. \emph{Lambda-Calculus and Combinators, an Introduction}. Cambridge University Press, 2008.
+\bibitem{criterion} \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/f2178d67e1e1f64c0163203c19eed5888e8ad179/output/pdf/head.pdf}{Four proof rules for equality below order three}. TLCA 7 project, 2026.
+\end{thebibliography}
 \end{document}

@@ -1,24 +1,34 @@
+% Standalone source. From the repository root, run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode -o OUTPUT paper/head.tex
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{125870}
-\usepackage[colorlinks,urlcolor=ink,linkcolor=ink]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
 \hypersetup{pdftitle={Four proof rules for equality below order three}}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
-\setlength{\abovedisplayskip}{7pt}
-\setlength{\belowdisplayskip}{7pt}
-\newcommand{\parthead}[1]{\vspace{3pt}{\large\bfseries\color{ink}#1}\par}
-\newcommand{\runhead}[1]{{\small\color{ink} TLCA 7 \quad / \quad #1 \hfill 13 December 2026}\par\vspace{5pt}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
 \newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/ba78cb1eb283d5ba6b1d802df7147f1ce2f5b549/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
 \newcommand{\be}{\beta\eta}
 \newcommand{\hd}{\mathrel{\to_{\rm h}}}
 \newcommand{\rr}{\mathrel{\Vdash}}
 \newcommand{\J}[2]{J(#1,#2)}
+
+\title{Four proof rules for equality below order three}
+\author{}
+\date{13 December 2026}
+
 \begin{document}
-\fontsize{12}{15}\selectfont
-\runhead{THE CRITERION}
-{\LARGE\bfseries Four proof rules for equality\\[3pt] below order three}
+\maketitle
 
 Let $A\,x\,y=x\,y$ and $I\,x=x$. Neither $A$ nor $I$ can take a
 step by itself. Yet their lambda translations are equal by $\eta$.
@@ -32,15 +42,17 @@ fresh variable $v$. The comparisons are
 \]
 Now the matching variables finish the proof.
 
-\textbf{Theorem.} For any two open or closed words $M,N$ over all proper unary and
+\begin{theorem}\label{result:35}
+For any two open or closed words $M,N$ over all proper unary and
 binary combinators, their lambda translations are $\be$-convertible
 if and only if $\J MN$ has a finite proof by the four rules below.
 The search branches finitely but may run forever on unequal inputs.
+\end{theorem}
 The decision question in
 \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Statman's TLCA 7}
-remains open here.
+is not decided by this criterion. The later two-letter reduction answers it negatively.
 
-\parthead{Words and head steps}
+\paragraph{Words and head steps}
 An atom of order $r\in\{1,2\}$ has a nonempty application tree on
 $x_1,\dots,x_r$ alone as its body. Their order is arbitrary. Repetition and omission are allowed.
 The atom translates to that body under $\lambda x_1\ldots x_r$.
@@ -56,7 +68,7 @@ $\hd$ substitutes $U_1,\ldots,U_r$ in its body and reapplies the remaining
 arguments in order. Call the word \emph{ready} if $h$ is an atom and
 $k<r$. A variable head allows neither case. There is no step inside an argument.
 
-\parthead{How to prove $\J MN$}
+\paragraph{How to prove $\J MN$}
 \textbf{Variable.} Finish if $M$ and $N$ are the same variable.
 
 \textbf{Split.} If both roots are applications $F\,U$ and $G\,V$, prove
@@ -76,27 +88,29 @@ Follow each reduction with a record of head steps and fresh variables.
 Pair the two records at the common term. This removes the lambda term
 from the proof, even when the two paths remove binders in different ways.
 
-\newpage
-\runhead{FOLLOWING A REDUCTION}
-\parthead{1. Why the opening test suffices}
+\section{Why the opening test suffices}
 Each rule preserves equality from premises to conclusion. Splitting uses
 congruence. A head step translates to one or two $\beta$ steps. Opening
 abstracts over $z$ and then contracts $\eta$ on each side. Thus every
 finite proof gives full conversion.
 
-\textbf{Opening lemma.} If $\J{M\,z}{N\,z}$ for fresh $z$, then $\J MN$,
+\begin{lemma}[Opening]\label{result:87}
+If $\J{M\,z}{N\,z}$ for fresh $z$, then $\J MN$,
 even without the readiness condition.
+\end{lemma}
 
-\textbf{Proof.} Induct on the given proof. If either $M$ or $N$ is ready,
+\begin{proof}
+Induct on the given proof. If either $M$ or $N$ is ready,
 use Open. Otherwise neither $M\,z$ nor $N\,z$ is ready. A variable head
 stays a variable head and a saturated atom stays saturated. The given
 proof can therefore end only in Split or Step. A split already includes
 $\J MN$. A step must be a step in $M$ or $N$ with the final $z$ reattached.
 The new head computation cannot introduce $z$. Apply induction to the
 premise, then take the original step without the final argument.
-\hfill$\square$
 
-\parthead{2. A word and a lambda term}
+\end{proof}
+
+\section{A word and a lambda term}
 For completeness we must handle reductions in any order, even below a
 binder where the result is no longer a translated word. A \emph{trace}
 $M\rr T$ is a finite proof relating a word on the left to a lambda term
@@ -135,9 +149,7 @@ The formal versions are \lean{Head}{213}{J.unprobe},
 \lean{Traces}{8}{Trace}, \lean{Traces}{124}{initial} and
 \lean{Traces}{50}{Trace.sub}.
 
-\newpage
-\runhead{COMPLETENESS}
-\parthead{3. Every reduct has a trace}
+\section{Every reduct has a trace}
 We prove two statements together by induction on a trace $M\rr T$.
 \begin{enumerate}
 \setlength{\itemsep}{0pt}
@@ -173,7 +185,7 @@ This gives precisely $M\,z\rr V$.
 Induction on reduction length now gives a trace to every forward
 $\be$ reduct of the translation. See \lean{Traces}{87}{Trace.preserve}.
 
-\parthead{4. Two traces to one term}
+\section{Two traces to one term}
 Suppose $M\rr T$ and $N\rr T$. Give a variable trace weight zero.
 All other rules add one to the sum of their premise weights, except
 the last rule, which adds two. Induct on the sum for both traces.
@@ -190,15 +202,16 @@ At a variable finish. At an application use induction twice and Split.
 At a binder take a common fresh name, use induction on the two traces
 of the body, then apply the opening lemma. See \lean{Traces}{149}{merge}.
 
-\newpage
-\runhead{WHAT THE SEARCH LEAVES OPEN}
-\parthead{5. The exact scope}
+\section{The exact scope}
+
+\begin{proof}[Proof of Theorem~1]
 By \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/ba78cb1eb283d5ba6b1d802df7147f1ce2f5b549/formal/FrontierResearch/ChurchRosser.lean\#L228}{Church--Rosser for untyped $\be$},
 convertible translations have a common forward reduct, even when
 intermediate terms in the conversion were arbitrary. The two paths
 use only forward contractions in arbitrary contexts. Section 3 supplies
 traces to that reduct from the two words. Section 4 gives $\J MN$.
-Together with soundness this proves the theorem.\hfill$\square$
+Together with soundness this proves the theorem.
+\end{proof}
 
 It follows that full conversion on words is exactly the least
 congruence containing the saturated equations and the rule that
@@ -207,7 +220,7 @@ admits all four proof rules, while full conversion is itself such a
 congruence. The proof never translates arbitrary lambda terms back to
 combinators.
 
-\parthead{6. An infinite search on an unequal pair}
+\section{An infinite search on an unequal pair}
 The proof rules offer only finitely many choices at each pair, up to
 renaming. Searching by increasing proof height will find every finite
 proof. But consider the two unary atoms
@@ -223,7 +236,7 @@ all $k$ simultaneously. Even remembering every pair already visited
 leaves infinitely many distinct pairs. See \lean{Traces}{253}{grow} and
 \lean{Traces}{258}{growing\_negative}.
 
-\parthead{7. What a negative answer needs}
+\section{What a negative answer needs}
 A relation on pairs certifies inequality if it contains the starting
 pair and meets four conditions at every member. It excludes matches
 of identical variables. For each available split it contains at least
@@ -239,11 +252,21 @@ follow from enumerating finite descriptions with an effective soundness
 check covering every unequal closed pair, in parallel with the proofs.
 We have no such enumeration.
 
-\parthead{Background}
+\section*{Background}
 Hindley and Seldin, \emph{Lambda-Calculus and Combinators, an Introduction}
 (2008), pp.~82--83 give the classical fresh-variable rule $\zeta$.
 Their \href{https://www.cambridge.org/core/books/abs/lambdacalculus-and-combinators/correspondence-between-and-cl/08BFC8BE6693D0BF2F32768F3B705B0D}{Theorem 9.15}, p.~98,
 gives the correspondence for a language with $S,K,I$. Its reverse
 translation can use the ternary $S$. Here even the proof stays within
 the input alphabet apart from variables.
+
+\section*{Lean verification}
+For arbitrary open words, \lean{Traces}{177}{Traces.open\_iff} states the equivalence with unrestricted conversion. The closed version is \lean{Traces}{181}{mixed\_iff}. The failure relation and growing example are separate results. The proof criterion alone gives no terminating test for negative instances.
+
+Run \texttt{python3.12 scripts/check\_formal.py} from the repository root with Lean 4.33.1 to check the formal results and replay the compiled modules.
+
+\begin{thebibliography}{9}
+\bibitem{statman} R. Statman. \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Problem 7}. TLCA list of open problems.
+\bibitem{hs} J. R. Hindley and J. P. Seldin. \emph{Lambda-Calculus and Combinators, an Introduction}. Cambridge University Press, 2008.
+\end{thebibliography}
 \end{document}

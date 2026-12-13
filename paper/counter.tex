@@ -1,24 +1,36 @@
+% Standalone source. From the repository root, run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode -o OUTPUT paper/counter.tex
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{125870}
-\usepackage[colorlinks,urlcolor=ink,linkcolor=ink]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
 \hypersetup{pdftitle={Two closed words no finite tree automaton can separate up to conversion}}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
-\setlength{\abovedisplayskip}{6pt}
-\setlength{\belowdisplayskip}{6pt}
-\newcommand{\parthead}[1]{\vspace{3pt}{\large\bfseries\color{ink}#1}\par}
-\newcommand{\runhead}[1]{{\small\color{ink} TLCA 7 \quad / \quad #1 \hfill 13 December 2026}\par\vspace{5pt}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
 \newcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/1494b9914e2802b0153f17127481f2f81b6ae48f}
 \newcommand{\lean}[3]{\href{\src/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
 \newcommand{\be}{\beta\eta}
 \newcommand{\many}{\mathrel{\to^{*}}}
 \newcommand{\head}{\mathrel{\to_{\mathrm h}^{*}}}
+
+\title{Two closed words whose conversion classes\\ no finite tree automaton can separate}
+\author{}
+\date{13 December 2026}
+
 \begin{document}
-\fontsize{12}{16}\selectfont
-\runhead{THE RESULT}
-{\LARGE\bfseries Two closed words whose conversion classes\\[3pt] no finite tree automaton can separate}
+\maketitle
+
+\section{Statement and construction}\label{counter:20}
 
 Take four binary combinators and form two words $R\,H$ and $R\,V$.
 \[
@@ -34,11 +46,13 @@ over these letters. Translate a letter with body $b$ as $\lambda x\,y.b$.
 Write $\equiv$ for unrestricted $\be$ conversion of the translations,
 including steps under binders, modulo renaming.
 
-\textbf{Theorem.} $R\,H\not\equiv R\,V$. Yet for every finite bottom-up
+\begin{theorem}\label{result:37}
+$R\,H\not\equiv R\,V$. Yet for every finite bottom-up
 tree automaton with state function $q$, there are words $a,b$ with
 \[
           R\,H\head a,\qquad q(a)=q(b),\qquad b\many R\,V.
 \]
+\end{theorem}
 A table gives each letter a state and uses one binary operation on
 states for application. A language is regular if some such finite table
 decides membership by the final state.
@@ -50,10 +64,10 @@ Every weak step translates to two $\beta$ steps. Hence no regular tree
 language can contain the entire class of $R\,H$ and exclude the entire
 class of $R\,V$, even for weak conversion.
 
-\parthead{Why use these words?}
+\subsection{Why use these words?}
 Define $f(t)=(t\,t)\,t$. One head step takes $R\,t$ to $R\,f(t)$.
 Starting at $H$, each update adds one more $T$ after simplification.
-Starting at $V$, every update simplifies back to $V$. Page 2 explains
+Starting at $V$, every update simplifies back to $V$. Section~2 explains
 why disjoint orbits really give inequality for full $\be$ conversion.
 
 The automaton must repeat a state somewhere on the growing orbit.
@@ -62,13 +76,14 @@ The machine sees the same state, but the next update now simplifies to
 $V$. This works even when the machine is chosen after seeing both inputs.
 It rules out a proposed method of proving inequality in
 \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Statman's problem}.
-The general decidability question remains open here.
+This obstruction alone does not decide that question. A
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/main/output/pdf/tlca7.pdf}{later paper}
+proves undecidability with two fixed letters.
 
-\newpage
-\runhead{THE INEQUALITY}
-\parthead{Why the two orbits would have to meet}
+\section{Inequality}\label{counter:68}
+\subsection{Why the two orbits would have to meet}
 
-On this page use the same letters for their lambda translations. For
+In this section use the same letters for their lambda translations. For
 closed $s,t$ we claim
 \[
  R\,s\equiv R\,t\quad\Longleftrightarrow\quad
@@ -95,8 +110,8 @@ claim. A root $\beta$ step adds the outer exponent of $W$ by the same
 substitution. Church--Rosser gives a common reduct for convertible
 inputs. Its right child witnesses the required meeting.
 
-\parthead{The normal forms that distinguish the orbits}
-Put $u_i=f^i(H)$, $G_0=H$, $G_{i+1}=T\,G_i$. Page 3 gives weak
+\subsection{The normal forms that distinguish the orbits}
+Put $u_i=f^i(H)$, $G_0=H$, $G_{i+1}=T\,G_i$. Section~3 gives weak
 reductions $u_i\many G_i$ and $f^j(V)\many V$. Write
 $\tau=\lambda x\,y.y\,x$ and $c=\lambda a.\tau$. The respective normal
 forms of $G_i$ and $V$ are
@@ -111,9 +126,8 @@ and the argument $x$ in $\tau$ differs from the inner bound variable $y$. The he
 one in $v$. No $g_i$ begins with two lambdas as $\tau$ does, so
 $g_{i+1}\ne v$ too. By confluence the orbits never meet.
 
-\newpage
-\runhead{THE COLLISION}
-\parthead{Equal and unequal heights}
+\section{A collision in every finite table}\label{counter:115}
+\subsection{Equal and unequal heights}
 
 Return to literal words. We have $C\,a\to T$ and $H\,a\to a\,C\,C$.
 In particular
@@ -133,8 +147,9 @@ holds for all iterates. For $j>i$, put $d=j-i>0$. Then
 \]
 The extra argument $C$ makes the following change possible.
 
-\parthead{One different copy}
+\subsection{One different copy}
 
+\begin{proof}[Proof of Theorem~1]
 Choose any finite set of states, one state for each letter and any
 operation computing $q(a\,b)$ from $q(a),q(b)$. This includes
 nondeterministic automata by keeping sets of all possible states.
@@ -159,10 +174,9 @@ the reduction. The actual repeated state may occur much later.
 Take $a=R\,u_{i+2}$ and $b=R\,z$. The first takes $i+2$ head steps
 from $R\,H$. The second reduces inside its argument to $R\,V$.
 Their states agree, proving the theorem.
+\end{proof}
 
-\newpage
-\runhead{CONSEQUENCES AND CHECKS}
-\parthead{Which proposed proofs of inequality fail?}
+\section{Consequences for proposed proofs of inequality}\label{counter:164}
 
 Keep $R\,V$ fixed as the right input. Suppose a set $D$ of left inputs
 has the following three properties.
@@ -195,14 +209,15 @@ unsaturated heads.
 The proof leaves room for tests that compare subtrees using unbounded
 information. It gives no reduction from an undecidable problem.
 
-\parthead{Sources and formal verification}
-\small
+\subsection*{Sources}
 The input convention follows
 \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{TLCA 7, p.~1}
 and \href{https://www.cs.tau.ac.il/~nachum/rtaloop/problems/96.html}{RTA 96}.
 For $\be$ Church--Rosser see Hindley and Seldin, \emph{Lambda-Calculus
 and Combinators} (2008), Corollary 7.16.1.
 
+\section*{Lean verification}
+\small
 For the orbit argument Lean uses
 \lean{Orbit}{162}{independent\_mixed}.
 See \lean{Counter}{252}{unequal},
@@ -215,4 +230,12 @@ The condition on a fixed right input is
 \lean{CounterTables}{97}{no\_two\_table} and
 \lean{CounterTables}{114}{no\_three\_table}.
 The elementary reductions to that condition are given above.
+
+Run \texttt{python3.12 scripts/check\_formal.py} from the repository root with Lean 4.33.1 to check the formal results and replay the compiled modules.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{statman} R. Statman. \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Problem 7}. TLCA list of open problems.
+\bibitem{hs} J. R. Hindley and J. P. Seldin. \emph{Lambda-Calculus and Combinators, an Introduction}. Cambridge University Press, 2008.
+\end{thebibliography}
 \end{document}

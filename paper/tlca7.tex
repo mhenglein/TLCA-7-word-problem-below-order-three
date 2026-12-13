@@ -1,18 +1,24 @@
+% Standalone source. From the repository root, run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode -o OUTPUT paper/tlca7.tex
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=24mm,top=22mm,bottom=24mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{125870}
-\usepackage[colorlinks,urlcolor=ink,linkcolor=ink]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
 \hypersetup{pdftitle={Two fixed binary combinators suffice for an undecidable word problem}}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
-\setlength{\abovedisplayskip}{5pt}
-\setlength{\belowdisplayskip}{5pt}
-\newcommand{\parthead}[1]{\vspace{3pt}{\large\bfseries\color{ink}#1}\par}
-\newcommand{\runhead}[1]{{\small\color{ink} TLCA 7 \quad / \quad #1 \hfill 13 December 2026}\par\vspace{4pt}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
 \newcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/bcff18b0b7037f0abf1b36d21161e304092c1a9c}
 \newcommand{\lean}[3]{\href{\src/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
-\newcommand{\checks}[1]{\par\vfill{\small\color{ink}Lean\quad #1}\par}
 \newcommand{\be}{\beta\eta}
 \newcommand{\many}{\mathrel{\to^{*}}}
 \newcommand{\wk}{\mathrel{\rightsquigarrow^{*}}}
@@ -22,12 +28,18 @@
 \newcommand{\add}{\operatorname{add}}
 \newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
 \newcommand{\cm}{\href{https://doi.org/10.4230/LIPIcs.FSCD.2022.16}{Dudenhefner, FSCD 2022}}
-\begin{document}
-\fontsize{11.35}{14.0}\selectfont
-\runhead{THE RESULT}
-{\LARGE\bfseries Two fixed binary combinators suffice\\[2pt] for an undecidable word problem}
 
-\textbf{Theorem.} There are two fixed proper binary combinators $T,X$,
+\title{Two fixed binary combinators suffice\\ for an undecidable word problem}
+\author{}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Statement and construction}\label{tlca7:27}
+
+\begin{theorem}\label{result:30}
+There are two fixed proper binary combinators $T,X$,
 each using both arguments, and a fixed $h$ such that for
 \[
  G=X\,T,\qquad G_i=T^iG,\qquad W_n=(X\,X)\,G_{n+100},
@@ -35,6 +47,7 @@ each using both arguments, and a fixed $h$ such that for
 both $\{n:W_n\equiv W_h\}$ and $\{n:W_n\equiv W_{n+1}\}$ are
 computably enumerable complete under computable many-one reductions.
 Only a string of $T$ prefixes varies.
+\end{theorem}
 
 This strengthens our \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/main/output/pdf/three.pdf}{three-letter result}
 for \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Statman's TLCA 7}
@@ -46,7 +59,7 @@ Write $\wk$ for zero or more contractions of saturated letters in
 application contexts. These give beta steps. Weak steps can miss eta.
 Application associates left and $x^{i+1}a=x(x^ia)$, $x^0a=a$.
 
-\parthead{Use the same letter twice}
+\subsection{Use the same letter twice}
 Take
 \[
  T\,x\,y=y\,x,\qquad X\,x\,y=x^7\big((x\,x)\,B(x,y)\big).
@@ -61,7 +74,7 @@ The price is a context around each recursive call.
 An equal-time meeting suffices for equality. For the converse, we recover
 a meeting at possibly different times. This is enough for a stationary target and for runs separated by a bit until halt.
 
-\parthead{The finite body}
+\subsection{The finite body}
 Use a circuit $M$, an application tree on two placeholders. For given
 $x,y$ form the following subtrees, expanding every abbreviation by copying.
 \[
@@ -73,25 +86,26 @@ $x,y$ form the following subtrees, expanding every abbreviation by copying.
 \]
 On data inputs both placeholders reduce to $T\,T$, which is idempotent.
 This lets us prove the arithmetic before choosing $M$. On a recursive
-call they carry a height and a bit. Pages 4--8 verify the construction.
+call they carry a height and a bit. Sections~4--8 verify the construction.
 
 The distinction from the earlier loop is necessary for this alphabet.
 The body of $X$ contains at least nine $x$ leaves and at least three $y$
 leaves (already in $Z$). Both arguments of $T$ occur once.
 By \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/main/output/pdf/three.pdf}{Appendix G of the three-letter paper},
 no word on $T,X$ can equal even a single call of the old loop.
-\checks{\lean{Dual}{19}{wire}, \lean{Dual}{28}{switch},
-\lean{PairOrbit}{29}{letters}, \lean{PairResult}{52}{result}.}
-\newpage
-\runhead{WHY CONVERSION CANNOT CREATE A FALSE MATCH}
-\parthead{Two bounds on equality}
+
+\section{Two bounds on convertibility}\label{tlca7:86}
+\subsection{Two bounds on equality}
 Put $u'=B(X,u)$ and let $u_i$ be its iterates starting at $u_0=u$.
+
+\begin{lemma}[Meeting bounds]\label{result:89}
 For any words $u,v$,
 \[
  (\exists i\ u_i\equiv v_i)\quad\Longrightarrow\quad
  R\,u\equiv R\,v\quad\Longrightarrow\quad
  (\exists i,j\ u_i\equiv v_j).
 \]
+\end{lemma}
 For the first arrow unfold both calls $i$ times. The same $7i$ copies of
 $X$ surround both calls. For the other arrow use the
 \href{\src/output/pdf/head.pdf}{finite head criterion}, proved separately
@@ -106,7 +120,7 @@ holds precisely when there is a finite comparison by the following rules.
 fresh variable and compare again.
 \end{enumerate}
 
-\parthead{Mark one call}
+\subsection{Mark one call}
 Suppose no state on one orbit equals any state on the other. For either orbit $S$ of
 literal iterates mark words by the grammar
 \[
@@ -118,7 +132,7 @@ $B(X,a)$ under seven prefixes. In $(X\,K_S)\,w$ it produces
 $K_S^7((K_S\,K_S)B(K_S,w))$, which still has a mark on the left.
 Further arguments stay attached. The bare $R$ has no head step.
 
-\parthead{What cannot equal a call}
+\subsection{What cannot equal a call}
 Call a tree pure if all its leaves are variables. Two equal pure
 trees are identical by Church--Rosser, since both are normal.
 If $X$ equalled a pure $p$, apply both to fresh $a,b$.
@@ -134,28 +148,30 @@ comparison would equate $X$ to a pure tree. For the three mark forms
 follow respectively the left, right and left comparison, each with a
 live child. Finally no live word equals $X$. Applying both to two
 fresh variables keeps one live and makes the other equal to a pure tree.
-\checks{\lean{Traces}{177}{open\_iff}, \lean{Wrapped}{78}{mark\_move},
-\lean{Wrapped}{168}{synchronized}, \lean{Reflection}{83}{notX}.}
-\newpage
-\runhead{REFLECTION \quad / \quad HOW TO ANSWER A FRESH TEST}
-\parthead{Fix the orbits before substituting}
+
+\section{Reflection under substitution}\label{tlca7:140}
+\subsection{Fix the orbits before substituting}
 Write $S=\{u_i:i\ge0\}$ and $V=\{v_j:j\ge0\}$. The machine uses
 closed initial words and thus closed states throughout. The argument
 also works for open states. Write $s\sim t$ for the existence of a
-finite comparison by the four rules on page 2. Put
+finite comparison by the four rules in Section~2. Put
 \[
  D=(K_S\times K_V)\ \cup\ (\{R\}\times K_V)\ \cup\ (K_S\times\{R\}).
 \]
+
+\begin{lemma}[Reflection]\label{result:149}
 For every simultaneous substitution $\sigma$ of words for free variables,
 we prove
 \[
  s\sim t\quad\land\quad(\sigma s,\sigma t)\in D
  \quad\Longrightarrow\quad\exists i,j\quad u_i\equiv v_j .
 \]
+\end{lemma}
 Only $s,t$ are substituted. We test the resulting words against the
 \emph{fixed} sets $S,V$. For example, collapsing two distinct variables
 to one word cannot by itself put that word in both sets.
 
+\begin{proof}[Proof of the reflection lemma]
 Induct on the original comparison, keeping $\sigma$ arbitrary. We may
 also use equality of the substituted ends of any child comparison.
 This follows from substitution for free variables in $\be$ conversion,
@@ -171,7 +187,7 @@ It belongs to both orbits, so the conclusion follows.
 
 \textbf{Head step.} Substitution preserves the step since it changes
 neither the head letter nor its supplied arguments' positions. A mark
-stays on its orbit by page 2, and $R$ cannot step. Apply induction
+stays on its orbit by Section~2, and $R$ cannot step. Apply induction
 on the remaining comparison.
 
 \textbf{Fresh test.} Keep all previous images. If the left image is $R$,
@@ -182,21 +198,20 @@ marks, one on each orbit. Apply induction to that premise.
 
 \textbf{Split.} Substitution preserves the two applications. Against
 $R=X\,X$, every mark has a live child compared with $X$, impossible
-by page 2. For two marks inspect the left children.
+by Section~2. For two marks inspect the left children.
 \begin{itemize}
 \setlength{\itemsep}{1pt}
 \item $R,R$ gives equality of states on the right. For $X,X$ apply
 induction on the right. For two marks apply it on the left.
-\item $X$ against $R$ or a mark contradicts page 2. For $R$ against
+\item $X$ against $R$ or a mark contradicts Section~2. For $R$ against
 a mark apply induction on the left. This covers either orientation.
 \end{itemize}
 Finally use the identity substitution on the comparison of $R\,u,R\,v$.
 The two root marks give the required meeting.
-\checks{\lean{Reflection}{100}{mapped}, \lean{Reflection}{148}{Facing.test},
-\lean{Reflection}{184}{recover}, \lean{Reflection}{196}{reflection}.}
-\newpage
-\runhead{DATA \quad / \quad SIX EXTRA PREFIXES GIVE SEVEN}
-\parthead{Cancellation}
+\end{proof}
+
+\section{Calculation with stacks}\label{tlca7:198}
+\subsection{Cancellation}
 Write $T_i=T^iT$ and $F(n)=G\,G_n$. Two reversals give
 $(T\,a)(T\,b)\wk a\,b$. Cancel common prefixes, then use one reversal
 if more remain on the left. Thus $T_i\,T_j\wk T_{i*j}$, with
@@ -220,7 +235,7 @@ $d(n)=\max(1,n)+7$. The three remaining products follow.
 \end{array}
 \]
 
-\parthead{Start at zero}
+\subsection{Start at zero}
 In $B(T,G_n)$, $C$ gives $T_{14}$ at zero and $F(0)$ otherwise.
 Compute the following columns from left to right. Use $F(0)$ only
 after completing its own column.
@@ -243,18 +258,16 @@ $0\le r<6$, the same identity steps therefore give
 \[
  F(n)\wk\begin{cases}G_{7m+1}&r=0,\\ T_{7m+30-3r}&r>0.\end{cases}
 \]
-\checks{\lean{PairStacks}{47}{gT}, \lean{PairStacks}{69}{zero},
-\lean{PairStacks}{151}{products}, \lean{PairStacks}{169}{testPair}.}
-\newpage
-\runhead{RECURSION \quad / \quad HOW THE CIRCUIT GETS ITS INPUT}
-\parthead{What to ask of $M$}
+
+\section{The input to the circuit}\label{tlca7:249}
+\paragraph{What to ask of $M$}
 Choose $k\ge0$ and natural triples $(e_j,p_j,q_j)$ for $0\le j<6^k$.
 Put $H=\max_j(e_j+p_j+q_j)$ and $N_0=\max(240\cdot6^k,6(H+1))$.
 For $n\ge N_0$ write
 \[
  f(n)=(1+e_j)\fl{n/6}+p_j-q_j,\qquad j=n\bmod 6^k .
 \]
-Pages 6--7 construct a single tree $M$ with
+Sections~6--7 construct a single tree $M$ with
 \[
  M(G_n,T_1)\wk G_1,\qquad M(G_n,T_2)\wk G_{f(n)+185}.
 \]
@@ -269,7 +282,7 @@ Put $N=n+100$ and $y=G_N$. In the table write $[i]=G_{N-i}$.
 \end{array}
 \]
 
-\parthead{Derive the first row before starting the second}
+\subsection{Derive the first row before starting the second}
 For $x=[1]$ the first entry is $F(0)\,y\wk [25]$.
 Given $C\wk[s]$ with $s=25$ or $75$, $C\,C\wk T_{26}$ and $J\wk T_1$.
 Thus $D_i\wk[s+i]$ for the four indices used here. In row order, $y\,D_{29}$
@@ -291,17 +304,15 @@ The seven applications give $[17],T_{35},[36],T_{53},[54],T_{74},[75]$.
 This supplies the missing first entry. The last product subtracts 85,
 so $B(X,G_{n+100})\wk G_{f(n)+100}$.
 
-\parthead{Recover the height}
+\subsection{Recover the height}
 $T\,u\equiv T\,v$ implies $u\equiv v$ by testing on a fresh variable
 and using Church--Rosser. On distinct fresh $a,b$, $G\,a\,b$ exposes
 head $b$ while $(T\,u)\,a\,b$ exposes $a$. Such heads survive reduction.
 Cancel common prefixes to get $G_i\equiv G_j$ exactly for $i=j$.
-Thus along high orbits pages 2--3 apply directly to heights by induction.
-\checks{\lean{PairSwitch}{25}{row}, \lean{PairSwitch}{95}{update},
-\lean{PairOrbit}{82}{compareStates}.}
-\newpage
-\runhead{ARITHMETIC \quad / \quad BUILDING A FINITE TREE}
-\parthead{Constants and bits from $y=G_n$}
+Thus along high orbits sections~2--3 apply directly to heights by induction.
+
+\section{Arithmetic by application}\label{tlca7:303}
+\paragraph{Constants and bits from $y=G_n$}
 Assume $n\ge240$. Write $\dec z=z\,T_1$. Build trees with only the
 input leaf. Copying, application and substitution of a tree at all leaves
 preserve the claimed reductions by closure under contexts.
@@ -318,7 +329,7 @@ $F(6)\wk G_8$ if $n\equiv i\bmod6$, otherwise $T_7$.
 Apply the result to $T_{26}$ to get $T_{25}$ or $T_{20}$, then to
 $T_{20}$ and decrement three times. This is the residue bit.
 
-\parthead{Build a high reference}
+\subsection{Build a high reference}
 Write $n=6m+r$. Apply each bit $i=1,\ldots,5$ to $y$ in turn $i$ times.
 The result is $Y=G_{6m}$. Form $G_6\,Y$ and $G_4\,Y$, giving $G_L$
 and $T_{7m+17}$ where $L=7m-6$. Decrement the latter 30 times to
@@ -327,10 +338,10 @@ at least one twelfth of the original $n$. By addition, $12c+1$ growth
 steps from the start give $L\ge cn$.
 
 For $P=G_a,Q=G_d$, choose $L$ at least 15 above the operand
-heights (above $a+d$ for addition). Write $D(P)=P\,T_{L-7}\wk T_{L-a}$. Page 4 gives
+heights (above $a+d$ for addition). Write $D(P)=P\,T_{L-7}\wk T_{L-a}$. Section~4 gives
 \[
 \begin{aligned}
- \inc(P)&=D(P)\,G_L\wk G_{a+1}, &
+ \inc(P)&=D(P)\,G_L\wk G_{a+1},\\
  \copyop(P)&=T_{L-7}\,D(P)\wk T_{a-7}\quad(a>7),\\
  \add(P,Q)&=\dec\big((\dec^7(Q\,D(P)))\,G_L\big)\wk G_{a+d}.
 \end{aligned}
@@ -338,7 +349,7 @@ heights (above $a+d$ for addition). Write $D(P)=P\,T_{L-7}\wk T_{L-a}$. Page 4 g
 Indeed $Q\,D(P)$ gives $T_{L-a-d+7}$, so the inner application to
 $G_L$ gives $G_{a+d+1}$.
 
-\parthead{Divide and test each digit}
+\subsection{Divide and test each digit}
 Use $L\ge4n$ for copying. The first growth step already supplied the
 other operand in
 \[
@@ -351,20 +362,18 @@ $E_k(\operatorname{div}(y),\fl{j/6})$. Conjunction is $(b\,T_2)c$.
 By induction this tests $n\equiv j\bmod6^{k+1}$, since the first digit
 and the quotient digits determine the residue. The bound $n\ge240\cdot
 6^{k+1}$ passes to the quotient with exponent $k$.
-\checks{\lean{PairArithmetic}{22}{digit\_ok}, \lean{PairArithmetic}{115}{large\_ok},
-\lean{PairArithmetic}{158}{quotient\_ok}, \lean{PairArithmetic}{177}{matchesAt\_ok}.}
-\newpage
-\runhead{SELECTION \quad / \quad THE TWO OUTPUTS OF $M$}
-\parthead{A conditional quotient with a constant branch}
+
+\section{Selecting the two outputs of \texorpdfstring{$M$}{M}}\label{tlca7:357}
+\subsection{A conditional quotient with a constant branch}
 For a source $z=G_{6j+r}$, $0\le r<6$, $j\ge40$, repeat the construction
-of page 6 with $z$ as input. Round to $Y=G_{6j}$ and use a reference
+of Section~6 with $z$ as input. Round to $Y=G_{6j}$ and use a reference
 at least four times the input height. Put $V=\inc(Y)$, so
 $V\wk G_{6j+1}$ and $\copyop(V)\wk T_{6j-6}$. For any bit $b$ define
 \[
  O=(b\,T_2)\,G_1,\qquad
  S(z,b)=b^7\big(\copyop(V)\,(O\,V)\big).
 \]
-Here $T_2,G_1$ also come from $z$. Page 4 gives every entry below.
+Here $T_2,G_1$ also come from $z$. Section~4 gives every entry below.
 \[
 \begin{array}{c|cccc}
  b&O&O\,V&\copyop(V)\,(O\,V)&S(z,b)\\ \hline
@@ -375,7 +384,7 @@ Here $T_2,G_1$ also come from $z$. Page 4 gives every entry below.
 Thus the false output is constant even though $z$ occurs many times.
 Similarly $I(z,b)=(b\,T_2)G_2$ yields $G_2$ on true and $G_1$ on false.
 
-\parthead{Scan the fixed table}
+\subsection{Scan the fixed table}
 Return to $y=G_n$, $n\ge N_0$, $m=\fl{n/6}$. Define
 $P\oplus Q=\dec(\add(P,Q))$. If $P,Q$ have positive heights $a,w+1$,
 then $P\oplus Q$ has height $a+w$. Start at $\operatorname{div}(y)$.
@@ -392,7 +401,7 @@ the stack. The true row adds $e_i m+p_i$ and subtracts $q_i$, safely
 since $m\ge H+1$. Even before decrementing, sums are at most
 $D+1$ for $D=m+Hm+H$. Use $L\ge(H+4)n\ge D+1+15$.
 
-\parthead{Apply the external bit}
+\subsection{Apply the external bit}
 Apply $\oplus G_2$ to the result 184 times, obtaining $Q$ at height
 $q=f(n)+184$. Starting at $Q$ apply $\oplus\inc(Q)$ five times,
 keeping the second operand fixed. This gives $Z'$ at height $6q$.
@@ -400,11 +409,9 @@ Use $L\ge12(H+10)n\ge6(D+184)+1+15$ for these sums.
 Finally put $M(y,b)=S(Z',b)$. Since $6q\ge240$, the table gives
 $G_{f(n)+185}$ or $G_1$ as required. All repetitions have fixed finite
 counts. Expanding the trees leaves only $y,b$.
-\checks{\lean{PairArithmetic}{205}{select\_ok}, \lean{PairCompiler}{62}{scan\_ok},
-\lean{PairCompiler}{105}{scale\_ok}, \lean{PairCompiler}{155}{circuit\_ok}.}
-\newpage
-\runhead{ONE FIXED PAIR \quad / \quad THE HALTING REDUCTION}
-\parthead{Fix one machine}
+
+\section{The halting reduction}\label{tlca7:406}
+\subsection{Fix one machine}
 Fix a recognizer of the halting set of machine-input pairs. This set
 is computably enumerable complete by pairing a recognizer with its input.
 By \href{https://www.scss.tcd.ie/Martin.Emms/2062/PossReading/finite_and_infinite_machines_minsky.pdf\#page=138}{Minsky, \emph{Computation: Finite and Infinite Machines},
@@ -430,7 +437,7 @@ Thus every halt reaches $(\ell,0,0)$, where $\ell$ is the new program
 length of the cleaned interpreter. Keep a bit $\varepsilon$ unchanged on real steps.
 At address $\ell$ stay in place and clear the bit.
 
-\parthead{One table for all inputs}
+\subsection{One table for all inputs}
 Let $P=6^d$ be the least such power above $2\ell+1$. For address $a$
 and counters $u,v$ set
 \[
@@ -455,14 +462,47 @@ The two indices follow
 $(17292,17293)\to(8646,8647)\to(8648,8649)\to(8648,8648)$.
 The last step clears the bit. The actual stack heights are 100 higher.
 
+\begin{proof}[Proof of Theorem~1]
 Let $N(p,c)$ encode $\operatorname{startAt}(0,p,c)$ by the formula for $n$
 above with bit zero. Only $c$ varies. Fix $h=1441P+2\ell$.
 A halt gives simultaneous meetings with the stationary $h$ and with
 the run from $N(p,c)+1$. Without a halt the first orbit avoids
 $h$ and the two parities stay distinct, even at unequal times.
-Pages 2--3 and 5 give both reductions. A decider for the pair would
+Sections 2--3 and 5 give both reductions. A decider for the pair would
 therefore decide halting. Enumerating finite comparisons covers every
-positive instance, even at low indices. \hfill$\square$
-\checks{\lean{PairMachine}{27}{target\_iff}, \lean{PairMachine}{51}{adjacent\_iff},
-\lean{Enumerate}{124}{equal\_iff}. The Turing simulation is external.}
+positive instance, even at low indices.
+\end{proof}
+
+\section*{Lean verification}
+For the exact two-letter words used here, \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/f2178d67e1e1f64c0163203c19eed5888e8ad179/formal/FrontierResearch/PairTape.lean\#L11}{\texttt{PairTape.tape}} proves the two equivalences for any finite deterministic binary Turing table and any finite tape. The program is compiled by \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/f2178d67e1e1f64c0163203c19eed5888e8ad179/formal/FrontierResearch/Minsky/Simulation.lean\#L121}{\texttt{Minsky.halts}} and supplied to the same interpreter on its encoded tape. Both tests use the same initial height. For a unary input, \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/f2178d67e1e1f64c0163203c19eed5888e8ad179/formal/FrontierResearch/PairTape.lean\#L20}{\texttt{PairTape.numbers}} proves totality of the height map in the two-counter model. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/f2178d67e1e1f64c0163203c19eed5888e8ad179/formal/FrontierResearch/PairTape.lean\#L31}{\texttt{PairTape.complements}} excludes a binary table recognizing the complement of either test on that input convention. The classification in the usual terminology of computability theory still uses the ordinary identification of machine models, effective encodings and the classical complete halting set. No forward weak-path result for this pair is asserted.
+
+\begin{description}
+\raggedright\setlength{\itemsep}{2pt}
+\item[Section~1] \lean{Dual}{19}{wire}, \lean{Dual}{28}{switch},
+\lean{PairOrbit}{29}{letters}, \lean{PairResult}{52}{result}.
+\item[Section~2] \lean{Traces}{177}{open\_iff}, \lean{Wrapped}{78}{mark\_move},
+\lean{Wrapped}{168}{synchronized}, \lean{Reflection}{83}{notX}.
+\item[Section~3] \lean{Reflection}{100}{mapped}, \lean{Reflection}{148}{Facing.test},
+\lean{Reflection}{184}{recover}, \lean{Reflection}{196}{reflection}.
+\item[Section~4] \lean{PairStacks}{47}{gT}, \lean{PairStacks}{69}{zero},
+\lean{PairStacks}{151}{products}, \lean{PairStacks}{169}{testPair}.
+\item[Section~5] \lean{PairSwitch}{25}{row}, \lean{PairSwitch}{95}{update},
+\lean{PairOrbit}{82}{compareStates}.
+\item[Section~6] \lean{PairArithmetic}{22}{digit\_ok}, \lean{PairArithmetic}{115}{large\_ok},
+\lean{PairArithmetic}{158}{quotient\_ok}, \lean{PairArithmetic}{177}{matchesAt\_ok}.
+\item[Section~7] \lean{PairArithmetic}{205}{select\_ok}, \lean{PairCompiler}{62}{scan\_ok},
+\lean{PairCompiler}{105}{scale\_ok}, \lean{PairCompiler}{155}{circuit\_ok}.
+\item[Section~8] \lean{PairMachine}{27}{target\_iff}, \lean{PairMachine}{51}{adjacent\_iff},
+\lean{Enumerate}{124}{equal\_iff}. The original argument used an external Turing simulation. The new composition above supplies it for the specified model.
+\end{description}
+
+Run \texttt{python3.12 scripts/check\_formal.py} from the repository root with Lean 4.33.1 to check the formal results and replay the compiled modules.
+
+\begin{thebibliography}{9}
+\bibitem{statman} R. Statman. \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Problem 7}. TLCA list of open problems.
+\bibitem{minsky} M. L. Minsky. \emph{Computation: Finite and Infinite Machines}. Prentice-Hall, 1967. Theorem 14.1-1, p.~257.
+\bibitem{duden} A. Dudenhefner. \href{https://doi.org/10.4230/LIPIcs.FSCD.2022.16}{Certified decision procedures for two-counter machines}. FSCD 2022, LIPIcs 228, article~16.
+\bibitem{conway} J. H. Conway. \href{https://gwern.net/doc/cs/computable/1972-conway.pdf\#page=2}{Unpredictable iterations}. 1972, pp.~220--221.
+\bibitem{criterion} \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/f2178d67e1e1f64c0163203c19eed5888e8ad179/output/pdf/head.pdf}{Four proof rules for equality below order three}. TLCA 7 project, 2026.
+\end{thebibliography}
 \end{document}
