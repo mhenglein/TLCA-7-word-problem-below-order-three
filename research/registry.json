@@ -2872,6 +2872,59 @@
       "reviews": [
         "reviews/gates.md"
       ]
+    },
+    {
+      "id": "A072",
+      "title": "Reduce the original machine problem to full mixed equality",
+      "status": "completed",
+      "path": "research/approaches/A072.md",
+      "owner": "Codex TLCA-7-reduction",
+      "next_step": "Recheck the complete proof independently.",
+      "depends_on": [
+        "C019",
+        "C042",
+        "C059",
+        "C060",
+        "C061",
+        "C062"
+      ],
+      "evidence": [
+        "notes/2026-12-13-cm2.md",
+        "formal/FrontierResearch/Reduction.lean",
+        "formal/FrontierResearch/ReductionSource.lean",
+        "formal/FrontierResearch/ReductionOrbit.lean",
+        "sources/bibliography.md"
+      ],
+      "reviews": [
+        "reviews/reduction.md"
+      ]
+    },
+    {
+      "id": "C063",
+      "title": "Halting iff unrestricted beta-eta equality of two computed words",
+      "status": "established",
+      "path": "research/claims/C063.md",
+      "owner": "Codex TLCA-7-reduction",
+      "next_step": "Verify the combined source, kernel replay and paper and retain the external theorem boundary.",
+      "depends_on": [
+        "A072",
+        "C019",
+        "C042",
+        "C059",
+        "C060",
+        "C061",
+        "C062"
+      ],
+      "evidence": [
+        "notes/2026-12-13-cm2.md",
+        "formal/FrontierResearch/Reduction.lean",
+        "formal/FrontierResearch/ReductionSource.lean",
+        "formal/FrontierResearch/ReductionOrbit.lean",
+        "sources/bibliography.md"
+      ],
+      "reviews": [
+        "reviews/reduction.md"
+      ]
     }
   ]
 }
