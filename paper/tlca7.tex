@@ -595,4 +595,65 @@ residue and prime factorization, so the orbit lemma gives the result. \hfill$\sq
 \lean{CeerCode}{163}{computable}, \lean{FirstReturn}{166}{first},
 \lean{UniversalOrbit}{156}{universal}, \lean{Combined}{137}{all\_tests},
 \lean{CeerUniversal}{44}{together}.}
+\newpage
+\renewcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/9448f59915dd579b73e05c0bc29e8bd491ef02ef}
+\runhead{APPENDIX G \quad / \quad A LIMIT ON TWO LETTERS}
+\parthead{Can we remove the third letter?}
+\textbf{Theorem.} Allow $T$ and $D$ in arbitrary positions. No such word
+is convertible to $P$, to $P\,P$, or to $P\,P$ applied to any list of arguments.
+This holds for every update tree $A$, even $A(y)=y$.
+
+This holds for every non-erasing alphabet of unary and binary letters with
+no parameter occurring exactly twice. A different encoding could preserve
+the answers to equations without preserving individual conversion classes.
+
+\parthead{A count that survives tests with fresh variables}
+We use the
+\href{\src/output/pdf/head.pdf}{finite head criterion proved in the companion paper}.
+Open words may also have free variable leaves. Their translations are
+convertible exactly when they have a finite comparison proof using these rules.
+
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item Match identical variables.
+\item Compare applications by comparing both pairs of children.
+\item Contract a saturated head on either side, retaining trailing arguments.
+\item If either head is an unsaturated letter, apply both to the same fresh variable.
+\end{enumerate}
+
+In particular this criterion accounts for eta and for steps under binders.
+Suppose every argument of each letter in $s$ occurs once or more than $k$
+times in its defining body. Suppose $s\equiv t$ where $t$ is a tree of
+variables alone. If a variable occurs at most $k$ times in $t$, its count
+in $s$ is exactly the same.
+
+Induct on the comparison proof. Matching variables gives the claim.
+At a split each target child satisfies the bound, so add the two counts.
+The target has no head step. A left head step stays in the same alphabet.
+By induction its result has the target count. Every argument containing
+the tracked variable must therefore have been copied just once. Finally,
+a fresh test leaves the target a pure tree and changes neither count.
+
+The multiplicities for $T$ are $1,1$, and for $D$ they are $21,3$.
+If even an open word $s$ on these letters equalled $P$, apply both to fresh
+$x,y$. The count of $x$ in $s\,x\,y$ is one. The pure target $(x\,x)\,A(y)$
+has two. Take $k=2$. Erasure would spoil the proof. With
+$B\,x\,z=(x\,x)(z\,x)$ and $K\,y\,u=y$, the word $B\,x\,(K\,y)$
+reduces to $(x\,x)\,y$ although no parameter occurs twice.
+
+\parthead{Why replacing the loop also fails}
+Induct on a proposed proof comparing an allowed open word to
+$(P\,P)\,u_1\cdots u_r$. The variable rule cannot apply. A left step
+preserves the allowed alphabet. A right step requires $r>0$ and replaces
+$u_1$ by $A(u_1)$, retaining the head $P\,P$. A fresh test adds an argument.
+In each case a smaller proof would have the same forbidden form.
+At a split, keep the comparison of the left children. It has one fewer
+argument if $r>0$. If $r=0$ it compares an allowed word to $P$, already
+excluded. This exhausts the rules. \hfill$\square$
+
+Whether some fixed pair suffices for undecidability remains open here.
+\checks{\lean{Traces}{177}{open\_iff}, \lean{Multiplicity}{94}{small},
+\lean{Multiplicity}{122}{open\_obstruction}, \lean{Multiplicity}{180}{erase},
+\lean{SpineBarrier}{33}{exclude}, \lean{SpineBarrier}{45}{no\_loop},
+\lean{SpineBarrier}{49}{no\_word}.}
 \end{document}
