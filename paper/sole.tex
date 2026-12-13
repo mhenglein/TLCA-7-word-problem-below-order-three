@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage[margin=25mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\definecolor{teal}{HTML}{125870}
+\hypersetup{pdftitle={Comparing one recursive binary combinator},pdfauthor={TLCA 7 project}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{teal}#1}\par}
+\newcommand{\pt}[1]{\par\textbf{#1.}\ }
+\newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/formal/FrontierResearch/#1.lean\#L#3}{\texttt{#1.#2}}}
+\newcommand{\eqb}{\mathrel{\equiv}}
+\raggedbottom
+\begin{document}
+\fontsize{12}{15}\selectfont
+{\LARGE\bfseries Comparing one recursive binary combinator\par}
+{\small TLCA 7 project \quad 13 December 2026 \quad Working paper on the one-letter question}
+
+\pt{Theorem}Let $A$ be any nonempty tree of applications with the same variable at every leaf. Fix
+\[
+                   P=\lambda x\,y.\,(x\,x)\,A(y).
+\]
+Given $A$ and any two finite application trees of $P$'s, one algorithm decides whether their untyped lambda terms are $\beta\eta$-convertible. The trees may have no normal form. This is \lean{SoleDecide}{correct}{133}.
+
+\pt{Why it works}Write $R=P\,P$, $S(u)=P\,u$ and $D(u)=u\,u$. The computation
+\[
+     R\,u\longrightarrow R\,A(u)\longrightarrow R\,A^2(u)\longrightarrow\cdots
+\]
+can grow forever. Two such computations can agree after different numbers of steps. We assign each state a rank. The rank of a call ignores its state, but the state itself gains rank after each update. We can bound the two times to try. A second bound makes the recursive comparisons of the resulting states finite.
+
+\pt{Example}Take $A=D$. Then $R\,P\eqb R\,R$ in one step. But
+\[
+                         R\,R\ \not\eqb\ R\,S(R).
+\]
+Both calls have rank two. Their state ranks start at one and two and then increase by one. Thus the first run must take one more step than the second. We will see on page~3 why even that cannot make these two states equal.
+
+\pt{Setting}Application associates to the left. The notation $\eqb$ allows arbitrary conversion, including under binders. If $A$ is a leaf, $P$ contracts by $\eta$ to $\lambda x.x\,x$. Apply the \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/output/pdf/unary.pdf}{unary procedure}, following Statman's unary result. In what follows $A$ has at least one fork.
+
+We use the \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/output/pdf/head.pdf}{four comparison rules} (\lean{Traces}{open\_iff}{177}). Two open words are equal exactly when they have a finite proof using these rules.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
+\item Compare a variable with itself.
+\item Split two applications and compare corresponding children.
+\item Take one head step on either side. This contracts $P\,u\,v$ to $D(u)\,A(v)$, leaving any further arguments in place.
+\item If either word is $P$ or $P\,u$, apply both to the same fresh variable and compare the results.
+\end{enumerate}
+Other than fresh variables no new letters occur. The cost of a proof is the maximum number of splits and fresh tests on a branch. Head steps cost zero. Finiteness of the proof is still essential.
+
+\newpage
+\head{1.\quad What survives a head step?}
+Define the rank on all words, with $z$ any variable, by
+\[
+ r(P)=r(z)=0,\qquad
+ r(s\,t)=1+\begin{cases}r(t)&r(s)=0,\\r(s)&r(s)>0.\end{cases}
+\]
+\pt{Rank is invariant}Both $P\,u\,v$ and $D(u)\,A(v)$ have rank $r(u)+2$. This calculation does not depend on the final argument of the contractum. The formula respects splitting, and application to a fresh variable always adds one. Induction on proofs gives the assertion, even with an arbitrary last tree $B(u,v)$ in place of $A(v)$. See \lean{SoleRank}{invariant}{60}.
+
+Call a word \emph{saturated} when its left child is itself an application. Every head step yields such a word. Two saturated words admit no fresh test. In any finite proof comparing them a first split must therefore occur.
+
+\pt{Splitting}For saturated $h,k$,
+\[
+                    h\,u\eqb k\,v\quad\Longleftrightarrow\quad
+                    h\eqb k\ \text{ and }\ u\eqb v .
+\]
+Until the first split, steps can only affect $h,k$ and keep them saturated. Restore these steps to the left premise. Both comparisons now have strictly lower cost. The converse is congruence. See \lean{SoleProof}{children}{89}.
+
+\pt{Three classes}A closed word is bare $P$, partial $S(a)$, or saturated. Rank separates the bare word. A partial cannot equal a saturated word $h$, even an open one. Otherwise choose a least-cost proof. Rank forces $a$ to be an application. Steps on $h$ preserve saturation. A split would compare $P$ with an application, so we must test on a fresh $z$. At the first split of
+\[
+                          S(a)\,z\quad\text{and}\quad h'\,z
+\]
+the left side has either stayed put or stepped to $D(a)\,A(z)$ and then moved only in $D(a)$. In the first case we recover a cheaper counterexample. In the second, $A(z)$ must equal $z$, impossible by rank.
+
+\pt{Partials}To compare $S(a)$ with $S(c)$, accept identical words. Otherwise try either $a\eqb c$ or $D(a)\eqb D(c)$. Both suffice. For the second, a fresh test gives identical final arguments after one step on each side. Conversely rank makes both $a,c$ non-bare in a positive, nonidentical case. A split gives the first alternative. After a fresh test, one stepped side alone would force $A(z)\eqb z$. If both step, restore the prefix moves to obtain the second alternative. If neither steps, repeat on the cheaper partial comparison. Thus some sufficient alternative has lower cost. This eliminates all probes from the actual search. See \lean{SoleProof}{partials}{212}.
+\newpage
+\head{2.\quad How many updates must we try?}
+On \emph{closed} words a saturated term has rank two exactly when it has the form $R\,u$. Indeed the left child must have rank one and the only closed word of rank one is $P\,P$. On open words $P\,z\,z$ would be a counterexample.
+
+\pt{Calls}Until their first split, two calls can only advance their states. Thus
+\[
+          R\,u\eqb R\,v
+          \quad\Longleftrightarrow\quad
+          A^i(u)\eqb A^j(v)\ \text{ for some }i,j\ge0 .
+\]
+The forward implication takes the right premise of the split, so the proof is cheaper. For the reverse implication take the indicated steps and use congruence.
+
+Let $\ell>0$ be the number of left edges from the root of $A$ to its leftmost leaf. For any non-bare $w$,
+\[
+                         r(A(w))=r(w)+\ell .
+\]
+Indeed every operator on that path has positive rank. On a bare argument the first image may have a different rank, but it is always non-bare. Subsequent ranks increase by $\ell$. In particular $r(A^i(w))\ge i$ for every $w$.
+
+One update gives an application. Substituting that application into a fork gives a saturated term. If $h,k$ are saturated then $A(h)\eqb A(k)$ implies $h\eqb k$ at no higher cost. Follow the left children and use splitting at each fork. Consequently we can cancel common outer updates until $\min(i,j)\le2$. The rank on that shorter side is bounded, and the other time cannot exceed the same rank. A sufficient bound for both is
+\[
+       N=r(u)+r(v)+r(A(u))+r(A(v))+\ell .
+\]
+Try all $0\le i,j\le N$. This proves \lean{SoleProof}{calls}{134}. It also explains why this argument is valid with $A(w)$ replaced by $B(P,w)$ whenever the leftmost leaf of $B$ is the second parameter and $\ell>0$. Only this part of the argument extends immediately. See \lean{SoleClock}{comparison}{143}.
+
+\pt{The example revisited}For $D(w)=w\,w$ we must compare $D^{j+1}(R)$ with $D^j(S(R))$. At $j=0$ the first is saturated and the second partial. At $j=1$ the first is $D(R)\,D(R)$. The second contracts in one step to $D(R)\,D(S(R))$. Both prefixes are saturated. Splitting would equate $D(R)$ and $D(S(R))$, of ranks two and three. For $j>1$ cancel the common doubling steps down to $j=1$. So there is no meeting.
+
+\pt{Other saturated terms}Above rank two, for each saturated side $l\,b$ allow the pair $(l,b)$. If $l=P\,a$ with $a$ non-bare, also allow $(D(a),A(b))$. Try one pair on each side and compare the two operators and the two arguments. These tests suffice by one root step or none. Conversely follow a proof to its first split. A root step, when available, leaves a saturated prefix. Restore later steps on that prefix. This gives one of the listed choices with both proofs cheaper.
+
+\newpage
+\head{3.\quad A finite search for arbitrary input trees}
+Reject unequal ranks or different classes and accept identical words. Use the alternatives on pages~2--3. When calling a rule, pass only its requested children to the search. In particular the intermediate contractum $D(a)\,A(b)$ is split \emph{before} storage. Each requested side is built by taking subtrees and substituting a single word into $A$ or $D$, possibly repeatedly.
+
+\pt{Bounding the stored words}Let height count edges on a longest root-to-leaf path. Put $K$ equal to the largest of the two input heights and the height of $A$. Thus $K\ge1$. Include all words of height at most $K$. Close this set under $T(w)$ for $T$ of height at most $K$ and $w$ already included and non-bare. This set is closed under subtrees. A subtree of $T(w)$ is either a subtree of $w$ or has the form $T'(w)$ for a subtree $T'$ of $T$. Substitution on bare $P$ gives a small word already included. This accounts for every generated request.
+
+Every word $w$ in this set satisfies
+\[
+                     \operatorname{ht}(w)\le K(r(w)+1).
+\]
+In the initial set the inequality is immediate. For a non-leaf $T$, substitution adds at most $K$ to height and increases rank by at least one. Also every partial in the set has height at most $K$. Substitution of a non-bare word into a proper fork always gives a saturated result.
+
+Therefore if the common rank exceeds $K+1$, both left children are saturated. A bare or partial word has rank at most its height, and an application with partial operator adds just one to that operator's rank. Split such large pairs at once. These splits decrease actual height. All remaining vertices have both heights at most $K(K+2)$. This proves finiteness without bounding the set of reducts. See \lean{SoleBound}{height\_bound}{148}.
+
+\pt{Cycles}Store the current pair on the current path. If it is already there, fail that alternative. Otherwise try the finitely many alternatives, requiring success for every child of one alternative. Termination follows by counting unused bounded pairs, then tree height for the intervening splits. Soundness follows by rebuilding a proof from successes. For completeness choose a least-cost proof at each positive vertex. The necessary children of one alternative have strictly smaller minimum cost, so none can revisit an ancestor. This proves the theorem. The \lean{SoleDecide}{visit}{38} implementation stores only a path.
+
+\pt{Scope}The \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{original problem of Richard Statman} allows mixtures. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/output/pdf/tlca7.pdf}{Two letters suffice} for undecidability. For a single letter, erasing bodies are covered by a \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/output/pdf/erasing.pdf}{separate argument}. A general $B(a,b)$ can combine two unrelated subtrees. The height argument above no longer applies. Whether one fixed binary letter suffices remains open here.
+\end{document}
