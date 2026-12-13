@@ -1834,6 +1834,47 @@
       "reviews": [
         "reviews/lift-tables.md"
       ]
+    },
+    {
+      "id": "A047",
+      "title": "Independent counts at a larger stride",
+      "status": "completed",
+      "path": "research/approaches/A047.md",
+      "owner": "Codex TLCA-7-stride",
+      "next_step": "Look for an unbounded sequence of periods forced by one input.",
+      "depends_on": [
+        "C006",
+        "C011",
+        "C038",
+        "C039"
+      ],
+      "evidence": [
+        "notes/2026-12-13-stride.md"
+      ],
+      "reviews": [
+        "reviews/stride.md"
+      ]
+    },
+    {
+      "id": "C040",
+      "title": "Skipping updates detects synchronized failure",
+      "status": "supported",
+      "path": "research/claims/C040.md",
+      "owner": "Codex TLCA-7-stride",
+      "next_step": "Extend the reduction if the original head occurs in the update.",
+      "depends_on": [
+        "A047",
+        "C006",
+        "C011",
+        "C038",
+        "C039"
+      ],
+      "evidence": [
+        "notes/2026-12-13-stride.md"
+      ],
+      "reviews": [
+        "reviews/stride.md"
+      ]
     }
   ]
 }

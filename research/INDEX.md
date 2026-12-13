@@ -190,6 +190,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-lift-tables
   - Next: Replace the synchronized comparison by an independent one at a suitable stride.
 
+- [A047: Independent counts at a larger stride](../research/approaches/A047.md) (completed)
+  - Owner: Codex TLCA-7-stride
+  - Next: Look for an unbounded sequence of periods forced by one input.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -347,6 +351,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C039: Finite certificates lift through two recursive heads](../research/claims/C039.md) (supported)
   - Owner: Codex TLCA-7-lift-tables
   - Next: Look for pairs of iterates that no one finite table can separate.
+
+- [C040: Skipping updates detects synchronized failure](../research/claims/C040.md) (supported)
+  - Owner: Codex TLCA-7-stride
+  - Next: Extend the reduction if the original head occurs in the update.
 
 ## Experiments
 
