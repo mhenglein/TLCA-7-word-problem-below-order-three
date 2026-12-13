@@ -152,8 +152,17 @@ The one-count grammar in [C056](claims/C056.md) is decidable. Test whether arbit
 
 [A108](approaches/A108.md) tracks [integration and public verification](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/217). Preserve the exact audits, separate formal and ordinary statements, and review changes to the machine or word definitions against both first-return and two-clock arguments.
 
-[C070](claims/C070.md) decides all trees over T and D T. [C077](claims/C077.md) and [C078](claims/C078.md) exclude any expression for this operator or its calls using unrestricted T and D. [Q004](questions/Q004.md) separates that limit from undecidability for two letters. Try a non-erasing pair with a parameter occurring twice, or an encoding whose words need not be convertible to these ones.
+[C070](claims/C070.md) decides all trees over T and D T. [C077](claims/C077.md) and [C078](claims/C078.md) exclude any expression for this operator or its calls using unrestricted T and D. [Q004](questions/Q004.md) separates that limit from undecidability for two letters. The latter route succeeded by changing the encoding.
 
 ## Publication maintenance
 
 [A102](approaches/A102.md) records the first branch inventory. After integrating related work, recheck exact tips, active ownership, open issues, unmerged contributions and links before retiring any branch. Keep the canonical reading link [output/pdf/tlca7.pdf](../output/pdf/tlca7.pdf) and its [editable source](../paper/tlca7.tex). Keep distinct supporting evidence and credit earlier results.
+
+## Two fixed binary letters
+
+13 December 2026 · [Q004](questions/Q004.md) · [issue 221](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/221)
+
+1. [A112](approaches/A112.md) and [A113](approaches/A113.md) record the two failed update tests. [A111](approaches/A111.md) uses the same letter on reversal and on itself. [E011](../experiments/records/E011.md) checks the first contractions only.
+2. [A114](approaches/A114.md) and [A121](approaches/A121.md) prove the two bounds for full conversion. [A115](approaches/A115.md), [A116](approaches/A116.md) and [A119](approaches/A119.md) prove the arithmetic and build the circuit without assuming the simulation.
+3. [A117](approaches/A117.md) combines the two implications for a fixed target and adjacent indices. Preserve the old three-letter results and the limit of C078. [A118](approaches/A118.md) records the new LaTeX paper. [A120](approaches/A120.md) and [A122](approaches/A122.md) check the argument and formal scope separately.
+4. [A123](approaches/A123.md) links replay, rendering, release and public readback. Keep the model distinction explicit. A separate [simulation project](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/235) concerns the external theorem. The pair proof does not settle equality on a single binary letter or the old unrestricted T,D alphabet.

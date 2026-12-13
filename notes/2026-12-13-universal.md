@@ -4,7 +4,7 @@
 
 A computably enumerable equivalence relation, or ceer, is an equivalence relation on the natural numbers with enumerable positive pairs. A universal ceer can represent each such relation by applying one computable function to each **individual** input. This requires more than encoding a joint yes/no question about two inputs.
 
-**Claim.** One can choose the fixed letters in the [paper](../output/pdf/tlca7.pdf) so that their sequence W also has the following property. There is one total computable function F such that for every canonical ceer index e and all x,y,
+**Claim.** One can choose the fixed letters in the [paper](../output/pdf/three.pdf) so that their sequence W also has the following property. There is one total computable function F such that for every canonical ceer index e and all x,y,
 
     x Rₑ y   iff   W(F(e,x)) ≡βη W(F(e,y)).
 
@@ -51,7 +51,7 @@ The mathematical construction is effective but may give very large words. No min
 
 ## A smaller stage proof inside CM2
 
-[Appendix F](../output/pdf/tlca7.pdf#page=10) gives a second construction from a graph recognizer. The graph is already assumed to be an equivalence relation, so testing one candidate at a time suffices. At stage t try the exponent of two in t+1. Give the recognizer t instruction lookups on the current value and candidate. On success keep the smaller of the two. This tries each candidate at arbitrarily late stages. An orbit stays in its class and cannot drop forever. If its final value were not least, a sufficiently late test would lower it. Thus related inputs share a late mark, and any meeting implies relatedness.
+[Appendix F](../output/pdf/three.pdf#page=10) gives a second construction from a graph recognizer. The graph is already assumed to be an equivalence relation, so testing one candidate at a time suffices. At stage t try the exponent of two in t+1. Give the recognizer t instruction lookups on the current value and candidate. On success keep the smaller of the two. This tries each candidate at arbitrarily late stages. An orbit stays in its class and cannot drop forever. If its final value were not least, a sufficiently late test would lower it. Thus related inputs share a late mark, and any meeting implies relatedness.
 
 The word sequence is fixed by one returning interpreter followed by a halting interpreter. Every run for a total function returns to the address zero mark for the next value before visiting zero again. The argument in [FirstReturn](../formal/FrontierResearch/FirstReturn.lean) temporarily changes the instruction at zero so that every subsequent visit there has the same counters. The first such visit already has the prescribed output. Restoring the instruction at zero cannot change a run from the command entry through that first visit. Determinism now moves a meeting between visits to a meeting at a mark.
 

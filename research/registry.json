@@ -2735,7 +2735,7 @@
       ],
       "evidence": [
         "notes/2026-12-13-cm2.md",
-        "output/pdf/tlca7.pdf",
+        "output/pdf/three.pdf",
         "formal/FrontierResearch/Reduction.lean"
       ],
       "reviews": [
@@ -2977,8 +2977,8 @@
         "A074"
       ],
       "evidence": [
-        "paper/tlca7.tex",
-        "output/pdf/tlca7.pdf",
+        "paper/three.tex",
+        "output/pdf/three.pdf",
         "sources/bibliography.md",
         "formal/FrontierResearch/Reduction.lean"
       ],
@@ -3000,8 +3000,8 @@
         "A074"
       ],
       "evidence": [
-        "paper/tlca7.tex",
-        "output/pdf/tlca7.pdf",
+        "paper/three.tex",
+        "output/pdf/three.pdf",
         "formal/FrontierResearch/Reduction.lean",
         "formal/FrontierResearch/ReductionSource.lean",
         "formal/FrontierResearch/Lambda.lean",
@@ -3115,8 +3115,8 @@
         "A082"
       ],
       "evidence": [
-        "paper/tlca7.tex",
-        "output/pdf/tlca7.pdf",
+        "paper/three.tex",
+        "output/pdf/three.pdf",
         "notes/2026-12-13-fixed-sources.md"
       ],
       "reviews": [
@@ -3155,7 +3155,7 @@
       "evidence": [
         "results/fixed-check.json",
         "formal/audit.json",
-        "paper/tlca7.tex"
+        "paper/three.tex"
       ],
       "reviews": [
         "reviews/fixed-paper.md",
@@ -3192,8 +3192,8 @@
         "C069"
       ],
       "evidence": [
-        "paper/tlca7.tex",
-        "output/pdf/tlca7.pdf",
+        "paper/three.tex",
+        "output/pdf/three.pdf",
         "notes/2026-12-13-fixed-sources.md",
         "formal/FrontierResearch/Compact.lean",
         "results/fixed-check.json"
@@ -3332,8 +3332,8 @@
       ],
       "evidence": [
         "results/latex-check.json",
-        "paper/tlca7.tex",
-        "output/pdf/tlca7.pdf",
+        "paper/three.tex",
+        "output/pdf/three.pdf",
         "README.md"
       ],
       "reviews": [
@@ -3572,8 +3572,8 @@
         "A092"
       ],
       "evidence": [
-        "paper/tlca7.tex",
-        "output/pdf/tlca7.pdf",
+        "paper/three.tex",
+        "output/pdf/three.pdf",
         "results/latex-check.json"
       ],
       "reviews": [
@@ -3797,7 +3797,7 @@
       "status": "completed",
       "path": "research/approaches/A108.md",
       "owner": "Codex TLCA-7-all-integrate",
-      "next_step": "Preserve the replay and test any new two-letter approach against C078.",
+      "next_step": "Retain the three-letter replay and distinguish the properties of C081 and C082.",
       "depends_on": [
         "C074",
         "C075",
@@ -3835,7 +3835,7 @@
         "formal/FrontierResearch/Raw.lean",
         "formal/FrontierResearch/DataOrbit.lean",
         "formal/FrontierResearch/TotalUpdate.lean",
-        "paper/tlca7.tex",
+        "paper/three.tex",
         "results/all-check.json"
       ],
       "reviews": [
@@ -3856,7 +3856,7 @@
       "evidence": [
         "formal/FrontierResearch/UniversalOrbit.lean",
         "formal/FrontierResearch/FirstReturn.lean",
-        "paper/tlca7.tex",
+        "paper/three.tex",
         "results/all-check.json"
       ],
       "reviews": [
@@ -3870,7 +3870,7 @@
       "status": "established",
       "path": "research/claims/C076.md",
       "owner": "Codex TLCA-7-shared",
-      "next_step": "Keep the separate two-letter question open.",
+      "next_step": "The two-letter tests in C081 and C082 do not transfer this universality result.",
       "depends_on": [
         "C074",
         "C075",
@@ -3882,7 +3882,7 @@
         "formal/FrontierResearch/Ceer.lean",
         "formal/FrontierResearch/CeerCode.lean",
         "formal/FrontierResearch/Raw.lean",
-        "paper/tlca7.tex",
+        "paper/three.tex",
         "results/all-check.json"
       ],
       "reviews": [
@@ -3940,7 +3940,7 @@
       ],
       "evidence": [
         "formal/FrontierResearch/Multiplicity.lean",
-        "paper/tlca7.tex",
+        "paper/three.tex",
         "results/all-check.json"
       ],
       "reviews": [
@@ -3954,14 +3954,14 @@
       "status": "established",
       "path": "research/claims/C078.md",
       "owner": "Codex TLCA-7-spine-barrier",
-      "next_step": "Keep the distinct two-letter question open.",
+      "next_step": "Use the obstruction to distinguish expressibility from the new two-letter coding.",
       "depends_on": [
         "C077",
         "A110"
       ],
       "evidence": [
         "formal/FrontierResearch/SpineBarrier.lean",
-        "paper/tlca7.tex",
+        "paper/three.tex",
         "results/all-check.json"
       ],
       "reviews": [
@@ -3972,18 +3972,25 @@
     {
       "id": "Q004",
       "title": "Do two fixed binary letters suffice?",
-      "status": "open",
+      "status": "resolved",
       "path": "research/questions/Q004.md",
-      "owner": "Codex TLCA-7-all-integrate",
-      "next_step": "Test a non-erasing alphabet with a parameter occurring twice.",
+      "owner": "Codex TLCA-7-pair-integrate",
+      "next_step": "Answered for a non-erasing pair. The one-letter question is separate.",
       "depends_on": [
         "C070",
-        "C078"
+        "C078",
+        "C081",
+        "C082"
       ],
       "evidence": [
-        "research/claims/C078.md"
+        "paper/tlca7.tex",
+        "output/pdf/tlca7.pdf",
+        "formal/FrontierResearch/PairResult.lean"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/pair-paper.md",
+        "reviews/pair-formal.md"
+      ]
     },
     {
       "id": "A105",
@@ -3998,8 +4005,8 @@
         "C078"
       ],
       "evidence": [
-        "paper/tlca7.tex",
-        "output/pdf/tlca7.pdf",
+        "paper/three.tex",
+        "output/pdf/three.pdf",
         "results/latex-check.json"
       ],
       "reviews": [
@@ -4028,7 +4035,7 @@
       "title": "Direct evaluation of the two-letter switch",
       "path": "experiments/records/E011.md",
       "owner": "Codex TLCA-7-dual-head",
-      "next_step": "Use unbounded proofs for the two-letter theorem.",
+      "next_step": "Keep the finite control separate from C080.",
       "depends_on": [
         "A111"
       ],
@@ -4039,19 +4046,334 @@
     },
     {
       "id": "A123",
-      "status": "active",
       "title": "Verify and publish the pair",
+      "status": "completed",
       "path": "research/approaches/A123.md",
       "owner": "Codex TLCA-7-pair-integrate",
-      "next_step": "Complete fresh replay, review, PDF and remote readback.",
+      "next_step": "Retain public revision and CI evidence on issue 234. Keep the separate simulation task independent.",
+      "depends_on": [
+        "Q004",
+        "A118",
+        "A120",
+        "A122",
+        "E011"
+      ],
+      "evidence": [
+        "results/pair-check.json",
+        "formal/audit.json",
+        "results/pair-latex-check.json",
+        "reviews/pair-publication.md"
+      ],
+      "reviews": [
+        "reviews/pair-paper.md",
+        "reviews/pair-formal.md"
+      ]
+    },
+    {
+      "id": "A112",
+      "title": "Reversal as the companion of the old recursive letter",
+      "status": "completed",
+      "path": "research/approaches/A112.md",
+      "owner": "Codex TLCA-7-two-primitive",
+      "next_step": "Treat the two special updates as failed candidates only.",
+      "depends_on": [
+        "C067"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TowerProducts.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A113",
+      "title": "Testing self-application as a successor",
+      "status": "completed",
+      "path": "research/approaches/A113.md",
+      "owner": "Codex TLCA-7-two-alternative",
+      "next_step": "Use the corrected product at equal heights.",
+      "depends_on": [
+        "C077"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/TowerProducts.lean",
+        "formal/FrontierResearch/Multiplicity.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A114",
+      "title": "Wrapped recursive calls",
+      "status": "completed",
+      "path": "research/approaches/A114.md",
+      "owner": "Codex TLCA-7-wrapped-loop",
+      "next_step": "Use A121 for the converse bound.",
+      "depends_on": [
+        "A111",
+        "C019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Wrapped.lean"
+      ],
+      "reviews": [
+        "reviews/pair-paper.md",
+        "reviews/pair-formal.md"
+      ]
+    },
+    {
+      "id": "A115",
+      "title": "Parametric pair-gate compiler",
+      "status": "completed",
+      "path": "research/approaches/A115.md",
+      "owner": "Codex TLCA-7-pair-gates",
+      "next_step": "Use the compiler in A119 with the exact laws from A116.",
+      "depends_on": [
+        "A111",
+        "C067"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PairGates.lean"
+      ],
+      "reviews": [
+        "reviews/pair-paper.md",
+        "reviews/pair-formal.md"
+      ]
+    },
+    {
+      "id": "A116",
+      "title": "From raw two-variable trees to the two switch rows",
+      "status": "completed",
+      "path": "research/approaches/A116.md",
+      "owner": "Codex TLCA-7-pair-switch",
+      "next_step": "Use the unconditional laws to discharge the arithmetic interface.",
       "depends_on": [
         "A111",
         "E011"
       ],
       "evidence": [
-        "formal/audit.json"
+        "formal/FrontierResearch/Dual.lean",
+        "formal/FrontierResearch/PairStacks.lean",
+        "formal/FrontierResearch/PairSwitch.lean"
+      ],
+      "reviews": [
+        "reviews/pair-paper.md",
+        "reviews/pair-formal.md"
+      ]
+    },
+    {
+      "id": "A119",
+      "title": "Controlled arithmetic on G towers",
+      "status": "completed",
+      "path": "research/approaches/A119.md",
+      "owner": "Codex TLCA-7-pair-arithmetic",
+      "next_step": "Check the off and on outputs against PairSwitch.Codes.",
+      "depends_on": [
+        "A115"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PairArithmetic.lean",
+        "formal/FrontierResearch/PairCompiler.lean"
+      ],
+      "reviews": [
+        "reviews/pair-paper.md",
+        "reviews/pair-formal.md"
+      ]
+    },
+    {
+      "id": "A121",
+      "title": "Reflection through an arbitrary test",
+      "status": "completed",
+      "path": "research/approaches/A121.md",
+      "owner": "Codex TLCA-7-pair-reflect",
+      "next_step": "Keep orbit sets fixed when testing substituted endpoints.",
+      "depends_on": [
+        "A114",
+        "C019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Reflection.lean"
+      ],
+      "reviews": [
+        "reviews/pair-paper.md",
+        "reviews/pair-formal.md"
+      ]
+    },
+    {
+      "id": "A117",
+      "title": "A fixed target and adjacent words over the same pair",
+      "status": "completed",
+      "path": "research/approaches/A117.md",
+      "owner": "Codex TLCA-7-pair-reduction",
+      "next_step": "Keep arbitrary machine inputs distinct from the internal unary convention.",
+      "depends_on": [
+        "A116",
+        "A119",
+        "A121",
+        "C071",
+        "C072",
+        "C069"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PairOrbit.lean",
+        "formal/FrontierResearch/PairMachine.lean",
+        "formal/FrontierResearch/PairResult.lean"
+      ],
+      "reviews": [
+        "reviews/pair-paper.md",
+        "reviews/pair-formal.md"
+      ]
+    },
+    {
+      "id": "A118",
+      "title": "Presenting the pair construction",
+      "status": "completed",
+      "path": "research/approaches/A118.md",
+      "owner": "Codex TLCA-7-pair-paper",
+      "next_step": "Keep the reading copy and editable sources together.",
+      "depends_on": [
+        "A117",
+        "C078"
+      ],
+      "evidence": [
+        "paper/tlca7.tex",
+        "output/pdf/tlca7.pdf",
+        "paper/three.tex",
+        "output/pdf/three.pdf"
+      ],
+      "reviews": [
+        "reviews/pair-paper.md",
+        "reviews/pair-formal.md"
+      ]
+    },
+    {
+      "id": "A120",
+      "title": "Blind reconstruction of the pair proof",
+      "status": "completed",
+      "path": "research/approaches/A120.md",
+      "owner": "Codex TLCA-7-pair-math-reader",
+      "next_step": "Retain both objections and the final reconstruction.",
+      "depends_on": [
+        "A118"
+      ],
+      "evidence": [
+        "reviews/pair-paper.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "A122",
+      "title": "Check the two-letter theorem against the definitions",
+      "status": "completed",
+      "path": "research/approaches/A122.md",
+      "owner": "Codex TLCA-7-pair-formal-reader",
+      "next_step": "Check for changes to the fixed program or to the external transfer.",
+      "depends_on": [
+        "A117",
+        "A118"
+      ],
+      "evidence": [
+        "reviews/pair-formal.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C079",
+      "title": "Two bounds on equality of wrapped recursive calls",
+      "status": "established",
+      "path": "research/claims/C079.md",
+      "owner": "Codex TLCA-7-pair-integrate",
+      "next_step": "Do not assume arbitrary meetings suffice for conversion.",
+      "depends_on": [
+        "A114",
+        "A121",
+        "C019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Wrapped.lean",
+        "formal/FrontierResearch/Reflection.lean",
+        "paper/tlca7.tex",
+        "results/pair-check.json"
+      ],
+      "reviews": [
+        "reviews/pair-paper.md",
+        "reviews/pair-formal.md"
+      ]
+    },
+    {
+      "id": "C080",
+      "title": "One binary letter supports both tower arithmetic and a recursive update",
+      "status": "established",
+      "path": "research/claims/C080.md",
+      "owner": "Codex TLCA-7-pair-integrate",
+      "next_step": "When iterating the update check the height bound at every state.",
+      "depends_on": [
+        "A116",
+        "A119"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Dual.lean",
+        "formal/FrontierResearch/PairStacks.lean",
+        "formal/FrontierResearch/PairSwitch.lean",
+        "formal/FrontierResearch/PairGates.lean",
+        "formal/FrontierResearch/PairArithmetic.lean",
+        "formal/FrontierResearch/PairCompiler.lean",
+        "formal/FrontierResearch/PairResult.lean",
+        "paper/tlca7.tex",
+        "results/pair-check.json"
+      ],
+      "reviews": [
+        "reviews/pair-paper.md",
+        "reviews/pair-formal.md"
+      ]
+    },
+    {
+      "id": "C081",
+      "title": "Two non-erasing binary letters suffice with a fixed target",
+      "status": "established",
+      "path": "research/claims/C081.md",
+      "owner": "Codex TLCA-7-pair-integrate",
+      "next_step": "Separate the internal hardness theorem and the ordinary computation model.",
+      "depends_on": [
+        "C079",
+        "C080",
+        "A117",
+        "C069",
+        "C071",
+        "C072"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PairOrbit.lean",
+        "formal/FrontierResearch/PairMachine.lean",
+        "formal/FrontierResearch/PairResult.lean",
+        "formal/FrontierResearch/Universal.lean",
+        "paper/tlca7.tex",
+        "notes/2026-12-13-fixed-sources.md",
+        "results/pair-check.json"
+      ],
+      "reviews": [
+        "reviews/pair-paper.md",
+        "reviews/pair-formal.md"
+      ]
+    },
+    {
+      "id": "C082",
+      "title": "Adjacent indices are complete on the same two letters",
+      "status": "established",
+      "path": "research/claims/C082.md",
+      "owner": "Codex TLCA-7-pair-integrate",
+      "next_step": "Preserve the same index and check bit clearing on a halt.",
+      "depends_on": [
+        "C081"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PairMachine.lean",
+        "formal/FrontierResearch/PairResult.lean",
+        "paper/tlca7.tex",
+        "results/pair-check.json"
+      ],
+      "reviews": [
+        "reviews/pair-paper.md",
+        "reviews/pair-formal.md"
+      ]
     }
   ]
 }

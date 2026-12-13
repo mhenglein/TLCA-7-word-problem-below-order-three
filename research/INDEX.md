@@ -436,7 +436,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A108: All-height completeness and universal equivalence](../research/approaches/A108.md) (completed)
   - Owner: Codex TLCA-7-all-integrate
-  - Next: Preserve the replay and test any new two-letter approach against C078.
+  - Next: Retain the three-letter replay and distinguish the properties of C081 and C082.
 
 - [A109: Can a word over T and D equal the recursive letter?](../research/approaches/A109.md) (completed)
   - Owner: Codex TLCA-7-multiplicity
@@ -450,9 +450,53 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-dual-head
   - Next: Check each use of the switch separately.
 
-- [A123: Verify and publish the pair](../research/approaches/A123.md) (active)
+- [A112: Reversal as the companion of the old recursive letter](../research/approaches/A112.md) (completed)
+  - Owner: Codex TLCA-7-two-primitive
+  - Next: Treat the two special updates as failed candidates only.
+
+- [A113: Testing self-application as a successor](../research/approaches/A113.md) (completed)
+  - Owner: Codex TLCA-7-two-alternative
+  - Next: Use the corrected product at equal heights.
+
+- [A114: Wrapped recursive calls](../research/approaches/A114.md) (completed)
+  - Owner: Codex TLCA-7-wrapped-loop
+  - Next: Use A121 for the converse bound.
+
+- [A115: Parametric pair-gate compiler](../research/approaches/A115.md) (completed)
+  - Owner: Codex TLCA-7-pair-gates
+  - Next: Use the compiler in A119 with the exact laws from A116.
+
+- [A116: From raw two-variable trees to the two switch rows](../research/approaches/A116.md) (completed)
+  - Owner: Codex TLCA-7-pair-switch
+  - Next: Use the unconditional laws to discharge the arithmetic interface.
+
+- [A117: A fixed target and adjacent words over the same pair](../research/approaches/A117.md) (completed)
+  - Owner: Codex TLCA-7-pair-reduction
+  - Next: Keep arbitrary machine inputs distinct from the internal unary convention.
+
+- [A118: Presenting the pair construction](../research/approaches/A118.md) (completed)
+  - Owner: Codex TLCA-7-pair-paper
+  - Next: Keep the reading copy and editable sources together.
+
+- [A119: Controlled arithmetic on G towers](../research/approaches/A119.md) (completed)
+  - Owner: Codex TLCA-7-pair-arithmetic
+  - Next: Check the off and on outputs against PairSwitch.Codes.
+
+- [A120: Blind reconstruction of the pair proof](../research/approaches/A120.md) (completed)
+  - Owner: Codex TLCA-7-pair-math-reader
+  - Next: Retain both objections and the final reconstruction.
+
+- [A121: Reflection through an arbitrary test](../research/approaches/A121.md) (completed)
+  - Owner: Codex TLCA-7-pair-reflect
+  - Next: Keep orbit sets fixed when testing substituted endpoints.
+
+- [A122: Check the two-letter theorem against the definitions](../research/approaches/A122.md) (completed)
+  - Owner: Codex TLCA-7-pair-formal-reader
+  - Next: Check for changes to the fixed program or to the external transfer.
+
+- [A123: Verify and publish the pair](../research/approaches/A123.md) (completed)
   - Owner: Codex TLCA-7-pair-integrate
-  - Next: Complete fresh replay, review, PDF and remote readback.
+  - Next: Retain public revision and CI evidence on issue 234. Keep the separate simulation task independent.
 
 ## Claims
 
@@ -758,7 +802,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C076: One three-letter sequence with universal equality and three complete tests](../research/claims/C076.md) (established)
   - Owner: Codex TLCA-7-shared
-  - Next: Keep the separate two-letter question open.
+  - Next: The two-letter tests in C081 and C082 do not transfer this universality result.
 
 - [C077: No word over unrestricted T and D expresses the recursive letter](../research/claims/C077.md) (established)
   - Owner: Codex TLCA-7-multiplicity
@@ -766,7 +810,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C078: Every call of the recursive loop is outside the T,D fragment](../research/claims/C078.md) (established)
   - Owner: Codex TLCA-7-spine-barrier
-  - Next: Keep the distinct two-letter question open.
+  - Next: Use the obstruction to distinguish expressibility from the new two-letter coding.
+
+- [C079: Two bounds on equality of wrapped recursive calls](../research/claims/C079.md) (established)
+  - Owner: Codex TLCA-7-pair-integrate
+  - Next: Do not assume arbitrary meetings suffice for conversion.
+
+- [C080: One binary letter supports both tower arithmetic and a recursive update](../research/claims/C080.md) (established)
+  - Owner: Codex TLCA-7-pair-integrate
+  - Next: When iterating the update check the height bound at every state.
+
+- [C081: Two non-erasing binary letters suffice with a fixed target](../research/claims/C081.md) (established)
+  - Owner: Codex TLCA-7-pair-integrate
+  - Next: Separate the internal hardness theorem and the ordinary computation model.
+
+- [C082: Adjacent indices are complete on the same two letters](../research/claims/C082.md) (established)
+  - Owner: Codex TLCA-7-pair-integrate
+  - Next: Preserve the same index and check bit clearing on a halt.
 
 ## Experiments
 
@@ -812,7 +872,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [E011: Direct evaluation of the two-letter switch](../experiments/records/E011.md) (completed)
   - Owner: Codex TLCA-7-dual-head
-  - Next: Use unbounded proofs for the two-letter theorem.
+  - Next: Keep the finite control separate from C080.
 
 ## Questions
 
@@ -828,6 +888,6 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-two-tables
   - Next: Test an unbounded integer description of the two orbits.
 
-- [Q004: Do two fixed binary letters suffice?](../research/questions/Q004.md) (open)
-  - Owner: Codex TLCA-7-all-integrate
-  - Next: Test a non-erasing alphabet with a parameter occurring twice.
+- [Q004: Do two fixed binary letters suffice?](../research/questions/Q004.md) (resolved)
+  - Owner: Codex TLCA-7-pair-integrate
+  - Next: Answered for a non-erasing pair. The one-letter question is separate.

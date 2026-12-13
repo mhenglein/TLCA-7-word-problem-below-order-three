@@ -2,9 +2,13 @@
 
 13 December 2026 · [issue 209](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/209) · integrator check at [397bf42](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/commit/397bf42496bc00ba873ac2cee1eb6c197a751c7b)
 
-## Current release
+## Two-letter release
 
-[Issue 217](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/217) records the final main commit, both CI outcomes, public source and PDF readback, and the post-release ref inventory. The [four extra appendix pages](../output/pdf/tlca7.pdf#page=9) cover all heights, universal equivalence and the two-letter limit. [A108](../research/approaches/A108.md) includes the kernel and source checks. The scoreboard path remains unchanged.
+[Paper and verification](pair-publication.md) · [issue 234](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/234). The earlier reading copy now has its own address.
+
+## Three-letter release
+
+[Issue 217](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/217) records the final main commit, both CI outcomes, public source and PDF readback, and the post-release ref inventory. The [four extra appendix pages](../output/pdf/three.pdf#page=9) cover all heights, universal equivalence and the two-letter limit. [A108](../research/approaches/A108.md) includes the kernel and source checks. The scoreboard path remains unchanged.
 
 The following account is the earlier inventory before integrating the new proofs.
 

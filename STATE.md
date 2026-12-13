@@ -1,8 +1,16 @@
 # Research state
 
-**TLCA 7 has a negative answer.** [C064](research/claims/C064.md) records the [original answer](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/b581a0f36837becabb8639b8bfe942ceb205b2b9/output/pdf/tlca7.pdf). The [stronger theorem](research/claims/C066.md) fixes all three binary letters and one comparison word. The [same sequence](research/claims/C076.md) has a universal computably enumerable equality relation and three complete tests at all heights. [The two-letter question](research/questions/Q004.md) remains open.
+**Two fixed non-erasing binary letters suffice.** [C081](research/claims/C081.md) and [C082](research/claims/C082.md) give computably enumerable complete equality tests against one fixed word and between consecutive indices. The original problem therefore remains undecidable on this alphabet alone.
 
-[Paper](output/pdf/tlca7.pdf) · [Machine source check](notes/2026-12-13-fixed-sources.md) · [Blind reconstruction](reviews/all-paper.md) · [Formal review](reviews/all-formal.md) · [Kernel replay](results/all-check.json)
+[Paper](output/pdf/tlca7.pdf) · [LaTeX](paper/tlca7.tex) · [Lean](formal/FrontierResearch/PairResult.lean) · [Blind review](reviews/pair-paper.md) · [Formal review](reviews/pair-formal.md) · [Replay](results/pair-check.json) · [Publication](reviews/pair-publication.md)
+
+The [loop](research/claims/C079.md) turns simultaneous meetings into equality and forces a meeting at possibly different times in the converse direction. The [arithmetic](research/claims/C080.md) uses the same letter with a different argument. This suffices for the two tests. It does not supply the older weak path or universal equivalence results for this pair. Ordinary Turing simulation is [external](notes/2026-12-13-fixed-sources.md#the-same-interpreter-for-the-pair).
+
+## The earlier solution
+
+**TLCA 7 has a negative answer.** [C064](research/claims/C064.md) records the [original answer](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/b581a0f36837becabb8639b8bfe942ceb205b2b9/output/pdf/tlca7.pdf). The [stronger theorem](research/claims/C066.md) fixes all three binary letters and one comparison word. The [same sequence](research/claims/C076.md) has a universal computably enumerable equality relation and three complete tests at all heights. The [two-letter answer](research/questions/Q004.md) uses a different encoding.
+
+[Three-letter paper](output/pdf/three.pdf) · [Machine source check](notes/2026-12-13-fixed-sources.md) · [Blind reconstruction](reviews/all-paper.md) · [Formal review](reviews/all-formal.md) · [Kernel replay](results/all-check.json)
 
 ## Strengthenings
 
@@ -16,7 +24,7 @@
 
 [C074](research/claims/C074.md) supplies the missing two-counter recognizers on every height. [C075](research/claims/C075.md) embeds the orbits of each total two-counter function in one fixed sequence. [C076](research/claims/C076.md) uses two entry addresses in one physical machine. The same three letters give all three complete tests and a universal equivalence relation. The implication from ordinary Turing computability to this model is [external](notes/2026-12-13-fixed-sources.md). [A108](research/approaches/A108.md) records the clean source check of 1,138 declarations in 80 modules.
 
-[C077](research/claims/C077.md) rules out replacing the third letter with any convertible T,D word. [C078](research/claims/C078.md) proves this even for the closed loop and any of its calls. These are [limits on expression](reviews/multiplicity.md). A different two-letter encoding might preserve the answers to equations. [Issue 221](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/221) tracks that question.
+[C077](research/claims/C077.md) rules out replacing the third letter with any convertible T,D word. [C078](research/claims/C078.md) proves this even for the closed loop and any of its calls. These are [limits on expression](reviews/multiplicity.md). The pair in [C081](research/claims/C081.md) still satisfies that obstruction. It changes the form of every recursive call.
 
 [Publication review](reviews/publication.md) · [Branch inventory](results/branch-review.json) · [Earlier results and failed approaches](notes/README.md#guide-to-earlier-work)
 

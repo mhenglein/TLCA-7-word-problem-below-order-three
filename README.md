@@ -1,36 +1,30 @@
 # TLCA 7. The word problem below order three
 
-**Undecidable, even with three fixed binary letters and one fixed comparison word.**
+**Undecidable. Two fixed binary letters suffice, even when each letter uses both arguments.** One comparison word can also be fixed.
 
-[Read the paper (PDF)](output/pdf/tlca7.pdf) · [Editable LaTeX](paper/tlca7.tex) · [Lean proof](formal/FrontierResearch/CeerUniversal.lean) · [Reproduce the checks](#what-is-verified)
+[Read the paper (PDF)](output/pdf/tlca7.pdf) · [Editable LaTeX](paper/tlca7.tex) · [Lean proof](formal/FrontierResearch/PairResult.lean) · [Reproduce the checks](#what-is-verified)
 
-[Richard Statman asked](https://tlca.di.unito.it/opltlca/problem7.pdf) whether one algorithm can decide βη equality of all applicative words over proper unary and binary combinators. Order counts arguments. The [question](research/problem.md) allows erasure and duplication. Statman established the unary case. We use Minsky’s register simulation and Dudenhefner’s machine convention. [Sources and prior work](sources/bibliography.md).
+[Richard Statman asked](https://tlca.di.unito.it/opltlca/problem7.pdf) whether one algorithm can decide βη equality for all application trees of proper unary and binary combinators. Order counts arguments. The [question](research/problem.md) permits erasure and duplication. Statman established the unary case. We use Minsky’s register simulation and Dudenhefner’s instruction convention. [Sources and prior work](sources/bibliography.md).
 
-**What changed.** All three letters use both arguments. Only the number of prefixes varies. Comparing consecutive heights is already as hard as the halting problem. The [same sequence](research/claims/C076.md) represents every computably enumerable equivalence relation. For each such relation, one computable map sends each input to a height. Two inputs are related exactly when their words are equal. This uses an orbit description credited to [Ershov](notes/2026-12-13-universal.md).
+**What changed.** We answered the [two-letter question](research/questions/Q004.md). The same letter X does two jobs. With T it computes the next state. With itself it repeats the computation. Even [comparing consecutive inputs](research/claims/C082.md) is as hard as the halting problem.
 
-**Still open.** [Do two letters suffice?](research/questions/Q004.md) No word over T and D can equal [the recursive operator or any of its calls](research/claims/C078.md). A different encoding might work.
+**Limits.** The [earlier three-letter proof](output/pdf/three.pdf) also gives a forward weak reduction test and [represents every computably enumerable equivalence relation](research/claims/C076.md). We have not proved these stronger properties for the pair. Whether a single binary letter suffices is a separate question.
 
-## What one prefix can do
+## Why two letters work
 
-Let T x y = y x, G = D T and Gₙ₊₁ = T Gₙ with G₀ = G. Set P x y = (x x) A(y) and W(n) = (P P) Gₙ. A tree of copies of y computes [one arithmetic step](research/claims/C067.md). The recursive head repeats it. Equality means the two trajectories meet, possibly at different times. Tracking the base as well as the height makes this true [at every input](formal/FrontierResearch/DataOrbit.lean).
+Take T x y = y x and X x y = x⁷ ((x x) B(x,y)). Here x⁷ a means wrapping a in seven applications of x. The [fixed tree B](formal/FrontierResearch/Dual.lean) contains only x, y and application. Put G = X T, G₀ = G and Gᵢ₊₁ = T Gᵢ. Only the number of T prefixes varies in
 
-All three tests are [computably enumerable complete](research/claims/C074.md) under computable many-one reductions.
+    W(n) = (X X) Gₙ₊₁₀₀
 
-* Is W(n) βη-equal to a fixed W(H)?
-* Is W(n) βη-equal to W(n+1)?
-* Can W(n) reach W(H) by forward weak steps?
+Each recursive step wraps the next call in seven copies of X. If two runs reach the same state at the same time, those wrappers agree. Conversely [full βη equality forces a meeting](research/claims/C079.md), possibly at different times. A stationary target makes this enough for [the fixed comparison](research/claims/C081.md). Weak reduction alone can miss η.
 
-Weak steps alone can miss η. The third test uses a stationary target.
-
-## A small example
-
-A one-instruction machine decrements its first counter and jumps back on success. From one unit the [two heights](formal/FrontierResearch/Compact.lean) meet when cleanup clears the final bit.
+For consecutive inputs, keep one bit different until halt. A one-instruction example decrements a counter and jumps back on success. Starting with one unit gives these [indices](formal/FrontierResearch/Compact.lean#L100), before adding the 100 prefixes.
 
     (17292, 17293) → (8646, 8647) → (8648, 8649) → (8648, 8648)
 
 ## What is verified
 
-Lean checks [the original reduction](research/claims/C064.md), [all three tests on every height](formal/FrontierResearch/Raw.lean) and [universality on one alphabet](formal/FrontierResearch/CeerUniversal.lean). It proves recognition, reductions and the diagonal argument in one two-counter model. The [change to Turing machines](notes/2026-12-13-fixed-sources.md) and [uniform indexing argument](notes/2026-12-13-universal.md) are ordinary mathematics. See the [Lean guide](formal/README.md).
+[Lean](formal/README.md) checks the fixed alphabet, both directions of each reduction, the two-counter diagonal argument and finite positive certificates at every height. [Page 8](output/pdf/tlca7.pdf#page=8) uses an external [Turing simulation theorem](notes/2026-12-13-fixed-sources.md) for ordinary computable enumerability and hardness. Codex wrote the proofs and papers. Both the [mathematical](reviews/pair-paper.md) and [formal](reviews/pair-formal.md) reviews are internal. We make no priority claim.
 
 Use Python 3.12 and Lean with Lake 4.33.1. No external Lean packages are needed.
 
@@ -38,17 +32,16 @@ Use Python 3.12 and Lean with Lake 4.33.1. No external Lean packages are needed.
 python3.12 scripts/check_formal.py
 ```
 
-For a clean run including tests and experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See [the receipt](results/all-check.json) and [exact axiom sets](formal/audit.json).
-
-Codex developed the proof, paper and Lean code. The [mathematical](reviews/all-paper.md) and [formal](reviews/all-formal.md) reviews are internal. No priority or external peer-review claim is made.
+For a clean run with experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See the [receipt](results/pair-check.json) and [exact axiom sets](formal/audit.json).
 
 ## Papers and build instructions
 
-The first four pages of the main paper give the answer. Appendices A–G give the construction, stronger results and limits. The earlier papers record separate results and attempts. Statements there about the main problem being open describe that earlier stage.
+The main paper gives the result and the two uses of X on page 1. Pages 2–3 prove the converse. Pages 4–7 construct the letter. Page 8 gives the reduction. Earlier papers describe their own stage of the work.
 
 | Paper | Editable source | Typeset paper |
 | --- | --- | --- |
-| **Three fixed binary combinators suffice for an undecidable word problem** | [LaTeX](paper/tlca7.tex) | [PDF](output/pdf/tlca7.pdf) |
+| **Two fixed binary combinators suffice for an undecidable word problem** | [LaTeX](paper/tlca7.tex) | [PDF](output/pdf/tlca7.pdf) |
+| Three fixed binary combinators suffice for an undecidable word problem | [LaTeX](paper/three.tex) | [PDF](output/pdf/three.pdf) |
 | Four proof rules for equality below order three | [LaTeX](paper/head.tex) | [PDF](output/pdf/head.pdf) |
 | Two names for equality below order three | [LaTeX](paper/two.tex) | [PDF](output/pdf/two.pdf) |
 | Disjunction below order three | [LaTeX](paper/disjoin.tex) | [PDF](output/pdf/disjoin.pdf) |
@@ -65,7 +58,7 @@ out="$(mktemp -d)"
 tectonic -o "$out" paper/tlca7.tex
 ```
 
-To build all nine, replace the second command with `for f in paper/*.tex; do tectonic -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. The [publication check](reviews/latex.md) compares the rendered pages, text and links with the tracked PDFs.
+To build all ten, replace the second command with `for f in paper/*.tex; do tectonic -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. The [publication check](reviews/pair-publication.md) compares the rendered pages, text and links with the tracked PDFs.
 
 ## Research history
 

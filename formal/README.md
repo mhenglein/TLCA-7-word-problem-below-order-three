@@ -2,7 +2,18 @@
 
 From the repository root run `python3.12 scripts/check_formal.py` with Lean and Lake 4.33.1 on PATH. This uses Lean core and the standard distribution. No external Lean package is needed.
 
-## Computability inside the two-counter model
+## Two fixed letters
+
+Start with [PairResult.result](FrontierResearch/PairResult.lean#L52) and [reduction](FrontierResearch/PairResult.lean#L36). The witness, W and H are definitions independent of both the source program and its input. The two equivalences use the same input map. The controls `yes` and `no` compare against that H. See [the review](../reviews/pair-formal.md) and [joint replay](../results/pair-check.json).
+
+1. [Dual](FrontierResearch/Dual.lean) defines the two-variable tree. [PairStacks](FrontierResearch/PairStacks.lean) proves its data laws for every circuit. [PairSwitch](FrontierResearch/PairSwitch.lean) needs just two circuit outputs to update the state.
+2. [PairGates](FrontierResearch/PairGates.lean), [PairArithmetic](FrontierResearch/PairArithmetic.lean) and [PairCompiler](FrontierResearch/PairCompiler.lean) build the finite tree. PairResult.laws and verified discharge the interfaces.
+3. [Wrapped](FrontierResearch/Wrapped.lean) unfolds equal numbers of calls. [Reflection](FrontierResearch/Reflection.lean) allows unequal numbers in the other direction. [PairOrbit](FrontierResearch/PairOrbit.lean) proves the alphabet restriction and transfers the bounds to heights.
+4. [PairMachine](FrontierResearch/PairMachine.lean) proves the equivalences for any machine configuration. [Universal.universal](FrontierResearch/Universal.lean#L39) therefore accepts the encoded tape configuration of the [external simulation](../notes/2026-12-13-fixed-sources.md). The specific [Hardness](FrontierResearch/Hardness.lean) input convention is needed only for the internal diagonal and hardness theorems.
+
+`Enumerate.equal_iff` certifies all heights by a terminating test per depth. It does not compile this search into two counters. The stronger all-height machine recognizers below refer to the three-letter construction.
+
+## Three letters and computability inside the two-counter model
 
 The [joint replay](../results/all-check.json) covers 1,138 declarations in 80 modules. Start with [CeerUniversal.together](FrontierResearch/CeerUniversal.lean). The outer conjunction fixes one table and one W before any equivalence relation or input is chosen. [The model review](../reviews/all-formal.md) gives the precise quantifiers and a size check.
 
