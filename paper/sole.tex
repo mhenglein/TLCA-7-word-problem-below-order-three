@@ -519,8 +519,9 @@ new site is $a$ from $x$, or comes from a proper $y\,T$ and has height
 at most $b$ by test 3. The whole $B$, even $y\,(x\,x)$, is exempt.
 $D(a)\,B(a,u)$ places it on the right. We request $B(a,u)$ alone,
 so its root cannot be a child of a site within that request.
-If $x$ supplies a call's argument, its operator $R$ can only come
-from $x$ with $a=R$, or from $y\,y$ (excluded by test 2).
+If a call's argument comes directly from an $x$ leaf, its operator $R$
+comes from $x$ with $a=R$ or from $y\,y$. The latter would give the
+forbidden $(y\,y)\,x$.
 \end{proof}
 
 \begin{lemma}\label{iterate}
@@ -541,8 +542,9 @@ becomes a partial. For an application to become a partial operator we
 would need $(x\,T)\,U$, excluded by test 2. This proves the induction.
 \end{proof}
 
-A certificate for $s,t$ at cost $n$ proves either $s\eqb t$ or
-$D(s)\eqb D(t)$ at that cost. Both imply equality by Lemma~\ref{copies}.
+A certificate for $s,t$ is a proof of $s\eqb t$ or $D(s)\eqb D(t)$.
+Its cost $n$ is the cost of that proof in Section~\ref{first}.
+Both imply equality by Lemma~\ref{copies}.
 
 \begin{lemma}\label{cert}
 For distinct $s,t$ with a certificate of cost $n$, some successful
