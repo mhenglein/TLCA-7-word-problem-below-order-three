@@ -1,0 +1,702 @@
+{
+  "revision": "5214f84a263eaab79e7c42f403f54a0aeaa8ba95",
+  "created_utc": "2026-12-13T05:58:43.960322+00:00",
+  "python": "3.12.5",
+  "platform": "macOS-15.7.9-arm64-arm-64bit",
+  "infrastructure": "PASS",
+  "research_experiments": {
+    "status": "PASS",
+    "registered": 8,
+    "scheduled": 8,
+    "not_scheduled": [],
+    "rows": [
+      {
+        "id": "E001",
+        "command": [
+          "{python}",
+          "experiments/erasing/check.py"
+        ],
+        "mode": "acceptance",
+        "timeout_seconds": 60,
+        "status": "PASS",
+        "exit_code": 0,
+        "result": {
+          "entries": 903,
+          "equations": 235,
+          "normal_pairs": 1296,
+          "shapes": 65,
+          "status": "PASS",
+          "steps": 6094,
+          "summary": "Finite checks only",
+          "terms": 4366
+        },
+        "elapsed_seconds": 0.205,
+        "logs": [
+          "E001.stdout.log",
+          "E001.stderr.log"
+        ]
+      },
+      {
+        "id": "E002",
+        "command": [
+          "{python}",
+          "experiments/lark/check_lark.py"
+        ],
+        "mode": "acceptance",
+        "timeout_seconds": 120,
+        "status": "PASS",
+        "exit_code": 0,
+        "result": {
+          "normal_pairs": 484,
+          "status": "PASS",
+          "steps": 10711,
+          "summary": "Finite checks only",
+          "terms": 6866
+        },
+        "elapsed_seconds": 4.457,
+        "logs": [
+          "E002.stdout.log",
+          "E002.stderr.log"
+        ]
+      },
+      {
+        "id": "E003",
+        "command": [
+          "{python}",
+          "experiments/flip/check_flip.py"
+        ],
+        "mode": "acceptance",
+        "timeout_seconds": 120,
+        "status": "PASS",
+        "exit_code": 0,
+        "result": {
+          "lookup_cores": {
+            "D": 191,
+            "U": 178,
+            "V": 802,
+            "W": 78,
+            "X": 3871
+          },
+          "lookups": 5120,
+          "normal_pairs": 961,
+          "pending": 126,
+          "status": "PASS",
+          "steps": 16352,
+          "summary": "Finite checks only",
+          "terms": 12592
+        },
+        "elapsed_seconds": 1.466,
+        "logs": [
+          "E003.stdout.log",
+          "E003.stderr.log"
+        ]
+      },
+      {
+        "id": "E004",
+        "command": [
+          "{python}",
+          "experiments/closed_binders/check_binders.py"
+        ],
+        "mode": "acceptance",
+        "timeout_seconds": 120,
+        "status": "PASS",
+        "exit_code": 0,
+        "result": {
+          "beta": 5441,
+          "eta": 872,
+          "first_arguments": 612,
+          "normal_pairs": 2209,
+          "status": "PASS",
+          "summary": "Finite checks only",
+          "terms": 1947
+        },
+        "elapsed_seconds": 2.554,
+        "logs": [
+          "E004.stdout.log",
+          "E004.stderr.log"
+        ]
+      },
+      {
+        "id": "E005",
+        "command": [
+          "{python}",
+          "experiments/repeat/check_repeat.py"
+        ],
+        "mode": "acceptance",
+        "timeout_seconds": 120,
+        "status": "PASS",
+        "exit_code": 0,
+        "result": {
+          "core_cases": 1260,
+          "core_steps": 1890,
+          "distinct_normals": 81,
+          "inconclusive_products": 152,
+          "normal_pairs": 6561,
+          "normal_products": 3816,
+          "residue_pairs": 2205,
+          "status": "PASS",
+          "summary": "Finite checks only"
+        },
+        "elapsed_seconds": 2.096,
+        "logs": [
+          "E005.stdout.log",
+          "E005.stderr.log"
+        ]
+      },
+      {
+        "id": "E006",
+        "command": [
+          "{python}",
+          "experiments/transform/check_transform.py"
+        ],
+        "mode": "acceptance",
+        "timeout_seconds": 120,
+        "status": "PASS",
+        "exit_code": 0,
+        "result": {
+          "core_beta": 18830,
+          "core_cases": 4180,
+          "core_eta": 40,
+          "distinct_call_pairs": 720,
+          "extended_checks": 1,
+          "extended_steps": 87,
+          "inconclusive": 945,
+          "join_without_normal": 415,
+          "mixed_rules": 729,
+          "normal_forms": 218,
+          "normal_pairs": 6400,
+          "normal_products": 15000,
+          "period_pairs": 2160,
+          "previous_pairs": 5184,
+          "status": "PASS",
+          "summary": "Finite checks only",
+          "tree_checks": 2600
+        },
+        "elapsed_seconds": 10.846,
+        "logs": [
+          "E006.stdout.log",
+          "E006.stderr.log"
+        ]
+      },
+      {
+        "id": "E007",
+        "command": [
+          "{python}",
+          "experiments/states/check_states.py"
+        ],
+        "mode": "acceptance",
+        "timeout_seconds": 60,
+        "status": "PASS",
+        "exit_code": 0,
+        "result": {
+          "asynchronous": {
+            "direct": {
+              "beta": 438,
+              "common": 654,
+              "eta": 0,
+              "head": 105,
+              "words": 280
+            },
+            "forbidden": 348,
+            "moves": 55,
+            "queries": {
+              "K vs K K": "UNEQUAL",
+              "R K vs R ((K K) (K K))": "UNKNOWN",
+              "R K vs R (K K)": "UNKNOWN",
+              "R K vs R I": "UNEQUAL",
+              "R K vs its head step": "UNKNOWN"
+            },
+            "states": 26,
+            "triples": 31
+          },
+          "growing": {
+            "direct": {
+              "beta": 196,
+              "common": 300,
+              "eta": 0,
+              "head": 72,
+              "words": 148
+            },
+            "forbidden": 42,
+            "moves": 7,
+            "queries": {
+              "P P vs D D": "UNEQUAL",
+              "P P vs P P P": "UNKNOWN",
+              "P vs D": "UNEQUAL"
+            },
+            "states": 10,
+            "triples": 10
+          },
+          "obstruction_0": {
+            "direct": {
+              "beta": 212,
+              "common": 353,
+              "eta": 0,
+              "head": 32,
+              "words": 148
+            },
+            "forbidden": 0,
+            "moves": 16,
+            "queries": {
+              "C K vs K K": "UNKNOWN"
+            },
+            "states": 12,
+            "triples": 13
+          },
+          "obstruction_2": {
+            "direct": {
+              "beta": 212,
+              "common": 360,
+              "eta": 0,
+              "head": 32,
+              "words": 148
+            },
+            "forbidden": 18,
+            "moves": 38,
+            "queries": {
+              "C K vs K K": "UNKNOWN"
+            },
+            "states": 26,
+            "triples": 27
+          },
+          "projection_0": {
+            "direct": {
+              "beta": 1064,
+              "common": 789,
+              "eta": 539,
+              "head": 186,
+              "words": 474
+            },
+            "forbidden": 0,
+            "moves": 12,
+            "queries": {
+              "A vs I by eta": "UNKNOWN",
+              "K vs J": "UNKNOWN"
+            },
+            "states": 10,
+            "triples": 11
+          },
+          "projection_1": {
+            "direct": {
+              "beta": 1064,
+              "common": 802,
+              "eta": 539,
+              "head": 186,
+              "words": 474
+            },
+            "forbidden": 24,
+            "moves": 19,
+            "queries": {
+              "A vs I by eta": "UNKNOWN",
+              "K vs J": "UNEQUAL"
+            },
+            "states": 15,
+            "triples": 16
+          },
+          "small": {
+            "moves": 977,
+            "relations": 60462,
+            "tables": 196,
+            "triples": 2231
+          },
+          "status": "PASS",
+          "summary": "Finite checks only",
+          "synchronized": {
+            "direct": {
+              "beta": 453,
+              "common": 681,
+              "eta": 0,
+              "head": 105,
+              "words": 280
+            },
+            "forbidden": 620,
+            "moves": 63,
+            "queries": {
+              "K vs K K": "UNEQUAL",
+              "R K vs R ((K K) (K K))": "UNKNOWN",
+              "R K vs R (K K)": "UNEQUAL",
+              "R K vs R I": "UNEQUAL",
+              "R K vs its head step": "UNKNOWN"
+            },
+            "states": 32,
+            "triples": 37
+          }
+        },
+        "elapsed_seconds": 0.466,
+        "logs": [
+          "E007.stdout.log",
+          "E007.stderr.log"
+        ]
+      },
+      {
+        "id": "E008",
+        "command": [
+          "{python}",
+          "experiments/names/check_names.py"
+        ],
+        "mode": "acceptance",
+        "timeout_seconds": 120,
+        "status": "PASS",
+        "exit_code": 0,
+        "result": {
+          "asynchronous": {
+            "concrete_moves": 64,
+            "concrete_pairs": 841,
+            "forbidden": 349,
+            "queries": 4,
+            "states": 29,
+            "steps": 55,
+            "tags": 27,
+            "width": 1
+          },
+          "collisions": {
+            "concrete_moves": 5,
+            "concrete_pairs": 25,
+            "forbidden": 1,
+            "queries": 1,
+            "states": 5,
+            "steps": 2,
+            "tags": 2,
+            "width": 1
+          },
+          "growing": {
+            "concrete_moves": 7,
+            "concrete_pairs": 169,
+            "forbidden": 43,
+            "queries": 3,
+            "states": 13,
+            "steps": 7,
+            "tags": 11,
+            "width": 1
+          },
+          "projections": {
+            "concrete_moves": 87,
+            "concrete_pairs": 2809,
+            "forbidden": 143,
+            "queries": 102,
+            "states": 53,
+            "steps": 30,
+            "tags": 20,
+            "width": 1
+          },
+          "status": "PASS",
+          "summary": "Finite checks only",
+          "synchronized": {
+            "concrete_moves": 72,
+            "concrete_pairs": 1225,
+            "forbidden": 621,
+            "queries": 4,
+            "states": 35,
+            "steps": 63,
+            "tags": 33,
+            "width": 1
+          },
+          "two_slots": {
+            "concrete_moves": 146,
+            "concrete_pairs": 8100,
+            "forbidden": 38,
+            "queries": 4,
+            "states": 90,
+            "steps": 8,
+            "tags": 7,
+            "width": 2
+          }
+        },
+        "elapsed_seconds": 14.205,
+        "logs": [
+          "E008.stdout.log",
+          "E008.stderr.log"
+        ]
+      }
+    ],
+    "meaning": "Reports experiment verdicts and limits; does not establish a general scientific claim."
+  },
+  "formal": "PASS",
+  "gate": "PASS",
+  "commands": [
+    {
+      "command": [
+        "{python}",
+        "scripts/check.py",
+        "--receipt",
+        "checks.json"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/experiments.py",
+        "--output",
+        "experiments"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "{python}",
+        "scripts/check_formal.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "scope": "Fresh source checkout with existing installed runtimes; not an OS or toolchain installation test.",
+  "source_sha256": {
+    ".github/ISSUE_TEMPLATE/claim.yml": "046b31197f48e781724064ea33a5fd0dfde7a9999d6845f0774b3a9107a25dae",
+    ".github/ISSUE_TEMPLATE/experiment.yml": "a20c66bb8332ebad5612444adcbe76d6954b6c5c68d8cae5d6afc2dc96c86a55",
+    ".github/ISSUE_TEMPLATE/formalization.yml": "64f4e099dc1110f4dc52a3a513e5566975152df324362421b17a9e2973d4fa7f",
+    ".github/ISSUE_TEMPLATE/research.yml": "2766d012c2de4b7fce583e8ce5bc39cc0ad24f5f3062983f6ed5c0bff1bd409d",
+    ".github/pull_request_template.md": "7af44907b6d87c5e5415b1d09eddfe4af767407d8ed9aa84ad6869a00142bc70",
+    ".github/workflows/formal.yml": "2fb1f427dd0a77181ece7205d8acb86c5c5405a450f961eee1625b0b65666eb5",
+    ".github/workflows/research.yml": "d6932f50eff16383c18340f8c010e4837a4e6fa9d1b814273e65a85ca56d4747",
+    ".gitignore": "8f0f4cea53b026a97fe9ebb9870f179bada72369cef2bda81f9650ac3f30b09f",
+    ".python-version": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+    "AGENTS.md": "dcadc2fd5277d67d45795a2478d622caea2b8e7957d3ed55633b74d16c4d68f6",
+    "CITATION.cff": "0e0c33b4f3791ed950ef511f8b3e92e9449b5b3a93260ed9c08d6e582f81eb95",
+    "CONTRIBUTING.md": "ae13f22cb9230bec6ea55757831e0f09b1fcaf407446892b695279e421409d44",
+    "LICENSE": "ea6f525bc06ebc947ebfeb2cf87fa227484c0aec6e4c55d489224703452d86e6",
+    "README.md": "46ce675245ab7ba0db152c8323251e3ab1c70293dba1af0786001a07fc2482ac",
+    "STATE.md": "1811f61f47ab3c39094cbab822f6b514465930de4172888981d0c2705d743b8d",
+    "docs/reproduction.md": "f20c5a89090e0439fd3886a9cf748da4624f0b6720507c518013c62f596bf398",
+    "docs/schema.md": "131ddf1a2b9dab45eeb45776bd5367b783f3d28449dc423670554cb61dc0084d",
+    "experiments/README.md": "0af3f023839ae62b6913f2c8c8ce625f83f844a55b9e3683e27f342db97626b4",
+    "experiments/closed_binders/README.md": "cb1e3ead7145b0ec5ec99674c3a7da5a8adb70ccae57e034238add0c18b35d1b",
+    "experiments/closed_binders/check_binders.py": "697f55679a6218932ad145d28a5a1386a213a51890c14d8419d51e4005b314dc",
+    "experiments/closed_binders/compare_binders.py": "b2d8fe01805670c007417dd2a74b96e9b762c62dbbd8a874affea2c7c4e1f49c",
+    "experiments/erasing/README.md": "e61cc5bb7f36ebf001e452f966bac99a18d7cd67fd116c953d7dbf0c9f9309f4",
+    "experiments/erasing/check.py": "2bf09ed449035307f8ddbd3a596d1091fadbed0348900de6f15991f273b32878",
+    "experiments/erasing/compare.py": "68859bf729bddb930dc279de282fc58b2880e9f573eff245185485da5aa151a4",
+    "experiments/flip/README.md": "ecad429a66e22a59b08108ec1106191f22612fd6f5fb99ecbcb8339ccf7135da",
+    "experiments/flip/check_flip.py": "3753dfb34d85be9795ad6903c30263e8a9aba8f974d754de385139942faea08c",
+    "experiments/flip/compare_flip.py": "22c56fdfb2851493ca75069d79e93afe6a5cf13cc8ac38807ca17367b1801db2",
+    "experiments/lark/README.md": "6d5b30e5a443e5e53169365b754e5a2b02b96bd17ade52057dce89dae5885d6f",
+    "experiments/lark/check_lark.py": "6180f46a5160962023c7a06dcdfb18d864a464936705f5c31a34359685f81c1c",
+    "experiments/lark/compare_lark.py": "793494fabaedcf843cf81843228637eff3a6f497270ea848607ff25c5124523b",
+    "experiments/manifest.json": "b39a7e82fe150296fb75cd08ca7a931f79726bc3b137b881a7e4c912a6effa19",
+    "experiments/names/README.md": "1f22d297235f2c89d797820f54a76ab6dab396bd65a0d13d1319039fe6be6772",
+    "experiments/names/check_names.py": "24d15ce5ff93d938a5ad90b9a582bd052f4c3295f5ea0c7ba1318d3979470202",
+    "experiments/names/controls.py": "4971b7a692d5f93264f955e5fdf7f7182719b85b6bf39a0f535aed361b37e05b",
+    "experiments/names/names.py": "1566b4176b50cef95f668c93e3f0b7eec7ac7294413821ba07cd00e18edf395c",
+    "experiments/records/E001.md": "a0d3f9164c6bff42416273a3399a583e13d15f768f80a1ae02006e86db572c7f",
+    "experiments/records/E002.md": "5e9b3f5edd247469e4383ffa1afc0dce4d9331ea6ed9fedacd6ab073079b2a1e",
+    "experiments/records/E003.md": "55b7ef3749a45373cd1e30457811e0b912a46b758858d669d516d2476cf65e27",
+    "experiments/records/E004.md": "ff96ea6055f6802b2312abae70493053af9f2c9819dba21be38ebf5d8098a0b2",
+    "experiments/records/E005.md": "a6bcba76f6c2be555a0afcdf6ba5dfe668a0e483fcb1863d131b7e6b874f156f",
+    "experiments/records/E006.md": "26942f3cfe7aea9e2b5dadd912fc0caf0a96998c1429592d54de853e30126d98",
+    "experiments/records/E007.md": "eff75f185dafbdf864059153853e71cd52cd5e2c3b2c930ee3028e611bb92359",
+    "experiments/records/E008.md": "4860b4ce00bb8bf49415e441c8a779219d1c73e4299bf53ad5eaab5d9c5260f6",
+    "experiments/repeat/README.md": "fc2fe7b0513a517f0e0110b5a9ab180e84d195fd7a5edc5bdeb161022faa3bd7",
+    "experiments/repeat/check_repeat.py": "435fe7272b9c7405860a3087bebfc92fc2862f90f4c58a1f962d6727713c47d4",
+    "experiments/repeat/compare_repeat.py": "7b4b5945c14081b974dfe7f6df86e330c07038889019a4c1eb2cbd0508cc5af1",
+    "experiments/states/README.md": "a2c30e22852e834e0f1ee9a6f3b4bbd722abf7a3c32c41a866a7d3c852aa66af",
+    "experiments/states/blocks.py": "f915e6fc4945670125b7491daac4449d74123e078654213e82423e8aba6845b3",
+    "experiments/states/check_states.py": "574a3004d61faada2172bc853224e000b1eb56b8733957fa89f5965846327568",
+    "experiments/states/examples.py": "b87686e94b919ef99a59295625904bf7c82b05f146b1182557731708abaf7289",
+    "experiments/transform/README.md": "bb0ab0febfc765c777db1a48bfb1cf62d458332256c056588c938faf6d02804f",
+    "experiments/transform/check_transform.py": "9990da7a416fbb6c87df6ee746a9838941322315b55c8cf8fa538baaea2b1058",
+    "experiments/transform/compare_transform.py": "28780c08430b71123ee575e0224d679dfa453af672b4cb57dec18e58496c46b8",
+    "formal/AxiomAudit.lean": "03cc2e2bbd2640efe812aca4ac0d47ac44bebf5118e508496d0f101dfb060af3",
+    "formal/FrontierResearch.lean": "8b22678d2b82241a6cd960b5fa8d340fc1fbd80dda282a299d15d509b512cc4d",
+    "formal/FrontierResearch/ChurchRosser.lean": "fd5e75ffd407f416ff841452b054b705a6e8f58519083f94e37a484ede1bea1b",
+    "formal/FrontierResearch/Collisions.lean": "4a7c8a3fdd2b89348f6b241029da4e9d558256e58eeab28b240e91b20a8334ac",
+    "formal/FrontierResearch/Colors.lean": "8001bc59b269d45d4619a6e71beaa3af1de384aefbdb70055850597a20c1b32f",
+    "formal/FrontierResearch/CommonName.lean": "1ea04aef2e7a32ab5c75cc27a2cc72f47a20c9a6728e9e885f0e015193c3458e",
+    "formal/FrontierResearch/Controls.lean": "3692621fd77d8be655750154fca084f0c0146aa25c50789b53c1f4e557f4d2f7",
+    "formal/FrontierResearch/Disjoin.lean": "d73dc667a03eaebffdcf0cc861ff59bbd450e3e5a97c1093afa456856bf5b211",
+    "formal/FrontierResearch/Head.lean": "6b8c5d312491c24dedc296f5b4effecb6a77d3f957a47ff6d79d9ada51119180",
+    "formal/FrontierResearch/Lambda.lean": "317e0fda4d011998238d39d965c40235c5dcc74a583511c272f1243fc21bbdd4",
+    "formal/FrontierResearch/Nonlinear.lean": "6d3a90eeffdfd98eecadc879b7d0bfe0096f222ce729b87b5f64a2aa4299e89e",
+    "formal/FrontierResearch/Origins.lean": "f5a3f03146a64c1dc1484c82a3e273fe82b3d575cffac5ef3ce71d15fc84bb06",
+    "formal/FrontierResearch/ReadyBound.lean": "137c19e41fe0853fd58a2dcf24cdb9c1e20fab1fb6a3d26ab54e646d4b70a274",
+    "formal/FrontierResearch/Shift.lean": "dcb2370401c94057e678d70eda6988ce0e79d341f64ffd55b75ea362e4005349",
+    "formal/FrontierResearch/Substitution.lean": "2ac6efdb7d88e7483ea5f1ba30c2da0500b5cf2bc83192b05cbc0b6ba65a16cc",
+    "formal/FrontierResearch/Traces.lean": "970d4219bcfb540fb9b3a6c8b814fd4d02eb2d99d36222c52409238c4680ecb4",
+    "formal/FrontierResearch/WeakOpen.lean": "8e011220e486932601cd5b298bff35bfea0fd6f02d80590606af207b4bef5ed2",
+    "formal/README.md": "c8e81ee5d42655a70a09e86fd3b59b61fd2a86e79d41dfe7c251dd25945a5e76",
+    "formal/audit.json": "e405bec44569c80ee63f1cb2e56153b6e7049d51ad9a132dc5984346df511157",
+    "formal/lake-manifest.json": "64590e24c96d6253be08cc97bbb6d2434da128aa7e1ffba6efac1ebf20330bbb",
+    "formal/lakefile.toml": "eb10f6e80a6077ca04fb6e85f4366227475fc2247f274ffc324cf0eef7d3f1d6",
+    "formal/lean-toolchain": "52e96a84e7ba88b3f9f74c1c621b8aa56a41de57c95c8e5a027d1366990dc5cb",
+    "notes/2026-12-13-bare-k.md": "9bfa3bcd650a9184e97fa3af8396a81603e8294bff4b866a04f637e5213ba162",
+    "notes/2026-12-13-bounded-reducts.md": "3b73b9250e1fab128ed20d24cc70a0897f31f0c0834209062ef17d72a3752ecf",
+    "notes/2026-12-13-closed-binders.md": "74442dfb12e9f91bd4b8259c1ea14c79a5008322d03ff376de83ba882f10820d",
+    "notes/2026-12-13-collision.md": "9a6335d2bb179f890a7ce050c613ef18d6dbabc4ecd0553e23351b37a1cee48a",
+    "notes/2026-12-13-common-name.md": "25b4482ece8ecccbbcc95c5eb1c5b65effd04affb795a9a604af7c716e0f8c0a",
+    "notes/2026-12-13-constants.md": "b422b8598f83995e687845e780ad751e18ff1fde6669d2cf6fc8ea3b1dec5f2a",
+    "notes/2026-12-13-erasing.md": "1d188822ef265e40af2f98004307030e2bf34b274415da5a51b0cc5e6d7b8d49",
+    "notes/2026-12-13-extensional.md": "0aaa5f0f956ba1b98cb9ee47d8339f995f158b13d4f261445f296ddbe65b8fae",
+    "notes/2026-12-13-flip.md": "2f7e4af9af6660d40e6f76a6e0985388d66ec10de9e9885ad8479e9e38a0db9d",
+    "notes/2026-12-13-ground.md": "a546286aa6d78662583b9916a76b2eda12f5cd6f0a9a8f40428cc5426ddf5c7a",
+    "notes/2026-12-13-lark.md": "99d6fb13f2dc83a317d82b6dcabbc8d062b463b070cc98842d20f12fe6829679",
+    "notes/2026-12-13-live-input.md": "10c15c9bc64c1b1bbcc982510e1d7734167e34156e19f29dd06b3f7814a47091",
+    "notes/2026-12-13-names.md": "2c89c271a98099be519e83906def2c47638c137dde20dddfa27421c773f35245",
+    "notes/2026-12-13-numeral.md": "0bd73a931f17620e84f62730303c62198e8e526c6249a0254eecd9c91f987dfa",
+    "notes/2026-12-13-orbits.md": "3812706f2e25b41971df902122751eb4635c3ffd52ab94029c8898c15ddce2f8",
+    "notes/2026-12-13-origins.md": "3ba21647cdb789084345f81321bf4f963c7cd61c2612b15a1141afae8aba416e",
+    "notes/2026-12-13-passive.md": "efb02a7a2e2706301c81cecd678ffd76a41d20d8144c2d4d663490e25193b291",
+    "notes/2026-12-13-projections.md": "2287cdcf7478db970c1b73489688a812c7c792fcb5586e87e8bc0e39c19a40ad",
+    "notes/2026-12-13-ready.md": "3633c650edc73983ec02f1cf3329efa288b38009bfe3f7ffe8dd5ed3ddc0b7ab",
+    "notes/2026-12-13-repeat.md": "184091e965f1913828bfbfcb00822395aa61d2af91bf7a9d00b3abffaf2c2284",
+    "notes/2026-12-13-routing.md": "7b1b78138de8c2590fdcb6ada3d0230f4e97a22a48d993f40f665fa206900c36",
+    "notes/2026-12-13-states.md": "a53cef152551611c971dc896cf7eaa3ae7f375c09575948e9ccacd0c7016fec8",
+    "notes/2026-12-13-sync.md": "43301d8e100ee6e4a1109a7d107c926698d97dc30d6f9d402988041f1f18619a",
+    "notes/2026-12-13-tests.md": "8bb772afbcfe13b75b54b6e8e400a38d444759f2544eec09ccd67a16a2f3b8ca",
+    "notes/2026-12-13-transform.md": "71841e079cfebde87f9fa62849927525a008fa50bb04893af89f7f0595d80cd2",
+    "notes/2026-12-13-unary-orbits.md": "379f8d95272a5711aa838b7502fee39ca59bb5cbf84010c121a0e7b97f00a7a5",
+    "notes/README.md": "0d188f7d6f9920722d191559a457d22b8f308886f3ed918b1e9dec5b98005be6",
+    "output/pdf/erasing.pdf": "cc6ab57ae1ed5823997f63695707e33cd96ddb731b2aee6a42b4174c04e2be77",
+    "output/pdf/head.pdf": "4546d9b521e91e28e13305ee5f772491a0c3ddc02785ce4dff0e3a5395b84ca6",
+    "output/pdf/numerals.pdf": "8eb5385a78711806c5805915cd30b1797f4c3f0a10ec8c996bd6859f74b0f814",
+    "output/pdf/unary.pdf": "6df18e20703c071684a389f856c818d929bdf64afeada2992d860bb9fe90860c",
+    "paper/erasing.tex": "1e9e91142ddba3717a4579ebfcc35dea1468bc3010f3c104f81ee6e717e28832",
+    "paper/head.tex": "375a31ec9371cfb22427b9170e3064203e19eb1566abea801b2c11a2054d7bd5",
+    "paper/numerals.tex": "aa3778a6d2378a54b88493f51b8df0b3e70254607f8cfad5056ac014cb9cdd11",
+    "paper/unary.tex": "a9194efef45ca0bba0d9d29f4951834bc742448fe0008835485a2c1a675c75a8",
+    "research/INDEX.md": "26cdd91cd7f60be7e80ff4be36deeb7349a465f87dfba3ea3a1a3d385b0a345f",
+    "research/PLAN.md": "33aa70f00bd8bb8eec84f1653a458c6ef984e4fe20cb3b102e1f22e920bf4b3d",
+    "research/approaches/A001.md": "60339a9776fa0b837d75a3a9e83a036a2a04ea0707178756994cd69cc3a75ddc",
+    "research/approaches/A002.md": "8a1ceaad418503a31923155e678fd08420cae095a4f5798707f524d84dbc3c66",
+    "research/approaches/A003.md": "3835c88e66ee76ca92b3c10c30d01698072b31a29e1da417ed7156e6152f97e3",
+    "research/approaches/A004.md": "c7357e84dd32a115cc9bc8d7a2999693360ad3ebb467d4666769713705aee843",
+    "research/approaches/A005.md": "83a48b7731c7f5d773787e67320131022239e870367fbb0e3a177b5ab4d69346",
+    "research/approaches/A006.md": "aa9a458367eaa81083f915b5ff6e69b0dfa66f566e38dd971ee23929a4542025",
+    "research/approaches/A007.md": "9c22ea165900a44e271a7ef5b027fb9f04de32a0dcc110f0b01a71ec0738d1b2",
+    "research/approaches/A008.md": "339dd9c3e4eb3d27b013505e677e30010040a2a65b6b4b0801fe1e27a81597ca",
+    "research/approaches/A009.md": "0dd3800ced688d5e360fcae5bbc853eabd4b95d832448e7d877ae038354e9993",
+    "research/approaches/A010.md": "2ef7f560847d92dda1237c5200a0586e630da5e46f555114069d7e105b46dea5",
+    "research/approaches/A011.md": "0bf88a6d4e258b02a3a3d09472852d5917cce419e5041e96ee3d1947dfe3b101",
+    "research/approaches/A012.md": "0421b3fd42b624ca6f02a13a8a81eec646435a8da084f6fef0eedf7cb6e8e716",
+    "research/approaches/A013.md": "a450f3a049afddfaf9193f483588b62b8cbac541bfa2a249b75bc1783aeaebc1",
+    "research/approaches/A014.md": "88406f6c4893b4b45dc5f472fa4f9208d3c191cd3ef1877cae940e3f61e478d0",
+    "research/approaches/A015.md": "43966567f8701cf1b1e51744939a6e8c8b161683c161aae51a42fdead027fb79",
+    "research/approaches/A016.md": "8b2736435f3a73602464789dd0787048709000f4696bcdedf214a977c56c4172",
+    "research/approaches/A017.md": "8c19affa27a06aaffb9f607f1df307da1f99ebc196676bf281b07b2abdd3d25c",
+    "research/approaches/A018.md": "2fd7ac1fd5f1abd74d30dd23bbc67feac10d0b290225f043b3cd214f072913e4",
+    "research/approaches/A019.md": "c8f014a944568877d2a1ffa100ef66c4c9f49239160ca28cb5b7ef4b4e8e7479",
+    "research/approaches/A020.md": "66f4b96f128991f3cba4a6685211d27d08ea982c378c98f2cd78ef92ae61343f",
+    "research/approaches/A021.md": "5e6c417d21b8c4ce931651da9f813d522058fd92c3c3690ec704510d4ad845c9",
+    "research/approaches/A022.md": "dcecfaae302ec3a20b475aaccd70d5f9453c0fb33c8da607ad73fe625851f4da",
+    "research/approaches/A023.md": "34974b80d205320ac683012ee4eee791d861f7e39bd61972b020ba5f738f31cd",
+    "research/approaches/A024.md": "889136d1226804b04d7a5d5c30a5c26460034011468656727bc8eb45d1b10915",
+    "research/approaches/A025.md": "7cd5c99d72c30db98de8748dbc7d950d00892030884da32867bdc2b41c9e737b",
+    "research/approaches/A026.md": "a052ce0e94b2d87c53e3fa32ecd86c2118f6e2b10bdf8ae84a273b2b1248293a",
+    "research/approaches/A027.md": "a8f4d8b7122ed4f57858f85e4678db0b0663909cde50dbf111e58dc1c98f7f30",
+    "research/approaches/A028.md": "8fa5efa2d4039f9f726b3cc4178dc2257fa8fd0cabbff243cfc48e18e7b1fd23",
+    "research/approaches/A029.md": "52c8094450067c311f6e69e939cca35614cd5b601f82cbab8baf0e509741fe0c",
+    "research/approaches/A030.md": "abcc1d53c1f4e384c0a3d5193e71a7585a2147f403a57af4a4e0dcc5d7d60e41",
+    "research/approaches/A031.md": "e798df17ce291165736cd621f90858f1ec92ca7fef3345f25e61a170df2ac80c",
+    "research/approaches/A032.md": "6110f2ab7821e2f0b6a71ea5be1e43250e140b0819986532a169a9209b246690",
+    "research/approaches/A033.md": "a284c391741ce2dc415993aaffe26141efa4e3a6b81c37c6ec8964e19678cc7a",
+    "research/approaches/A034.md": "0da85f03cadb8c25d66208f82b9052c83cbd0aabb647cbf2985be86010de3ee6",
+    "research/approaches/A035.md": "b8c98fa514015527c2e239b7130fa279878591e7a76ee80dbee4d887e6999be0",
+    "research/approaches/A036.md": "863ec69f23cb780b995809d7aecac820b3befe744dafed12b9fb3515afaf570a",
+    "research/claims/C001.md": "84f98f9ee39f5856c340fb3b35dc3bd15d88ea500a477a0a98218994d44c4b73",
+    "research/claims/C002.md": "6ad5d374354cdbc97af2256513633cbad37553f3932ad0f81042d96c44629144",
+    "research/claims/C003.md": "cac43797b8726525b041a9efda25dede11e0644f20366d616ed187f40cda81fc",
+    "research/claims/C004.md": "7feca9f53ffd2f25303ac8953633806c844b9b9cc4c28e1b9b5c49fb92597a7b",
+    "research/claims/C005.md": "420410ef891638a4e9509529d23d3a73ab3d10f74cd5343e2c7fbd425a522096",
+    "research/claims/C006.md": "2d77394808989d0e4f9af7a33e5370ffd4c38e2caaaa22113df4fb910cb6d92f",
+    "research/claims/C007.md": "a45cf8a6977a3fe8622f732736778107544d054c146aa06eb772f1d2568243f3",
+    "research/claims/C008.md": "304f862a57d46a08ecd3432e4bb5e7e88dfb2ab4fa1a0c21c41adcde5327382e",
+    "research/claims/C009.md": "881bbc5f79a95cbbaa8075095d1f949499677202c12a0b570b58a29062e1fa52",
+    "research/claims/C010.md": "bf70fdd935205364d5a9ac807877492f8efe4e045d03181b2ee35b5b83d80588",
+    "research/claims/C011.md": "d5f9acb59fa6cdd1e1d6240050eee0d06600d34e604df41a4240344dd0257815",
+    "research/claims/C012.md": "a7a1e365758d18a7fbad02e6f3fb581fff4a5e0b06617731ad720db2e2f8c458",
+    "research/claims/C013.md": "b1effebd63ce44068158e8bcf38d4986c43a567aba826a400729471153dddca0",
+    "research/claims/C014.md": "017d0b78d470a8b16df50ae340fe96c922fef1316f8cb02108c3774e3b48f25e",
+    "research/claims/C015.md": "ab4844f073c05b32ddd79119874cb7a8f280f1cb04a14388a8e229f2cb15dfc1",
+    "research/claims/C016.md": "261f9ac70a342b9053a5ce5d505816f3ecb340624f0cf0242cf5d3d828cec53d",
+    "research/claims/C017.md": "ed9f98e8d57def3ac8d2f0d674aeee674e11ce255bfd4f29073eac0fee6c4069",
+    "research/claims/C018.md": "65ecf129fd22ce52b20128e8d827b81d0da965733218cb343cd5514a3c33bf39",
+    "research/claims/C019.md": "d2937ea931fed88d5ec5c44d57152ba5f2c94793009fa115b9aa2b1278f01f17",
+    "research/claims/C020.md": "d2e3fc6d368f24ee880db8a714948ab0d7081205e95b9c4941c10cbf4d4fe148",
+    "research/claims/C021.md": "11800698b9b6ade5f7e4a8a1c031781c6ff06336a1ebc2ad4c38abb52e5293b3",
+    "research/claims/C022.md": "0f4937b46837660d986a1ea33f4e4badf3ba796dc1ae6412c4b79739a4e52144",
+    "research/claims/C023.md": "071d8f17f77ab6935c5e2c17736386d4d52768aebe149291cf136cad1f467a63",
+    "research/claims/C024.md": "f31b0c79297d71329b829f9aa7f81a6bbb17894552a5ebb571bce0e065adb801",
+    "research/claims/C025.md": "6da3223c050b53f2ffc63649e91eb000058269878f5d1a1a3354b0dad4a7ede1",
+    "research/claims/C026.md": "452b033ecfc24e210fbd78a7087345e03dbbdb074eb2e13a080b0e81e54998b6",
+    "research/claims/C027.md": "7f602727bd34d4c00575423dab4f956d252d90e0468762e34944cd3c2b095e0a",
+    "research/claims/C028.md": "6dd03c30c07027df97fdeb65bf666bef4b71783a2e4c4c23fe39e0edb2f4de16",
+    "research/claims/C029.md": "a2ca6d213926ffff767b40621bfba98501fbc44099b9cfa066a148a616061a75",
+    "research/claims/C030.md": "e421b34fd8fae021203e858a80dd4a2c29530231622cac0e629b3b2f4544c87a",
+    "research/claims/C031.md": "05c3bb6802b2be9d05ec34d5065a9933889598dd531e2fae09eb79809ae35900",
+    "research/problem.md": "a79875281c1da994e776680fc89d0cc402a424cb242af325ad712f2f7ed21682",
+    "research/questions/Q001.md": "b221648debf86b85e56aa4b89278a2030ee1cfc21ef3b793951f29c8ec7c4ff0",
+    "research/questions/Q002.md": "c5f794d6ea52db3305156763fa88af49f8d6ee5fe66b296772acbc75aec20fb9",
+    "research/registry.json": "31149266193ffb6738956215e725779e14c9ab20b4f46e3719b29f37c04b7f23",
+    "results/README.md": "ee89bf62a83809688ae0fd28769bab430c911395dc81227951747f5aad7913a4",
+    "results/church-rosser-check.json": "bfb6faaaedf0e6d4fb90fcdf973428873bdf586d53c89cd13ccd884e473cef86",
+    "results/closed-binders.json": "223ca5ecc7175447958fc395378ad5ab1bb1e51109debac83f389a3017ed4423",
+    "results/common-name-check.json": "7c3a0ecba2d7520b9f064aa8172819a625ed14885fedd489f8d35af7b2009b0e",
+    "results/erasing.json": "9c958ce0e40efbd1d869218730ac6e1469763e4e13cdc915542986d8d33ca3ae",
+    "results/flip.json": "dcc42a5a674169e583d3e0b5e1fd69d9483468e1468028cc8cfd31cb635948e4",
+    "results/lark.json": "0ec41616b08bfd0dc723a967f005c71c7bc889cab54ac30aca43ae9e00da02e4",
+    "results/names-check.json": "6a61141a575588adeee05b76869fa98627304c4eb69a568dcac19f82afa306ac",
+    "results/names.json": "9c6d830006cc952d9ee5307020efea19f2fe894a5c69b583b9b3878e5edccb24",
+    "results/nonlinear-check.json": "00d54d3b430e76ba751bdaec1d48df8c34cf769af7413fdd3e2bea6f764b9acf",
+    "results/origins-check.json": "140d1a124d1f72f78723967debf98a4e5371c2e8116057af1a787291018de581",
+    "results/repeat-check.json": "412c8ec2b684bb54b8e01994d8d88a8ecf2b452353032cd83527ac99a6f30a68",
+    "results/repeat.json": "691193fb1e785e2992547f41981d7a7deb9441f091bd54db41487a5c8e34da04",
+    "results/states-check.json": "c09ea84f9b486388dd8529c7eb9dee4db5a3426f77be9540905e178380870f56",
+    "results/states.json": "2e4347940f2fcbdeca68e32580cc4114bf3f6137346bbc17704d0c08a6ce01a1",
+    "results/traces-check.json": "7728860714fc259bb0df6a7a9d0157eec0c47c3f5357a66cd5ccb39a52ab46c1",
+    "results/transform-check.json": "8640e254f7d37ed995c7b0b087780369ef72791d6f9ad6d0465530d44fa5f042",
+    "results/transform.json": "221ac50c7d9ad403026f82973cfc0ddf8280c8042d3d0c90bb5670ee025bcb6c",
+    "results/unary-check.json": "595823ad915e6dc6d8a9dd73241fbd60f2516722f1360624fb9641a16cfadfae",
+    "reviews/README.md": "1cf6a293a75b6b797285748fdaba9a8e15c223c924f170fb07a7606a0cb45cb3",
+    "reviews/bare-k.md": "e692d316938af1c4641769610be69fb735a5206bc27454935e16d24a327fcdd0",
+    "reviews/bounded-reducts.md": "4bf116af4ef3aa559e2ecb7517ac8f245fdf88d22e30c9408daff8c5a6a102a4",
+    "reviews/church-rosser.md": "169ab8e2f63b1091c1d490f1e468583740b9cabf85f745a2207788655353e2e7",
+    "reviews/closed-binders.md": "8b934a14d110d041033f094ac84a9c9e761215ef35780dc1855b1164b2139567",
+    "reviews/collision.md": "4ae2ec2f3a1d757c31b42ac006d17498c6f9f1e958341a32253ec4846b0b6383",
+    "reviews/collisions-formal.md": "4820164f5cf202abf7a496d108581d478bf1de0cd4d6b51c7b9d35bcd7b9461f",
+    "reviews/colors.md": "420d9ee1180de8ec73a116ef115084398a93f0316f7874f3a99f2f1c2695a5ce",
+    "reviews/common-formal.md": "a94442ce3ddb1147f671316e30e78c49ed6ec022010ad89502b5c51873d55406",
+    "reviews/common-name.md": "875b138f82ede04e425d364c41fa210bbc12306d6007e0a379a3f429efab7b61",
+    "reviews/constants.md": "2ac0a6b109f1c855c3af6938167d055e505468748711ab190e96b33a151cfb60",
+    "reviews/disjoin.md": "956718f4f46d7d3eadb8879385ce99f928a2b642b02761cb40dca94f41ba35c7",
+    "reviews/eraser-paper.md": "6bfd13bd94f02606b1d421cba096e5ae2bad35fbae98087e640b71df6b20133c",
+    "reviews/erasing.md": "1cd53c46689e2c7335ff30c239a42e9f90edf7f8de995a525c5b3d5c297afa3c",
+    "reviews/extensional.md": "322c4dd01c2dbdde5bb859bdbc940b518f94fac45251e3aa4ec0eab301bb3827",
+    "reviews/flip.md": "d16155041ce726d3b6c2c642b54d1cae54dc50353d657aca61335e234936ead7",
+    "reviews/ground.md": "9f8735974614c88aacfa94f37576721be712bd4277d26aa6e78df51b9d1735ae",
+    "reviews/head-paper.md": "9fb9ec506e63091056da3eb03daa81fa6e934caca07fba86ffc01b03539baa53",
+    "reviews/lark.md": "e62eba16fbb45dd77e0d40c7495be5c51770263a064a090ecb5292a70c724b20",
+    "reviews/live-input.md": "6f5f1533fae9d88b89b810b1b9c0fd3e4da62e53ce12a7ed07b12097d23bd2c3",
+    "reviews/names.md": "f769d780020e23477dcfaa91fc77274725399c803da0b7da3d05d50539ec14c5",
+    "reviews/nonlinear.md": "810074c3a88e07ff3ae8c1461465163a1690cecdf50154547b8e404f72a9ff1e",
+    "reviews/numeral-paper.md": "be58d2c061f22775a62b2170be53e084c8ff4874c462a1687f3febbfc1c887d4",
+    "reviews/numeral.md": "d407ccf2378140e34d9efc044ca605969c0a7e3a477d0c827385ae6add8e6227",
+    "reviews/orbits.md": "d4e4e9fc23677862e5e741b4b07b0200cb4486c6653f4b19afa77213ee16f113",
+    "reviews/origins.md": "936a8a2a5df848629a919c86f50746e60f88f585399b7208c10cbca091d0b9aa",
+    "reviews/passive.md": "0a74cd979af1da384bbac59fc68537549f90641ab1b762287182e34e6bfe15cb",
+    "reviews/projections.md": "4c8d8276e47331a9efe25d48d050fa49016bfede0db22f981d1477eaeeb18944",
+    "reviews/ready-formal.md": "019e40fb7d985ef62fd69eb6936386bdd685c9823aea936bd55bf3fae18fde4d",
+    "reviews/ready.md": "869cca9ad692bf7b65dffa9a3894a4d1ffe9bd7888e8e63e56fa963aaafa9798",
+    "reviews/repeat.md": "e13328f62f6bc3c3317ec9fbf427b6b9f6e737e2b5a0bb3f46a145e813ceb6f2",
+    "reviews/routing.md": "24589055511b237a1817327a54c7eae888c163d921e59e692edd306b714a749d",
+    "reviews/states.md": "8acb3738648ad4a85c7f63c68eca7fd6425fe15be84b3b38c41c1ef4183822ba",
+    "reviews/sync.md": "73f3c8a09a505b67632f1de67d1f3e5b9945fd39b9137264d51b1bf1df2ddfcf",
+    "reviews/traces.md": "6bc19b8a579f8a8faca187d984284b10b580579142094a60124282d6bd56a09f",
+    "reviews/transform.md": "750078c48ff29018f536c2914b2afe5dcbcbf1f19b4c66546ef9f534d8910e4a",
+    "reviews/unary-orbits.md": "489c8df2c57d3f48bbaa3d8d7acd0ebb9e5f4c202a55cd9705dbd1dfdf9df9d2",
+    "reviews/unary.md": "a2a9b39666b1e4f000e8d5c15b1bc170f8321edd4574c58f2df949dfdf289ea5",
+    "scripts/check.py": "04c5d33dbd88790cb75fc6c51a3aec67bca672d310822c1718b5f46045841a3f",
+    "scripts/check_formal.py": "732e589f2fd49577906193b9d64f51ee8843912143c9f436cc4bf62529d75810",
+    "scripts/experiments.py": "85a74fc1dd63a2b28754ee7f7e6765b4da11bde2543a22a7428039cdfeca2cb2",
+    "scripts/reproduce.py": "fb396059c56fe9d1b2075943a39c39668e09debf28eb60dbbe7328edc908ed05",
+    "scripts/research.py": "0ace3db4d27081729331b885e365ba54792c018db92917bd6e5186aebf22971f",
+    "sources/README.md": "11c25694fd27000a590931e92f74b84c4d243eb48c1181f882047930918bf2a2",
+    "sources/bibliography.md": "3c5ec825f3fa7d57edec44be1db499b684cd45043f0dbdf0d7a6a1496a31b701",
+    "templates/attempt.md": "b5f2db4b6171f914ecb9c372e49c477c9a0c35150189f3304a532eff9c858bd4",
+    "templates/proof-outline.md": "c80a096f3a8c0f9c05ef50676f4116a79c7e3a912a89040779c67883445ccab4",
+    "templates/research-note.md": "d0620fcfddc364b4d835c3a0ddcd680380f626b08d62e663302f1b9387555cf6",
+    "templates/review.md": "b38bdc1f5050cbc054958eebc4f45c5db5b36d971bb70fe5c54bddf51651bef8",
+    "tests/test_experiments.py": "ca1f5c17ea73faedc92a749299a79524baeeeeaa4b31c82fba876c1a2cd46e16",
+    "tests/test_formal.py": "5f6cb6a6b6a9498f85ea910797c128abeabd00829a24d10611a96c4796aabeaf",
+    "tests/test_reproduce.py": "e04670cc0863dde04ccdfd79909da95f69d87d3024627a0d0ae16cbb51df034a",
+    "tests/test_research.py": "bc535a373049a1be72b72e5f45e109bdcbc5faeb62fd347715c63c1455f1d411"
+  },
+  "status": "PASS"
+}

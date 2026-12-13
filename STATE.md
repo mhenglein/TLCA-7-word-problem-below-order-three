@@ -38,6 +38,8 @@ The [four-page paper](output/pdf/head.pdf) and [Lean equivalence](formal/Frontie
 
 [C031](research/claims/C031.md) proves in [Lean](formal/FrontierResearch/Collisions.lean) that no fixed finite set of replacement names detects every inequality even when every ready occurrence stays closed. The [audit](reviews/collisions-formal.md) covers the quantifier order. Each bound gets its own pair of open words. It remains unknown if closed comparisons require such pairs.
 
+[Clean verification of 5214f84](results/collisions-check.json) passed all eight experiments, 35 tooling tests, 121 exact axiom checks and kernel replay for 16 modules. All 255 tracked source hashes and the eight saved experiment outputs matched. See [issue 95](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/95) for integration.
+
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
 The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) now proves the full unary comparison in Lean using [general βη Church-Rosser](formal/FrontierResearch/ChurchRosser.lean). The mixed specialization is a common-reduct criterion. It gives no termination test for arbitrary pairs. See [review](reviews/church-rosser.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/28).
