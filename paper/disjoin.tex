@@ -1,25 +1,38 @@
+% Standalone source. From the repository root, run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode -o OUTPUT paper/disjoin.tex
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{125870}
-\usepackage[colorlinks,urlcolor=ink,linkcolor=ink]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
 \hypersetup{pdftitle={Disjunction below order three}}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
-\setlength{\abovedisplayskip}{7pt}
-\setlength{\belowdisplayskip}{7pt}
-\newcommand{\parthead}[1]{\vspace{3pt}{\large\bfseries\color{ink}#1}\par}
-\newcommand{\runhead}[1]{{\small\color{ink} TLCA 7 \quad / \quad #1 \hfill 13 December 2026}\par\vspace{5pt}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
 \newcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/f7397650411fc3475095b919b5a85776603c2fad}
 \newcommand{\lean}[3]{\href{\src/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
 \newcommand{\be}{\beta\eta}
 \newcommand{\sq}[1]{\delta(#1)}
-\begin{document}
-\fontsize{12}{15}\selectfont
-\runhead{THE CONSTRUCTION}
-{\LARGE\bfseries Disjunction below order three}
 
-\textbf{Theorem.} Given any four words $p,q,r,s$ in
+\title{Disjunction below order three}
+\author{}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\section{Construction}\label{disjoin:19}
+
+\begin{theorem}\label{result:22}
+Given any four words $p,q,r,s$ in
 \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Statman's word problem},
 one can construct two words $P,Q$ in the same language such that
 \[
@@ -28,6 +41,7 @@ one can construct two words $P,Q$ in the same language such that
 \]
 Here $\equiv$ means unrestricted $\be$ conversion of the lambda translations.
 The construction also works with free variables. It introduces none.
+\end{theorem}
 
 A word is a finite application tree over proper atoms. Each atom abstracts
 one or two arguments from an application tree of those arguments alone.
@@ -35,7 +49,7 @@ Repetition and omission are allowed. Order counts arguments. Application
 associates to the left. The original question asks for a decision procedure
 on closed words. This result combines questions and leaves decidability open.
 
-\parthead{Two ways to duplicate}
+\subsection{Two ways to duplicate}
 Use five fixed atoms in addition to the inputs.
 \[
  I x=x,\quad D x=x x,\quad Y x y=y(x x y),\quad
@@ -51,7 +65,7 @@ Thus $g$ can duplicate its argument. A leaf $h t$ can duplicate itself.
 The first operation shifts the path used to read a tree. The second
 lets us change its depth without changing the answer.
 
-\parthead{The two words}
+\subsection{The two words}
 Write $T(x,y)=\Omega\,x\,y\,I$. Put $a=T(p,r)$, $b=T(q,r)$ and $c=T(p,s)$.
 Make two complete binary trees of depth three. Each fork is application.
 An entry $t$ stands for a leaf $h t$. The path bits mean left (0) and right (1).
@@ -70,9 +84,9 @@ Only $b$ stands out, on the last two bits $01$ in $U$ and the first two
 bits $01$ in $V$. Duplicating $V$ aligns those tests, so $U\equiv V V$
 and $P\equiv Q$. For $(K,F,F,K)$ both equations fail. The proof below
 shows why no amount of duplication can then make $P$ and $Q$ equal.
-\newpage
-\runhead{READING A TREE}
-\parthead{The proof criterion we use}
+
+\section{Reading a tree}\label{disjoin:74}
+\subsection{The proof criterion we use}
 An atom is \emph{saturated} when it has all its required arguments.
 A \emph{head step} contracts a saturated atom at the far left, keeping any
 extra arguments in order. A word is \emph{ready} if it is a bare atom or
@@ -84,7 +98,6 @@ We use the \href{\src/output/pdf/head.pdf}{four-rule criterion} for open words
 when their comparison has a finite proof by the following rules.
 \begin{enumerate}
 \setlength{\itemsep}{1pt}
-\setlength{\parskip}{1pt}
 \item Finish if both words are the same variable.
 \item For two applications, prove both comparisons of corresponding children.
 \item Take one head step on either side and prove the new comparison.
@@ -94,7 +107,7 @@ prove the resulting comparison.
 This criterion handles conversion under abstractions. A common weak reduct
 alone would miss $A\equiv I$ in the example.
 
-\parthead{Why the labels retain both components}
+\subsection{Why the labels retain both components}
 The only head step of $\Omega$ reproduces $\Omega$. So at the comparison
 of two labels, steps on either side change nothing. Neither side is ready,
 so rule 4 is unavailable. Only a split can finish this stage. Apply the same reasoning twice more to the
@@ -107,7 +120,7 @@ Thus
 This holds even if every component diverges.
 See \lean{Shift}{39}{Shift.tag\_iff}.
 
-\parthead{Why a label cannot equal a tree}
+\subsection{Why a label cannot equal a tree}
 From now on a label $t$ has the form $T(x,y)$. Allow either $h t$ or
 $B h t$ as a leaf. A tree is a leaf or a fork of two trees. Its head
 step changes the leftmost leaf to its other form or replaces it with two
@@ -122,9 +135,9 @@ Suppose a label equals a tree. Steps keep those two classes. Neither side
 is ready, so a finite proof must split. Its right premise compares the label's final $I$ with
 a label at a leaf or with a tree at a fork. Both are impossible.
 This explains the $I$ in $T$. See \lean{Shift}{120}{Shift.tag\_tree}.
-\newpage
-\runhead{THE TWO SHIFTS}
-\parthead{Trees agree exactly when their readings agree}
+
+\section{The two shifts}\label{disjoin:126}
+\subsection{Trees agree exactly when their readings agree}
 Read an infinite bit stream by taking the indicated child at each fork.
 Stop at a leaf and return its label. Only finitely many bits are used.
 
@@ -134,7 +147,7 @@ the same label on either next bit. In a split between two leaves the
 right premise directly compares their labels. At two forks take the
 premise selected by the first bit and use induction on the remaining
 stream. At a leaf and a fork the right premise would compare a label
-with a tree, excluded on page 2. No other rule applies. Hence every
+with a tree, excluded in Section~2. No other rule applies. Hence every
 stream returns equivalent labels. See \lean{Shift}{141}{Shift.read\_equal}.
 
 Conversely, expand all leaves to a common depth at least as large as
@@ -142,7 +155,7 @@ both heights. Each leaf is equivalent to $h t$ and to the fork of two
 copies of $h t$. Corresponding labels now agree by extending each finite
 path to a stream. Congruence gives equality of the two trees.
 
-\parthead{The outer call forgets initial bits}
+\subsection{The outer call forgets initial bits}
 Let $\sq W=W W$. For any trees $U,V$,
 \[
  g U\equiv g V\quad\Longleftrightarrow\quad
@@ -157,10 +170,12 @@ the prescribed number of times and use congruence.
 See \lean{Shift}{200}{Shift.aligned} for necessity.
 
 Reading $\delta^m(U)$ discards $m$ initial bits. The two copies at each
-new fork have identical readings. We can now prove the theorem.
+new fork have identical readings.
 
-\parthead{Which shifts can work?}
-In the table on page 1, $U$ returns $a$ for prefix $01$, $b$ for suffix
+\subsection{Which shifts can work?}
+
+\begin{proof}[Proof of Theorem~1]
+In the table in Section~1, $U$ returns $a$ for prefix $01$, $b$ for suffix
 $01$ of the three bits, and $c$ otherwise. The two tests are disjoint.
 $V$ swaps $a$ and $b$.
 
@@ -171,17 +186,18 @@ so $a\equiv c$. If $n<m$ the same test forces $b\equiv c$.
 
 Conversely $a\equiv b$ gives identical rows up to equality.
 If $a\equiv c$ then $U\equiv\sq V$ as in the example.
-If $b\equiv c$ then $\sq U\equiv V$. It remains to use the label formula on page 2.
+If $b\equiv c$ then $\sq U\equiv V$. It remains to use the label formula in Section~2.
 \[
  a\equiv b\iff p\equiv q,\qquad
  a\equiv c\iff r\equiv s,\qquad
  b\equiv c\iff (p\equiv q\ \text{and}\ r\equiv s).
 \]
 At least two labels agree exactly when one or both equations hold.
-\hfill$\square$
-\newpage
-\runhead{A CONSEQUENCE FOR OPEN WORDS}
-\parthead{No fixed number of replacement names suffices}
+
+\end{proof}
+
+\section{A consequence for open words}\label{disjoin:183}
+\subsection{No fixed number of replacement names suffices}
 Fix $n\geq1$. Take the $n+1$ variables $z_0,\ldots,z_n$ and combine all
 comparisons $z_i\equiv z_j$ with $i<j$ by disjunction. Use the comparison
 itself if there is only one. Write $S_n,R_n$ for the resulting words.
@@ -201,7 +217,7 @@ table is at most a constant plus 16 times the sum of the input sizes,
 counting copies. Each original symbol and each added symbol is therefore
 copied at most $16^{\lceil\log_2 k\rceil}$ times.
 
-\parthead{Ready subwords before substitution}
+\subsection{Ready subwords before substitution}
 This part applies only to $S_n,R_n$ \emph{before} substitution. Substituting
 $A x$ can introduce a ready subword with free $x$. The original pair
 consists of application trees over variables and the closed pieces $g,h,\Omega,I$. A stack is a bare binary atom or
@@ -226,13 +242,19 @@ Consequently every ready subword in every weak reduct is closed.
 closed inputs force these open comparisons, or that any fixed input
 needs unbounded memory for names.
 
-{\small\color{ink}\textbf{Lean 4.33.1}\quad
-\lean{Disjoin}{145}{mixed\_gate}\quad
-\lean{Disjoin}{127}{open\_gate}\quad
-\lean{Collisions}{54}{substitution}\quad
+\section*{Lean verification}
+{\textbf{Lean 4.33.1}\enspace
+\lean{Disjoin}{145}{mixed\_gate}\enspace
+\lean{Disjoin}{127}{open\_gate}\enspace
+\lean{Collisions}{54}{substitution}\enspace
 \lean{Collisions}{224}{no\_fixed\_range}\par}
-{\small The \href{\src/formal/FrontierResearch/Collisions.lean\#L22}{Lean fold}
+{The \href{\src/formal/FrontierResearch/Collisions.lean\#L22}{Lean fold}
 associates to the right with false at the end. It verifies the logical
 claim only. Run \texttt{python3.12 scripts/check\_formal.py} from the
 \href{\src/formal/README.md}{repository root}.}
+
+\begin{thebibliography}{9}
+\bibitem{statman} R. Statman. \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Problem 7}. TLCA list of open problems.
+\bibitem{criterion} \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/f2178d67e1e1f64c0163203c19eed5888e8ad179/output/pdf/head.pdf}{Four proof rules for equality below order three}. TLCA 7 project, 2026.
+\end{thebibliography}
 \end{document}

@@ -1,23 +1,37 @@
+% Standalone source. From the repository root, run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode -o OUTPUT paper/erasing.tex
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=25mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{165770}
-\usepackage[colorlinks,urlcolor=ink,linkcolor=ink]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
 \hypersetup{pdftitle={Comparing unary and erasing binary combinators}}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\newcommand{\topic}[1]{\vspace{4pt}{\large\bfseries\color{ink}#1}\par}
-\newcommand{\topline}[1]{{\small\color{ink} TLCA 7 \quad / \quad ERASING FRAGMENT \hfill #1}\par}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
 \newcommand{\pair}[2]{\langle #1,#2\rangle}
 \newcommand{\code}[2]{\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/main/#1}{#2}}
 \newcommand{\ap}{\mathbin{\star}}
-\begin{document}
-\topline{13 December 2026}
-{\LARGE\bfseries Comparing unary and erasing binary combinators}
 
-\textbf{Theorem.}
+\title{Comparing unary and erasing binary combinators}
+\author{}
+\date{13 December 2026\\[3pt]\normalsize\itshape Ordinary proof}
+
+\begin{document}
+\maketitle
+
+\begin{theorem}\label{result:18}
 One can decide $\beta\eta$ equality of closed application trees over all proper unary
 combinators and all proper binary combinators that omit one argument, taken together.
+\end{theorem}
 
 The idea is to count how many arguments a constant function will discard.
 When self-application gives no usable head, we keep a finite equation for the
@@ -31,14 +45,16 @@ We make no priority claim. A head using both arguments, such as
 $Lxy=x(yy)$, can retain the second variable in its body after the first
 application. The constant-function argument below does not cover that case.
 
-\textbf{Example.} Let $Dxy=xx$ and $Mt=tt$. Write $C(t)=\lambda z.t$
+\begin{example}\label{result:34}
+Let $Dxy=xx$ and $Mt=tt$. Write $C(t)=\lambda z.t$
 for closed $t$. Then $DD$ reduces to $C(DD)$, so expanding inside
 binders need never stop. Yet $M(DD)\to (DD)(DD)\to C(DD)(DD)\to DD$.
 Our algorithm gives $DD$ its own symbol $W_D$. Applying that value
 returns it, and wrapping it in $C$ returns it as well. This is why
 $M(DD)$ and $DD$ receive the same answer without unfolding the cycle.
+\end{example}
 
-\topic{1. A grammar closed under forward steps}
+\section{A grammar closed under forward steps}
 
 A shape $a$ is a nonempty binary application tree of leaves $x$. Write $a[t]$
 for replacement of every leaf by $t$. Use atoms $U_a=\lambda x.a[x]$ and
@@ -62,7 +78,7 @@ By untyped $\beta\eta$ Church-Rosser, convertible translations have a common
 forward reduct. Its unique decoding proves that translation equality is
 exactly the congruence of these rules, even for conversions leaving the grammar.
 
-\topic{2. Values}
+\section{Values}
 
 Keep the atoms and $C$. Add inert symbols and inert pairs $\pair{s}{t}$,
 where $s$ must be inert and $t$ is any value. A pair reads back as application.
@@ -74,9 +90,7 @@ Readback of a pair is application of the two readbacks. Readback of
 a symbol will always be a specified finite raw expression. It never
 requires following the symbol's equation.
 
-\newpage
-\topline{The finite lookup for a unary head}
-\topic{3. Application and the only recursive question}
+\section{Application and the only recursive question}
 
 Write $s\ap t$ for application of values. $C(v)$ returns $v$,
 $K$ returns $C(t)$, an inert $s$ returns $\pair{s}{t}$, and $W_D$ returns
@@ -105,7 +119,7 @@ So for different atoms the outer operator only asks for a finite traversal
 using the argument's table. We must justify the entries against their defining
 rules, including when no reduction to a normal form exists.
 
-\topic{4. The unary table}
+\section{The unary table}
 
 Here $U_x=I$. The binary $K=D_x$ has no table.
 Fix $b=U_a$ and a bound $n$. For $0\le i\le n$ let $T_i$ be unknown or a
@@ -130,9 +144,6 @@ regardless of its status. A zero left level uses the preceding table.
 Set $Y_i=b_k$ when known. Otherwise use an inert symbol $X_{b,i}$ read as
 $b\,b_i$ and impose $X_{b,i}=E(a,b_i)$.
 
-\newpage
-\topline{The critical depth for a binary eraser}
-
 The last equation has an inert right side. Indeed local evaluation projects
 to the fixed table by sending inert results to unknown. Pairing stays inert,
 and $b$ on inert input makes only copies of that input with inert pairs.
@@ -142,7 +153,7 @@ entries agree literally with $E(a,b_i)$. Every lookup respects readback, so
 induction over the forks justifies each ground equation. For example,
 $p\,x=(x\,x)x$ gives $X_{p,0}=\pair{X_{p,0}}{p}$.
 
-\topic{5. The eraser table}
+\section{The eraser table}
 
 Fix $D=D_a\ne K$. Write $a=x\,a_1\cdots a_\ell$ with applications associated
 to the left, $\ell>0$. Set $j=\ell-1$, $r=a_\ell$ and $d_i=C^i(D)$.
@@ -197,11 +208,9 @@ cases $v$ represents $a[r[d_j]]$. In the infinite case $E(a,d_j)=W_D$:
 the last argument is a leaf, or the first fork of the right comb returns
 $W_D$ and $D$ preserves it. No equation on inert symbols is needed there.
 
+\section{Correctness and finiteness}
 
-\newpage
-\topline{Ground equations and the decision procedure}
-\topic{6. Correctness and finiteness}
-
+\begin{proof}[Correctness of the comparison]
 First check readback without any circular use of the equations.
 Induct on each local shape traversal. A direct lookup reads as the
 application by the raw identities in Sections 4 and 5. In particular
@@ -233,8 +242,9 @@ All raw rules hold modulo $\sim$ by
 the table checks. Hence convertible inputs give equivalent values.
 Conversely each evaluated value reads back to a convertible word, and each
 ground equation respects readback. This proves the converse.
+\end{proof}
 
-\topic{7. A terminating test for the remaining equations}
+\section{A terminating test for the remaining equations}
 
 Orient each inert symbol toward its unique right side. Distinct steps at different
 leaves commute. At the same leaf they agree. Allowing identity steps gives
@@ -263,13 +273,8 @@ pair constraint and cannot create an explicit $C(W_D)$. Distinct $W$ symbols are
 join. Their raw representatives also cannot join. Each uses a single
 $D$ label, preserved by every raw step since the grammar has no empty term.
 
-{\small\textbf{Checks.} \code{experiments/erasing/README.md}{Executable comparison}
-and \code{results/erasing.json}{finite tests}. The
-\code{formal/FrontierResearch/Lambda.lean}{Lean comparator proof} covers the unary
-control only. For Church-Rosser see Hindley and Seldin (2008), Corollary 7.16.1.}
-\newpage
-\topline{Appendix \quad / \quad Detailed induction and bounds}
-\topic{A. The traversal invariant}
+\appendix
+\section{The traversal invariant}
 
 Fix a base $b$ and evaluate an arbitrary shape by structural recursion.
 We first justify termination given the direct entries, without using
@@ -290,7 +295,7 @@ atom can head a result. This proves the invariant. In particular when
 applying a different atom to this input, the traversal uses only $b$'s
 direct entries. Every call finishes by the two structural recursions.
 
-\topic{B. Critical-depth lemma}
+\section{Critical-depth lemma}
 
 For $i<j$ set $m=1$. For $i=j$ in the finite case set $m=2$.
 For every shape $s$ of left length $h$, $E(s,d_i)$ is $d_{i-h}$ if
@@ -309,7 +314,7 @@ a right comb. The bound forces $h=1$. Its sole argument is a leaf or,
 by the displayed depth formula, a smaller shape giving depth two.
 This proves the claim and excludes the non-comb $r$ in Section 5.
 
-\topic{C. Congruence and the finite signature}
+\section{Congruence and the finite signature}
 
 If the operator changes by $\sim$, it remains inert, or the same bare atom
 or $W$, or a binder with equivalent child. These cases respectively pair,
@@ -325,4 +330,19 @@ and these equations, with pairing, $C$ and their leaf symbols. No value
 evaluation occurs in the merge test. Two listed constructor instances on
 the same final child classes were merged by stability. Thus their result
 class is unique, and induction gives every listed tree its own class.
+
+\section*{Lean verification}
+\small
+{\small\textbf{Checks.} \code{experiments/erasing/README.md}{Executable comparison}
+and \code{results/erasing.json}{finite tests}. The
+\code{formal/FrontierResearch/Lambda.lean}{Lean comparator proof} covers the unary
+control only. For Church-Rosser see Hindley and Seldin (2008), Corollary 7.16.1.}
+
+Run \texttt{python3.12 scripts/check\_formal.py} from the repository root with Lean 4.33.1 to check the formal results and replay the compiled modules.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{statman} R. Statman. \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Problem 7}. TLCA list of open problems.
+\bibitem{hs} J. R. Hindley and J. P. Seldin. \emph{Lambda-Calculus and Combinators, an Introduction}. Cambridge University Press, 2008.
+\end{thebibliography}
 \end{document}

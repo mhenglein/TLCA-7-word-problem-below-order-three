@@ -1,39 +1,51 @@
+% Standalone source. From the repository root, run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode -o OUTPUT paper/numerals.tex
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{125870}
-\usepackage[colorlinks,urlcolor=ink,linkcolor=ink]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
 \hypersetup{pdftitle={Barendregt numerals below order three}}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
-\setlength{\abovedisplayskip}{7pt}
-\setlength{\belowdisplayskip}{7pt}
-\newcommand{\parthead}[1]{\vspace{3pt}{\large\bfseries\color{ink}#1}\par}
-\newcommand{\runhead}[1]{{\small\color{ink} TLCA 7 \quad / \quad #1 \hfill 13 December 2026}\par\vspace{5pt}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
 \newcommand{\lm}[2]{\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/main/formal/FrontierResearch/#1.lean}{\texttt{#2}}}
 \newcommand{\be}{\beta\eta}
 \newcommand{\A}{\mathcal A}
 \newcommand{\bst}{\mathrel{\to_\beta^*}}
 \newcommand{\wst}{\mathrel{\to_{\rm w}^*}}
-\begin{document}
-\fontsize{12}{15}\selectfont
-\runhead{RESEARCH NOTE}
-{\LARGE\bfseries Which Barendregt numerals can proper\\[3pt] combinators below order three express?}
 
-\textbf{Theorem.} Exactly zero and one. More precisely, put
+\title{Which Barendregt numerals can proper\\ combinators below order three express?}
+\author{}
+\date{13 December 2026\\[3pt]\normalsize\itshape Ordinary proof candidate}
+
+\begin{document}
+\maketitle
+
+\begin{theorem}[Candidate]\label{result:23}
+Exactly zero and one. More precisely, put
 \[
  I=\lambda x.x,\qquad F=\lambda x\,y.y,\qquad
  N_0=I,\qquad N_{n+1}=\lambda z.z\,F\,N_n .
 \]
 For $n\geq 0$, a closed application tree of proper unary and binary
 combinators is $\be$-convertible to $N_n$ if and only if $n\leq 1$.
+\end{theorem}
 
 These are the normal forms of the numerals used in
 \href{https://doi.org/10.1184/R1/6477068.v1}{Statman's CMU 88-33},
 printed pp.~2--3. His zero $F F$ reduces to $I$. The encoding matters.
 The theorem says nothing about other choices of numerals.
 
-\parthead{The first two cases}
+\paragraph{The first two cases}
 The identity is itself a proper unary combinator. Take the proper binary
 combinator $P=\lambda x\,y.y\,x\,(x\,x)$. Then
 \[
@@ -48,7 +60,7 @@ work on these closed inputs. Applying it to $P\,F$ would give a word
 for $N_2$. This blocks a direct transfer of the numeral construction
 from Statman's larger system, which allows constants in rule bodies.
 
-\parthead{The key restriction}
+\paragraph{The key restriction}
 Each numeral gives the identity when applied to itself. The base case
 is $I I\to_\beta I$. The induction step is
 \[
@@ -60,7 +72,7 @@ of unary functions, each built from the preceding one. The final
 argument shows why such a chain cannot expose $F$ followed by a
 positive numeral.
 
-\parthead{Conventions}
+\paragraph{Conventions}
 A proper atom is $\lambda x_1\ldots x_r.b$ for $r=1$ or $2$ and a
 nonempty application tree $b$ over those variables alone. Repetitions
 and omissions are allowed. Words may mix arbitrarily many different
@@ -71,10 +83,8 @@ application context. Each such step translates to $\beta$ steps. We use weak ste
 operator. Equality always refers to the lambda translations, including
 contractions under binders and arbitrary intermediate terms.
 
-\newpage
 \normalsize
-\runhead{THE IDENTITY TEST}
-\parthead{1. A chain forced by self-application}
+\section{A chain forced by self-application}
 A chain starts at a proper unary atom $a_0$ and continues by
 \[
  a_i=\lambda z.b_i[a_{i-1},z]\qquad(1\leq i\leq k),
@@ -82,11 +92,13 @@ A chain starts at a proper unary atom $a_0$ and continues by
 where $b_i$ uses only application and the two placeholders, possibly
 omitting one. Thus every abstraction subterm is itself a closed entry.
 
-\textbf{Lemma.} If $g$ is a closed word and a nonempty application tree
+\begin{lemma}\label{result:85}
+If $g$ is a closed word and a nonempty application tree
 over copies of $g$ is convertible to $I$, then $g$ is convertible to the
 last term of some chain.
+\end{lemma}
 
-\textbf{Proof.} A stack over $s$ has the form
+\paragraph{Proof of the lemma.} A stack over $s$ has the form
 $B_1(B_2(\ldots(B_m\,s)\ldots))$, with each $B_i$ a bare binary atom.
 Allow $m=0$. Write $S(g)$ for the set of $s$ for which $g\wst$ a
 stack over $s$.
@@ -112,7 +124,7 @@ the prefix list.
 In either case put these trees in the body, copying or omitting them
 as required. This proves preservation along any finite weak path.
 
-The given tree over $g$ is $\beta$-normalizable by the facts on page~4.
+The given tree over $g$ is $\beta$-normalizable by the normalization facts cited at the end.
 Write the current word as $A\,t_1\ldots t_m$ with bare head $A$ of
 arity $r$. While $m\ge r$, take the first $r$ leftmost outermost
 $\beta$ steps. This is one weak step and again gives a word, since
@@ -145,13 +157,10 @@ argument once, then either $B\equiv I$ or $B=\lambda x\,y.y\,x$.
 The former gives a chain. In the latter case $B\,t\,z$ reduces to
 $z\,t$, which cannot join $z$ for fresh $z$.
 
-\newpage
-\fontsize{12}{15}\selectfont
-\runhead{A REDUCTION INVARIANT}
-\parthead{2. Excluding a nonlinear terminal atom}
+\section{Excluding a nonlinear terminal atom}
 
 In the remaining case $B$ uses both arguments and duplicates at least
-one. Every prefix uses its first argument since page~2 already handled
+one. Every prefix uses its first argument since Section~1 already handled
 an omission. Later steps may erase copies. We need only a property of
 the whole term that survives every contraction.
 
@@ -192,6 +201,7 @@ new body is safe and rich. This gives the required conclusion for
 the enclosing term in both cases.
 \end{itemize}
 
+\begin{proof}[Completion of the lemma]
 Now $B$ itself is safe and rich. Partially contract the prefixes
 of the stack, one at a time from the inside out. Each new binder
 has at least one copy of the preceding closed abstraction in its body.
@@ -199,15 +209,14 @@ It therefore retains both properties. Application preserves safety.
 
 Replace every copy of $g$ by this equivalent term. Every forward
 reduct of the resulting tree is safe. It cannot join $I$, which is
-normal and unsafe. Church--Rosser proves the lemma. \hfill$\square$
+normal and unsafe. Church--Rosser proves the lemma.
+\end{proof}
 
-\newpage
 \normalsize
-\runhead{THE CLOSED NUMERALS}
-\parthead{3. Why the selector cannot appear alone}
+\section{Why the selector cannot appear alone}
 
 Assume $g\equiv N_n$ for $n\geq 2$. Apply the lemma to $g\,g$.
-Replace $g$ by the resulting chain of page~2. The stacks excluded in
+Replace $g$ by the resulting chain of Section~1. The stacks excluded in
 Section~2 are gone. Expand only $a_0$ and the successive unary
 definitions, with no bare binary letters in their bodies.
 By induction \emph{each} abstraction is closed in isolation.
@@ -243,10 +252,13 @@ $c$ a leaf. If the tree is closed then $c$ is a letter. If $s>0$ its
 unary rule fires, a contradiction. Thus a closed run that stops
 gives one letter, possibly $F$.
 
-\textbf{Head claim.} If head reduction of an ordinary tree finishes,
+\begin{lemma}[Head claim]\label{result:246}
+If head reduction of an ordinary tree finishes,
 it gives an ordinary letter or $z$ followed by blocks. Each block
 is one ordinary tree or the two consecutive arguments $F,I$.
+\end{lemma}
 
+\begin{proof}
 Induct on run length. A finished tree is immediate. For $I$ and the
 later entries one step preserves ordinary trees. Only $L\,t$ can
 introduce $F$, giving $t\,F\,I$ followed by the remaining arguments $R$.
@@ -258,24 +270,38 @@ Otherwise $d\,I$ is closed and ordinary, so finishes at an ordinary
 letter by induction.
 Continue with this letter applied to $R$. Every induction uses a
 shorter run since the first $L$ step is past.
+\end{proof}
 
+\begin{proof}[Conclusion of the proposed proof]
 No ordinary tree is convertible to $F$. Such a tree would finish by
 normalization. Neither an ordinary letter nor a variable head can join
 $F$. Apply the last entry to $z$. It must finish at $z$ with two
 arguments convertible to $F,N_{n-1}$. A closed letter cannot join
 $z\,F\,N_{n-1}$, and steps at a variable head only reduce its arguments. Hence the first block must be $F,I$, but
-$I\not\equiv N_{n-1}$. This proves the theorem. \hfill$\square$
+$I\not\equiv N_{n-1}$. This proves the theorem.
+\end{proof}
 
-\small\raggedright
 \textbf{Scope and sources.} This excludes successor even on these closed
 numerals. \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{TLCA 7}
-remains open here. We use Hindley and Seldin, \emph{Lambda-Calculus and Combinators} (2008), Thms.~3.22, 7.13,
+is outside this argument and was subsequently resolved by the two-letter proof. We use Hindley and Seldin, \emph{Lambda-Calculus and Combinators} (2008), Thms.~3.22, 7.13,
 7.14 and Cor.~7.16.1 for leftmost normalization, $\beta$ versus $\be$
 normalizability and confluence.
 
+\clearpage
+\section*{Lean verification}
+\small
 Lean verifies Section 2 in
 \lm{Nonlinear}{Nonlinear.stack\_excludes\_identity}. See also
 \lm{Lambda}{Lambda.Equal} and
 \lm{ChurchRosser}{ChurchRosser.convert\_iff\_join}.
 The numeral theorem is an ordinary proof candidate.
+
+Run \texttt{python3.12 scripts/check\_formal.py} from the repository root with Lean 4.33.1 to check the formal results and replay the compiled modules.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{statman} R. Statman. \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Problem 7}. TLCA list of open problems.
+\bibitem{hs} J. R. Hindley and J. P. Seldin. \emph{Lambda-Calculus and Combinators, an Introduction}. Cambridge University Press, 2008.
+\bibitem{num} R. Statman. \href{https://doi.org/10.1184/R1/6477068.v1}{Combinators hereditarily of order two}. Carnegie Mellon University report 88-33, 1988, pp.~2--3.
+\end{thebibliography}
 \end{document}

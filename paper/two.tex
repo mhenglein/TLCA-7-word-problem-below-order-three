@@ -1,35 +1,49 @@
+% Standalone source. From the repository root, run
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode -o OUTPUT paper/two.tex
 \documentclass[11pt,a4paper]{article}
-\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{ink}{HTML}{125870}
-\usepackage[colorlinks,urlcolor=ink,linkcolor=ink]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
 \hypersetup{pdftitle={Two names for equality below order three}}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
-\setlength{\abovedisplayskip}{7pt}
-\setlength{\belowdisplayskip}{7pt}
-\newcommand{\parthead}[1]{\vspace{3pt}{\large\bfseries\color{ink}#1}\par}
-\newcommand{\runhead}[1]{{\small\color{ink} TLCA 7 \quad / \quad #1 \hfill 13 December 2026}\par\vspace{5pt}}
+\widowpenalty=10000
+\clubpenalty=10000
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
 \newcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/9b7a6cb73c9e5f5dd2ec7e7849c33acfeaa5d3fc}
-\newcommand{\lean}[3]{\href{\src/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\lean}[3]{\href{\src/formal/FrontierResearch/#1.lean\#L#2}{\textnormal{\ttfamily #3}}}
 \newcommand{\be}{\beta\eta}
 \newcommand{\sq}[1]{\delta(#1)}
+
+\title{Two names for equality below order three}
+\author{}
+\date{13 December 2026}
+
 \begin{document}
-\fontsize{12}{15}\selectfont
-\runhead{THE TWO TESTS}
-{\LARGE\bfseries Two names for equality below order three}
+\maketitle
+
+\section{The two tests}\label{two:19}
 
 Applying both words to a fresh variable can expose an equality. Repeating
 the test seems to need a growing list of names. We show how to reuse
 just two. Before each new test we prove that both words can forget
 all but the same one of the old names.
 
-\textbf{Theorem.} For all inputs $s,t$ of
+\begin{theorem}\label{result:27}
+For all inputs $s,t$ of
 \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Statman's TLCA 7},
 their lambda translations are $\be$-convertible if and only if $D(s,t)$
 has a finite proof by the rules below. Every premise uses only the
 variable names $0,1$ and atoms of the inputs. This does not decide
 whether a proof exists. The application trees can still grow without bound.
+\end{theorem}
 
 An input is a finite application tree of proper atoms. Each atom abstracts
 one or two arguments from an application tree of those arguments alone.
@@ -41,7 +55,7 @@ arguments. Contract it, keeping any extra arguments. A \emph{ready} word is a ba
 binary atom supplied with one argument. Use each list below as alternative
 ways to finish a proof or obtain its required premises.
 
-\parthead{One marked word \quad $E(w)$}
+\paragraph{One marked word \quad $E(w)$}
 Mark a variable with 1 if it is allowed to remain, and 0 otherwise.
 Write $m_d(w)$ for the word in which only name $d$ gets mark 1.
 \begin{enumerate}
@@ -52,7 +66,7 @@ Write $m_d(w)$ for the word in which only name $d$ gets mark 1.
 \item If $w$ is ready, prove $E(w\,1)$.
 \end{enumerate}
 
-\parthead{Two words \quad $D(s,t)$}
+\paragraph{Two words \quad $D(s,t)$}
 Let $q(w)$ replace every current variable (including 0 and 1) by 1,
 then append 0.
 \begin{enumerate}
@@ -69,18 +83,20 @@ then append 0.
 Choose $d=0$. The marked inner argument $K\,1\,0$ steps to 1.
 The bare $K$ passes by supplying two allowed arguments. Thus both
 marked words pass by splitting. Both $q$ images step to 1, one via $K\,1\,1$.
-\newpage
-\runhead{THE RESTRICTION ON A READY WORD}
-\parthead{Only one old name needs to survive}
+
+\section{The restriction on a ready word}\label{two:73}
+\subsection{Only one old name needs to survive}
 A \emph{weak step} contracts a saturated atom anywhere in a word.
 Write $\to^*$ for zero or more weak steps. A word is \emph{reached}
 if obtained from a closed input by any finite sequence of weak steps,
 selections of either child, arbitrary variable renamings and appending
 one variable as a new argument.
 
-\textbf{Lemma.} Every reached ready word $w$ has $w\to^*u$ with at
+\begin{lemma}\label{result:81}
+Every reached ready word $w$ has $w\to^*u$ with at
 most one distinct variable in $u$. A fair search finds such a reduct.
 See \lean{ReadyBound}{339}{ReadyBound.ready\_small}.
+\end{lemma}
 
 \textbf{Confluence on open words.}
 If $w\to^*s$ and $w\to^*t$ then $s\to^*v$ and $t\to^*v$ for some $v$
@@ -98,7 +114,7 @@ steps. Otherwise join in the two children. This proves the diamond
 property. Parallel steps include all single steps and expand into finite
 weak paths. Tiling two finite paths with diamonds gives the claim.
 
-\parthead{Two classes closed under application}
+\subsection{Two classes closed under application}
 Let $C$ range over bare binary atoms. Define stacks by $s ::= C\mid C\,s$.
 Write $T(w)$ when $w$ has a stack reduct. Every stack is closed.
 We use the following classes, with $i$ any variable name.
@@ -124,8 +140,10 @@ $C x$ must be a leaf since $C$ cannot be a tree. Hence $x\in H$ by prefix
 removal. Substitution into the body builds a tree over $x,y$. No such
 tree is a stack. A leaf is excluded by definition and a fork would need
 a bare binary left child. No reduct can therefore be a stack. Thus every tree belongs to $H$, proving closure.
-\newpage
-\runhead{THE INVARIANT AND THE MARKED TEST}
+
+\section{The invariant and the marked test}\label{two:128}
+
+\begin{proof}[Completion of the lemma]
 \textbf{Invariant.} At each application $x y$ in the word, either
 $x,y\in H$ or $\exists i,\ x,y\in S_i$. The choice is local.
 Closed inputs satisfy this everywhere. Selection preserves it.
@@ -145,13 +163,14 @@ or erased. At a unary contraction the shared class contains the sole supplied ar
 
 In a ready application $C x$, the left child is outside $H$. Hence
 $C,x\in S_i$ for some $i$, giving $C x\in S_i$. A bare atom is closed.
-This proves the lemma. \hfill$\square$
+This proves the lemma.
+\end{proof}
 
-\parthead{Relating a marking to conversion}
+\subsection{Relating a marking to conversion}
 Use the \href{\src/output/pdf/head.pdf}{four-rule criterion}
 (\lean{Traces}{177}{Traces.open\_iff}). On arbitrary open words the
 relation $J$ of $\be$ conversion has exactly the finite proofs with
-the first three comparison rules of page 1 and the following fourth rule.
+the first three comparison rules of Section~1 and the following fourth rule.
 At either ready side, compare both words applied to a common fresh
 variable $z$. We use ordinary names. Lean raises old indices and uses
 0 for $z$, the same convention up to a permutation. One may remove a
@@ -172,8 +191,8 @@ At a split use both inductions. A step on $u$ adds no name. A step on
 $w$ survives marking. At a probe enlarge $S$ by the fresh $z$. Induction
 gives $E(m_S(w)\,1)$. Remove the final 1 as above. This is needed
 when only $u$ was ready.
-\newpage
-\runhead{WHY THE NAMES CAN BE REUSED}
+
+\section{Reusing the names}\label{two:176}
 \textbf{Restoration.} Let $f,g$ agree on $S$. If $E(m_S(w))$, then
 $J(fw,gw)$. Induct on the marked proof. A permitted
 variable uses agreement. A split uses both inductions. A head step
@@ -196,7 +215,7 @@ constant map in restoration, and using extraction for the converse, gives
 \]
 Indeed $c_d(w)$ uses only $d$. See \lean{Erasure}{126}{mark\_iff}.
 
-\parthead{Proof of the theorem}
+\begin{proof}[Proof of Theorem~1]
 \textbf{Soundness.} Induct on $D$. Only the last rule is new.
 The comparison premise gives $J(c_1(s)\,0,c_1(t)\,0)$. Since 0 is
 fresh for both prefixes, remove it and rename 1 to $d$. The two marked
@@ -213,7 +232,8 @@ Now $J(ku,ks)$ and $J(ku,kt)$ by conversion and renaming. Apply extraction
 with $S=\{d\}$ on each side, even for closed $u$. This gives both marks. For the comparison
 premise apply induction to $J(s z,t z)$ with $z$ mapped to 0 and every
 old name to 1. This gives exactly $D(q(ks),q(kt))$. Closed inputs are
-unchanged by $k$. Every rule stays within the two names. \hfill$\square$
+unchanged by $k$. Every rule stays within the two names.
+\end{proof}
 
 \textbf{Limits.} Omitting the marks would identify $K\,0$ and $K\,1$.
 Conversely $A(0\,1)\equiv 0\,1$ for $A x y=x y$, but a split would
@@ -221,9 +241,16 @@ identify $A$ with 0. Applying both to a fresh $z$ would give $z\equiv 0 z$,
 impossible by the four rules. Neither mark choice works for $0\,1$.
 The ready left word is outside the reached class by the lemma.
 
-{\small \lean{Two}{128}{Two.mixed\_iff}\quad
-\lean{Two}{200}{illegal\_merge}\quad
-\lean{Two}{231}{open\_counterexample}\quad
+\section*{Lean verification}
+{\lean{Two}{128}{Two.mixed\_iff}\enspace
+\lean{Two}{200}{illegal\_merge}\enspace
+\lean{Two}{231}{open\_counterexample}\enspace
 \href{\src/formal/README.md}{Lean 4.33.1}\par}
-{\small Run \texttt{python3.12 scripts/check\_formal.py} from the repository root.}
+{Run \texttt{python3.12 scripts/check\_formal.py} from the repository root.}
+
+\begin{thebibliography}{9}
+\bibitem{statman} R. Statman. \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Problem 7}. TLCA list of open problems.
+\bibitem{hs} J. R. Hindley and J. P. Seldin. \emph{Lambda-Calculus and Combinators, an Introduction}. Cambridge University Press, 2008.
+\bibitem{criterion} \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/f2178d67e1e1f64c0163203c19eed5888e8ad179/output/pdf/head.pdf}{Four proof rules for equality below order three}. TLCA 7 project, 2026.
+\end{thebibliography}
 \end{document}
