@@ -54,6 +54,15 @@
         "experiments/transform/check_transform.py"
       ],
       "timeout_seconds": 120
+    },
+    {
+      "id": "E007",
+      "mode": "acceptance",
+      "command": [
+        "{python}",
+        "experiments/states/check_states.py"
+      ],
+      "timeout_seconds": 60
     }
   ]
 }

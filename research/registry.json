@@ -797,7 +797,7 @@
       "status": "established",
       "path": "research/claims/C019.md",
       "owner": "Codex TLCA-7-extensional",
-      "next_step": "Test whether finite automata can certify every inequality under the four rules.",
+      "next_step": "Test states carrying variable names through applications, with the same names shared by both words.",
       "depends_on": [
         "A022",
         "A023"
@@ -826,7 +826,7 @@
       "status": "completed",
       "path": "research/approaches/A023.md",
       "owner": "Codex TLCA-7-traces",
-      "next_step": "Test whether finite automata can certify every inequality under the four rules.",
+      "next_step": "Test states carrying variable names through applications, with the same names shared by both words.",
       "depends_on": [
         "A011",
         "A022"
@@ -843,6 +843,80 @@
       "reviews": [
         "reviews/traces.md"
       ]
+    },
+    {
+      "id": "A024",
+      "title": "Failure relations read by a finite automaton",
+      "status": "completed",
+      "path": "research/approaches/A024.md",
+      "owner": "Codex TLCA-7-states",
+      "next_step": "Test states carrying variable names through applications, with the same names shared by both words.",
+      "depends_on": [
+        "C019"
+      ],
+      "evidence": [
+        "notes/2026-12-13-states.md"
+      ],
+      "reviews": [
+        "reviews/states.md"
+      ]
+    },
+    {
+      "id": "C020",
+      "title": "Exact verification for a given state table",
+      "status": "supported",
+      "path": "research/claims/C020.md",
+      "owner": "Codex TLCA-7-states",
+      "next_step": "Test states carrying variable names through applications, with the same names shared by both words.",
+      "depends_on": [
+        "A024"
+      ],
+      "evidence": [
+        "notes/2026-12-13-states.md"
+      ],
+      "reviews": [
+        "reviews/states.md"
+      ]
+    },
+    {
+      "id": "Q001",
+      "title": "Does each unequal pair admit a finite table?",
+      "status": "resolved",
+      "path": "research/questions/Q001.md",
+      "owner": "Codex TLCA-7-states",
+      "next_step": "Test states carrying variable names through applications, with the same names shared by both words.",
+      "depends_on": [
+        "A024",
+        "C020"
+      ],
+      "evidence": [
+        "notes/2026-12-13-states.md"
+      ],
+      "reviews": [
+        "reviews/states.md"
+      ]
+    },
+    {
+      "id": "E007",
+      "title": "Failure certificates for unbounded comparisons",
+      "status": "completed",
+      "path": "experiments/records/E007.md",
+      "owner": "Codex TLCA-7-states-check",
+      "next_step": "Use the C K and K K obstruction as a test for certificates with shared variable names.",
+      "depends_on": [
+        "C020",
+        "C006",
+        "C011",
+        "Q001"
+      ],
+      "evidence": [
+        "experiments/states/blocks.py",
+        "experiments/states/examples.py",
+        "experiments/states/check_states.py",
+        "experiments/closed_binders/check_binders.py",
+        "results/states.json"
+      ],
+      "reviews": []
     }
   ]
 }
