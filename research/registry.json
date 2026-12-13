@@ -85,6 +85,119 @@
       "reviews": [
         "reviews/origins.md"
       ]
+    },
+    {
+      "id": "A004",
+      "title": "Two projection tests for a single generator",
+      "status": "completed",
+      "path": "research/approaches/A004.md",
+      "owner": "Codex TLCA-7-projection",
+      "next_step": "Test encodings with separate data and control.",
+      "depends_on": [
+        "C002"
+      ],
+      "evidence": [
+        "notes/2026-12-13-projections.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C003",
+      "title": "Projection obstruction for one generator",
+      "status": "established",
+      "path": "research/claims/C003.md",
+      "owner": "Codex TLCA-7-projection",
+      "next_step": "Test encodings with separate data and control.",
+      "depends_on": [
+        "A004"
+      ],
+      "evidence": [
+        "notes/2026-12-13-projections.md"
+      ],
+      "reviews": [
+        "reviews/projections.md"
+      ]
+    },
+    {
+      "id": "A005",
+      "title": "Constant functions and unary shapes",
+      "status": "completed",
+      "path": "research/approaches/A005.md",
+      "owner": "Codex TLCA-7-constants",
+      "next_step": "Test the omitted erasers and infinite constant chains.",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [
+        "notes/2026-12-13-constants.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C004",
+      "title": "Constant-function fragment",
+      "status": "established",
+      "path": "research/claims/C004.md",
+      "owner": "Codex TLCA-7-constants",
+      "next_step": "Test the omitted erasers and infinite constant chains.",
+      "depends_on": [
+        "A005"
+      ],
+      "evidence": [
+        "notes/2026-12-13-constants.md"
+      ],
+      "reviews": [
+        "reviews/constants.md"
+      ]
+    },
+    {
+      "id": "A006",
+      "title": "All binary erasers",
+      "status": "completed",
+      "path": "research/approaches/A006.md",
+      "owner": "Codex TLCA-7-constants",
+      "next_step": "Handle residual functions with a live argument.",
+      "depends_on": [
+        "C004"
+      ],
+      "evidence": [
+        "notes/2026-12-13-erasing.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C005",
+      "title": "Unary and erasing binary atoms together",
+      "status": "supported",
+      "path": "research/claims/C005.md",
+      "owner": "Codex TLCA-7-constants",
+      "next_step": "Handle residual functions with a live argument.",
+      "depends_on": [
+        "A006"
+      ],
+      "evidence": [
+        "notes/2026-12-13-erasing.md"
+      ],
+      "reviews": [
+        "reviews/erasing.md"
+      ]
+    },
+    {
+      "id": "E001",
+      "title": "Independent beta steps for the eraser comparison",
+      "status": "completed",
+      "path": "experiments/records/E001.md",
+      "owner": "Codex TLCA-7-eraser-check",
+      "next_step": "Test residual functions outside the erasing fragment.",
+      "depends_on": [
+        "C005"
+      ],
+      "evidence": [
+        "experiments/erasing/check.py",
+        "experiments/erasing/compare.py",
+        "results/erasing.json"
+      ],
+      "reviews": []
     }
   ]
 }
