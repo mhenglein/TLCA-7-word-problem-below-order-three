@@ -126,6 +126,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-ready-formal
   - Next: Identify which names unready comparisons can distinguish.
 
+- [A031: A common name for all ready occurrences](../research/approaches/A031.md) (completed)
+  - Owner: Codex TLCA-7-common-name
+  - Next: Analyze variable information outside ready subwords.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -227,6 +231,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C025: The one-variable theorem on all comparison branches in Lean](../research/claims/C025.md) (established)
   - Owner: Codex TLCA-7-ready-formal
   - Next: Investigate whether comparisons on unready terms can use two names at a time.
+
+- [C026: A single name for every future ready occurrence](../research/claims/C026.md) (supported)
+  - Owner: Codex TLCA-7-common-name
+  - Next: Check if merging the remaining variables can hide inequality.
 
 ## Experiments
 

@@ -29,7 +29,7 @@ For each i use these two families.
 - Sᵢ consists of all words with **some** weak reduct using no variable other than i.
 - Pᵢ consists of application trees whose leaves are individual variables of **any** name, or words in Sᵢ that lack T. A single leaf is a tree.
 
-Both are closed under application. For Sᵢ reduce both children independently. For Pᵢ form a fork. Both permit removing an outer bare binary prefix. For Sᵢ use the behavior of B s above. For Pᵢ either B s was a fork and s is the right subtree, or B s was a leaf, in which case s belongs to Sᵢ and lacks T.
+Both are closed under application. For Sᵢ reduce both children independently. For Pᵢ form a fork. Both permit removing an outer bare binary prefix. For Sᵢ use the behavior of B s above. For Pᵢ the expression B s cannot be a fork in the decomposition. Its left subtree would have to be the bare B, which has T and cannot be a Pᵢ leaf. Thus B s must be a leaf in Sᵢ lacking T. So s also belongs to Sᵢ and lacks T.
 
 Both families are closed under weak steps. For Sᵢ join the step with the witnessing reduction by [open weak confluence](../formal/FrontierResearch/WeakOpen.lean). Further reductions introduce no variable. For Pᵢ a step within a leaf preserves the leaf condition. At a fork, steps in a child follow by induction. At a unary root redex the result is a tree of copies of the right child. At a binary root redex (B x) y, use the prefix removal property on the left child. The result is a tree over x and y, even with erasure and duplication.
 
