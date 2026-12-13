@@ -104,3 +104,5 @@ Return to the unrestricted problem. Can full βη comparison be recast exactly a
 [C041](claims/C041.md) and [C042](claims/C042.md) isolate a synchronized collision with an entire history of output tests. For a final copy of the head and a diagonal update, test whether diagonal cancellation holds throughout the resulting mixed grammar. If so, compare states directly, tracking the size of the input subtree beneath each power.
 
 [C044](claims/C044.md) removes the common diagonal power by a verified cancellation theorem. If updates are arbitrary trees on the current argument, first try to recover both inputs under a common tree. Then address mismatched outer trees, where even an injective update might not reduce the base sizes.
+
+[C047](claims/C047.md) handles arbitrary unary updates when a final copy of the first argument is present. Without that copy, core comparisons may use different numbers of updates. For a different approach, study exactly when application of stacks of bare binary atoms yields another stack. This gives a concrete way to test uses of a candidate finite state space.

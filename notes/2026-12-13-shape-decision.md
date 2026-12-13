@@ -8,7 +8,7 @@
 
 with A ranging independently over all nonempty binary trees of applications on one placeholder. The algorithm also decides weak convertibility, which coincides with that equality **in this family**.
 
-A shape T is such a tree. T(u) substitutes u at all leaves. The identity shape I has one leaf. D(u) = u u. Write ≡ for the equality in the theorem. We allow different atoms even when they behave the same on particular arguments. For instance, for p = P_I and q = P_D,
+A shape T is such a tree. T(u) substitutes u at all leaves. The identity shape I has one leaf. D(u) = u u. Write ≡ for βη equality. A weak step contracts a saturated atom anywhere in the tree. Weak convertibility is the reflexive, symmetric, transitive closure of these steps, equivalently of head steps in arbitrary application contexts. We allow different atoms even when they behave the same on particular arguments. For instance, for p = P_I and q = P_D,
 
     p q (p p) → (q q) (p p) q ← q q p.
 
@@ -48,7 +48,7 @@ with prefix in H, and this property persists. The same holds with a fresh variab
 
 **Partials.** From a proof comparing p a and p c recover one for a and c of strictly smaller height. A split does so immediately. Otherwise the proof probes both sides with a fresh z. Follow the two depth-two words to their first split. With neither moved, use induction on the shorter proof for p a and p c in the left premise. With both moved, the right premise compares a and c. This exhausts the rules.
 
-**Common shapes without a height increase.** If T(u) and T(v) have a proof of height n, then u and v have one of height at most n. By recovery they agree, so the classes match. If either is bare, use the bare axiom. Otherwise use induction on T. The leaf is immediate. For a fork whose two instantiated words have depth at least three, split and apply induction to the right subshape. The only remaining case has both generators partial, u = p a and v = p c with identical head by recovery, and d(T) = 1. At the first split, if neither side has moved, the left premise suffices. Otherwise both have moved and the right premise proves a ≡ c. Split with the zero-height axiom p = p to obtain a proof for u and v. This costs at most the original height.
+**Common shapes without a height increase.** If T(u) and T(v) have a proof of height n, then u and v have one of height at most n. By [C045](../research/claims/C045.md) the generators agree. A mixed bare and non-bare pair is therefore impossible. If either is bare, both are the very same atom, so use the bare axiom. Otherwise use induction on T. The leaf is immediate. For a fork whose two instantiated words have depth at least three, split and apply induction to the right subshape. The only remaining case has both generators partial, u = p a and v = p c with identical head by recovery, and d(T) = 1. At the first split, if neither side has moved, the left premise suffices. Otherwise both have moved and the right premise proves a ≡ c. Split with the zero-height axiom p = p to obtain a proof for u and v. This costs at most the original height.
 
 **Rules for H.** The following list gives conjunctions of necessary comparisons. Each has a proof of strictly smaller height whenever the parent has a proof.
 
@@ -69,7 +69,7 @@ with prefix in H, and this property persists. The same holds with a fresh variab
 
       Cⁿ(A(b))   and   Cⁿ(B(e))
 
-  for the same n. Remove the common shape Cⁿ without a height increase. In both cases, if p = q also remove the common A. This proves all required strict height bounds.
+  for the same n. Remove the common shape Cⁿ without a height increase. In both cases we now have a shorter proof comparing A(b) and B(e). If p = q then A = B, so this compares A(b) with A(e). Remove the common A without a height increase. This proves all required strict height bounds.
 
 Every rule suffices in the opposite direction by congruence and the displayed head step, including (4) by stepping both sides. These sufficiency arguments need only weak convertibility. The same applies to rebuilding a partial from a common head and matching stored arguments, and to restoring a common shape in (1).
 
@@ -90,7 +90,7 @@ Resolve a tie by retaining the given order. This replacement is just common shap
 
     d(Z) > r(u) − r(v) + 1.
 
-Remember only these prepared pairs (u,Z,v). Their set is finite and effectively bounded. Depth adds under composition. After deleting identities each factor has positive depth and there are only finitely many possible factors. Thus we need at most 1 + max r(u) factors, with the maximum over the finite bases. The argument bounds the number of factors even for shapes with long right branches.
+Remember only these prepared pairs (u,Z,v). Their set is finite and effectively bounded. The path to the leftmost leaf of T∘S follows that of T and then that of S. Thus d(T∘S) = d(T) + d(S). Each factor other than I has a fork at its root, hence positive depth. Delete all copies of I. Only finitely many possible factors remain, all drawn from subshapes of the input updates. Thus we need at most 1 + max r(u) factors, with the maximum over the finite bases. The argument bounds the number of factors even for shapes with long right branches.
 
 **Process a prepared pair.** Write each actual word by its head and the list of its arguments along the left spine. Every argument has a representation as above, since each is a subtree. For different classes reject. For partials check heads and send the two stored arguments for preparation. For H use the rules in Section 2 as follows.
 

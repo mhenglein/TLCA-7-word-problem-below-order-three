@@ -218,6 +218,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-shape-recovery
   - Next: Test mixtures by reducing pairs of different shapes to single-atom comparisons.
 
+- [A054: From arbitrary mixtures to a uniform single-atom question](../research/approaches/A054.md) (completed)
+  - Owner: Codex TLCA-7-shape-reduction
+  - Next: Check a direct algorithm that avoids the pure subroutine.
+
+- [A055: A finite graph for arbitrary unary updates](../research/approaches/A055.md) (completed)
+  - Owner: Codex TLCA-7-shape-decision
+  - Next: Test the comparator on actual steps, with both orders of comparison.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -399,6 +407,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C045: Every common unary shape cancels on a larger binary family](../research/claims/C045.md) (supported)
   - Owner: Codex TLCA-7-shape-recovery
   - Next: Check when two different shapes on different bases can agree.
+
+- [C046: Comparing mixtures reduces to the uniform single-atom question](../research/claims/C046.md) (supported)
+  - Owner: Codex TLCA-7-shape-reduction
+  - Next: Use the factor result to bound the comparisons between two transformed bases.
+
+- [C047: A finite decision procedure for arbitrary mixtures of unary updates](../research/claims/C047.md) (supported)
+  - Owner: Codex TLCA-7-shape-decision
+  - Next: Study what fails if the body omits the final copy of the first argument.
 
 ## Experiments
 
