@@ -290,6 +290,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-gates
   - Next: Connect to the machine and equation.
 
+- [A072: Reduce the original machine problem to full mixed equality](../research/approaches/A072.md) (completed)
+  - Owner: Codex TLCA-7-reduction
+  - Next: Recheck the complete proof independently.
+
+- [A074: Audit the reduction and replay the kernel checks in a fresh checkout](../research/approaches/A074.md) (completed)
+  - Owner: Codex TLCA-7-replay
+  - Next: Compare the combined tree with the audited sources before integration.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -539,6 +547,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C062: Verified construction of circuits computing all high table transitions](../research/claims/C062.md) (established)
   - Owner: Codex TLCA-7-gates
   - Next: Check bound preservation under iteration.
+
+- [C063: Halting iff unrestricted beta-eta equality of two computed words](../research/claims/C063.md) (established)
+  - Owner: Codex TLCA-7-reduction
+  - Next: Verify the combined source, kernel replay and paper and retain the external theorem boundary.
 
 ## Experiments
 
