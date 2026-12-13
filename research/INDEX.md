@@ -206,6 +206,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-tagged
   - Next: Verify the exact comparator and diagonal cancellation in Lean.
 
+- [A051: Verify the comparator for mixtures of counted binary atoms](../research/approaches/A051.md) (completed)
+  - Owner: Codex TLCA-7-tagged-formal
+  - Next: Test larger families that retain the final argument but use other updates.
+
+- [A052: Four pages on the counted binary family](../research/approaches/A052.md) (completed)
+  - Owner: Codex TLCA-7-tagged-paper
+  - Next: Test arbitrary unary updates and identify which cancellation arguments survive.
+
+- [A053: Recover words under an arbitrary unary update](../research/approaches/A053.md) (completed)
+  - Owner: Codex TLCA-7-shape-recovery
+  - Next: Test mixtures by reducing pairs of different shapes to single-atom comparisons.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -379,6 +391,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C043: Deciding arbitrary mixtures of the atoms Pₘ](../research/claims/C043.md) (supported)
   - Owner: Codex TLCA-7-tagged
   - Next: Test updates given by arbitrary trees instead of diagonal powers.
+
+- [C044: A verified decision procedure for mixed counted binary heads](../research/claims/C044.md) (established)
+  - Owner: Codex TLCA-7-tagged-formal
+  - Next: Distinguish injectivity from an effective comparison of different updates.
+
+- [C045: Every common unary shape cancels on a larger binary family](../research/claims/C045.md) (supported)
+  - Owner: Codex TLCA-7-shape-recovery
+  - Next: Check when two different shapes on different bases can agree.
 
 ## Experiments
 

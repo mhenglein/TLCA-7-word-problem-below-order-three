@@ -76,7 +76,7 @@ with each Xᵢ a strict subshape. If the two prefixes before the last arguments 
 
 ### One argument
 
-Write U = X₁. A bare p applied to U(p) gives a partial, so equality requires another bare and recovers its index by Section 1. For two partials P_A a and P_B b, step once on both sides and cancel to get a ≡ b. By congruence replace b by a throughout the right tree. Section 3 forces A = B.
+Write U = X₁. A bare p applied to U(p) gives a partial, so equality requires another bare and recovers its index by Section 1. For two partials P_A a and P_B b, step once on both sides and cancel to get a ≡ b. By congruence replace b by a throughout the right tree. Apply Section 3 to the two entire trees T(L) and T(M), with L = P_A a and M = P_B a, to conclude A = B. Equivalently, for bare a = P_C one can first apply C041 to the two prefixes after cancellation. This gives Cⁿ(A(U(L))) ≡ Cⁿ(B(U(M))) for some n. These are still trees over L and M, so Section 3 applies to them as well.
 
 For a partial L = P_A a against an H word h, stepping the partial side gives
 

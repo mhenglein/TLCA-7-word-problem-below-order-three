@@ -2000,6 +2000,120 @@
       "reviews": [
         "reviews/tagged.md"
       ]
+    },
+    {
+      "id": "A051",
+      "title": "Verify the comparator for mixtures of counted binary atoms",
+      "status": "completed",
+      "path": "research/approaches/A051.md",
+      "owner": "Codex TLCA-7-tagged-formal",
+      "next_step": "Test larger families that retain the final argument but use other updates.",
+      "depends_on": [
+        "C019",
+        "C042",
+        "C043"
+      ],
+      "evidence": [
+        "notes/2026-12-13-tagged.md",
+        "formal/FrontierResearch/Tagged.lean",
+        "formal/FrontierResearch/Diagonal.lean",
+        "formal/FrontierResearch/Describe.lean",
+        "formal/FrontierResearch/DecideTagged.lean",
+        "formal/audit.json",
+        "formal/AxiomAudit.lean",
+        "results/tagged-check.json"
+      ],
+      "reviews": [
+        "reviews/tagged-formal.md"
+      ]
+    },
+    {
+      "id": "C044",
+      "title": "A verified decision procedure for mixed counted binary heads",
+      "status": "established",
+      "path": "research/claims/C044.md",
+      "owner": "Codex TLCA-7-tagged-formal",
+      "next_step": "Distinguish injectivity from an effective comparison of different updates.",
+      "depends_on": [
+        "A051",
+        "C019",
+        "C042",
+        "C043"
+      ],
+      "evidence": [
+        "notes/2026-12-13-tagged.md",
+        "formal/FrontierResearch/Tagged.lean",
+        "formal/FrontierResearch/Diagonal.lean",
+        "formal/FrontierResearch/Describe.lean",
+        "formal/FrontierResearch/DecideTagged.lean",
+        "formal/audit.json",
+        "formal/AxiomAudit.lean",
+        "results/tagged-check.json"
+      ],
+      "reviews": [
+        "reviews/tagged-formal.md"
+      ]
+    },
+    {
+      "id": "A052",
+      "title": "Four pages on the counted binary family",
+      "status": "completed",
+      "path": "research/approaches/A052.md",
+      "owner": "Codex TLCA-7-tagged-paper",
+      "next_step": "Test arbitrary unary updates and identify which cancellation arguments survive.",
+      "depends_on": [
+        "C019",
+        "C043",
+        "C044"
+      ],
+      "evidence": [
+        "paper/tagged.tex",
+        "output/pdf/tagged.pdf",
+        "results/tagged-check.json"
+      ],
+      "reviews": [
+        "reviews/tagged-paper.md",
+        "reviews/tagged-formal.md"
+      ]
+    },
+    {
+      "id": "A053",
+      "title": "Recover words under an arbitrary unary update",
+      "status": "completed",
+      "path": "research/approaches/A053.md",
+      "owner": "Codex TLCA-7-shape-recovery",
+      "next_step": "Test mixtures by reducing pairs of different shapes to single-atom comparisons.",
+      "depends_on": [
+        "C019",
+        "C041",
+        "C043"
+      ],
+      "evidence": [
+        "notes/2026-12-13-shape-recovery.md"
+      ],
+      "reviews": [
+        "reviews/shape-recovery.md"
+      ]
+    },
+    {
+      "id": "C045",
+      "title": "Every common unary shape cancels on a larger binary family",
+      "status": "supported",
+      "path": "research/claims/C045.md",
+      "owner": "Codex TLCA-7-shape-recovery",
+      "next_step": "Check when two different shapes on different bases can agree.",
+      "depends_on": [
+        "A053",
+        "C019",
+        "C041",
+        "C043"
+      ],
+      "evidence": [
+        "notes/2026-12-13-shape-recovery.md"
+      ],
+      "reviews": [
+        "reviews/shape-recovery.md"
+      ]
     }
   ]
 }
