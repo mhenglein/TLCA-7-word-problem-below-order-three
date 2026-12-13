@@ -53,7 +53,8 @@ Write $m_d(w)$ for the word in which only name $d$ gets mark 1.
 \end{enumerate}
 
 \parthead{Two words \quad $D(s,t)$}
-Let $q(w)$ replace all old variables by 1 and then append variable 0.
+Let $q(w)$ replace every current variable (including 0 and 1) by 1,
+then append 0.
 \begin{enumerate}
 \setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
 \item Finish at two copies of the same variable.
@@ -71,73 +72,80 @@ marked words pass by splitting. Both $q$ images step to 1, one via $K\,1\,1$.
 \newpage
 \runhead{THE RESTRICTION ON A READY WORD}
 \parthead{Only one old name needs to survive}
-A \emph{weak step} contracts a saturated atom anywhere in a word. Call
-a word \emph{reached} if, starting from some closed input, we can take
-any finite sequence of the following operations. Take a weak step,
-select either child of an application, rename variables by any function
-or append one variable as a new argument.
+A \emph{weak step} contracts a saturated atom anywhere in a word.
+Write $\to^*$ for zero or more weak steps. A word is \emph{reached}
+if obtained from a closed input by any finite sequence of weak steps,
+selections of either child, arbitrary variable renamings and appending
+one variable as a new argument.
 
-\textbf{Lemma.} Every reached ready word has a weak reduct containing at
-most one distinct variable. Zero steps are allowed. A fair search through weak steps therefore finds such a reduct. See
-\lean{ReadyBound}{339}{ReadyBound.ready\_small}.
+\textbf{Lemma.} Every reached ready word $w$ has $w\to^*u$ with at
+most one distinct variable in $u$. A fair search finds such a reduct.
+See \lean{ReadyBound}{339}{ReadyBound.ready\_small}.
 
-Write $S_i$ for the words with a weak reduct using at most the name $i$.
-Call a word \emph{small} if it belongs to some $S_i$.
-Write $T(u)$ if $u$ weakly reduces to a stack, meaning a bare binary
-atom or a binary atom applied to a stack. Every stack is closed.
+\textbf{Confluence on open words.}
+If $w\to^*s$ and $w\to^*t$ then $s\to^*v$ and $t\to^*v$ for some $v$
+(\lean{WeakOpen}{155}{confluence}). In one parallel step, fix leaves,
+step both children independently, or contract a saturated root after
+stepping each supplied argument in parallel. Develop a word recursively
+by developing both children and firing the root if originally saturated
+at exactly its arity.
 
-We use \lean{WeakOpen}{155}{confluence of weak steps} on open words.
-Two weak paths from a word have a common continuation. To see this,
-allow a parallel step to act independently in both children or to fire a
-saturated root after parallel steps in its arguments. Atoms and variables
-may stay put. Develop every original redex recursively. By induction each
-parallel successor can reach that development in one parallel step.
-If the root fired, copy the joining steps into the body. If it was skipped,
-its proper prefixes could not fire, so contract it now. Otherwise join in
-the children. This gives the diamond property. Parallel steps are finite
-weak paths and include all single steps, so iterating the diamonds suffices.
+Every parallel successor steps in parallel to that development. Induct on
+the parallel step. Leaves stay fixed. If the root fired, copy the argument
+steps from induction into the body. If a saturated root was skipped, its
+shorter prefixes could not fire, so fire it now using those same argument
+steps. Otherwise join in the two children. This proves the diamond
+property. Parallel steps include all single steps and expand into finite
+weak paths. Tiling two finite paths with diamonds gives the claim.
 
-\parthead{An invariant at every application}
-Fix $i$. Both $S_i$ and the class $P_i$ defined below are closed under
-application, weak steps and removing a binary prefix $C$ from $C x$.
-For $S_i$, reduce each child independently. To preserve a witness after
-a step use confluence, since steps introduce no variables. A partial
-$C x$ can step only inside $x$, giving prefix removal.
+\parthead{Two classes closed under application}
+Let $C$ range over bare binary atoms. Define stacks by $s ::= C\mid C\,s$.
+Write $T(w)$ when $w$ has a stack reduct. Every stack is closed.
+We use the following classes, with $i$ any variable name.
+\[
+ S_i=\{w:\exists u,\ w\to^*u,\ \mathrm{FV}(u)\subseteq\{i\}\},
+ \qquad H=\{w:\neg T(w)\}.
+\]
+Both classes survive weak steps. For $S_i$, join the step with the
+witnessing path by confluence. A reduct of the witness has no new names.
+For $H$, any path to a stack after the step would give one before it.
+Both classes allow removing $C$ from $C x$. Indeed its reducts are
+exactly $C x'$ with $x\to^*x'$, since it is unsaturated. Thus
+$T(C x)\iff T(x)$, and a witness for $S_i$ gives one for $x$.
 
-Let $P_i$ consist of trees over individual variables of any name and
-pieces $u\in S_i$ lacking $T(u)$. No such tree is a bare binary atom.
-Thus $C x\in P_i$ must be a single piece. Its tail $x$ is in $S_i$ and
-lacks $T$, since $T(C x)$ is equivalent to $T(x)$. This proves prefix
-removal. Application just forms a fork. Within a piece, a weak step
-preserves membership since a step cannot create a path to a stack.
-At a unary root across a fork, copy the right child. At $(C x)y$ use
-prefix removal on the left child. The body is a tree over $x,y$, so
-closure follows by induction in both children.
+To combine two members of $S_i$, reduce both children to their witnesses.
+For $H$, use trees $p ::= u\ (u\in H)\mid p\,p$. A bare binary atom cannot
+be such a tree. It is already a stack and cannot be a fork.
 
-Require at each application that its two children belong to the
-\emph{same} $S_i$ or the \emph{same} $P_i$, with $i$ chosen locally.
+A weak step preserves this tree grammar. A step in a whole leaf preserves $H$.
+In a child of a fork use induction. A unary root produces a tree of
+copies of the right child. At a binary root $(C x)y$ the left child
+$C x$ must be a leaf since $C$ cannot be a tree. Hence $x\in H$ by prefix
+removal. Substitution into the body builds a tree over $x,y$. No such
+tree is a stack. A leaf is excluded by definition and a fork would need
+a bare binary left child. No reduct can therefore be a stack. Thus every tree belongs to $H$, proving closure.
 \newpage
-\runhead{PROVING THE MARKED TEST}
-Closed words satisfy the invariant. Selection preserves it. Renaming
-carries each witness to the corresponding new name. Even if names are
-identified, it cannot create a path to a stack. Any such path lifts at
-the same positions, since renaming changes no application or atom.
+\runhead{THE INVARIANT AND THE MARKED TEST}
+\textbf{Invariant.} At each application $x y$ in the word, either
+$x,y\in H$ or $\exists i,\ x,y\in S_i$. The choice is local.
+Closed inputs satisfy this everywhere. Selection preserves it.
+Renaming by $f$ sends $S_i$ into $S_{f(i)}$ and preserves $H$.
+Even if names merge, a path to a stack lifts at the same positions,
+since renaming changes no atom or application and a stack has no variables.
 
-The whole word $w$ belongs to some $S_i$ or $P_i$ by closure, or directly
-at a leaf. When appending a variable $a$, a $P_i$ choice persists.
-For $w\in S_i$ with $T(w)$ we have $w\in S_a$ by the closed reduct.
-Otherwise $w$ itself qualifies as a piece in $P_i$.
+To append a variable $a$ to $w$, use $H$ if $w\in H$, since $a\in H$.
+Otherwise $w$ has a closed stack reduct, so both $w,a$ belong to $S_a$.
 
-A weak step in a child preserves the parent's choice by closure.
-At a root contraction use the family shared by its two children.
-For $(C x)y$ it contains $x$ by prefix removal and $y$ directly.
-Every new application in the body meets the condition by closure.
-The unary case only copies one argument. Copied subwords retain their
-own choices. Thus the invariant holds by induction.
+A weak step in a child preserves the parent's choice by forward closure.
+Induct down to the contracted root. At $(C x)y$, take the class shared
+by $C x$ and $y$. It contains $x$ by prefix removal. By induction on
+the body, each substituted subtree belongs to this class. At each new
+fork both children therefore share it, even when an argument was copied
+or erased. At a unary contraction the shared class contains the sole supplied argument, and the same induction applies. Inside each copied argument the invariant holds already.
 
-In a ready application $C x$ the left child $C$ cannot belong to any
-$P_i$. Hence $x$ is small, so $C x$ is small. A bare atom is already
-closed. This proves the lemma. \hfill$\square$
+In a ready application $C x$, the left child is outside $H$. Hence
+$C,x\in S_i$ for some $i$, giving $C x\in S_i$. A bare atom is closed.
+This proves the lemma. \hfill$\square$
 
 \parthead{Relating a marking to conversion}
 Use the \href{\src/output/pdf/head.pdf}{four-rule criterion}
@@ -173,7 +181,8 @@ lifts to the same position in $w$ since marking leaves every atom
 and application intact. Its result commutes with both maps, so use
 induction and step on both sides.
 
-In the ready case take a new variable $z$ for the original word and
+If the last rule was the ready rule, its shorter premise is already
+$E(m_S(w)\,1)$. Take a fresh $z$ for the original word and
 extend $S$ by $z$. Marking $w z$ now gives $m_S(w)\,1$. Extend both maps
 at $z$ to the same variable fresh for both images. Induction compares
 $fw$ and $gw$ applied to that fresh variable. Remove it by $\eta$.
@@ -200,8 +209,8 @@ sides. At a probe suppose $s$ is ready, exchanging the roles if needed.
 By the lemma take a weak reduct $u$ of $s$ with at most one name.
 Choose its image under $k$ as $d$, or choose 0 if $u$ is closed.
 
-Now $J(ku,ks)$ and $J(ku,kt)$ by conversion and renaming. Extraction
-gives both marked premises since $ku$ uses only $d$. For the comparison
+Now $J(ku,ks)$ and $J(ku,kt)$ by conversion and renaming. Apply extraction
+with $S=\{d\}$ on each side, even for closed $u$. This gives both marks. For the comparison
 premise apply induction to $J(s z,t z)$ with $z$ mapped to 0 and every
 old name to 1. This gives exactly $D(q(ks),q(kt))$. Closed inputs are
 unchanged by $k$. Every rule stays within the two names. \hfill$\square$
