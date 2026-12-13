@@ -252,6 +252,84 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Nonlinear.Rich.substituting",
+      "module": "FrontierResearch.Nonlinear",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Nonlinear.Safe.substituting",
+      "module": "FrontierResearch.Nonlinear",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Nonlinear.Rich.eta",
+      "module": "FrontierResearch.Nonlinear",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Nonlinear.preserve",
+      "module": "FrontierResearch.Nonlinear",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Nonlinear.Safe.steps",
+      "module": "FrontierResearch.Nonlinear",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Nonlinear.not_identity",
+      "module": "FrontierResearch.Nonlinear",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Nonlinear.Stack.reduce",
+      "module": "FrontierResearch.Nonlinear",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Nonlinear.stack_excludes_identity",
+      "module": "FrontierResearch.Nonlinear",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Nonlinear.inhabited_stack",
+      "module": "FrontierResearch.Nonlinear",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Nonlinear.double_example",
+      "module": "FrontierResearch.Nonlinear",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Nonlinear.dropping_example",
+      "module": "FrontierResearch.Nonlinear",
+      "allowed_axioms": []
     }
   ]
 }

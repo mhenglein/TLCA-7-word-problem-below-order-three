@@ -6,6 +6,7 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 
 - [Exact question](research/problem.md) and [source audit](sources/bibliography.md). The larger HOT language permits constants in bodies.
 - [Lean definitions](formal/FrontierResearch/Lambda.lean) include all mixed inputs. K I is a weak normal form that still consumes an argument. The unary procedure cannot simply freeze such expressions.
+- [Clean run of 60756ea](results/nonlinear-check.json) passed 35 tooling tests, 44 Lean axiom audits, kernel replay and four finite experiments. [A018](research/approaches/A018.md) proves the nonlinear case of the identity lemma for C015. See [review](reviews/nonlinear.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/48). The remaining numeral argument is outside Lean.
 - [Clean run of 59c1f99](results/church-rosser-check.json) passed all 33 named axiom audits, kernel replay and all three finite experiments. The Lean result concerns the unary comparison and the general conversion criterion. The Python fragments have no Lean verification.
 - [First clean proof run](results/unary-check.json) at [2243878](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/224387892de893f0c1d108e8d7ad947c313a50e5) passed 35 tests, 16 exact axiom checks and kernel replay. No registered experiments ran.
 - [Plan](research/PLAN.md) and [index](research/INDEX.md). A central missing case is passing unrestricted binary atoms as arguments. The iteration route also lacks a machine encoding.
@@ -76,4 +77,8 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 
 ## A limit on transferring Statman's larger language
 
-[C014](research/claims/C014.md) excludes the operation λx y.y H x on an arbitrary input for every fixed closed H, including Statman's false selector. The [proof](notes/2026-12-13-live-input.md) allows H to diverge. It also gives a comparison for two inputs with witnesses that a test can recover their fresh argument exactly. See [review](reviews/live-input.md) and [issue 41](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/41). This does not exclude a successor that works only on closed encodings.
+[C014](research/claims/C014.md) excludes the operation λx y.y H x on an arbitrary input for every fixed closed H, including Statman's false selector. The [proof](notes/2026-12-13-live-input.md) allows H to diverge. It also gives a comparison for two inputs with witnesses that a test can recover their fresh argument exactly. See [review](reviews/live-input.md) and [issue 41](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/41). This does not by itself exclude a successor on closed encodings. See C015 below for the specific numerals in CMU 88-33.
+
+## Which closed numerals can be represented?
+
+[C015](research/claims/C015.md) proposes that the [Barendregt numerals in CMU 88-33](sources/bibliography.md) admit a proper mixed representation exactly at zero and one. This would rule out the particular closed successor route in [issue 43](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/43). The argument covers every allowed word as a candidate representation. It does not exclude other encodings or settle the word problem.
