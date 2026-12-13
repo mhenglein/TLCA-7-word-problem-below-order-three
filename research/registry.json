@@ -573,6 +573,41 @@
       "reviews": [
         "reviews/live-input.md"
       ]
+    },
+    {
+      "id": "A017",
+      "title": "Testing the closed Barendregt numerals",
+      "status": "completed",
+      "path": "research/approaches/A017.md",
+      "owner": "Codex TLCA-7-numeral",
+      "next_step": "Test other representations against the identity condition.",
+      "depends_on": [
+        "A003",
+        "A004"
+      ],
+      "evidence": [
+        "notes/2026-12-13-numeral.md",
+        "sources/bibliography.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C015",
+      "title": "Closed Barendregt numerals in the full alphabet",
+      "status": "supported",
+      "path": "research/claims/C015.md",
+      "owner": "Codex TLCA-7-numeral",
+      "next_step": "Test other representations against the identity condition.",
+      "depends_on": [
+        "A017"
+      ],
+      "evidence": [
+        "notes/2026-12-13-numeral.md",
+        "sources/bibliography.md"
+      ],
+      "reviews": [
+        "reviews/numeral.md"
+      ]
     }
   ]
 }
