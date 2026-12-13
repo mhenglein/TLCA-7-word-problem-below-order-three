@@ -2510,6 +2510,59 @@
       "reviews": [
         "reviews/counter.md"
       ]
+    },
+    {
+      "id": "A063",
+      "title": "Fixed closed inputs resisting every finite table in Lean",
+      "status": "completed",
+      "path": "research/approaches/A063.md",
+      "owner": "Codex TLCA-7-counter-formal",
+      "next_step": "Check clean kernel replay and paper reconstruction.",
+      "depends_on": [
+        "C019",
+        "C033",
+        "C035",
+        "C042",
+        "C053",
+        "C054"
+      ],
+      "evidence": [
+        "notes/2026-12-13-counter-formal.md",
+        "formal/FrontierResearch/Counter.lean",
+        "formal/FrontierResearch/CounterTables.lean",
+        "formal/audit.json",
+        "formal/AxiomAudit.lean"
+      ],
+      "reviews": [
+        "reviews/counter-formal.md"
+      ]
+    },
+    {
+      "id": "C055",
+      "title": "The fixed closed obstruction for all finite tables in Lean",
+      "status": "established",
+      "path": "research/claims/C055.md",
+      "owner": "Codex TLCA-7-counter-formal",
+      "next_step": "Test an unbounded representation of prefix length.",
+      "depends_on": [
+        "A063",
+        "C019",
+        "C033",
+        "C035",
+        "C042",
+        "C053",
+        "C054"
+      ],
+      "evidence": [
+        "notes/2026-12-13-counter-formal.md",
+        "formal/FrontierResearch/Counter.lean",
+        "formal/FrontierResearch/CounterTables.lean",
+        "formal/audit.json",
+        "formal/AxiomAudit.lean"
+      ],
+      "reviews": [
+        "reviews/counter-formal.md"
+      ]
     }
   ]
 }

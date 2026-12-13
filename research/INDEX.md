@@ -254,6 +254,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-counter
   - Next: Verify both paths and the table-independent contradiction in Lean.
 
+- [A063: Fixed closed inputs resisting every finite table in Lean](../research/approaches/A063.md) (completed)
+  - Owner: Codex TLCA-7-counter-formal
+  - Next: Check clean kernel replay and paper reconstruction.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -471,6 +475,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C054: Two fixed closed conversion classes have no regular separator](../research/claims/C054.md) (supported)
   - Owner: Codex TLCA-7-counter
   - Next: Investigate orbit intersection with unbounded integer data.
+
+- [C055: The fixed closed obstruction for all finite tables in Lean](../research/claims/C055.md) (established)
+  - Owner: Codex TLCA-7-counter-formal
+  - Next: Test an unbounded representation of prefix length.
 
 ## Experiments
 

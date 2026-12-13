@@ -31,3 +31,5 @@ The controls `unchanged_control` and `altered_control` check the difference betw
 ## Three names
 
 The further theorem `no_three_table` has the same single-column hypothesis. It uses [Three.Blocks.first and Three.mixed_iff](../formal/FrontierResearch/Three.lean). The three-test rule uses no head premise outside the chosen four-letter alphabet on this argument. The closed pairs automatically lie in the required domain.
+
+Lean quantifies over deterministic tables. The extension to nondeterministic finite tree automata uses the ordinary set-of-states construction outside Lean.

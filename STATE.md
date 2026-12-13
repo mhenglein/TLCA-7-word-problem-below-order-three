@@ -106,6 +106,8 @@ The [four-page paper on the mixed binary family](output/pdf/tagged.pdf) proves C
 
 The [independent review of C054](reviews/counter.md) checks the forward head steps and backward weak reachability needed for one fixed class obstruction. No transfer of states across a reduction is assumed.
 
+[C055](research/claims/C055.md) formalizes the [fixed pair](formal/FrontierResearch/Counter.lean), [nonseparability and all three consequences](formal/FrontierResearch/CounterTables.lean). [Review 159](reviews/counter-formal.md) distinguishes the ordinary reductions to the column condition from the Lean statements.
+
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
 The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) now proves the full unary comparison in Lean using [general βη Church-Rosser](formal/FrontierResearch/ChurchRosser.lean). The mixed specialization is a common-reduct criterion. It gives no termination test for arbitrary pairs. See [review](reviews/church-rosser.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/28).
