@@ -2700,6 +2700,45 @@
       "reviews": [
         "reviews/six.md"
       ]
+    },
+    {
+      "id": "A068",
+      "title": "Encode two counters and an extra bit in the stack height",
+      "status": "completed",
+      "path": "research/approaches/A068.md",
+      "owner": "Codex TLCA-7-cm2",
+      "next_step": "Verify the machine and full composition in Lean.",
+      "depends_on": [
+        "C042",
+        "C057",
+        "C058"
+      ],
+      "evidence": [
+        "notes/2026-12-13-cm2.md"
+      ],
+      "reviews": [
+        "reviews/cm2.md"
+      ]
+    },
+    {
+      "id": "C059",
+      "title": "A reduction from the CM2 halting problem to unrestricted mixed equality",
+      "status": "supported",
+      "path": "research/claims/C059.md",
+      "owner": "Codex TLCA-7-cm2",
+      "next_step": "Check source equivalence, independent reconstruction and replay.",
+      "depends_on": [
+        "A068",
+        "C042",
+        "C057",
+        "C058"
+      ],
+      "evidence": [
+        "notes/2026-12-13-cm2.md"
+      ],
+      "reviews": [
+        "reviews/cm2.md"
+      ]
     }
   ]
 }

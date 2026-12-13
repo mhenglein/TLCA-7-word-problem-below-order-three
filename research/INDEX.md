@@ -274,6 +274,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-six
   - Next: Apply the table to a machine program.
 
+- [A068: Encode two counters and an extra bit in the stack height](../research/approaches/A068.md) (completed)
+  - Owner: Codex TLCA-7-cm2
+  - Next: Verify the machine and full composition in Lean.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -507,6 +511,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C058: Every finite base-six quotient table with positive coefficients is realizable above a bound](../research/claims/C058.md) (supported)
   - Owner: Codex TLCA-7-six
   - Next: Check the threshold on the two whole machine runs.
+
+- [C059: A reduction from the CM2 halting problem to unrestricted mixed equality](../research/claims/C059.md) (supported)
+  - Owner: Codex TLCA-7-cm2
+  - Next: Check source equivalence, independent reconstruction and replay.
 
 ## Experiments
 
