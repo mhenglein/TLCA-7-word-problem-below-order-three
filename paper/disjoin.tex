@@ -1,0 +1,237 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{125870}
+\usepackage[colorlinks,urlcolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Disjunction below order three}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\parthead}[1]{\vspace{3pt}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\runhead}[1]{{\small\color{ink} TLCA 7 \quad / \quad #1 \hfill 13 December 2026}\par\vspace{5pt}}
+\newcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/f7397650411fc3475095b919b5a85776603c2fad}
+\newcommand{\lean}[3]{\href{\src/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\be}{\beta\eta}
+\newcommand{\sq}[1]{\delta(#1)}
+\begin{document}
+\fontsize{12}{15}\selectfont
+\runhead{THE CONSTRUCTION}
+{\LARGE\bfseries Disjunction below order three}
+
+\textbf{Theorem.} Given any four words $p,q,r,s$ in
+\href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Statman's word problem},
+one can construct two words $P,Q$ in the same language such that
+\[
+ \boxed{\quad P\equiv Q\quad\Longleftrightarrow\quad
+       p\equiv q\ \ \text{or}\ \ r\equiv s.\quad}
+\]
+Here $\equiv$ means unrestricted $\be$ conversion of the lambda translations.
+The construction also works with free variables. It introduces none.
+
+A word is a finite application tree over proper atoms. Each atom abstracts
+one or two arguments from an application tree of those arguments alone.
+Repetition and omission are allowed. Order counts arguments. Application
+associates to the left. The original question asks for a decision procedure
+on closed words. This result combines questions and leaves decidability open.
+
+\parthead{Two ways to duplicate}
+Use five fixed atoms in addition to the inputs.
+\[
+ I x=x,\quad D x=x x,\quad Y x y=y(x x y),\quad
+ L x y=x(y y),\quad B x y=(x y)(x y).
+\]
+Put $\Omega=D D$, $g=Y Y L$ and $h=Y Y B$. Here $Y Y$ is
+\href{https://www.cs.ru.nl/~henk/lc.pdf\#page=3}{Turing's fixed point combinator}.
+Direct contraction gives
+\[
+ g t\to L g t\to g(t t),\qquad h t\to B h t\to(h t)(h t).
+\]
+Thus $g$ can duplicate its argument. A leaf $h t$ can duplicate itself.
+The first operation shifts the path used to read a tree. The second
+lets us change its depth without changing the answer.
+
+\parthead{The two words}
+Write $T(x,y)=\Omega\,x\,y\,I$. Put $a=T(p,r)$, $b=T(q,r)$ and $c=T(p,s)$.
+Make two complete binary trees of depth three. Each fork is application.
+An entry $t$ stands for a leaf $h t$. The path bits mean left (0) and right (1).
+\[
+\begin{array}{c|cccccccc}
+ &000&001&010&011&100&101&110&111\\ \hline
+ U&c&b&a&a&c&b&c&c\\
+ V&c&a&b&b&c&a&c&c
+\end{array}
+\qquad \begin{aligned}P&=g U\\Q&=g V.\end{aligned}
+\]
+\textbf{Example.} Let $K x y=x$, $F x y=y$ and $A x y=x y$.
+Take $(p,q,r,s)=(K,F,A,I)$. Then $K\not\equiv F$ by their distinct
+normal forms, but $A\equiv I$ by $\eta$. Thus $a\equiv c$.
+Only $b$ stands out, on the last two bits $01$ in $U$ and the first two
+bits $01$ in $V$. Duplicating $V$ aligns those tests, so $U\equiv V V$
+and $P\equiv Q$. For $(K,F,F,K)$ both equations fail. The proof below
+shows why no amount of duplication can then make $P$ and $Q$ equal.
+\newpage
+\runhead{READING A TREE}
+\parthead{The proof criterion we use}
+An atom is \emph{saturated} when it has all its required arguments.
+A \emph{head step} contracts a saturated atom at the far left, keeping any
+extra arguments in order. A word is \emph{ready} if it is a bare atom or
+a binary atom applied to one argument. A \emph{weak step} may contract
+a saturated atom anywhere in an application tree.
+
+We use the \href{\src/output/pdf/head.pdf}{four-rule criterion} for open words
+(\lean{Traces}{177}{Traces.open\_iff}). Two words are equivalent exactly
+when their comparison has a finite proof by the following rules.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\setlength{\parskip}{1pt}
+\item Finish if both words are the same variable.
+\item For two applications, prove both comparisons of corresponding children.
+\item Take one head step on either side and prove the new comparison.
+\item If either word is ready, apply both to the same fresh variable and
+prove the resulting comparison.
+\end{enumerate}
+This criterion handles conversion under abstractions. A common weak reduct
+alone would miss $A\equiv I$ in the example.
+
+\parthead{Why the labels retain both components}
+The only head step of $\Omega$ reproduces $\Omega$. So at the comparison
+of two labels, steps on either side change nothing. Neither side is ready.
+A finite proof must split. Apply the same reasoning twice more to the
+left children, exposing the two components. Conversely use congruence.
+Thus
+\[
+ T(x,y)\equiv T(x',y')\quad\Longleftrightarrow\quad
+ x\equiv x'\ \text{and}\ y\equiv y'.
+\]
+This holds even if every component diverges.
+See \lean{Shift}{39}{Shift.tag\_iff}.
+
+\parthead{Why a label cannot equal a tree}
+From now on a label $t$ has the form $T(x,y)$. Allow either $h t$ or
+$B h t$ as a leaf. A tree is a leaf or a fork of two trees. Its head
+step changes the leftmost leaf to its other form or replaces it with two
+copies of $h t$ joined at a fork. Thus trees and labels can always take
+another head step and neither ever becomes ready by such steps.
+
+No such word $w$ equals $I$. Otherwise $w z\equiv z$ for a fresh $z$.
+Only a left head step is possible, and it leaves the same situation.
+A finite proof is impossible.
+
+Suppose a label equals a tree. Steps keep those two classes, so a finite
+proof must split. Its right premise compares the label's final $I$ with
+a label at a leaf or with a tree at a fork. Both are impossible.
+This explains the $I$ in $T$. See \lean{Shift}{120}{Shift.tag\_tree}.
+\newpage
+\runhead{THE TWO SHIFTS}
+\parthead{Trees agree exactly when their readings agree}
+Read an infinite bit stream by taking the indicated child at each fork.
+Stop at a leaf and return its label. Only finitely many bits are used.
+
+Suppose two trees are equivalent. Induct on a finite proof. Head steps
+preserve every reading, since replacing a leaf by two copies returns
+the same label on either next bit. In a split between two leaves the
+right premise directly compares their labels. At two forks take the
+premise selected by the first bit and use induction on the remaining
+stream. At a leaf and a fork the right premise would compare a label
+with a tree, excluded on page 2. No other rule applies. Hence every
+stream returns equivalent labels. See \lean{Shift}{141}{Shift.read\_equal}.
+
+Conversely, expand all leaves to a common depth at least as large as
+both heights. Each leaf is equivalent to $h t$ and to the fork of two
+copies of $h t$. Corresponding labels now agree by extending each finite
+path to a stream. Congruence gives equality of the two trees.
+
+\parthead{The outer call forgets initial bits}
+Let $\sq W=W W$. For any trees $U,V$,
+\[
+ g U\equiv g V\quad\Longleftrightarrow\quad
+ \delta^m(U)\equiv\delta^n(V)\quad\text{for some }m,n\geq 0 .
+\]
+Indeed, until the first split, either side can only alternate
+$g W\to L g W\to g(\sq W)$. Neither form is ready. A finite proof
+must split, and its right premise gives exactly the displayed equality.
+Even a split of $g W$ against $L g Z$ compares $W$ with $Z$ on the right.
+The left comparison holds by $g\to L g$. Conversely unfold both sides
+the prescribed number of times and use congruence.
+See \lean{Shift}{200}{Shift.aligned} for necessity.
+
+Reading $\delta^m(U)$ discards $m$ initial bits. The two copies at each
+new fork have identical readings. We can now prove the theorem.
+
+\parthead{Which shifts can work?}
+In the table on page 1, $U$ returns $a$ for prefix $01$, $b$ for suffix
+$01$ of the three bits, and $c$ otherwise. The two tests are disjoint.
+$V$ swaps $a$ and $b$.
+
+If $m=n$, choose $010$ after the common shift. This forces $a\equiv b$.
+If $m<n$, use two streams differing only in the first bit after $m$
+bits, giving $010$ and $110$ there. The later reading is unchanged,
+so $a\equiv c$. If $n<m$ the same test forces $b\equiv c$.
+
+Conversely $a\equiv b$ gives identical rows up to equality.
+If $a\equiv c$ then $U\equiv\sq V$ as in the example.
+If $b\equiv c$ then $\sq U\equiv V$. It remains to use the label formula on page 2.
+\[
+ a\equiv b\iff p\equiv q,\qquad
+ a\equiv c\iff r\equiv s,\qquad
+ b\equiv c\iff (p\equiv q\ \text{and}\ r\equiv s).
+\]
+At least two labels agree exactly when one or both equations hold.
+\hfill$\square$
+\newpage
+\runhead{A CONSEQUENCE FOR OPEN WORDS}
+\parthead{No fixed number of replacement names suffices}
+Fix $n\geq1$. Take the $n+1$ variables $z_0,\ldots,z_n$ and combine all
+comparisons $z_i\equiv z_j$ with $i<j$ by disjunction. Use the comparison
+itself if there is only one. Write $S_n,R_n$ for the resulting words.
+For every substitution $\rho$ of arbitrary open words for these variables,
+\[
+ S_n\rho\equiv R_n\rho \quad\Longleftrightarrow\quad
+ \exists\,i<j\leq n\ \ \rho(z_i)\equiv\rho(z_j).
+\]
+Indeed the construction commutes with substitution, so induction on the
+disjunction proves the formula. Distinct variables are distinct normal
+forms. Thus $S_n\not\equiv R_n$, yet every assignment to just $n$ names
+gives equality by the pigeonhole principle.
+
+The ordinary construction can have polynomial size. With $k$ comparisons,
+balance the disjunction to height $\lceil\log_2 k\rceil$. The total output size of one use of the
+table is at most a constant plus 16 times the sum of the input sizes,
+counting copies. Each original symbol and each added symbol is therefore
+copied at most $16^{\lceil\log_2 k\rceil}$ times.
+
+\parthead{Every ready subword stays closed}
+Before substitution the words are application trees over variables
+and the closed pieces $g,h,\Omega,I$. A stack is a bare binary atom or
+a binary atom applied to a stack. None of the four pieces can weakly
+reduce to a stack. The reducts of $g$ are $g$ with zero or more $L$
+prefixes, since only the innermost $g$ can step. For $h$ use $B$
+prefixes. The loop $\Omega$ repeats and $I$ is unary.
+
+Allow any closed piece unable to reduce to a stack. This class of trees
+contains no bare binary atom. If $C x$ is such a tree with $C$ a binary
+atom, it must be one piece, since $C$ cannot be a subtree in the
+decomposition. Then $x$ is closed and cannot reduce to a stack either.
+
+A step within a piece preserves its condition. At a fork contracted by a
+unary atom we obtain a tree of copies of its argument. At $(C x)y$
+the preceding argument applied to the left child lets us use $x$ and $y$
+as trees. Thus every weak step preserves the class. A ready subword
+cannot straddle a fork, since that requires a bare binary left child.
+Consequently every ready subword in every weak reduct is closed.
+
+\textbf{Limit.} Each bound gets a different pair. We have not shown that
+closed inputs force these open comparisons, or that any fixed input
+needs unbounded memory for names.
+
+{\small\color{ink}\textbf{Lean 4.33.1}\quad
+\lean{Disjoin}{145}{mixed\_gate}\quad
+\lean{Disjoin}{127}{open\_gate}\quad
+\lean{Collisions}{54}{substitution}\quad
+\lean{Collisions}{224}{no\_fixed\_range}\par}
+{\small The \href{\src/formal/FrontierResearch/Collisions.lean\#L22}{Lean fold}
+associates to the right with false at the end. It verifies the logical
+claim only. Run \texttt{python3.12 scripts/check\_formal.py} from the
+\href{\src/formal/README.md}{repository root}.}
+\end{document}
