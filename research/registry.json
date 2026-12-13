@@ -455,6 +455,40 @@
       "reviews": [
         "reviews/sync.md"
       ]
+    },
+    {
+      "id": "A014",
+      "title": "Every binary occurrence has a first argument",
+      "status": "completed",
+      "path": "research/approaches/A014.md",
+      "owner": "Codex TLCA-7-closed-binders",
+      "next_step": "Test passing bare K as an argument to the compiled terms.",
+      "depends_on": [
+        "A011"
+      ],
+      "evidence": [
+        "notes/2026-12-13-closed-binders.md",
+        "sources/bibliography.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C012",
+      "title": "Binary atoms with a first argument",
+      "status": "supported",
+      "path": "research/claims/C012.md",
+      "owner": "Codex TLCA-7-closed-binders",
+      "next_step": "Test passing bare K as an argument to the compiled terms.",
+      "depends_on": [
+        "A014"
+      ],
+      "evidence": [
+        "notes/2026-12-13-closed-binders.md",
+        "sources/bibliography.md"
+      ],
+      "reviews": [
+        "reviews/closed-binders.md"
+      ]
     }
   ]
 }

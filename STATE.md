@@ -8,7 +8,7 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 - [Lean definitions](formal/FrontierResearch/Lambda.lean) include all mixed inputs. K I is a weak normal form that still consumes an argument. The unary procedure cannot simply freeze such expressions.
 - [Clean run of 59c1f99](results/church-rosser-check.json) passed all 33 named axiom audits, kernel replay and all three finite experiments. The Lean result concerns the unary comparison and the general conversion criterion. The Python fragments have no Lean verification.
 - [First clean proof run](results/unary-check.json) at [2243878](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/224387892de893f0c1d108e8d7ad947c313a50e5) passed 35 tests, 16 exact axiom checks and kernel replay. No registered experiments ran.
-- [Plan](research/PLAN.md) and [index](research/INDEX.md). The next question is whether an iteration on restricted closed data can simulate an undecidable computation.
+- [Plan](research/PLAN.md) and [index](research/INDEX.md). A central missing case is passing unrestricted binary atoms as arguments. The iteration route also lacks a machine encoding.
 
 [Issue 2](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/2) tracks integration from 3c16b2f. See its latest comment for the integrated SHA and release of shared paths.
 
@@ -63,3 +63,7 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 ## Equality at a common step
 
 [C011](research/claims/C011.md) counts recursive updates by leaving one extra argument after each step. The [proof](notes/2026-12-13-sync.md) works for any body B over x,y. For example, the sequences K, K K, K, ... and K K, K, K K, ... meet at different times but never at the same time. The new comparison separates them. See [review](reviews/sync.md) and [issue 32](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/32). Whether these updates can simulate an undecidable computation is open here.
+
+## Every binary occurrence has a first argument
+
+[C012](research/claims/C012.md) gives a comparison for G ::= U | G G | B G. All proper unary and binary bodies are allowed. For example W Ω with W x y = x y y and Ω = M M is included, while W W is outside. The [argument](notes/2026-12-13-closed-binders.md) allows redexes in unary definitions and tests for an outer η contraction, including a collapse to a divergent term. See the [two readings](reviews/closed-binders.md), [source audit](sources/bibliography.md) and [issue 35](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/35). This remains outside Lean.

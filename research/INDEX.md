@@ -58,6 +58,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-sync
   - Next: Find a simulation or a decision test for closed updates.
 
+- [A014: Every binary occurrence has a first argument](../research/approaches/A014.md) (completed)
+  - Owner: Codex TLCA-7-closed-binders
+  - Next: Test passing bare K as an argument to the compiled terms.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -103,6 +107,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C011: Equality at a common update count](../research/claims/C011.md) (supported)
   - Owner: Codex TLCA-7-sync
   - Next: Find a simulation or a decision test for closed updates.
+
+- [C012: Binary atoms with a first argument](../research/claims/C012.md) (supported)
+  - Owner: Codex TLCA-7-closed-binders
+  - Next: Test passing bare K as an argument to the compiled terms.
 
 ## Experiments
 
