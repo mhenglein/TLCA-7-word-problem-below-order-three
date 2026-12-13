@@ -90,6 +90,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-ground
   - Next: Test replacing actual recursive calls by their inert equations.
 
+- [A022: From arbitrary lambda reductions to head steps on words](../research/approaches/A022.md) (completed)
+  - Owner: Codex TLCA-7-extensional
+  - Next: Test effective certificates covering infinite families of failed pairs.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -163,6 +167,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C018: Closed abstractions modulo inert ground equations](../research/claims/C018.md) (supported)
   - Owner: Codex TLCA-7-ground
   - Next: Test replacing actual recursive calls by their inert equations.
+
+- [C019: Four proof rules on the full mixed alphabet](../research/claims/C019.md) (supported)
+  - Owner: Codex TLCA-7-extensional
+  - Next: Test effective certificates covering infinite families of failed pairs.
 
 ## Experiments
 

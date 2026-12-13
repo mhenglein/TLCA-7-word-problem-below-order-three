@@ -775,6 +775,38 @@
         "results/transform-check.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A022",
+      "title": "From arbitrary lambda reductions to head steps on words",
+      "status": "completed",
+      "path": "research/approaches/A022.md",
+      "owner": "Codex TLCA-7-extensional",
+      "next_step": "Test effective certificates covering infinite families of failed pairs.",
+      "depends_on": [
+        "A011"
+      ],
+      "evidence": [
+        "notes/2026-12-13-extensional.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C019",
+      "title": "Four proof rules on the full mixed alphabet",
+      "status": "supported",
+      "path": "research/claims/C019.md",
+      "owner": "Codex TLCA-7-extensional",
+      "next_step": "Test effective certificates covering infinite families of failed pairs.",
+      "depends_on": [
+        "A022"
+      ],
+      "evidence": [
+        "notes/2026-12-13-extensional.md"
+      ],
+      "reviews": [
+        "reviews/extensional.md"
+      ]
     }
   ]
 }
