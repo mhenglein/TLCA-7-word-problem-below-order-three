@@ -617,6 +617,81 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.CommonName.loose_step",
+      "module": "FrontierResearch.CommonName",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CommonName.loose_ready",
+      "module": "FrontierResearch.CommonName",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CommonName.Can.after",
+      "module": "FrontierResearch.CommonName",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CommonName.Joint.after",
+      "module": "FrontierResearch.CommonName",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CommonName.Joint.renamed",
+      "module": "FrontierResearch.CommonName",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CommonName.Joint.append",
+      "module": "FrontierResearch.CommonName",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CommonName.joint",
+      "module": "FrontierResearch.CommonName",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CommonName.common",
+      "module": "FrontierResearch.CommonName",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CommonName.example_reached",
+      "module": "FrontierResearch.CommonName",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.CommonName.before_choice",
+      "module": "FrontierResearch.CommonName",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.CommonName.after_choice",
+      "module": "FrontierResearch.CommonName",
+      "allowed_axioms": []
     }
   ]
 }

@@ -6,6 +6,7 @@ import FrontierResearch.Traces
 import FrontierResearch.Colors
 import FrontierResearch.WeakOpen
 import FrontierResearch.ReadyBound
+import FrontierResearch.CommonName
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -91,3 +92,14 @@ import FrontierResearch.ReadyBound
 #print axioms FrontierResearch.ReadyBound.keeps_one
 #print axioms FrontierResearch.ReadyBound.two_names
 #print axioms FrontierResearch.ReadyBound.impossible_partial
+#print axioms FrontierResearch.CommonName.loose_step
+#print axioms FrontierResearch.CommonName.loose_ready
+#print axioms FrontierResearch.CommonName.Can.after
+#print axioms FrontierResearch.CommonName.Joint.after
+#print axioms FrontierResearch.CommonName.Joint.renamed
+#print axioms FrontierResearch.CommonName.Joint.append
+#print axioms FrontierResearch.CommonName.joint
+#print axioms FrontierResearch.CommonName.common
+#print axioms FrontierResearch.CommonName.example_reached
+#print axioms FrontierResearch.CommonName.before_choice
+#print axioms FrontierResearch.CommonName.after_choice
