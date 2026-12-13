@@ -427,7 +427,7 @@ a unary input.
 Redirect all missing addresses to a final pair of instructions.
 Each decrements one counter and jumps back to itself on success.
 Thus every halt reaches $(\ell,0,0)$, where $\ell$ is the new program
-length. Keep a bit $\varepsilon$ unchanged on real steps.
+length of the cleaned interpreter. Keep a bit $\varepsilon$ unchanged on real steps.
 At address $\ell$ stay in place and clear the bit.
 
 \parthead{One table for all inputs}
@@ -455,9 +455,10 @@ The two indices follow
 $(17292,17293)\to(8646,8647)\to(8648,8649)\to(8648,8648)$.
 The last step clears the bit. The actual stack heights are 100 higher.
 
-For the fixed cleaned program take the initial index with bit zero and
-$h=1441P+2\ell$. A halt gives simultaneous meetings with the stationary
-$h$ and with the adjacent run. Without a halt the first orbit avoids
+Let $N(p,c)$ encode $\operatorname{startAt}(0,p,c)$ by the formula for $n$
+above with bit zero. Only $c$ varies. Fix $h=1441P+2\ell$.
+A halt gives simultaneous meetings with the stationary $h$ and with
+the run from $N(p,c)+1$. Without a halt the first orbit avoids
 $h$ and the two parities stay distinct, even at unequal times.
 Pages 2--3 and 5 give both reductions. A decider for the pair would
 therefore decide halting. Enumerating finite comparisons covers every
