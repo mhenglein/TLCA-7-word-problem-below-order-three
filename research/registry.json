@@ -85,6 +85,38 @@
       "reviews": [
         "reviews/origins.md"
       ]
+    },
+    {
+      "id": "A004",
+      "title": "Two projection tests for a single generator",
+      "status": "completed",
+      "path": "research/approaches/A004.md",
+      "owner": "Codex TLCA-7-projection",
+      "next_step": "Test encodings with separate data and control.",
+      "depends_on": [
+        "C002"
+      ],
+      "evidence": [
+        "notes/2026-12-13-projections.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C003",
+      "title": "Projection obstruction for one generator",
+      "status": "established",
+      "path": "research/claims/C003.md",
+      "owner": "Codex TLCA-7-projection",
+      "next_step": "Test encodings with separate data and control.",
+      "depends_on": [
+        "A004"
+      ],
+      "evidence": [
+        "notes/2026-12-13-projections.md"
+      ],
+      "reviews": [
+        "reviews/projections.md"
+      ]
     }
   ]
 }
