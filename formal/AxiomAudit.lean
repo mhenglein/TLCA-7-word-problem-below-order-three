@@ -2,6 +2,7 @@ import FrontierResearch.Origins
 import FrontierResearch.Controls
 import FrontierResearch.ChurchRosser
 import FrontierResearch.Nonlinear
+import FrontierResearch.Traces
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -47,3 +48,23 @@ import FrontierResearch.Nonlinear
 #print axioms FrontierResearch.Nonlinear.inhabited_stack
 #print axioms FrontierResearch.Nonlinear.double_example
 #print axioms FrontierResearch.Nonlinear.dropping_example
+#print axioms FrontierResearch.Head.closed_term
+#print axioms FrontierResearch.Head.Move.deterministic
+#print axioms FrontierResearch.Head.Move.steps
+#print axioms FrontierResearch.Head.J.unprobe
+#print axioms FrontierResearch.Head.J.sound
+#print axioms FrontierResearch.Traces.Trace.sub
+#print axioms FrontierResearch.Traces.Trace.preserve
+#print axioms FrontierResearch.Traces.initial
+#print axioms FrontierResearch.Traces.merge
+#print axioms FrontierResearch.Traces.complete
+#print axioms FrontierResearch.Traces.open_iff
+#print axioms FrontierResearch.Traces.mixed_iff
+#print axioms FrontierResearch.Traces.Blocks.excludes
+#print axioms FrontierResearch.Traces.blocked_iff
+#print axioms FrontierResearch.Traces.eta_control
+#print axioms FrontierResearch.Traces.erase_control
+#print axioms FrontierResearch.Traces.duplicate_control
+#print axioms FrontierResearch.Traces.binary_negative
+#print axioms FrontierResearch.Traces.grow
+#print axioms FrontierResearch.Traces.growing_negative
