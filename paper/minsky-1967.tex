@@ -1,0 +1,204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=21mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,booktabs}
+\definecolor{ink}{HTML}{125870}
+\usepackage[colorlinks,urlcolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={A Turing table on two counters},pdfsubject={Minsky 14.1-1 and TLCA 7}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\newcommand{\head}[1]{{\small\color{ink}TLCA 7 \quad / \quad #1 \hfill 13 December 2026}\par
+  {\color{ink}\hrule}\vspace{7pt}}
+\newcommand{\sect}[1]{\vspace{3pt}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/0d40497bf68381356e1471e2415b9fcd78afeac2/formal/FrontierResearch}
+\newcommand{\lean}[3]{\href{\src/Minsky/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\links}[1]{\par\vfill{\small\color{ink}Lean\quad #1}\par}
+\newcommand{\cm}{\href{https://drops.dagstuhl.de/storage/00lipics/lipics-vol228-fscd2022/LIPIcs.FSCD.2022.16/LIPIcs.FSCD.2022.16.pdf\#page=3}{Dudenhefner, FSCD 2022, Definition 2}}
+\newcommand{\book}{\href{https://cba.mit.edu/events/03.11.ASE/docs/Minsky.pdf\#page=5}{Minsky, 1967, Theorem 14.1-1, p.~257}}
+\newcommand{\haltsat}{\Downarrow}
+\newcommand{\code}{\mathcal E}
+\newcommand{\eqb}{\equiv_{\beta\eta}}
+\begin{document}
+\fontsize{12}{15.5}\selectfont
+\head{THE SIMULATION}
+{\LARGE\bfseries A Turing table on two counters\par}
+
+A single mark one cell to the right gives input $(5,0)$. Move right without
+changing the blank under the head. The mark is now under the head, so the
+counters must read $(2,0)$. The same program must work for every other tape.
+
+\sect{The precise statement}
+Fix a finite deterministic table $T$ on symbols $0,1$, with $0$ blank.
+A present entry writes one bit, moves one place left or right and selects
+the next state. A missing entry stops. The tape extends without bound in
+both directions. Write $t=(L,a,R)$ for its two finite sides, nearest cell first,
+and the scanned bit $a$. Missing cells read as $0$. Put
+\[
+ b([])=0,\qquad b(d::l)=d+2b(l),\qquad
+ \code(t)=2^a3^{b(L)}5^{b(R)} .
+\]
+Dividing out the three primes recovers the exponents. Repeated halving
+then recovers every cell. Extra blanks at the far end have no effect.
+
+\textbf{Theorem.} There is an effective map $T\mapsto P_T$ to finite lists
+of the four instructions of \cm. Write $x\haltsat z$ for a finite run ending
+at $z$ with no next step. For every tape $t$ and counter configuration $z$,
+\[
+ (0,\code(t),0)\haltsat_{P_T} z
+ \quad\Longleftrightarrow\quad
+ \exists q,u\ \big((q_0,t)\haltsat_T(q,u)\ \land\
+ z=(|P_T|,\code(u),0)\big).
+\]
+Here $q_0$ is the initial state. The left triple gives address, counter A
+and counter B. All halts share one address. The result retains the tape
+relative to the head and discards the final control state.
+Page 2 proves the version in \book.
+
+\sect{One state block}
+A size pass assigns a distinct address inside $P_T$ to each state. An
+initial increment and successful decrement jump to the block for $q_0$.
+At entry, the first three virtual registers hold $(a,m,n)=(a,b(L),b(R))$.
+All scratch registers are zero. The block tests and consumes $a$.
+If the entry is absent, it restores $a$ and exits. Otherwise, for written
+bit $d$, the new triple is
+\[
+\begin{array}{c|ccc}
+ & a' & m' & n'\\ \hline
+ \text{right} & n\bmod 2 & d+2m & \lfloor n/2\rfloor\\
+ \text{left}  & m\bmod 2 & \lfloor m/2\rfloor & d+2n .
+\end{array}
+\]
+In particular, popping an empty side returns blank and leaves zero.
+Counting pairs computes the quotient and parity. Transferring each unit
+twice implements doubling. Each move clears scratch and jumps to the
+selected state.
+
+The calculation uses $b$ only in the encoding and the proof. The Turing
+step itself reads a list, writes one cell and moves the head. This separates
+the specification of a tape move from the arithmetic that implements it.
+
+\links{\lean{Tape}{50}{TM.step}\quad \lean{Encoding}{45}{recover}\quad
+\lean{Binary}{99}{shift\_right}\quad \lean{Layout}{121}{address\_injective}\quad
+\lean{Simulation}{115}{result}}
+
+\newpage
+\head{CONTROL AND OUTPUT}
+{\LARGE\bfseries Why a halt cannot occur inside a block\par}
+
+\sect{Physical instructions}
+In CM2 an increment falls through. A decrement falls through unchanged
+on zero. On success it subtracts one and jumps. A missing address stops.
+The existing \href{\src/Assembler.lean}{assembler} stores virtual registers
+as exponents of distinct primes in A, using B as scratch. Only the primes
+$2,3,5$ contribute at a state boundary.
+
+An increment of a virtual register multiplies A by its prime. A conditional
+decrement divides A by that prime, counting full groups in B. A zero
+remainder means the exponent was positive. Transfer the quotient back.
+Otherwise the exponent was zero. Restore the remainder from control and
+add back one group per unit of B. Both exits empty B. The
+\href{\src/Factors.lean}{arithmetic proofs} check the individual instructions,
+including jumps within each loop.
+
+Every live Turing step therefore gives a nonempty finite path between
+the indicated counter configurations. A missing transition gives a path
+to the first missing address with the tape intact. Concatenating proves
+the forward implication from a Turing halt to a counter halt.
+
+Conversely, take a counter run to a missing instruction. Determinism
+forces it to agree with the initialization and each successive block.
+It cannot end strictly inside such a path, since the next instruction there
+exists. For a live step, remove the path and induct on the strictly smaller
+number of instructions left. For a stop, determinism forces the exact
+output. This also covers a block that returns to its own entry.
+A prefix of $n$ Turing steps reaches the corresponding state and tape
+after more than $n$ physical steps, counting initialization.
+
+\sect{Minsky's branch convention}
+On pp.~255--257 a positive subtraction falls through and zero jumps.
+Theorem 14.1-1 allows the successor instruction to carry a jump address.
+We use zero-based addresses and represent halt by missing code. This
+implements the convention on p.~257. The earlier instruction table in
+\S11.1 instead lists a separate halt and a successor that falls through.
+
+Place CM2 instruction $i$ at $3i+1$. An increment goes to $3(i+1)+1$.
+A subtraction jumps there on zero. On success it falls through to an
+increment of A directed to $3\min(q,|P_T|)$, where $q$ was the CM2 jump.
+Every such landing subtracts the extra unit of A and falls through.
+The final landing also exists. Thus the book program starts at address
+$1$, has length $3|P_T|+1$ and gives the same final counters.
+
+\sect{Numerical input and output}
+For \href{https://www.scss.tcd.ie/Martin.Emms/2062/PossReading/finite_and_infinite_machines_minsky.pdf\#page=101}{Minsky's \S10.4},
+start in state $0$ and stop on first entering state $1$. A blank scanned cell and
+$x$ blanks before a single right mark give $n=2^x$, hence A starts at
+$5^{2^x}$. The output is $y$ exactly when the final exponent of $5$ is
+$2^y(1+2r)$ for some $r$. A blank right half has no numerical output.
+
+\links{\lean{Simulation}{65}{transition}\quad \lean{Trace}{60}{simulate}\quad
+\lean{Behavior}{24}{prefixes}\quad \lean{Book}{102}{Book.live}\quad
+\lean{Simulation}{133}{minsky}\quad \lean{Behavior}{62}{numerical}}
+
+\newpage
+\head{APPLICATION TO TLCA 7}
+{\LARGE\bfseries One height for three comparisons\par}
+
+\sect{The fixed program}
+For a counter program $P$, redirect all missing destinations to two
+cleanup loops. They drain A, then B, and stop at one common address.
+\href{\src/Drain.lean}{Drain} proves that the cleaned run stops exactly when the
+original run stops. Apply \href{\src/Compact.lean}{Compact.fixed} to $P=P_T$ and
+$s=(0,\code(t),0)$. Use the repository's definitions
+\[
+ W=\texttt{Fixed.W}\ P,\qquad
+ H=\texttt{Fixed.goal}\ P\ 240,\qquad
+ j=\texttt{Fixed.input}\ P\ 240\ s .
+\]
+In the notation of the three-letter proof, $W(i)=(P' P')((T')^i(D T'))$,
+where $P',T',D$ are proper binary letters and $(T')^i$ adds $i$ nested
+prefixes. Only $j$ varies with the input tape $t$. Each of these three
+tests is equivalent to termination of $T$ on $t$.
+\[
+ W(j)\eqb W(H), \qquad W(j)\rightsquigarrow^* W(H),\qquad
+ W(j)\eqb W(j+1).
+\]
+The middle test asks for forward weak steps to the literal target. The
+other two use full conversion of the lambda translations. One can also
+fix the sequence and target before choosing $T$. Use the checked
+\href{\src/Universal.lean}{two-counter interpreter} and include $P_T$ in the
+input. This does not require a universal Turing machine.
+
+\sect{What happens on an actual program}
+Take two states, starting in state $0$. In state $0$ preserve the symbol
+and move right on blank or left on ink, entering state $1$. In state $1$
+stop on ink. On blank move left, leaving it blank, and return to state $0$.
+The compiled list has $13\,441$ instructions.
+
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Tape & Initial A & Steps & Result\\
+\midrule
+One mark on the right & 5 & 419 & Halt with A $=2$\\
+Marks at the head and on the left & 6 & 532 & Halt with A $=10$\\
+Blank everywhere & 1 & 132 & Return to the state $0$ block\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last count begins at the block entry. Its complete configuration
+repeats. The \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/1322319f512cb4e94bf54e49f349dfec181c6220/results/minsky-1967/Example.lean\#L34}{Lean example} also proves the infinite run directly on the tape.
+
+\sect{Scope}
+With input $(2^x,0)$ a fixed initializer can prepare $x$ marks to the
+right or the delimited tape of page 2. For the marks convention Lean
+also verifies a total CM2 height reduction. A supplied Turing recognizer
+of an equivalence graph gives one reduction per relation. A uniform
+enumeration of such recognizers, a universal Turing machine and the
+identification with other models of computability lie outside this proof.
+No undecidability assumption enters the simulation.
+
+\links{\lean{Words}{11}{cleanup}\quad \lean{Words}{21}{fixed}\quad
+\lean{Words}{36}{shared}\quad \lean{Words}{82}{tests}\quad
+\href{\src/Minsky.lean\#L12}{\texttt{graph}}}
+\end{document}
