@@ -40,6 +40,9 @@ import FrontierResearch.Reduction
 import FrontierResearch.Drain
 import FrontierResearch.Fixed
 import FrontierResearch.Representation
+import FrontierResearch.Compact
+import FrontierResearch.Meeting
+import FrontierResearch.Checkpoint
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -658,3 +661,45 @@ import FrontierResearch.Representation
 #print axioms FrontierResearch.Traces.chain
 #print axioms FrontierResearch.WeakOpen.path
 #print axioms FrontierResearch.TowerProducts.recurTo
+#print axioms FrontierResearch.Machine.depth
+#print axioms FrontierResearch.Machine.depth_bounds
+#print axioms FrontierResearch.Machine.base_upper
+#print axioms FrontierResearch.Compact.rows_eq
+#print axioms FrontierResearch.Compact.rows_linear
+#print axioms FrontierResearch.Compact.alpha_le
+#print axioms FrontierResearch.Compact.target_lt
+#print axioms FrontierResearch.Compact.row_weight_le
+#print axioms FrontierResearch.Compact.mass_le
+#print axioms FrontierResearch.Compact.limit_eq
+#print axioms FrontierResearch.Compact.enough
+#print axioms FrontierResearch.Compact.high
+#print axioms FrontierResearch.Compact.reduce
+#print axioms FrontierResearch.Compact.reduction_iff
+#print axioms FrontierResearch.Compact.fixed
+#print axioms FrontierResearch.Compact.example_heights
+#print axioms FrontierResearch.Meeting.factors
+#print axioms FrontierResearch.Meeting.injective
+#print axioms FrontierResearch.Meeting.track
+#print axioms FrontierResearch.Meeting.valid
+#print axioms FrontierResearch.Meeting.call
+#print axioms FrontierResearch.Meeting.meet_iff
+#print axioms FrontierResearch.Checkpoint.Stages
+#print axioms FrontierResearch.Checkpoint.pick
+#print axioms FrontierResearch.Checkpoint.least
+#print axioms FrontierResearch.Checkpoint.label
+#print axioms FrontierResearch.Checkpoint.belongs
+#print axioms FrontierResearch.Checkpoint.label_le
+#print axioms FrontierResearch.Checkpoint.stage_iff
+#print axioms FrontierResearch.Checkpoint.forget
+#print axioms FrontierResearch.Checkpoint.Returns
+#print axioms FrontierResearch.Checkpoint.later
+#print axioms FrontierResearch.Checkpoint.start
+#print axioms FrontierResearch.Checkpoint.init
+#print axioms FrontierResearch.Checkpoint.visits
+#print axioms FrontierResearch.Checkpoint.clean
+#print axioms FrontierResearch.Checkpoint.transfer
+#print axioms FrontierResearch.Checkpoint.discrete
+#print axioms FrontierResearch.Checkpoint.tick
+#print axioms FrontierResearch.Checkpoint.pair
+#print axioms FrontierResearch.Checkpoint.tick_returns
+#print axioms FrontierResearch.Checkpoint.tick_iff

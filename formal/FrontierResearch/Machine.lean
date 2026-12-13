@@ -160,29 +160,12 @@ theorem depth_bounds (n : Nat) :
   induction n with
   | zero => simp [depth]
   | succ n ih =>
-    let d := depth n
-    let b := 6 * 6 ^ d
-    have hi : 2 * n + 1 < b ∧ b ≤ 6 * (2 * n + 1) := by
-      simpa [d, b] using ih
-    have hb : 0 < b := by
-      dsimp [b]
-      exact Nat.mul_pos (by decide) (Nat.pow_pos (by decide))
-    by_cases h : 2 * (n + 1) + 1 < b
-    · have hd : depth (n + 1) = d := by simp [depth, d, h, b]
-      rw [hd]
-      constructor
-      · simpa [b] using h
-      · dsimp [b] at hi ⊢
-        omega
-    · have hle : b ≤ 2 * (n + 1) + 1 := by omega
-      have hd : depth (n + 1) = d + 1 := by simp [depth, d, h, b]
-      rw [hd]
-      rw [Nat.pow_succ']
-      constructor
-      · dsimp [b] at hi hb ⊢
-        omega
-      · dsimp [b] at hle ⊢
-        omega
+    simp only [depth]
+    rcases Nat.lt_or_ge (2 * (n+1) + 1) (6 * 6 ^ depth n) with h|h
+    · rw [if_pos h]
+      constructor <;> omega
+    · rw [if_neg (Nat.not_lt.mpr h), Nat.pow_succ']
+      constructor <;> omega
 
 theorem scale_pos (p : List Instr) : 0 < scale p := by
   unfold scale
