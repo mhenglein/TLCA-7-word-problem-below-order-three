@@ -27,7 +27,7 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 
 [C005](research/claims/C005.md) extends the mathematical comparison to simultaneous arbitrary erasers. The [critical case](notes/2026-12-13-erasing.md) includes infinite chains of constants. It is not a formal verification. [Issue 11](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/11) covers the proof and file release. [Issue 13](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/13) covers the finite checks.
 
-**Remaining gap.** Even after contracting trivial η expansions, a partial binary head can retain a live argument. For L x y = x (y y), L t translates to λy.t (y y). This is neither an ignored argument nor just an inert application. A full algorithm must compare all such residuals in arbitrary mixtures, or a reduction must exploit them to simulate an undecidable problem.
+**Limit of C005.** Even after contracting trivial η expansions, a partial binary head can retain a live argument. For L x y = x (y y), L t translates to λy.t (y y). This is neither an ignored argument nor just an inert application. A full algorithm must compare all such residuals in arbitrary mixtures, or a reduction must exploit them to simulate an undecidable problem.
 
 [First test of a live argument](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/16). With G = L L, the term G G converts to λy.(G G)(y y). The last variable survives, so the equation for an infinite constant cannot simply be reused.
 
@@ -38,3 +38,11 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 ## A recursive head that uses both arguments
 
 [C006](research/claims/C006.md) characterises equality of P P u and P P v for P x y = x x (B[x,y]). Iterate t ↦ B[P,t] on u and v. Equality holds exactly when the two sequences meet up to βη, possibly at different times. [Review and integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/17). The comparison of the iterates is still open in general. [Issue 19](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/19) tests updates using just y on the erasing fragment.
+
+## Unary updates on erasing inputs
+
+[C007](research/claims/C007.md) gives a terminating comparison for P P u and P P v when the update uses y alone and u,v use only unary and erasing heads. For example this handles G G K versus G G I with G = L L. The proof depends on the ordinary eraser argument. [Issue 19](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/19) records integration. A separate attempt in [issue 16](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/16) allows Lark inside the data.
+
+## Lark at arbitrary depth
+
+[C008](research/claims/C008.md) proposes a decision procedure when L x y = x (y y) can occur anywhere together with all unary and erasing binary atoms. The [argument](notes/2026-12-13-lark.md) extends the eraser tables. [Issue 16](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/16) and [issue 21](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/21) track the proof and its reading. This is outside Lean. The earlier G G test is now a special case for a = y y. General two-variable heads remain open here, even the extension of this method by F x y = y x.
