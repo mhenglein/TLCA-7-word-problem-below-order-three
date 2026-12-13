@@ -126,6 +126,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-flip-check
   - Next: Check two live occurrences on the left spine.
 
+- [E004: Direct beta and eta contractions with closed abstractions](../experiments/records/E004.md) (completed)
+  - Owner: Codex TLCA-7-binders-check
+  - Next: Check a freely supplied binary argument.
+
 ## Questions
 
 No records yet.
