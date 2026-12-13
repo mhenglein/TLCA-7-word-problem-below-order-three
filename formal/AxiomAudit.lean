@@ -96,6 +96,9 @@ import FrontierResearch.SoleCancel
 import FrontierResearch.SoleMixedBound
 import FrontierResearch.SoleGraph
 import FrontierResearch.SoleDecide
+import FrontierResearch.SoleTower
+import FrontierResearch.SoleEdge
+import FrontierResearch.SoleEdgeDecide
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -1741,11 +1744,14 @@ import FrontierResearch.SoleDecide
 #print axioms FrontierResearch.SoleGraph.ranks
 #print axioms FrontierResearch.SoleGraph.no_cross
 #print axioms FrontierResearch.SoleGraph.expose
+#print axioms FrontierResearch.SoleGraph.safeDomain
+#print axioms FrontierResearch.SoleGraph.Domain.complete
 #print axioms FrontierResearch.SoleGraph.complete
 #print axioms FrontierResearch.SoleDecide.available
 #print axioms FrontierResearch.SoleDecide.drop
 #print axioms FrontierResearch.SoleDecide.sound
 #print axioms FrontierResearch.SoleDecide.cheaper
+#print axioms FrontierResearch.SoleDecide.completeOn
 #print axioms FrontierResearch.SoleDecide.complete
 #print axioms FrontierResearch.SoleDecide.eta
 #print axioms FrontierResearch.SoleDecide.mixed_correct
@@ -1756,3 +1762,36 @@ import FrontierResearch.SoleDecide
 #print axioms FrontierResearch.SoleDecide.loopSafe
 #print axioms FrontierResearch.SoleDecide.mixed_yes
 #print axioms FrontierResearch.SoleDecide.mixed_no
+#print axioms FrontierResearch.SoleTower.path
+#print axioms FrontierResearch.SoleTower.step
+#print axioms FrontierResearch.SoleTower.chain_rank
+#print axioms FrontierResearch.SoleTower.tip_rank
+#print axioms FrontierResearch.SoleTower.bare
+#print axioms FrontierResearch.SoleTower.applied
+#print axioms FrontierResearch.SoleTower.applied_rank
+#print axioms FrontierResearch.SoleTower.strip_square
+#print axioms FrontierResearch.SoleTower.strip_pref
+#print axioms FrontierResearch.SoleTower.strip_many
+#print axioms FrontierResearch.SoleTower.bare_split
+#print axioms FrontierResearch.SoleTower.collision
+#print axioms FrontierResearch.SoleEdge.Fits.good
+#print axioms FrontierResearch.SoleEdge.Fits.parts
+#print axioms FrontierResearch.SoleEdge.Fits.edge
+#print axioms FrontierResearch.SoleEdge.Fits.partial
+#print axioms FrontierResearch.SoleEdge.Fits.dup
+#print axioms FrontierResearch.SoleEdge.nest_size
+#print axioms FrontierResearch.SoleEdge.full_size
+#print axioms FrontierResearch.SoleEdge.Fits.prefixes
+#print axioms FrontierResearch.SoleEdge.Fits.tip_of_rank
+#print axioms FrontierResearch.SoleEdge.Fits.nested
+#print axioms FrontierResearch.SoleEdge.Fits.nonbare
+#print axioms FrontierResearch.SoleEdge.Fits.iterates
+#print axioms FrontierResearch.SoleEdgeDecide.Ending.fits
+#print axioms FrontierResearch.SoleEdgeDecide.original
+#print axioms FrontierResearch.SoleEdgeDecide.expose
+#print axioms FrontierResearch.SoleEdgeDecide.above
+#print axioms FrontierResearch.SoleEdgeDecide.same_ends
+#print axioms FrontierResearch.SoleEdgeDecide.domain
+#print axioms FrontierResearch.SoleEdgeDecide.correct
+#print axioms FrontierResearch.SoleEdgeDecide.grow_yes
+#print axioms FrontierResearch.SoleEdgeDecide.grow_no
