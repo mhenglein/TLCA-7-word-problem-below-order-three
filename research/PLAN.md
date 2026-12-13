@@ -96,3 +96,5 @@ Return to the unrestricted problem. Can full βη comparison be recast exactly a
 [A042](approaches/A042.md) excludes the actual collision family by tracking a single source for both children at a time. Test how that restriction affects repeated erasure and unequal comparisons at a recursive head. A new collision example would need to avoid the incompatible tails.
 
 [A043](approaches/A043.md) separates erasure at a recursive head from equality of two calls. A failure certificate for the two-name system may still depend on both input trees. Check whether a single closed inequality can require infinitely many different states.
+
+[A044](approaches/A044.md) explains why two names suffice. Test a fixed finite table against the exact one-word and comparison rules, including a readiness test on either side. Then ask if such tables cover every unequal closed pair.

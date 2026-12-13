@@ -137,7 +137,7 @@ To append a variable $a$ to $w$, use $H$ if $w\in H$, since $a\in H$.
 Otherwise $w$ has a closed stack reduct, so both $w,a$ belong to $S_a$.
 
 A weak step in a child preserves the parent's choice by forward closure.
-Induct down to the contracted root. At $(C x)y$, take the class shared
+This includes every extra argument beyond a saturated prefix. Induct down to the contracted root. At $(C x)y$, take the class shared
 by $C x$ and $y$. It contains $x$ by prefix removal. By induction on
 the body, each substituted subtree belongs to this class. At each new
 fork both children therefore share it, even when an argument was copied

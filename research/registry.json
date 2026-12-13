@@ -1714,6 +1714,28 @@
       "reviews": [
         "reviews/marked-orbit.md"
       ]
+    },
+    {
+      "id": "A044",
+      "title": "Two names in four pages",
+      "status": "completed",
+      "path": "research/approaches/A044.md",
+      "owner": "Codex TLCA-7-two-paper",
+      "next_step": "Test input-dependent tables for failure of both judgments.",
+      "depends_on": [
+        "C019",
+        "C025",
+        "C034",
+        "C035"
+      ],
+      "evidence": [
+        "paper/two.tex",
+        "output/pdf/two.pdf",
+        "results/two-check.json"
+      ],
+      "reviews": [
+        "reviews/two-paper.md"
+      ]
     }
   ]
 }

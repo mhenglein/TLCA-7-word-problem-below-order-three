@@ -178,6 +178,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-marked-orbit
   - Next: Check whether every marked failure admits a finite certificate of its own.
 
+- [A044: Two names in four pages](../research/approaches/A044.md) (completed)
+  - Owner: Codex TLCA-7-two-paper
+  - Next: Test input-dependent tables for failure of both judgments.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
