@@ -1432,6 +1432,248 @@
       "reviews": [
         "reviews/collisions-formal.md"
       ]
+    },
+    {
+      "id": "A037",
+      "title": "Disjunction in four pages",
+      "status": "completed",
+      "path": "research/approaches/A037.md",
+      "owner": "Codex TLCA-7-disjoin-paper",
+      "next_step": "Limit merging of names to comparisons where one side can discard all but one.",
+      "depends_on": [
+        "C019",
+        "C029",
+        "C030",
+        "C031"
+      ],
+      "evidence": [
+        "paper/disjoin.tex",
+        "output/pdf/disjoin.pdf",
+        "sources/bibliography.md",
+        "results/collisions-check.json"
+      ],
+      "reviews": [
+        "reviews/disjoin-paper.md"
+      ]
+    },
+    {
+      "id": "A038",
+      "title": "Three names in every proof from closed inputs",
+      "status": "completed",
+      "path": "research/approaches/A038.md",
+      "owner": "Codex TLCA-7-three",
+      "next_step": "Check that the finite set of names is maintained through all premises in Lean.",
+      "depends_on": [
+        "C019",
+        "C025",
+        "C031"
+      ],
+      "evidence": [
+        "notes/2026-12-13-three.md"
+      ],
+      "reviews": [
+        "reviews/three.md"
+      ]
+    },
+    {
+      "id": "C032",
+      "title": "Three names suffice at every comparison from closed inputs",
+      "status": "supported",
+      "path": "research/claims/C032.md",
+      "owner": "Codex TLCA-7-three",
+      "next_step": "Test coverage for fixed finite states under the modified probe rule.",
+      "depends_on": [
+        "A038",
+        "C019",
+        "C025",
+        "C031"
+      ],
+      "evidence": [
+        "notes/2026-12-13-three.md"
+      ],
+      "reviews": [
+        "reviews/three.md"
+      ]
+    },
+    {
+      "id": "A039",
+      "title": "Checking the three-name proof system in Lean",
+      "status": "completed",
+      "path": "research/approaches/A039.md",
+      "owner": "Codex TLCA-7-three-formal",
+      "next_step": "Check a separate test for loss of unneeded variables.",
+      "depends_on": [
+        "C019",
+        "C025",
+        "C031",
+        "C032"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Separate.lean",
+        "formal/FrontierResearch/Three.lean",
+        "formal/FrontierResearch/ReadyBound.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "results/two-check.json"
+      ],
+      "reviews": [
+        "reviews/three-formal.md"
+      ]
+    },
+    {
+      "id": "C033",
+      "title": "A finite set of variable names in the Lean comparison",
+      "status": "established",
+      "path": "research/claims/C033.md",
+      "owner": "Codex TLCA-7-three-formal",
+      "next_step": "Test whether a finite relation on states can certify every failed comparison.",
+      "depends_on": [
+        "A039",
+        "C019",
+        "C025",
+        "C031"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Separate.lean",
+        "formal/FrontierResearch/Three.lean",
+        "formal/FrontierResearch/ReadyBound.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "results/two-check.json"
+      ],
+      "reviews": [
+        "reviews/three-formal.md"
+      ]
+    },
+    {
+      "id": "A040",
+      "title": "An erasure test and two variable names",
+      "status": "completed",
+      "path": "research/approaches/A040.md",
+      "owner": "Codex TLCA-7-two",
+      "next_step": "Check the erasure proof and two-name comparison in Lean.",
+      "depends_on": [
+        "C019",
+        "C025",
+        "C031",
+        "C032"
+      ],
+      "evidence": [
+        "notes/2026-12-13-two.md"
+      ],
+      "reviews": [
+        "reviews/two.md"
+      ]
+    },
+    {
+      "id": "C034",
+      "title": "Two names with a one-word test",
+      "status": "supported",
+      "path": "research/claims/C034.md",
+      "owner": "Codex TLCA-7-two",
+      "next_step": "Determine what protects a variable from erasure under an arbitrary application.",
+      "depends_on": [
+        "A040",
+        "C019",
+        "C025"
+      ],
+      "evidence": [
+        "notes/2026-12-13-two.md"
+      ],
+      "reviews": [
+        "reviews/two.md"
+      ]
+    },
+    {
+      "id": "A041",
+      "title": "Formal erasure and two names",
+      "status": "completed",
+      "path": "research/approaches/A041.md",
+      "owner": "Codex TLCA-7-two-formal",
+      "next_step": "Test how the erasure operation composes with application.",
+      "depends_on": [
+        "C019",
+        "C025",
+        "C033",
+        "C034"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Erasure.lean",
+        "formal/FrontierResearch/Two.lean",
+        "formal/FrontierResearch/Separate.lean",
+        "formal/FrontierResearch/ReadyBound.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "results/two-check.json"
+      ],
+      "reviews": [
+        "reviews/two-formal.md"
+      ]
+    },
+    {
+      "id": "C035",
+      "title": "Exact mixed comparison with two names and an erasure proof in Lean",
+      "status": "established",
+      "path": "research/claims/C035.md",
+      "owner": "Codex TLCA-7-two-formal",
+      "next_step": "Characterize the one-word and two-word failure predicates for unrestricted word sizes.",
+      "depends_on": [
+        "A041",
+        "C019",
+        "C025"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Erasure.lean",
+        "formal/FrontierResearch/Two.lean",
+        "formal/FrontierResearch/Separate.lean",
+        "formal/FrontierResearch/ReadyBound.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "results/two-check.json"
+      ],
+      "reviews": [
+        "reviews/two-formal.md"
+      ]
+    },
+    {
+      "id": "A042",
+      "title": "One source for all nonvariable pieces",
+      "status": "completed",
+      "path": "research/approaches/A042.md",
+      "owner": "Codex TLCA-7-source",
+      "next_step": "Test for collisions using a single source.",
+      "depends_on": [
+        "C025",
+        "C026",
+        "C031"
+      ],
+      "evidence": [
+        "notes/2026-12-13-source.md"
+      ],
+      "reviews": [
+        "reviews/source.md"
+      ]
+    },
+    {
+      "id": "C036",
+      "title": "A common source excludes the explicit collision family",
+      "status": "supported",
+      "path": "research/claims/C036.md",
+      "owner": "Codex TLCA-7-source",
+      "next_step": "Determine which one-source expressions actually occur on a comparison path.",
+      "depends_on": [
+        "A042",
+        "C025",
+        "C026",
+        "C031",
+        "C028"
+      ],
+      "evidence": [
+        "notes/2026-12-13-source.md"
+      ],
+      "reviews": [
+        "reviews/source.md"
+      ]
     }
   ]
 }

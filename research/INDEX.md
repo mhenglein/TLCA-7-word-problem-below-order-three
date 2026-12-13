@@ -150,6 +150,30 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-collisions-formal
   - Next: Test whether the examples can occur in comparisons of closed inputs.
 
+- [A037: Disjunction in four pages](../research/approaches/A037.md) (completed)
+  - Owner: Codex TLCA-7-disjoin-paper
+  - Next: Limit merging of names to comparisons where one side can discard all but one.
+
+- [A038: Three names in every proof from closed inputs](../research/approaches/A038.md) (completed)
+  - Owner: Codex TLCA-7-three
+  - Next: Check that the finite set of names is maintained through all premises in Lean.
+
+- [A039: Checking the three-name proof system in Lean](../research/approaches/A039.md) (completed)
+  - Owner: Codex TLCA-7-three-formal
+  - Next: Check a separate test for loss of unneeded variables.
+
+- [A040: An erasure test and two variable names](../research/approaches/A040.md) (completed)
+  - Owner: Codex TLCA-7-two
+  - Next: Check the erasure proof and two-name comparison in Lean.
+
+- [A041: Formal erasure and two names](../research/approaches/A041.md) (completed)
+  - Owner: Codex TLCA-7-two-formal
+  - Next: Test how the erasure operation composes with application.
+
+- [A042: One source for all nonvariable pieces](../research/approaches/A042.md) (completed)
+  - Owner: Codex TLCA-7-source
+  - Next: Test for collisions using a single source.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -275,6 +299,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C031: No fixed range reflects equality on passive words in Lean](../research/claims/C031.md) (established)
   - Owner: Codex TLCA-7-collisions-formal
   - Next: Characterize which generators can appear together after a closed input acquires variable arguments.
+
+- [C032: Three names suffice at every comparison from closed inputs](../research/claims/C032.md) (supported)
+  - Owner: Codex TLCA-7-three
+  - Next: Test coverage for fixed finite states under the modified probe rule.
+
+- [C033: A finite set of variable names in the Lean comparison](../research/claims/C033.md) (established)
+  - Owner: Codex TLCA-7-three-formal
+  - Next: Test whether a finite relation on states can certify every failed comparison.
+
+- [C034: Two names with a one-word test](../research/claims/C034.md) (supported)
+  - Owner: Codex TLCA-7-two
+  - Next: Determine what protects a variable from erasure under an arbitrary application.
+
+- [C035: Exact mixed comparison with two names and an erasure proof in Lean](../research/claims/C035.md) (established)
+  - Owner: Codex TLCA-7-two-formal
+  - Next: Characterize the one-word and two-word failure predicates for unrestricted word sizes.
+
+- [C036: A common source excludes the explicit collision family](../research/claims/C036.md) (supported)
+  - Owner: Codex TLCA-7-source
+  - Next: Determine which one-source expressions actually occur on a comparison path.
 
 ## Experiments
 
