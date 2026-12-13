@@ -1,0 +1,223 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{125870}
+\usepackage[colorlinks,urlcolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Recovering a word from its self-application}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\newcommand{\parthead}[1]{\vspace{3pt}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\runhead}[1]{{\small\color{ink} TLCA 7 \quad / \quad #1 \hfill 13 December 2026}\par\vspace{5pt}}
+\newcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/5ada4b08d99545de5524e869d9a30eadfa82a44d}
+\newcommand{\lean}[3]{\href{\src/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\be}{\beta\eta}
+\newcommand{\cat}{\mathbin{+\!\!+}}
+\begin{document}
+\fontsize{12}{16}\selectfont
+\runhead{THE RESULT}
+{\LARGE\bfseries Recovering a word from its self-application}
+
+Put $D(t)=t\,t$ and $D^0(t)=t$. At each leaf of a finite application
+tree choose any one of these binary atoms, with $m\geq 0$ an integer.
+\[
+   P_m=\lambda x\,y.\,(x\,x)\,D^m(y)\,x.
+\]
+Call such a tree an \emph{input}. Application associates to the left.
+Write $\equiv$ for unrestricted $\be$ conversion of the lambda translations,
+including reduction below binders.
+
+\textbf{Theorem.} One algorithm decides $u\equiv v$ for all inputs,
+with no fixed list of indices. On these inputs $D(u)\equiv D(v)$ implies
+$u\equiv v$. This settles a subcase of
+\href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Statman's TLCA~7},
+which allows every proper unary and binary body.
+
+\textbf{Example.} Put $R_m=P_m\,P_m$. One head step gives
+\[
+ R_1\,P_0\ \longrightarrow\ R_1\,(D(P_0))\,P_1.
+\]
+Drop the final $P_1$ on the right and the equality fails. Both sides can
+step forever. To decide the comparison we remove common powers of $D$
+and recurse on smaller \emph{original} subtrees. The final argument in
+each step lets us recover those powers.
+
+\parthead{1 \quad Calls and cancellation}
+Allow open arguments for now. A \emph{call} $W_m(s,U)$ is the
+\emph{core} $R_m\,s$ with state $s$, followed by the extra arguments in the list $U$ in
+application order.
+Its sole head step contracts the saturated prefix, keeping every
+additional argument. With $\cat$ denoting concatenation, this is
+\[
+ W_m(s,U)\longrightarrow W_m(D^m(s),[P_m]\cat U).                 \tag{1}
+\]
+For example, $W_0(s,[a,b])$ steps to $W_0(s,[P_0,a,b])$.
+The state is unchanged at index zero, but the list still grows.
+
+We use the \href{\src/output/pdf/head.pdf}{four-rule theorem}
+(\lean{Traces}{177}{open\_iff}). Two words agree exactly when they
+have a finite comparison proof. One may finish at the same variable,
+split two applications and compare both pairs of children, take a head
+step on either side, or apply both sides to a fresh variable if one
+has a bare or insufficiently applied atom at its head.
+
+\textbf{Cancellation.} For calls $C,C'$ of any indices,
+$C\,a\equiv C'\,b$ iff $C\equiv C'$ and $a\equiv b$.
+In a finite proof both sides stay calls until the first split, which
+must occur since neither the variable nor the fresh test is possible.
+The split compares the unchanged last arguments and the resulting
+prefixes. Reverse all earlier steps on those prefixes. The converse is
+congruence. This also works for prefixes convertible to calls.
+See \lean{Tagged}{109}{cancel}.
+\newpage
+\runhead{WHAT A CALL REVEALS}
+\parthead{2 \quad Synchronizing the steps}
+If $R_m\,s\equiv R_n\,t$, step once on both sides. Cancellation gives
+$P_m\equiv P_n$, hence $m=n$ since the atoms are distinct $\be$
+normal forms at different indices. For the same index,
+\[
+ R_m\,s\equiv R_m\,t\quad\Longleftrightarrow\quad
+ D^{mk}(s)\equiv D^{mk}(t)\ \text{for some }k\geq0.             \tag{2}
+\]
+First $R_m$ cannot agree with any call. Apply both to a fresh $z$.
+By (1) the left side now ends in $P_m$, the right in $z$, contrary
+to cancellation.
+
+More generally, equality of two calls of index $m$ allows us to
+advance each by some number of steps until their states agree and
+their lists agree entry by entry with equal lengths. Induct on the
+finite proof. Prefix a head step to the advances from induction.
+At a split with two empty lists the right premise compares the
+states. One empty list would compare $R_m$ with a call in the left
+premise, just excluded. For two nonempty lists apply induction to
+the left premise. Reattach the last entries, equal by the right
+premise. They pass unchanged through each step. There are no other
+cases. Starting with empty lists, each final list consists of as many copies of $P_m$ as
+there were steps on that side. Thus both counts are the same $k$. Conversely take $k$ steps
+on each side and use congruence. See \lean{Tagged}{210}{common\_offset}.
+
+\textbf{An extension test.} If $C=W_m(s,U)$ and $C\equiv C\,a\,b$,
+then $a\equiv b\equiv P_m$. Advance the left twice and cancel from
+the end. This gives pointwise agreement of $[P_m,P_m]\cat U$ and
+$U\cat[a,b]$. The first two entries of the latter agree with $P_m$
+and each later entry agrees with the one two places earlier.
+See \lean{Tagged}{136}{extension}.
+
+\parthead{3 \quad Exposing a call}
+Every input is bare $P_i$, partial $P_i\,a$, or has an application
+as its left child. Every input of the third kind reduces to a call.
+Its state and every extra argument are $D^e(z)$ for strict subtrees
+$z$ of the input. The index comes from a leaf.
+
+To see this, expose $(x\,y)\,w$ recursively. If $x$ is an application,
+expose $x\,y$ and append $w$. If $x=P_i$, one step gives
+$(D(y)\,D^i(w))\,y$. For $y=P_r$ this is $W_r(D^i(w),[y])$.
+Otherwise $y=a\,b$. Expose $(a\,b)\,y$ and append $D^i(w)$ and $y$.
+In either recursion the sum of the sizes of the first two pieces
+$x,y$ decreases. In the first recursion $w$ is
+only appended. In the second, both $a,b$ and the last piece $y$
+are strict subtrees of the input. Thus any stored base remains a
+strict subtree, including when a power has exponent zero. See \lean{Describe}{40}{expose}.
+\newpage
+\runhead{RECOVERING THE INPUT}
+\parthead{4 \quad The three shapes are distinct}
+For a partial $P_i\,a$, supply a fresh variable $z$. We obtain
+\[
+ P_i\,a\,z\longrightarrow (D(a)\,D^i(z))\,a.                    \tag{3}
+\]
+The prefix before the last $a$ is, or reduces to, a call by Section 3.
+Applying a call to $z$ instead gives final argument $z$. Cancellation
+would give $a\equiv z$, impossible by Church-Rosser since $a$ is
+closed. So no partial agrees with a call. Applying $P_m$ to $P_m$
+gives a partial, but applying a partial or call to $P_m$ gives a call
+up to reduction. This separates bare atoms from both other shapes.
+
+If $P_i\,a\equiv P_j\,b$, use (3) on both sides. Cancellation gives
+$a\equiv b$. Replace $b$ by $a$. Comparing prefixes gives
+$D(a)\,D^i(z)\equiv D(a)\,D^j(z)$. For non-bare $a$, $D(a)$ reduces
+to a call, so cancel. For $a=P_r$, use (2). Either way
+$D^{i+h}(z)\equiv D^{j+h}(z)$ for some $h\geq0$. These are normal
+trees of variables with $2^{i+h}$ and $2^{j+h}$ leaves. Thus $i=j$.
+The converse is immediate. See \lean{Diagonal}{74}{partial\_iff}.
+
+\parthead{5 \quad Why $D$ is injective here}
+For two bare inputs use Section 4 on their partial self-applications.
+If just one is bare we would compare a partial with a call after applying $D$.
+For $u,v$ of the third kind, cancel directly in $u\,u\equiv v\,v$.
+
+Take a partial $L=P_i\,a$ and $C$ of the third kind. If $D(L)\equiv
+D(C)$, then $(D(a)\,D^i(L))\,a\equiv C\,C$. Cancellation gives
+$a\equiv C$ and $C\equiv (C\,C)\,D^i(L)$. Expose a call $W$ from $C$.
+Replace only the prefix on each side to obtain
+$W\equiv W\,C\,D^i(L)$. By the extension test $C$ agrees with a bare
+atom, impossible. See \lean{Diagonal}{88}{mixed\_diagonal}.
+
+Before handling two partials, observe that for any such $L,M$ we have
+\[
+ D^p(L)\equiv D^q(M)\quad\Longrightarrow\quad p=q.               \tag{4}
+\]
+Suppose $p<q$. For $p=0$ this compares a partial with a call. For
+$p=1$ it is the mixed case just excluded. For $p\geq2$ remove one $D$
+by the proved case of two calls and repeat. Use symmetry for $p>q$.
+
+Finally let $L=P_i\,a$ and $M=P_j\,b$. If $D(L)\equiv D(M)$,
+step both sides. Cancellation gives $a\equiv b$. Replace $b$ by $a$ in
+$M$. The prefixes give $D(a)\,D^i(L)\equiv D(a)\,D^j(M)$. As in
+Section 4, by cancellation or (2), $D^{i+h}(L)\equiv D^{j+h}(M)$
+for a common $h$. By (4), $i=j$, so $L\equiv M$.
+See \lean{Diagonal}{161}{diagonal\_iff}.
+\newpage
+\runhead{THE DECISION ALGORITHM}
+\parthead{6 \quad Comparing two descriptions}
+On closed inputs (2) now gives
+\[
+ R_m\,s\equiv R_n\,t \quad\Longleftrightarrow\quad
+ m=n\ \text{ and }\ s\equiv t.
+\]
+Indeed the indices agree by Section 2, then Section 5 removes every
+common $D$. Congruence proves the converse.
+See \lean{Diagonal}{190}{core\_iff}.
+
+Store $D^a(u)$ as $(a,u)$. To compare it with $(b,v)$, subtract
+$\min(a,b)$ from both exponents using Section 5. Compute the shape
+and arguments of the two resulting words. At exponent zero use
+Section 3. For positive exponents use the following rules.
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}
+\item $D(P_r)$ is partial and stores $P_r$. The next power
+$D^2(P_r)$ steps to $W_r(D^{r+1}(P_r),[P_r])$.
+\item For $u=x\,y$, expose $(x\,y)\,u$ to describe $D(u)$.
+\item Once $D^j(u)$ has a call description, append the argument
+$(j,u)$ to obtain one for $D^{j+1}(u)$.
+\end{itemize}
+
+Different shapes return false. For bare atoms compare indices.
+For partials compare indices and recurse on the stored inputs.
+For calls compare indices and advance the shorter list by (1)
+until the lengths agree. Each step adds $m$ to its state exponent
+and prepends $(0,P_m)$. Recursively compare the states and each
+corresponding pair of arguments. Require all comparisons to succeed.
+Each step is reversible as an equality and cancellation is exact.
+See \lean{DecideTagged}{36}{lists\_iff}.
+
+\textbf{Termination.} Count the nodes of $u$ and $v$ together, ignoring
+the exponents. On each side every new base is a subtree. A positive
+exponent may retain the entire base. On at least one side the exponent
+after subtraction is zero. On that side a bare atom ends the test,
+a partial passes only a strict subtree, and a call passes only strict
+subtrees by Section 3. Even an inserted atom comes from a leaf of
+that application. Hence the sum decreases on every recursive call.
+This proves the theorem. See \lean{Describe}{125}{descent} and
+\lean{DecideTagged}{128}{equal\_iff}.
+
+\textbf{Example revisited.} The missing $P_1$ leaves two cores with
+states $P_0$ and $D(P_0)$, bare against partial. Keeping it gives lists $[]$ and $[P_1]$. Advance the
+first call once. The states are now both $D(P_0)$ and the lists are
+both $[P_1]$. See \lean{DecideTagged}{149}{last\_matters}.
+
+\textbf{Limit.} Adding $K\,x\,y=x$ and $I\,x=x$ breaks recovery.
+$D(K\,I)\equiv I\equiv D(I)$, yet $K\,I$ and $I$ have distinct
+$\be$ normal forms. The unrestricted decision question remains open here.
+\end{document}
