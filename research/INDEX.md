@@ -170,6 +170,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-two-formal
   - Next: Test how the erasure operation composes with application.
 
+- [A042: One source for all nonvariable pieces](../research/approaches/A042.md) (completed)
+  - Owner: Codex TLCA-7-source
+  - Next: Test for collisions using a single source.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -311,6 +315,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C035: Exact mixed comparison with two names and an erasure proof in Lean](../research/claims/C035.md) (established)
   - Owner: Codex TLCA-7-two-formal
   - Next: Characterize the one-word and two-word failure predicates for unrestricted word sizes.
+
+- [C036: A common source excludes the explicit collision family](../research/claims/C036.md) (supported)
+  - Owner: Codex TLCA-7-source
+  - Next: Determine which one-source expressions actually occur on a comparison path.
 
 ## Experiments
 

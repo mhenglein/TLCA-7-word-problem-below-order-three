@@ -1634,6 +1634,46 @@
       "reviews": [
         "reviews/two-formal.md"
       ]
+    },
+    {
+      "id": "A042",
+      "title": "One source for all nonvariable pieces",
+      "status": "completed",
+      "path": "research/approaches/A042.md",
+      "owner": "Codex TLCA-7-source",
+      "next_step": "Test for collisions using a single source.",
+      "depends_on": [
+        "C025",
+        "C026",
+        "C031"
+      ],
+      "evidence": [
+        "notes/2026-12-13-source.md"
+      ],
+      "reviews": [
+        "reviews/source.md"
+      ]
+    },
+    {
+      "id": "C036",
+      "title": "A common source excludes the explicit collision family",
+      "status": "supported",
+      "path": "research/claims/C036.md",
+      "owner": "Codex TLCA-7-source",
+      "next_step": "Determine which one-source expressions actually occur on a comparison path.",
+      "depends_on": [
+        "A042",
+        "C025",
+        "C026",
+        "C031",
+        "C028"
+      ],
+      "evidence": [
+        "notes/2026-12-13-source.md"
+      ],
+      "reviews": [
+        "reviews/source.md"
+      ]
     }
   ]
 }
