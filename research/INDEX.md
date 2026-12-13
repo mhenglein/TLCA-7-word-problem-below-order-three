@@ -286,6 +286,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-machine
   - Next: Check the literal partial source semantics and compose.
 
+- [A071: Verify a one-leaf finite table compiler](../research/approaches/A071.md) (completed)
+  - Owner: Codex TLCA-7-gates
+  - Next: Connect to the machine and equation.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -531,6 +535,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C061: Adjacent height orbits meet exactly for a halting run with clipped addresses](../research/claims/C061.md) (established)
   - Owner: Codex TLCA-7-machine
   - Next: Instantiate the cap with the table compiler limit.
+
+- [C062: Verified construction of circuits computing all high table transitions](../research/claims/C062.md) (established)
+  - Owner: Codex TLCA-7-gates
+  - Next: Check bound preservation under iteration.
 
 ## Experiments
 

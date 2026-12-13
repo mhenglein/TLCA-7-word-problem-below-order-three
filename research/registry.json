@@ -2823,6 +2823,55 @@
       "reviews": [
         "reviews/machine.md"
       ]
+    },
+    {
+      "id": "A071",
+      "title": "Verify a one-leaf finite table compiler",
+      "status": "completed",
+      "path": "research/approaches/A071.md",
+      "owner": "Codex TLCA-7-gates",
+      "next_step": "Connect to the machine and equation.",
+      "depends_on": [
+        "C058",
+        "C060"
+      ],
+      "evidence": [
+        "notes/2026-12-13-six.md",
+        "formal/FrontierResearch/GateBits.lean",
+        "formal/FrontierResearch/GateDigit.lean",
+        "formal/FrontierResearch/GateReference.lean",
+        "formal/FrontierResearch/GateChoice.lean",
+        "formal/FrontierResearch/GateRow.lean",
+        "formal/FrontierResearch/GateCompiler.lean"
+      ],
+      "reviews": [
+        "reviews/gates.md"
+      ]
+    },
+    {
+      "id": "C062",
+      "title": "Verified construction of circuits computing all high table transitions",
+      "status": "established",
+      "path": "research/claims/C062.md",
+      "owner": "Codex TLCA-7-gates",
+      "next_step": "Check bound preservation under iteration.",
+      "depends_on": [
+        "A071",
+        "C058",
+        "C060"
+      ],
+      "evidence": [
+        "notes/2026-12-13-six.md",
+        "formal/FrontierResearch/GateBits.lean",
+        "formal/FrontierResearch/GateDigit.lean",
+        "formal/FrontierResearch/GateReference.lean",
+        "formal/FrontierResearch/GateChoice.lean",
+        "formal/FrontierResearch/GateRow.lean",
+        "formal/FrontierResearch/GateCompiler.lean"
+      ],
+      "reviews": [
+        "reviews/gates.md"
+      ]
     }
   ]
 }
