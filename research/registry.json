@@ -914,7 +914,8 @@
         "experiments/states/examples.py",
         "experiments/states/check_states.py",
         "experiments/closed_binders/check_binders.py",
-        "results/states.json"
+        "results/states.json",
+        "results/states-check.json"
       ],
       "reviews": []
     },
@@ -936,7 +937,8 @@
         "formal/FrontierResearch/Lambda.lean",
         "formal/AxiomAudit.lean",
         "formal/audit.json",
-        "notes/2026-12-13-states.md"
+        "notes/2026-12-13-states.md",
+        "results/states-check.json"
       ],
       "reviews": [
         "reviews/colors.md",
@@ -961,7 +963,8 @@
         "formal/FrontierResearch/Lambda.lean",
         "formal/AxiomAudit.lean",
         "formal/audit.json",
-        "notes/2026-12-13-states.md"
+        "notes/2026-12-13-states.md",
+        "results/states-check.json"
       ],
       "reviews": [
         "reviews/colors.md",
