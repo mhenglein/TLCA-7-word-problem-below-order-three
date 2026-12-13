@@ -266,6 +266,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-drift
   - Next: Check what changes when an additional fixed binary letter is partly applied.
 
+- [A066: Test an arbitrary binary context applied to reversal](../research/approaches/A066.md) (completed)
+  - Owner: Codex TLCA-7-thrush
+  - Next: Use the recurrence as arithmetic.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -491,6 +495,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C056: Eventually periodic or steadily growing argument values on a restricted grammar](../research/claims/C056.md) (supported)
   - Owner: Codex TLCA-7-drift
   - Next: Test a new base whose height changes by a nonconstant amount.
+
+- [C057: A definite change of six prefixes into seven and two output bases](../research/claims/C057.md) (supported)
+  - Owner: Codex TLCA-7-thrush
+  - Next: Construct arbitrary residue tests and conditional arithmetic from a single placeholder.
 
 ## Experiments
 
