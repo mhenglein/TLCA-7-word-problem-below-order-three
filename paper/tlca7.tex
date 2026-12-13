@@ -38,7 +38,9 @@ Order counts arguments. A letter of order $d$ translates to
 $\lambda x_1\ldots x_d.B$, where $B$ is a nonempty application tree on those
 variables. The input is a tree of letters. Equality $\equiv$ means ordinary
 untyped $\be$ conversion of the translations, with unrestricted intermediate
-terms. Application associates to the left. Write $x^0a=a$ and $x^{i+1}a=x(x^ia)$.
+terms. \href{https://doi.org/10.1184/R1/6477068.v1}{Statman's hereditary order two (1988, p.~2)} allows earlier letters
+inside new bodies. Here only variables may occur at the leaves.
+Application associates to the left. Write $x^0a=a$ and $x^{i+1}a=x(x^ia)$.
 
 \parthead{One extra prefix}
 Use the two fixed letters
@@ -51,10 +53,11 @@ copies of $y$ alone, use the third letter and the two inputs
  P\,x\,y=(x\,x)\,A(y),\quad R=P\,P,\qquad
  \boxed{R\,G_n\qquad R\,G_{n+1}} .
 \]
-Here $A(u)$ means substitution at every leaf. For example $R\,u$ contracts to $R\,(A(u))$. We prove that equality of two
-such calls forces some two argument iterates to agree, even allowing
-reductions under binders. We use the extra $T$ as a bit. Machine steps keep
-the two runs apart by parity until a halt erases the bit. The reduction takes a two-counter program and its initial state to this single equation. The program determines $P$ and the initial state selects $n$.
+Here $A(u)$ means substitution at every leaf. In two beta steps $R\,u$ becomes $R\,(A(u))$.
+Equality forces two argument iterates to agree, even allowing reductions
+under binders. The extra $T$ is a bit. Each step of a two-counter machine
+preserves it. A halt clears it. The program determines $P$ and, together
+with the initial state, selects $n$.
 
 \parthead{What a single tree can compute}
 Write $\wk$ for zero or more contractions of saturated letters in application
@@ -85,7 +88,7 @@ Here $A^0(u)=u$ and $A^{i+1}(u)=A(A^i(u))$. The counts may differ.
 The backward direction follows by contraction and congruence.
 
 For necessity we use untyped $\be$ Church--Rosser
-(\href{https://www.cambridge.org/core/books/lambdacalculus-and-combinators/extensionality-in-calculus/43C380D1D6800A50CE03A9D7856F47BB}{Hindley and Seldin, Thm.~7.13}).
+(\href{https://www.cambridge.org/core/books/lambdacalculus-and-combinators/extensionality-in-calculus/43C380D1D6800A50CE03A9D7856F47BB}{Hindley and Seldin, Thm.~7.13 and Cor.~7.16.1}).
 Convertible terms have a common forward reduct. Write $\many$ for forward beta and eta
 steps in all contexts, up to renaming. If $A(y)=y$, then $P$ eta-contracts
 to $M=\lambda x.x\,x$. In $(M\,M)\,u$ the left term can only reproduce
@@ -150,8 +153,8 @@ and $3\mid v$ iff $b>0$. Encoding registers by prime powers is classical
 (\href{https://gwern.net/doc/cs/computable/1972-conway.pdf\#page=3}{Conway, 1972, p.~221}).
 
 Thus a row determines the next control $s'$ and the multiplier
-$\rho\in\{2,3,1/2,1/3,1\}$ of $v$. For an unused control take the rule
-at $\ell$. With $\alpha=6\rho$ choose the table of page 1 with $k=d+1$ and
+$\rho\in\{2,3,1/2,1/3,1\}$ of $v$. For all $s\ge 2\ell$, including unused
+controls, put $s'=2\ell$ and $\rho=1$. With $\alpha=6\rho$ take $k=d+1$ and
 \[
  (e_j,p_j,q_j)=(\alpha-1,s',\alpha\fl{s/6}),\qquad
  f(n)=\alpha\bigl(\fl{n/6}-\fl{s/6}\bigr)+s'=B\rho v+s'.
@@ -168,7 +171,7 @@ the run for bit $\varepsilon$ is
  \longmapsto\ BM+2+\varepsilon\ \longmapsto\ BM+2 .
 \]
 For comparison, incrementing $a$ then decrementing it with a jump to zero
-repeats from $(0,0,0)$ without clearing the bit.
+repeats from $(0,0,0)$, alternating $BM+\varepsilon$ and $2BM+2+\varepsilon$.
 
 In general the iterated arguments reduce to their respective stacks by
 induction, copying the path at each leaf. At a halt one further step gives
@@ -198,6 +201,12 @@ displayed rule gives $G\,T_n\wk T_{d(n)}$ with
  d(n)=7+\bigl(((n*7)*n)*(n+6)\bigr).
 \]
 For $n\ge8$ the first two indices are $n-7$ and $8$, so $d(n)=n+6$.
+Cancellation now gives the two mixed products
+\[
+ G_i\,T_j\wk\begin{cases} T_{d(j-i)}&i\le j,\\ G_{i-j}&i>j,\end{cases}
+ \qquad
+ T_i\,G_j\wk\begin{cases}G_{j-i+1}&i\le j,\\ T_{d(i-j-1)}&i>j.\end{cases}
+\]
 
 \parthead{The eight boundary values}
 For $0\le n\le7$, $G_n\,T_7\wk T_r$ with $r=d(7-n)>n$.
@@ -229,7 +238,6 @@ Counting prefixes in two of these progressions gives
  F(6m)\wk G_{7m+1}\ (m\ge1),\qquad
  F(6m+2)\wk T_{7m+23}\ (m\ge0).
 \]
-These formulas supply both growth and the test of a digit.
 \checks{\lean{TowerProducts}{129}{small}, \lean{TowerProducts}{155}{recur},
 \lean{TowerProducts}{211}{testPair}.}
 \newpage
@@ -298,9 +306,13 @@ Hence
 \end{aligned}
 \]
 Indeed $V\,T_{L-a}\wk T_{L-a-b+6}$. After six decrements the application
-to $G_L$ yields $G_{a+b+1}$. For $X=G_{6m}$ use $L\ge4n$. We get
-$\dec(\copyop(X)\,G_{7m-6})\wk G_m$, since the product before decrement
-has height $m+1$. Thus we can divide by six.
+to $G_L$ yields $G_{a+b+1}$. To divide $y=G_n$, strip its low digit as
+on page 5 to get $X=G_{6m}$, with $m=\fl{n/6}$. Build $G_{7m-6}$ and a
+reference with $L\ge4n$ from $y$. Thus
+\[
+ \copyop(X)\wk T_{6m-6},\qquad
+ \dec(\copyop(X)\,G_{7m-6})\wk\dec(G_{m+1})\wk G_m .
+\]
 
 For $n\ge240\cdot6^k$, test the low digit and successively divide to test
 the next digits. Each new input is at least 240, so each quotient may build
@@ -323,11 +335,14 @@ For a selected unit use $((\neg B)\,G_2)$, giving $G_2$ or $G_1$.
 
 \parthead{The bound and the finite scan}
 Let $H=\max_j(e_j+p_j+q_j)$. Take
-$N=\max(240\cdot6^k,6(H+1))$ and $L\ge(H+4)n$. Start at $G_m$.
-For each row add its selected multiple $e_j$ times and its selected unit
-$p_j$ times, decrementing once immediately after each addition. Apply
-its bit as operator $q_j$ times. Inactive rows preserve the value. Only
-the matching row changes $m$ to $(1+e_j)m+p_j-q_j$.
+$N=\max(240\cdot6^k,6(H+1))$. Use $c=H+4$ on page 5 to get
+$L\ge(H+4)n$. Initialize $U$ by dividing $y$, giving $G_m$. Build all
+row tests and selected values from fresh copies of $y$, independently of $U$.
+
+In row $j$, set $U\gets\dec(\add(U,V))$ with $V$ the selected multiple
+$e_j$ times, then with $V$ the selected unit $p_j$ times. These updates add
+$m$ and $1$ respectively when selected, zero otherwise. Then set $U\gets B\,U$
+$q_j$ times. Only the matching row takes $m$ to $(1+e_j)m+p_j-q_j$.
 
 Indeed $m\ge H+1$. The largest sum, including the transient one, is at
 most $m+Hm+H+1$, at least 14 below $L$. The final decrements leave
