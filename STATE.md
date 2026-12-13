@@ -16,3 +16,7 @@
 ## One generator
 
 [C003](research/claims/C003.md) gives a mathematical argument excluding the simultaneous extraction of K and I from a single word by application, up to βη. The new argument is outside Lean. It leaves multi-input reductions open. [Issue 7](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/7) tracks review and release of paths.
+
+## Constant functions
+
+[C004](research/claims/C004.md) gives a mathematical comparison for the union of all unary heads, K and binary heads ignoring their first argument. It uses finite tables and ground equations. The Lean comparator remains unary. [Issue 9](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/9) tracks integration. The next case is [other erasing heads](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/11).

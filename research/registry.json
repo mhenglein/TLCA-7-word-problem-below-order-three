@@ -117,6 +117,38 @@
       "reviews": [
         "reviews/projections.md"
       ]
+    },
+    {
+      "id": "A005",
+      "title": "Constant functions and unary shapes",
+      "status": "completed",
+      "path": "research/approaches/A005.md",
+      "owner": "Codex TLCA-7-constants",
+      "next_step": "Test the omitted erasers and infinite constant chains.",
+      "depends_on": [
+        "C001"
+      ],
+      "evidence": [
+        "notes/2026-12-13-constants.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C004",
+      "title": "Constant-function fragment",
+      "status": "supported",
+      "path": "research/claims/C004.md",
+      "owner": "Codex TLCA-7-constants",
+      "next_step": "Test the omitted erasers and infinite constant chains.",
+      "depends_on": [
+        "A005"
+      ],
+      "evidence": [
+        "notes/2026-12-13-constants.md"
+      ],
+      "reviews": [
+        "reviews/constants.md"
+      ]
     }
   ]
 }

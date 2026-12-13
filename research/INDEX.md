@@ -22,6 +22,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-projection
   - Next: Test encodings with separate data and control.
 
+- [A005: Constant functions and unary shapes](../research/approaches/A005.md) (completed)
+  - Owner: Codex TLCA-7-constants
+  - Next: Test the omitted erasers and infinite constant chains.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -35,6 +39,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C003: Projection obstruction for one generator](../research/claims/C003.md) (established)
   - Owner: Codex TLCA-7-projection
   - Next: Test encodings with separate data and control.
+
+- [C004: Constant-function fragment](../research/claims/C004.md) (supported)
+  - Owner: Codex TLCA-7-constants
+  - Next: Test the omitted erasers and infinite constant chains.
 
 ## Experiments
 
