@@ -8,7 +8,7 @@
 
 **What changed.** [Lean now checks the simulation](formal/FrontierResearch/PairTape.lean) from any supplied binary Turing table to both two-letter comparisons. The same letter X does two jobs. With T it computes the next state. With itself it repeats the computation. Even [comparing consecutive inputs](research/claims/C082.md) is as hard as the halting problem.
 
-**One fixed binary letter remains open.** The gap is comparing two divergent inputs for [the remaining non-erasing letters](research/questions/Q005.md). The [one-letter paper](output/pdf/sole.pdf) gives three Lean-checked decisions for P x y = (x x) B(x,y). The [latest](formal/FrontierResearch/SoleSiteDecide.lean#L73) bounds height only where an argument can change. Separate ordinary proofs cover [all left-associated bodies](research/claims/C096.md), [some nested arguments](research/claims/C097.md) and [nested calls](research/claims/C100.md).
+**One fixed binary letter remains open.** The gap is comparing two divergent inputs for [the remaining non-erasing letters](research/questions/Q005.md). The [one-letter paper](output/pdf/sole.pdf) gives three Lean-checked decisions for P x y = (x x) B(x,y). The [latest](formal/FrontierResearch/SoleSiteDecide.lean#L73) bounds height only where an argument can change. Separate ordinary proofs cover [all left-associated bodies](research/claims/C096.md), [some nested arguments](research/claims/C097.md) and [nested calls on trees of the current state](research/claims/C102.md).
 
 ## Why two letters work
 

@@ -568,7 +568,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A141: Permit a large partial only at the root of a request](../research/approaches/A141.md) (active)
   - Owner: Codex TLCA-7-mixed-release
-  - Next: Test a call on the square of the current state.
+  - Next: Test nested calls where the inserted argument also contains x.
 
 - [A142: Inverse shrinking and a check on η](../research/approaches/A142.md) (completed)
   - Owner: Codex TLCA-7-sole-inverse
@@ -712,7 +712,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A177: Reuse an earlier call without increasing proof cost](../research/approaches/A177.md) (completed)
   - Owner: Codex TLCA-7-frozen
-  - Next: Test an update inserting a call on a square.
+  - Next: C101 gives a different comparison for calls on squares.
 
 - [A178: Check the original-call comparison and its proof cost](../research/approaches/A178.md) (completed)
   - Owner: Codex TLCA-7-frozen-reader
@@ -725,6 +725,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A180: Review the quantified proof transfer on open inputs](../research/approaches/A180.md) (completed)
   - Owner: Codex TLCA-7-transfer-review
   - Next: Distinguish the bound at an index from the minimum cost.
+
+- [A181: Limit a recursive request by the rank of its new state](../research/approaches/A181.md) (completed)
+  - Owner: Codex TLCA-7-square-call
+  - Next: Allow a high stored argument that cannot be reached by advancing.
+
+- [A182: Try to falsify the rank cutoff at a partial predecessor](../research/approaches/A182.md) (completed)
+  - Owner: Codex TLCA-7-square-call-reader
+  - Next: Keep the partial predecessor check when varying the clock.
+
+- [A183: Allow high states that cannot be matched by advancing](../research/approaches/A183.md) (completed)
+  - Owner: Codex TLCA-7-high-state
+  - Next: Compare high stored states that also include occurrences of x.
+
+- [A184: Check the separation of high initial states and high advances](../research/approaches/A184.md) (completed)
+  - Owner: Codex TLCA-7-high-state-reader
+  - Next: Preserve both requirements on high stored states.
+
+- [A185: Separate the stored rank from the comparison rank](../research/approaches/A185.md) (completed)
+  - Owner: Codex TLCA-7-high-release
+  - Next: Record the final verified SHA and status in issue 297.
 
 ## Claims
 
@@ -1126,7 +1146,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C100: Decide updates that copy the call on its current state](../research/claims/C100.md) (established)
   - Owner: Codex TLCA-7-frozen
-  - Next: Test calls on squares or other transformed states.
+  - Next: The case of a square is settled separately in C101.
+
+- [C101: Cut matched comparisons back to a common rank](../research/claims/C101.md) (established)
+  - Owner: Codex TLCA-7-square-call
+  - Next: C102 covers the deleted depth restriction.
+
+- [C102: Allow arbitrary trees in the argument of a nested call](../research/claims/C102.md) (established)
+  - Owner: Codex TLCA-7-high-state
+  - Next: Test V=(y y) ((x x) y) against the separation of high states.
 
 ## Experiments
 
@@ -1194,4 +1222,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q005: Does one fixed binary letter suffice?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-7-sole
-  - Next: Compare two divergent trees outside the established families, including B=y ((x x) (y y)), or build a single-letter reduction.
+  - Next: Examine the case of equal last ranks when the inserted call depends on x, or find a single-letter reduction.

@@ -4381,7 +4381,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-7-sole",
-      "next_step": "Compare two divergent trees outside the established families, including B=y ((x x) (y y)), or build a single-letter reduction.",
+      "next_step": "Examine the case of equal last ranks when the inserted call depends on x, or find a single-letter reduction.",
       "depends_on": [
         "C005",
         "C019",
@@ -4410,7 +4410,9 @@
         "research/claims/C097.md",
         "research/claims/C098.md",
         "research/claims/C099.md",
-        "research/claims/C100.md"
+        "research/claims/C100.md",
+        "research/claims/C101.md",
+        "research/claims/C102.md"
       ],
       "reviews": []
     },
@@ -4853,7 +4855,7 @@
       "status": "active",
       "path": "research/approaches/A141.md",
       "owner": "Codex TLCA-7-mixed-release",
-      "next_step": "Test a call on the square of the current state.",
+      "next_step": "Test nested calls where the inserted argument also contains x.",
       "depends_on": [
         "A137",
         "A140",
@@ -5790,7 +5792,7 @@
       "status": "completed",
       "path": "research/approaches/A177.md",
       "owner": "Codex TLCA-7-frozen",
-      "next_step": "Test an update inserting a call on a square.",
+      "next_step": "C101 gives a different comparison for calls on squares.",
       "depends_on": [
         "C019",
         "C086",
@@ -5878,7 +5880,7 @@
       "status": "established",
       "path": "research/claims/C100.md",
       "owner": "Codex TLCA-7-frozen",
-      "next_step": "Test calls on squares or other transformed states.",
+      "next_step": "The case of a square is settled separately in C101.",
       "depends_on": [
         "C086",
         "C099",
@@ -5891,6 +5893,140 @@
       ],
       "reviews": [
         "reviews/site-frozen.md"
+      ]
+    },
+    {
+      "id": "A181",
+      "title": "Limit a recursive request by the rank of its new state",
+      "status": "completed",
+      "path": "research/approaches/A181.md",
+      "owner": "Codex TLCA-7-square-call",
+      "next_step": "Allow a high stored argument that cannot be reached by advancing.",
+      "depends_on": [
+        "C086",
+        "C088",
+        "C094",
+        "C100"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-square-call.md"
+      ],
+      "reviews": [
+        "reviews/high-cutoff.md"
+      ]
+    },
+    {
+      "id": "A182",
+      "title": "Try to falsify the rank cutoff at a partial predecessor",
+      "status": "completed",
+      "path": "research/approaches/A182.md",
+      "owner": "Codex TLCA-7-square-call-reader",
+      "next_step": "Keep the partial predecessor check when varying the clock.",
+      "depends_on": [
+        "A181"
+      ],
+      "evidence": [
+        "reviews/high-cutoff.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A183",
+      "title": "Allow high states that cannot be matched by advancing",
+      "status": "completed",
+      "path": "research/approaches/A183.md",
+      "owner": "Codex TLCA-7-high-state",
+      "next_step": "Compare high stored states that also include occurrences of x.",
+      "depends_on": [
+        "A181",
+        "C086",
+        "C088"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-high-state.md"
+      ],
+      "reviews": [
+        "reviews/high-state.md"
+      ]
+    },
+    {
+      "id": "A184",
+      "title": "Check the separation of high initial states and high advances",
+      "status": "completed",
+      "path": "research/approaches/A184.md",
+      "owner": "Codex TLCA-7-high-state-reader",
+      "next_step": "Preserve both requirements on high stored states.",
+      "depends_on": [
+        "A183"
+      ],
+      "evidence": [
+        "reviews/high-state.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A185",
+      "title": "Separate the stored rank from the comparison rank",
+      "status": "completed",
+      "path": "research/approaches/A185.md",
+      "owner": "Codex TLCA-7-high-release",
+      "next_step": "Record the final verified SHA and status in issue 297.",
+      "depends_on": [
+        "A169",
+        "A181",
+        "A182",
+        "A183",
+        "A184"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-square-call.md",
+        "notes/2026-12-13-sole-high-state.md",
+        "results/transfer-check.json"
+      ],
+      "reviews": [
+        "reviews/high-cutoff.md",
+        "reviews/high-state.md"
+      ]
+    },
+    {
+      "id": "C101",
+      "title": "Cut matched comparisons back to a common rank",
+      "status": "established",
+      "path": "research/claims/C101.md",
+      "owner": "Codex TLCA-7-square-call",
+      "next_step": "C102 covers the deleted depth restriction.",
+      "depends_on": [
+        "A181",
+        "A182",
+        "C086",
+        "C088"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-square-call.md",
+        "research/approaches/A181.md"
+      ],
+      "reviews": [
+        "reviews/high-cutoff.md"
+      ]
+    },
+    {
+      "id": "C102",
+      "title": "Allow arbitrary trees in the argument of a nested call",
+      "status": "established",
+      "path": "research/claims/C102.md",
+      "owner": "Codex TLCA-7-high-state",
+      "next_step": "Test V=(y y) ((x x) y) against the separation of high states.",
+      "depends_on": [
+        "A183",
+        "A184",
+        "C101"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-high-state.md",
+        "research/approaches/A183.md"
+      ],
+      "reviews": [
+        "reviews/high-state.md"
       ]
     }
   ]

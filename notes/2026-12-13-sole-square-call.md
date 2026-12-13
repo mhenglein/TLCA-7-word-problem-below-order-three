@@ -1,6 +1,6 @@
 # Bound the rank of a call argument before bounding its height
 
-13 December 2026 · [A181](../research/approaches/A181.md) · ordinary argument for review
+13 December 2026 · [A181](../research/approaches/A181.md) · ordinary proof · [reading](../reviews/high-cutoff.md)
 
 **Theorem.** Fix ℓ≥1 and a single letter P x y=(x x) B(x,y). The following class has a uniform decision procedure for full untyped βη equality of arbitrary finite closed P-trees.
 
@@ -45,7 +45,7 @@ Take the words of height at most H satisfying these tests. Both inputs belong to
 
 At a non-call site S(a) u the new children are D(a) and B(a,u). Their heights are at most L+b≤H. Subtrees inserted as arguments already satisfy all site conditions. We check new sites alone.
 
-If a and u are both saturated there is no new site. Every new operator is saturated. Otherwise h(a)≤M. In D(a) a new site requires a=P c, in which case the two data c,a have heights at most M. The same check applies to each D(a) inside B.
+If a and u are both saturated there is no new site. Every new operator is saturated. Otherwise h(a)≤M. In D(a) a new site requires a=P c, in which case the two data c,a have heights at most M. If c=P the new site is a call R a, whose state has rank and height at most M. The same check applies to each D(a) inside B.
 
 Every base of G becomes D(a) V(u). Its operator D(a) is saturated since a is non-bare. Every G therefore has saturated value, and combining G's or applying one to u creates no further site at the join. Inside V(u), if u=P all new subtrees have height at most b. For saturated u no new site arises. For partial u=P c every substituted fork is saturated. A new site has operator u, stored input c of height below M, and last argument of height at most M+b=L. A partial last argument can only be the leaf value u, of height at most M.
 
@@ -77,9 +77,11 @@ A partial V(s) must be s itself. Thus all newly inserted calls meet both bounds.
 
 ## Finite comparison
 
-On the finite square of the set just described, start with identical pairs. Discard rank and class mismatches. Compare partials by their stored arguments, calls by the rank cutoff, and all other saturated pairs by corresponding children after independently choosing zero or one exact root step per side. Close under these clauses until no pair is added. Every successful clause is sound by congruence or finite root steps.
+On the finite square of the set just described, start with identical pairs. Discard rank and class mismatches. For S(a), S(c) request **only the pair a,c**. For calls use the rank cutoff. For all other saturated pairs compare corresponding children after independently choosing zero or one available root step per side. Close under these clauses until no pair is added. Every successful clause is sound by congruence or finite root steps.
 
-For completeness give a true pair s,t the minimum of the costs of all direct proofs and all proofs on D(s),D(t). The latter imply equality by [diagonal cancellation](../formal/FrontierResearch/SoleCancel.lean#L87). A direct proof on distinct partials gives a cheaper direct or double proof on the stored arguments by [partial comparison](../formal/FrontierResearch/SoleProof.lean#L212). For direct proofs on calls use the rank cutoff. For every other saturated pair, expanding a non-call leaves saturated operator D(a), so later head steps stay in that operator. Restoring them in the first split gives cheaper proofs on the required children. For a proof on the doubles of distinct words, ranks of the words agree and exceed one. The [paired split](../formal/FrontierResearch/SoleCancel.lean#L44) gives either a cheaper direct proof on the pair or a cheaper double proof on the stored arguments of two partials. In the first case use the direct argument just given. In every case the chosen clause has children of strictly smaller minimum cost. Induction proves completeness. This is a mathematical proof using the cited earlier results. The cutoff and new finite set are outside Lean.
+For completeness, certify a pair s,t at cost n by either a direct proof on s,t or a proof on D(s),D(t) of that cost. This disjunction concerns proofs. The pair D(s),D(t) need not be a vertex in the search. In particular a standalone partial S(a) may have D(a) outside the finite set. The induction for a,c accepts either certificate for a,c, and only requires that a,c themselves are in the set. Both are subtrees. See the same distinction in [Cert](../formal/FrontierResearch/SoleSiteGraph.lean#L17) and [certified](../formal/FrontierResearch/SoleSiteGraph.lean#L115).
+
+Give each true pair the least such cost. Certificates on doubles imply equality by [diagonal cancellation](../formal/FrontierResearch/SoleCancel.lean#L87). A direct proof on distinct partials gives a cheaper direct or double proof on the stored arguments by [partial comparison](../formal/FrontierResearch/SoleProof.lean#L212). For direct proofs on calls use the rank cutoff. For every other saturated pair, expanding a non-call leaves saturated operator D(a), so later head steps stay in that operator. Restoring them in the first split gives cheaper proofs on the required children. For a proof on the doubles of distinct words, ranks of the words agree and exceed one. The [paired split](../formal/FrontierResearch/SoleCancel.lean#L44) gives either a cheaper direct proof on the pair or a cheaper double proof on the stored arguments of two partials. In the first case use the direct argument just given. In every case the chosen clause has children of strictly smaller minimum cost. Induction proves completeness. This is a mathematical proof using the cited earlier results. The cutoff and new finite set are outside Lean.
 
 ## Limit
 
