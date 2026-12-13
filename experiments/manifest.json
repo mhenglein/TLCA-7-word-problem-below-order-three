@@ -81,6 +81,15 @@
         "experiments/shapes/check_shapes.py"
       ],
       "timeout_seconds": 120
+    },
+    {
+      "id": "E010",
+      "mode": "acceptance",
+      "command": [
+        "{python}",
+        "experiments/stack_normal/check_stack.py"
+      ],
+      "timeout_seconds": 120
     }
   ]
 }
