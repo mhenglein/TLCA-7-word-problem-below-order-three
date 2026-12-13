@@ -1061,6 +1061,185 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.Erasure.remove",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Erasure.paint_probe",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Erasure.restore",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Erasure.extract",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Erasure.renamed",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Erasure.keep",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Erasure.mark_iff",
+      "module": "FrontierResearch.Erasure",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Two.bounded_closed",
+      "module": "FrontierResearch.Two",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Two.bounded_step",
+      "module": "FrontierResearch.Two",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Two.bounded_parts",
+      "module": "FrontierResearch.Two",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Two.bounded_check",
+      "module": "FrontierResearch.Two",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Two.bounded_extra",
+      "module": "FrontierResearch.Two",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Two.bounded_ask",
+      "module": "FrontierResearch.Two",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Two.D.sound",
+      "module": "FrontierResearch.Two",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Two.marks",
+      "module": "FrontierResearch.Two",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Two.collapse",
+      "module": "FrontierResearch.Two",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Two.mapped",
+      "module": "FrontierResearch.Two",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Two.reached_iff",
+      "module": "FrontierResearch.Two",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Two.mixed_iff",
+      "module": "FrontierResearch.Two",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Two.Blocks.excludesE",
+      "module": "FrontierResearch.Two",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Two.Blocks.excludes",
+      "module": "FrontierResearch.Two",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Two.blocked_iff",
+      "module": "FrontierResearch.Two",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Two.eta_control",
+      "module": "FrontierResearch.Two",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Two.illegal_merge",
+      "module": "FrontierResearch.Two",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Two.bad_marks",
+      "module": "FrontierResearch.Two",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Two.open_counterexample",
+      "module": "FrontierResearch.Two",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }
