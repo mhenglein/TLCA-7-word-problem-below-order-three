@@ -63,6 +63,15 @@
         "experiments/states/check_states.py"
       ],
       "timeout_seconds": 60
+    },
+    {
+      "id": "E008",
+      "mode": "acceptance",
+      "command": [
+        "{python}",
+        "experiments/names/check_names.py"
+      ],
+      "timeout_seconds": 120
     }
   ]
 }

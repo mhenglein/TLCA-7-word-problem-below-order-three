@@ -110,6 +110,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-names
   - Next: Test whether repeated returns to a ready word can accumulate arbitrarily many essential names.
 
+- [A027: When does the whole comparison graph close?](../research/approaches/A027.md) (completed)
+  - Owner: Codex TLCA-7-bounded-reducts
+  - Next: Test which previously supplied variables can survive at a return to a ready word.
+
+- [A028: Which probe names survive at a ready word?](../research/approaches/A028.md) (completed)
+  - Owner: Codex TLCA-7-ready
+  - Next: Analyze comparisons that do not return to readiness.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -200,6 +208,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-names
   - Next: Test whether repeated returns to a ready word can accumulate arbitrarily many essential names.
 
+- [C023: A finite comparison when beta reduct sizes are bounded](../research/claims/C023.md) (supported)
+  - Owner: Codex TLCA-7-bounded-reducts
+  - Next: Test which previously supplied variables can survive at a return to a ready word.
+
+- [C024: At most one variable survives at readiness](../research/claims/C024.md) (supported)
+  - Owner: Codex TLCA-7-ready
+  - Next: Check the full branch invariant in Lean, separating the stronger unsplit conclusion.
+
 ## Experiments
 
 - [E001: Independent beta steps for the eraser comparison](../experiments/records/E001.md) (completed)
@@ -229,6 +245,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E007: Failure certificates for unbounded comparisons](../experiments/records/E007.md) (completed)
   - Owner: Codex TLCA-7-states-check
   - Next: Use the C K and K K obstruction as a test for certificates with shared variable names.
+
+- [E008: Concrete checks for name comparisons](../experiments/records/E008.md) (completed)
+  - Owner: Codex TLCA-7-names-check
+  - Next: Test new examples that require information at unready applications.
 
 ## Questions
 

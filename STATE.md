@@ -14,6 +14,12 @@ The [four-page paper](output/pdf/head.pdf) and [Lean equivalence](formal/Frontie
 
 [C022](research/claims/C022.md) verifies a program that carries shared variable names in its states. One slot is enough for C K versus K K. This repairs the specific failure of Q001. [Q002](research/questions/Q002.md) asks whether such programs cover all unequal pairs. See [the proof](notes/2026-12-13-names.md), [review](reviews/names.md) and [issue 75](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/75).
 
+[C023](research/claims/C023.md) proves that all comparison paths stay bounded in size if the two translations have bounded sizes among all their β reducts. The comparison then terminates after joint renaming. This includes some cycles. See [the bound](notes/2026-12-13-bounded-reducts.md) and [review](reviews/bounded-reducts.md).
+
+[E008](experiments/records/E008.md) checks six programs, including the one-slot repair for C K against K K. A second checker used actual word witnesses and matched every one of 13,169 concrete pairs. See [issue 80](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/80) for the test scope.
+
+[C024](research/claims/C024.md) proves that each ready subword of every comparison branch can weakly reduce to use at most one distinct variable. The [sharper cut](notes/2026-12-13-ready.md#3-a-sharper-cut-on-a-run-without-splitting) locates that name for a run without splits. The theorem does not bound names at unready applications. See [the reading](reviews/ready.md) and [issue 81](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/81).
+
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
 The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) now proves the full unary comparison in Lean using [general βη Church-Rosser](formal/FrontierResearch/ChurchRosser.lean). The mixed specialization is a common-reduct criterion. It gives no termination test for arbitrary pairs. See [review](reviews/church-rosser.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/28).
