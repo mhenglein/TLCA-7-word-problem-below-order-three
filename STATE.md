@@ -34,3 +34,7 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 ## Finite cross-check
 
 [E001](experiments/records/E001.md) checks the [Python comparator](experiments/erasing/README.md) against 6,094 beta steps and 1,296 comparisons of normal inputs. These are finite controls. [Issue 13](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/13) records the clean checkout and integration.
+
+## A recursive head that uses both arguments
+
+[C006](research/claims/C006.md) characterises equality of P P u and P P v for P x y = x x (B[x,y]). Iterate t ↦ B[P,t] on u and v. Equality holds exactly when the two sequences meet up to βη, possibly at different times. [Review and integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/17). The comparison of the iterates is still open in general. [Issue 19](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/19) tests updates using just y on the erasing fragment.

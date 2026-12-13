@@ -20,3 +20,5 @@ No finite cutoff proves a negative answer. Test weak comparison against A and I 
 [A006](approaches/A006.md) classifies both kinds of erasure. Test the table independently by direct contractions. For the general problem, isolate what happens when an applied binary head has a live last variable. The constant-depth proof depends on erasing that variable.
 
 [Issue 16](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/16) isolates Lark mixed with erasing heads. Treat the known single-head theorem as a control. For a basis containing L, L L translates to λx y.(x x)(y y). If G = L L then G G converts to λy.(G G)(y y). This is a concrete test for an extension with a live last argument.
+
+[A007](approaches/A007.md) reduces the G G test to comparing two sequences of self-applications. The reverse implication uses all forward βη reductions. Test whether iteration of a unary shape on erasing inputs eventually reaches a finite cycle or a tree of inert pairs. In the latter case, one must still recognise equality with finite ground equations. A negative solution via A007 would need a different update encoding an independent undecidable computation.

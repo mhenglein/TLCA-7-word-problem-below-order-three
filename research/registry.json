@@ -201,6 +201,38 @@
         "results/erasing.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A007",
+      "title": "Orbit intersection at a binary self-application",
+      "status": "completed",
+      "path": "research/approaches/A007.md",
+      "owner": "Codex TLCA-7-orbit",
+      "next_step": "Decide the unary update on erasing inputs or find a more powerful encoding.",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [
+        "notes/2026-12-13-orbits.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C006",
+      "title": "Equality at a live recursive head",
+      "status": "established",
+      "path": "research/claims/C006.md",
+      "owner": "Codex TLCA-7-orbit",
+      "next_step": "Decide the unary update on erasing inputs or find a more powerful encoding.",
+      "depends_on": [
+        "A007"
+      ],
+      "evidence": [
+        "notes/2026-12-13-orbits.md"
+      ],
+      "reviews": [
+        "reviews/orbits.md"
+      ]
     }
   ]
 }

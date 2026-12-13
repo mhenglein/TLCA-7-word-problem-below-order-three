@@ -30,6 +30,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-constants
   - Next: Handle residual functions with a live argument.
 
+- [A007: Orbit intersection at a binary self-application](../research/approaches/A007.md) (completed)
+  - Owner: Codex TLCA-7-orbit
+  - Next: Decide the unary update on erasing inputs or find a more powerful encoding.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -51,6 +55,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C005: Unary and erasing binary atoms together](../research/claims/C005.md) (supported)
   - Owner: Codex TLCA-7-constants
   - Next: Handle residual functions with a live argument.
+
+- [C006: Equality at a live recursive head](../research/claims/C006.md) (established)
+  - Owner: Codex TLCA-7-orbit
+  - Next: Decide the unary update on erasing inputs or find a more powerful encoding.
 
 ## Experiments
 
