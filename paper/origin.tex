@@ -60,7 +60,7 @@ proof in the calculus of Section~\ref{proof}.
 \paragraph{Example.}
 Take $G=(x\,x)\,U(x,y)$ with $U$ arbitrary. Put $h=P\,P\,P\,P\,P$
 and $s=D(h)$. Their ranks are four and five. We will prove that $s$ is
-initial. Thus $R\,s\not\eqb R\,h$, although both calls have rank two.
+initial. Thus $R\,s\not\eqb R\,h$, although $r(R\,s)=r(R\,h)=2$.
 But $R\,s\eqb R\,F(s)$, with state ranks five and six. Reversing this
 last pair shows why initiality matters.
 
@@ -71,8 +71,8 @@ existence of one binary letter with undecidable equality remains open here.
 \newpage
 \section{Cancelling simultaneous steps}\label{proof}
 
-We use the four-rule characterization of full conversion~\cite{head}
-and its rank and separation consequences~\cite[Sections 2--4]{sole}.
+We use the four-rule characterization of full conversion from~\cite{head}.
+Here are the consequences we need, following~\cite[Sections 2--4]{sole}.
 A finite proof matches a variable with itself, splits applications into
 their two child comparisons, takes a head step on either side, or tests
 both words on the same fresh variable when at least one is bare or
@@ -83,17 +83,23 @@ retaining any extra arguments.
 Rank is invariant. Give variables rank zero. A contraction replaces
 $P\,a\,u$ by $D(a)\,(u\,G(a,u))$, preserving rank $r(a)+2$.
 A test adds one to both ranks. Induction on a proof gives the assertion.
-For closed words the three classes are also invariant~\cite{sole}.
-In particular $F(P)$ is partial, while $F(s)$ is saturated when $s$
-is saturated.
 
-A proof between saturated words reaches a first split after head steps.
-Each child comparison at the split has a cheaper proof. When an operator is
-saturated, all head steps are internal to it. They can be put back on
-its comparison for free. An operator $P\,c$ with $c\ne P$ can instead
-fire once, changing the operator to the saturated $D(c)$ and its final
-argument $u$ to $u\,G(c,u)$ of strictly higher rank. Further steps then
-stay inside the new operator.
+A head step preserves saturation, since the new operator $D(a)$ is an
+application. Thus a finite proof between saturated words must reach a
+split. Neither the variable rule nor a fresh test can intervene. Each
+child has a cheaper proof. In $h\,u$ with $h$ saturated, every head step
+acts inside $h$, leaving $u$ fixed. We can restore those steps in the
+operator premise for free. An operator $P\,c$ with $c\ne P$ can fire once,
+giving the saturated operator $D(c)$ and the new last argument
+$u\,G(c,u)$, whose rank strictly exceeds $r(u)$.
+
+Rank separates $P$ from every closed application. Suppose a proof of
+least cost equates a partial $P\,c$ and a saturated word. Rank forces
+$c\ne P$. A split would match $P$ to an application, so a fresh test on
+$z$ is necessary. At the ensuing split the saturated operator on the right
+leaves $z$ fixed. If the partial fires, $z\,G(c,z)$ must match $z$,
+impossible by rank. Otherwise the operator premise is a cheaper
+counterexample. This proves class separation.
 
 \begin{lemma}\label{cancel}
 For $s$ saturated, if $F(s)\eqb F(w)$ has a proof of cost below $n$,
@@ -120,12 +126,6 @@ advance adds one. Conversely advance the left call that many times
 and use congruence.
 \end{proof}
 
-\paragraph{Two initial states.}
-If $s,v$ are both saturated and initial, a positive time in
-Theorem~\ref{main} would give $v$ a predecessor. Hence
-$R\,s\eqb R\,v$ exactly when $s\eqb v$. The equation on the right may
-still involve divergent terms.
-
 \newpage
 \section{Recognizing some initial states}
 
@@ -139,7 +139,7 @@ If $h$ is saturated and $h\,u\eqb F(w)$, then $r(u)$ is two or three.
 \end{lemma}
 \begin{proof}
 A bare $w$ gives a partial word, impossible. Otherwise $r(w)=r(h)\ge2$.
-At the first split $u$ stays in place. If the right operator does not fire,
+At the first split $u$ stays in place because $h$ is saturated. If the right operator does not fire,
 $u$ matches a call, of rank two. If it fires, it has the form $P\,c$ with
 $c\ne P$. The call $q=R\,U(P,w)$ is replaced as final argument by
 $q\,G(c,q)$, of rank three.
@@ -153,6 +153,12 @@ Theorem~\ref{main} applies to $R\,D(h)$ against every call.
 The last argument of $D(h)$ is $h$. Lemma~\ref{last} excludes every
 predecessor.
 \end{proof}
+
+\paragraph{Two initial states.}
+If $s,v$ are both saturated and initial, a positive time in
+Theorem~\ref{main} would give $v$ a predecessor. Hence
+$R\,s\eqb R\,v$ exactly when $s\eqb v$. The equation on the right may
+still involve divergent terms.
 
 \paragraph{Use in a decision proof.}
 Suppose a recursive comparison constructs the left call $R\,D(h)$
@@ -169,8 +175,10 @@ In \texttt{SoleOrigin}, \lk{SoleOrigin}{cancel}{34} proves Lemma~\ref{cancel}.
 give Theorem~\ref{main}, including its cost statement.
 \lk{SoleOrigin}{last\_rank}{112} and \lk{SoleOrigin}{double}{143}
 prove Lemma~\ref{last} and Corollary~\ref{square}.
-The controls \lk{SoleOrigin}{yes}{157}, \lk{SoleOrigin}{no}{164} and
-\lk{SoleOrigin}{failure}{175} check the example in both directions.
+In the example, \lk{SoleOrigin}{yes}{157} proves $R\,s\eqb R\,F(s)$
+at state ranks five and six. \lk{SoleOrigin}{no}{164} proves $R\,s\not\eqb R\,h$.
+Reversing the positive example, \lk{SoleOrigin}{failure}{175} proves
+$R\,F(s)\eqb R\,s$ with the larger rank on the left.
 Run \texttt{python3.12 scripts/check\_formal.py} with Lean 4.33.1.
 
 \begin{thebibliography}{9}\small
