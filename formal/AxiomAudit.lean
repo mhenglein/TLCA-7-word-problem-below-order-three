@@ -16,6 +16,10 @@ import FrontierResearch.Erasure
 import FrontierResearch.Two
 import FrontierResearch.Orbit
 import FrontierResearch.History
+import FrontierResearch.Tagged
+import FrontierResearch.Diagonal
+import FrontierResearch.Describe
+import FrontierResearch.DecideTagged
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -212,3 +216,57 @@ import FrontierResearch.History
 #print axioms FrontierResearch.History.absorbs_example
 #print axioms FrontierResearch.History.delayed
 #print axioms FrontierResearch.History.different_times
+#print axioms FrontierResearch.Tagged.power_add
+#print axioms FrontierResearch.Tagged.power_congr
+#print axioms FrontierResearch.Tagged.Input.positive
+#print axioms FrontierResearch.Tagged.word_leaf
+#print axioms FrontierResearch.Tagged.word_node
+#print axioms FrontierResearch.Tagged.unfold_atom
+#print axioms FrontierResearch.Tagged.unfold_core
+#print axioms FrontierResearch.Tagged.Runs.core
+#print axioms FrontierResearch.Tagged.Runs.ap
+#print axioms FrontierResearch.Tagged.Runs.step
+#print axioms FrontierResearch.Tagged.Runs.call
+#print axioms FrontierResearch.Tagged.Call.of_eq
+#print axioms FrontierResearch.Tagged.Call.ap
+#print axioms FrontierResearch.Tagged.cancel
+#print axioms FrontierResearch.Tagged.extension
+#print axioms FrontierResearch.Tagged.variable_exponents
+#print axioms FrontierResearch.Tagged.indices
+#print axioms FrontierResearch.Tagged.core_index
+#print axioms FrontierResearch.Tagged.common_offset
+#print axioms FrontierResearch.Diagonal.active
+#print axioms FrontierResearch.Diagonal.diagonal_prefix
+#print axioms FrontierResearch.Diagonal.partial_call
+#print axioms FrontierResearch.Diagonal.atom_call
+#print axioms FrontierResearch.Diagonal.atom_partial
+#print axioms FrontierResearch.Diagonal.partial_iff
+#print axioms FrontierResearch.Diagonal.diagonal_call
+#print axioms FrontierResearch.Diagonal.mixed_diagonal
+#print axioms FrontierResearch.Diagonal.partial_offsets
+#print axioms FrontierResearch.Diagonal.recover
+#print axioms FrontierResearch.Diagonal.diagonal_iff
+#print axioms FrontierResearch.Diagonal.Inside.ap
+#print axioms FrontierResearch.Diagonal.Inside.power
+#print axioms FrontierResearch.Diagonal.recover_power
+#print axioms FrontierResearch.Diagonal.core_iff
+#print axioms FrontierResearch.Describe.Arg.raised
+#print axioms FrontierResearch.Describe.Arg.inside
+#print axioms FrontierResearch.Describe.Args.call
+#print axioms FrontierResearch.Describe.descent
+#print axioms FrontierResearch.Describe.expose
+#print axioms FrontierResearch.Describe.plain
+#print axioms FrontierResearch.Describe.grow
+#print axioms FrontierResearch.Describe.raisedView
+#print axioms FrontierResearch.Describe.describe
+#print axioms FrontierResearch.DecideTagged.lists_iff
+#print axioms FrontierResearch.DecideTagged.views_iff
+#print axioms FrontierResearch.DecideTagged.comparePowers_iff
+#print axioms FrontierResearch.DecideTagged.equal_iff
+#print axioms FrontierResearch.DecideTagged.zero_output
+#print axioms FrontierResearch.DecideTagged.last_matters
+#print axioms FrontierResearch.DecideTagged.distinct_heads
+#print axioms FrontierResearch.DecideTagged.lists
+#print axioms FrontierResearch.DecideTagged.views
+#print axioms FrontierResearch.DecideTagged.comparePowers
+#print axioms FrontierResearch.DecideTagged.equal

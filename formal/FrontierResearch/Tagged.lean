@@ -31,6 +31,13 @@ inductive Input where
   | leaf (i : Nat)
   | node (x y : Input)
 
+def Input.nodes : Input → Nat
+  | .leaf _ => 1
+  | .node x y => x.nodes + y.nodes + 1
+
+theorem Input.positive (x : Input) : 1 ≤ x.nodes := by
+  cases x <;> simp [nodes]
+
 def Input.mix : Input → Mix
   | .leaf i => .binary (program i).code
   | .node x y => .app x.mix y.mix

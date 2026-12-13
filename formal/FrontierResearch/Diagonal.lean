@@ -2,8 +2,8 @@ import FrontierResearch.Tagged
 
 /-! Diagonal cancellation is false on general mixed inputs. Here a final
 copy of the stored argument lets us recover the three possible shapes. -/
-namespace FrontierResearch.Tagged
-open Lambda Head Traces Shift Orbit
+namespace FrontierResearch.Diagonal
+open Lambda Head Traces Shift Orbit Tagged
 
 private theorem closed_var (x : Input) : ¬ J (word x) (.var 0) := by
   intro h
@@ -197,4 +197,4 @@ theorem core_iff (x : Inside s) (y : Inside t) :
   · rintro ⟨rfl,h⟩
     exact .split (same _) h
 
-end FrontierResearch.Tagged
+end FrontierResearch.Diagonal
