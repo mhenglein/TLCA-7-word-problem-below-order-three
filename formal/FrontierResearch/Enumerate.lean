@@ -91,7 +91,8 @@ theorem eventual {s t} (h : J s t) : ∃ k, ∀ n, k ≤ n → check n s t = tru
     refine ⟨1, ?_⟩
     rintro (_|k) h
     · omega
-    exact (one_more _ _ _).mpr (.inl (.inl (.inl (by simp [parts]))))  | split _ _ l r =>
+    exact (one_more _ _ _).mpr (.inl (.inl (.inl (by simp [parts]))))
+  | split _ _ l r =>
     obtain ⟨i,a⟩ := l
     obtain ⟨j,b⟩ := r
     refine ⟨max i j+1, ?_⟩

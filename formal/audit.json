@@ -4715,6 +4715,175 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.TowerForms.cancelT",
+      "module": "FrontierResearch.TowerForms",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.TowerForms.heads",
+      "module": "FrontierResearch.TowerForms",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DataWords.Expr",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DataWords.word",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DataWords.End",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DataWords.bottom",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DataWords.Stack",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DataWords.read",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DataWords.short",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DataWords.raise",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DataWords.evalF",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DataWords.short_ok",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DataWords.evalF_ok",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DataWords.combine",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DataWords.combine_ok",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DataWords.eval",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DataWords.eval_ok",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DataWords.bare",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DataWords.different",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DataWords.unique",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DataWords.compare",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DataWords.compare_iff",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DataWords.boundary_eight",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DataWords.separated",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.DataWords.prefixT",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.DataWords.collision",
+      "module": "FrontierResearch.DataWords",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

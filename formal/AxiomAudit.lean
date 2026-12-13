@@ -44,6 +44,7 @@ import FrontierResearch.Compact
 import FrontierResearch.Meeting
 import FrontierResearch.Checkpoint
 import FrontierResearch.Enumerate
+import FrontierResearch.DataWords
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -718,3 +719,29 @@ import FrontierResearch.Enumerate
 #print axioms FrontierResearch.Enumerate.equal_iff
 #print axioms FrontierResearch.Enumerate.eta
 #print axioms FrontierResearch.Enumerate.never
+#print axioms FrontierResearch.TowerForms.cancelT
+#print axioms FrontierResearch.TowerForms.heads
+#print axioms FrontierResearch.DataWords.Expr
+#print axioms FrontierResearch.DataWords.word
+#print axioms FrontierResearch.DataWords.End
+#print axioms FrontierResearch.DataWords.bottom
+#print axioms FrontierResearch.DataWords.Stack
+#print axioms FrontierResearch.DataWords.read
+#print axioms FrontierResearch.DataWords.short
+#print axioms FrontierResearch.DataWords.raise
+#print axioms FrontierResearch.DataWords.evalF
+#print axioms FrontierResearch.DataWords.short_ok
+#print axioms FrontierResearch.DataWords.evalF_ok
+#print axioms FrontierResearch.DataWords.combine
+#print axioms FrontierResearch.DataWords.combine_ok
+#print axioms FrontierResearch.DataWords.eval
+#print axioms FrontierResearch.DataWords.eval_ok
+#print axioms FrontierResearch.DataWords.bare
+#print axioms FrontierResearch.DataWords.different
+#print axioms FrontierResearch.DataWords.unique
+#print axioms FrontierResearch.DataWords.compare
+#print axioms FrontierResearch.DataWords.compare_iff
+#print axioms FrontierResearch.DataWords.boundary_eight
+#print axioms FrontierResearch.DataWords.separated
+#print axioms FrontierResearch.DataWords.prefixT
+#print axioms FrontierResearch.DataWords.collision

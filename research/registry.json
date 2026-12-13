@@ -3263,6 +3263,60 @@
       "reviews": [
         "reviews/fixed-formal.md"
       ]
+    },
+    {
+      "id": "A083",
+      "title": "Compare all application trees over T and D T",
+      "status": "completed",
+      "path": "research/approaches/A083.md",
+      "owner": "Codex TLCA-7-two-bases",
+      "next_step": "Test standalone D separately.",
+      "depends_on": [
+        "C063",
+        "C019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DataWords.lean",
+        "formal/FrontierResearch/TowerForms.lean"
+      ],
+      "reviews": [
+        "reviews/data-words.md"
+      ]
+    },
+    {
+      "id": "C070",
+      "title": "Equality is decidable on the data grammar",
+      "status": "established",
+      "path": "research/claims/C070.md",
+      "owner": "Codex TLCA-7-two-bases",
+      "next_step": "Study words outside the grammar.",
+      "depends_on": [
+        "A083"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/DataWords.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/data-words.md"
+      ]
+    },
+    {
+      "id": "A087",
+      "title": "Review and replay the decision procedure for the data grammar",
+      "status": "active",
+      "path": "research/approaches/A087.md",
+      "owner": "Codex TLCA-7-data-integrate",
+      "next_step": "Compare the fresh receipt with the integrated source.",
+      "depends_on": [
+        "C070"
+      ],
+      "evidence": [
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/data-words.md"
+      ]
     }
   ]
 }
