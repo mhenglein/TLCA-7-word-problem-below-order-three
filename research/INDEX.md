@@ -334,6 +334,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-enumerate
   - Next: Use the executable depth witness for the upper bound.
 
+- [A083: Compare all application trees over T and D T](../research/approaches/A083.md) (completed)
+  - Owner: Codex TLCA-7-two-bases
+  - Next: Test standalone D separately.
+
+- [A087: Review and replay the decision procedure for the data grammar](../research/approaches/A087.md) (active)
+  - Owner: Codex TLCA-7-data-integrate
+  - Next: Compare the fresh receipt with the integrated source.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -611,6 +619,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C069: A uniform positive test without a height promise](../research/claims/C069.md) (established)
   - Owner: Codex TLCA-7-enumerate
   - Next: Translate the witness predicate into a formal computability model.
+
+- [C070: Equality is decidable on the data grammar](../research/claims/C070.md) (established)
+  - Owner: Codex TLCA-7-two-bases
+  - Next: Study words outside the grammar.
 
 ## Experiments
 
