@@ -182,6 +182,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-two-paper
   - Next: Test input-dependent tables for failure of both judgments.
 
+- [A045: A table for the two negative predicates](../research/approaches/A045.md) (completed)
+  - Owner: Codex TLCA-7-two-tables
+  - Next: Study one table on infinitely many comparisons of arguments.
+
+- [A046: Carrying a finite table through recursive calls](../research/approaches/A046.md) (completed)
+  - Owner: Codex TLCA-7-lift-tables
+  - Next: Replace the synchronized comparison by an independent one at a suitable stride.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -332,6 +340,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-marked-orbit
   - Next: Distinguish different erasing contexts in the proof of a single failure.
 
+- [C038: Finite verification of both failures and a necessary infinite path](../research/claims/C038.md) (supported)
+  - Owner: Codex TLCA-7-two-tables
+  - Next: Test whether the path obstruction can occur on closed words.
+
+- [C039: Finite certificates lift through two recursive heads](../research/claims/C039.md) (supported)
+  - Owner: Codex TLCA-7-lift-tables
+  - Next: Look for pairs of iterates that no one finite table can separate.
+
 ## Experiments
 
 - [E001: Independent beta steps for the eraser comparison](../experiments/records/E001.md) (completed)
@@ -375,3 +391,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [Q002: Can every inequality be certified by a table with shared names?](../research/questions/Q002.md) (open)
   - Owner: Codex TLCA-7-names
   - Next: Test whether two colors suffice for comparing unready words despite unbounded numbers of variables.
+
+- [Q003: Does every unequal closed pair have a two-name certificate?](../research/questions/Q003.md) (open)
+  - Owner: Codex TLCA-7-two-tables
+  - Next: Force a family of comparisons needing infinitely many states, or prove coverage.
