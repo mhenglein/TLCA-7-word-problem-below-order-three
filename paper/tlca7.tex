@@ -10,7 +10,7 @@
 \setlength{\belowdisplayskip}{5pt}
 \newcommand{\parthead}[1]{\vspace{3pt}{\large\bfseries\color{ink}#1}\par}
 \newcommand{\runhead}[1]{{\small\color{ink} TLCA 7 \quad / \quad #1 \hfill 13 December 2026}\par\vspace{4pt}}
-\newcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/886b5a96b5bfa98ecdd9a685117526985438b4d5}
+\newcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/eab60dff4674945a36d76e298267cd56533f5260}
 \newcommand{\lean}[3]{\href{\src/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
 \newcommand{\checks}[1]{\par\vfill{\small\color{ink}Lean\quad #1}\par}
 \newcommand{\be}{\beta\eta}
@@ -106,19 +106,22 @@ They are closed under forward steps. The only step in $R$ gives
 $\lambda z.R\,(A(z))$. Inside the second clause, steps in $H$ are covered
 by induction. The argument is a pure application tree on $z$ with at least
 two leaves, so it has no redex and the displayed binder cannot eta-contract.
-If the body contracts at its root, two successive powers of $A$ compose
-by substitution. Their exponents add. This covers reductions under binders.
+If the body contracts at its root, $H=\lambda w.J\,(A^l(w))$.
+With $w$ fresh the new body is $J\,(A^l(A^k(z)))=J\,(A^{l+k}(z))$,
+again of the required form. This covers reductions under binders.
 
 Consequently every reduct of $R\,u$ is $H\,s$ with $A^i(u)\many s$
 for some $i$. Induct on the path. Internal steps preserve the assertion.
 A root beta step replaces $s$ by $A^k(s)$, reached by copying the path
-to $s$ at every leaf. Now read the right child of a common reduct.
+to $s$ at every leaf. A common reduct of $R\,u$ and $R\,v$ is one
+application. Its right child is therefore a reduct of both $A^i(u)$ and
+$A^j(v)$ for some $i,j$.
 
 \parthead{Different heights stay different}
 For fresh $a$, $(T\,u)\,a\many a\,u$. Thus $T\,u\equiv T\,v$ implies
 $u\equiv v$ by taking a common reduct after that test. With distinct fresh
 $a,b$, the term $G\,a\,b$ reduces to $b$ applied to one argument, whereas
-$(T\,u)\,a\,b$ reduces to $a\,u\,b$. The first head is exposed by removing the outermost $T$ of $G\,a$. Variable heads survive every forward
+$(T\,u)\,a\,b$ reduces to $a\,u\,b$. Removing the outermost $T$ of $G\,a$ exposes the first head. Variable heads survive every forward
 step. Cancelling common prefixes proves $G_i\equiv G_j$ exactly when $i=j$.
 
 Along a high orbit, copying paths gives $A^i(G_m)\wk G_{f^i(m)}$ by
@@ -175,8 +178,9 @@ $(0,1,0)$ with both possible bits. Here $B=6$. The pair of heights follows
 The first step consumes the unit. The second reaches the missing address.
 Only the third clears the bit. Without a halt the two parities would differ
 at every pair of times, since $B$ is even.
-\checks{\lean{ReductionSource}{8}{step}, \lean{ReductionSource}{59}{halts\_iff},
-\lean{Machine}{508}{meets\_iff}, \lean{Reduction}{22}{reduction\_iff}.\par These declarations allow larger bases and padding.}
+\checks{\lean{ReductionSource}{8}{step}, \lean{Compact}{11}{rows\_linear},
+\lean{Compact}{59}{limit\_eq}, \lean{Compact}{100}{example\_heights},
+\lean{Compact}{85}{reduction\_iff}.}
 \newpage
 \runhead{FIXING THE ALPHABET AND THE TARGET}
 \parthead{Fix one program before seeing the input}
@@ -216,15 +220,17 @@ runs reach this exact height. For the adjacent comparison, the parity
 argument on page 3 gives $W_{n(x)}\equiv W_{n(x)+1}$ exactly for $x\in K$.
 
 \parthead{All heights}
-Both sets are enumerable, even at small heights. Enumerate finite conversion
-proofs and check their endpoints. This proves the theorem. The fixed-target
+Both sets are enumerable, even at small heights. Search for finite conversion
+proofs by increasing depth and term size. The Lean checker instead bounds
+the depth of a finitely branching proof on the two inputs. This proves the theorem. The fixed-target
 result also holds for forward weak reachability. Positive instances of the
 reduction reach the target, every such path gives conversion, and finite
 paths are enumerable. Arbitrary weak equality can miss eta, as witnessed
 by the two isolated letters $\lambda x.x$ and $\lambda x y.x\,y$. \hfill$\square$
-\checks{\lean{Drain}{107}{clean\_iff}, \lean{Fixed}{94}{reduction},
-\lean{Fixed}{71}{letters}. The source simulation and the computability
-arguments on this page are external to these Lean declarations.}
+\checks{\lean{Drain}{107}{clean\_iff}, \lean{Compact}{91}{fixed},
+\lean{Fixed}{71}{letters}, \lean{Enumerate}{123}{equal\_iff}.
+\par The Turing simulation and the interpretation of these effective constructions
+as computable reductions are external to these declarations.}
 \newpage
 \runhead{APPENDIX A \quad / \quad THE STACK CALCULATION}
 \parthead{How six extra prefixes give seven}
@@ -366,17 +372,20 @@ a fresh reference four times its own input or higher. Conjoin the $k$ tests
 for the digits of $j$ to test $n\bmod6^k=j$. For $k=0$ use true.
 
 \parthead{Selecting a multiple}
-Let $B$ be the bit for this row. The expression $((\neg B)\,G_1)$ gives
-$G_1$ if true and $T_2\,G_1\wk G\,T_0\wk T_9$ if false. Therefore
+Recall $X=G_{6m}$. Take $U=\inc(X)\wk G_{6m+1}$. For the row bit $B$
+set $C=((\neg B)\,G_1)$ and $V=C\,U$. Compute the operator $C$ first.
 \[
- \begin{array}{c|cc}
-     &\text{true}&\text{false}\\ \hline
- W=(((\neg B)\,G_1)\,\inc(X)) &G_{7m+1}&G_{6m-7}\\
- (\dec(\copyop(X))\,W) & G_{m+9}&G_1
- \end{array}
+\begin{array}{c|ll}
+ B & C & V \\ \hline
+ \text{true} & T_1\,G_1\wk G_1
+   & G_1\,G_{6m+1}\wk G\,G_{6m}=F(6m)\wk G_{7m+1}\\
+ \text{false} & T_2\,G_1\wk G\,T_0\wk T_9
+   & T_9\,G_{6m+1}\wk G_{6m-7}
+\end{array}
 \]
-The first true entry uses $F(6m)$. In the false case $T_9$ removes eight prefixes from $G_{6m+1}$. The second line applies $T_{6m-7}$.
-Apply $B$ as operator eight times to that line, giving $G_{m+1}$ or $G_1$.
+In the true case cancel one common prefix. In the false case remove eight.
+Apply $\dec(\copyop(X))\wk T_{6m-7}$ to $V$, giving $G_{m+9}$ or $G_1$.
+Apply $B$ as operator eight times, giving $G_{m+1}$ or $G_1$.
 For a selected unit use $((\neg B)\,G_2)$, giving $G_2$ or $G_1$.
 
 \parthead{The bound and the finite scan}
