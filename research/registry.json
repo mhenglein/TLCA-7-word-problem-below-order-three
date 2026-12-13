@@ -2320,6 +2320,27 @@
       "reviews": [
         "reviews/normal-reduction.md"
       ]
+    },
+    {
+      "id": "E010",
+      "title": "Testing the single-atom normalization algorithm",
+      "status": "completed",
+      "path": "experiments/records/E010.md",
+      "owner": "Codex TLCA-7-stack-check",
+      "next_step": "Classify the first failing prefix index for each body.",
+      "depends_on": [
+        "C048",
+        "C049"
+      ],
+      "evidence": [
+        "experiments/stack_normal/README.md",
+        "experiments/stack_normal/stack.py",
+        "experiments/stack_normal/check_stack.py",
+        "results/stack-normal.json"
+      ],
+      "reviews": [
+        "reviews/stack-normal.md"
+      ]
     }
   ]
 }

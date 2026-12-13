@@ -478,6 +478,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-shape-check
   - Next: Test the boundary where outputs no longer end in the first argument.
 
+- [E010: Testing the single-atom normalization algorithm](../experiments/records/E010.md) (completed)
+  - Owner: Codex TLCA-7-stack-check
+  - Next: Classify the first failing prefix index for each body.
+
 ## Questions
 
 - [Q001: Does each unequal pair admit a finite table?](../research/questions/Q001.md) (resolved)
