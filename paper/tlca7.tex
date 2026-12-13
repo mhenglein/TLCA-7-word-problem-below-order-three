@@ -407,4 +407,67 @@ This proves the lemma. \hfill$\square$
 \checks{\lean{GateReference}{86}{add\_ok}, \lean{GateChoice}{13}{quotient\_ok},
 \lean{GateChoice}{69}{mask\_ok}, \lean{GateRow}{38}{apply\_ok},
 \lean{GateCompiler}{42}{reserve}.}
+\newpage
+\renewcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/65122bd154136786ae59d7df7f1f6899621092e5}
+\runhead{APPENDIX D \quad / \quad A DIRECT DIAGONAL ARGUMENT}
+\fontsize{11.5}{14.3}\selectfont
+\parthead{One interpreter for all two-counter programs}
+Write $p(x)\downarrow$ for halting from $(0,2^x,0)$ in the model of page 3.
+A recognizer halts precisely on members. A total reduction to $y$ must
+halt with counters $(2^y,0)$. This appendix works inside this model.
+
+Code the empty list by zero and a cell by $2^u(2v+1)$ for opcode $u$ and
+tail code $v$. Use $0,1$ for increments and $2(j+1),2(j+1)+1$ for
+decrements jumping to $j$. Every number codes a list since the tail is smaller.
+
+Store ten virtual registers as exponents of the first ten primes, following
+Minsky's method on page 4. The second physical counter is zero at each
+boundary. Increment an exponent by multiplication, moving each unit into
+a fixed number of units of scratch and transferring back. To test and
+decrement, divide into scratch by counting whole groups, with remainder
+in finite control. On exact division move the quotient back. Otherwise
+restore the product plus remainder. Pairwise coprimality makes the
+second case equivalent to a zero exponent.
+
+The first five registers hold $a,b$, address, program code $e$ and guard.
+The other five start clear and hold a list suffix, opcode count, temporary
+quotient, parity and repeat flag. Consume the guard. Copy the code to the
+suffix and the address to the guard, using the quotient register to restore
+each original. Skip one cell per guard unit, leaving an empty list empty.
+For a positive cell, count from zero. Increment before each division by
+two, including the last division of $2v+1$. This gives $u$ even divisions
+and one odd division, count $u+1$ and quotient $v$. A zero cell skips the loop. Read the next instruction this way.
+A zero count leaves the guard zero and exits. Otherwise decode $u$ by
+parity and halving, execute the instruction, clear scratch and set the
+guard to one. Every live step takes a positive finite time.
+
+\parthead{The height and the diagonal}
+Use this interpreter on page 4. For $e=\mathrm{code}(p)$ start with
+$(2^x,0,0,e,1)$, giving first physical counter $2^{2^x}7^e11$.
+Cleanup ends at $(\ell,0,0)$ on halting. For either boxed test or forward
+reachability of $W_{h_*}$ from $W_n$, write $R(n)$ for its answer. Then
+\[
+ R(h(e,x))\ \Longleftrightarrow\ p(x)\downarrow,\qquad
+ h(e,x)=1441B\cdot 2^{\,2^{2^x}7^e11}.
+\]
+On physical input $(2^x,0)$ the first virtual register already contains $x$.
+Write $e$ in the second, or copy $x$ there for the diagonal. Twice replace
+the first value $z$ by $2^z$ by doubling one $z$ times. Multiply by seven
+per unit of the second register, then by eleven. Exponentiate once more
+and multiply by $1441B$. Zeroing the other registers returns the required
+power of two. If $q$ recognizes the complement of $R$, build $d$ with
+$q$ fixed. Compute $y=h(x,x)$. Exponentiate virtual register zero again
+to get $2^y$, write $\mathrm{code}(q)$ and guard one, then interpret.
+At $x=\mathrm{code}(d)$ this halts exactly if it does not halt.
+
+\textbf{Selected heights.} Set $S(m)=R(h(e,x))$ for $m+1=2^e(2x+1)$.
+Peel $m+1$ to load $e,x$ and run the interpreter on $p(x)$.
+This recognizes $S$. Pairing a fixed $e$ with $x$ proves hardness.
+For its complement use the same diagonal with $y=2^x(2x+1)-1$.
+Both pairings use doubling. This proves completeness for $S$ inside
+the model. The upper bound for $R$ on page 4 uses enumeration.
+\checks{\lean{Universal}{39}{universal}, \lean{Hardness}{58}{tests},
+\lean{Hardness}{73}{diagonal}, \lean{Packed}{60}{input\_computable},
+\lean{Packed}{114}{fixed\_target}, \lean{Packed}{117}{adjacent\_pair},
+\lean{Packed}{120}{weak\_target}.}
 \end{document}
