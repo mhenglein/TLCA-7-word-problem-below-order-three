@@ -2342,6 +2342,82 @@
       "reviews": [
         "reviews/stack-normal.md"
       ]
+    },
+    {
+      "id": "A059",
+      "title": "The first failing stack over one binary atom",
+      "status": "completed",
+      "path": "research/approaches/A059.md",
+      "owner": "Codex TLCA-7-threshold",
+      "next_step": "Test a finite quotient of the closed calculation.",
+      "depends_on": [
+        "C048",
+        "C049"
+      ],
+      "evidence": [
+        "notes/2026-12-13-threshold.md"
+      ],
+      "reviews": [
+        "reviews/threshold.md"
+      ]
+    },
+    {
+      "id": "C051",
+      "title": "A sharp cutoff at the second closed prefix",
+      "status": "supported",
+      "path": "research/claims/C051.md",
+      "owner": "Codex TLCA-7-threshold",
+      "next_step": "Check how many states are sufficient to evaluate the whole tree.",
+      "depends_on": [
+        "A059",
+        "C048",
+        "C049"
+      ],
+      "evidence": [
+        "notes/2026-12-13-threshold.md"
+      ],
+      "reviews": [
+        "reviews/threshold.md"
+      ]
+    },
+    {
+      "id": "A060",
+      "title": "Finite tests for normalization with a mixed alphabet",
+      "status": "completed",
+      "path": "research/approaches/A060.md",
+      "owner": "Codex TLCA-7-mixed-sign",
+      "next_step": "Retain integer differences for reversal products.",
+      "depends_on": [
+        "C048",
+        "C049",
+        "C051"
+      ],
+      "evidence": [
+        "notes/2026-12-13-mixed-sign.md"
+      ],
+      "reviews": [
+        "reviews/mixed-sign.md"
+      ]
+    },
+    {
+      "id": "C052",
+      "title": "Four states for one nonerasing binary atom and no finite bound for two",
+      "status": "supported",
+      "path": "research/claims/C052.md",
+      "owner": "Codex TLCA-7-mixed-sign",
+      "next_step": "Check whether a per-pair table can avoid this uniform obstruction.",
+      "depends_on": [
+        "A060",
+        "C048",
+        "C049",
+        "C051"
+      ],
+      "evidence": [
+        "notes/2026-12-13-mixed-sign.md"
+      ],
+      "reviews": [
+        "reviews/mixed-sign.md"
+      ]
     }
   ]
 }
