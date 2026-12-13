@@ -917,6 +917,56 @@
         "results/states.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A025",
+      "title": "Test the finite variable requirement on two projections",
+      "status": "completed",
+      "path": "research/approaches/A025.md",
+      "owner": "Codex TLCA-7-colors",
+      "next_step": "Test certificates that compare names across both words and preserve them through applications.",
+      "depends_on": [
+        "A024",
+        "C019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Colors.lean",
+        "formal/FrontierResearch/Traces.lean",
+        "formal/FrontierResearch/Head.lean",
+        "formal/FrontierResearch/Lambda.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "notes/2026-12-13-states.md"
+      ],
+      "reviews": [
+        "reviews/colors.md",
+        "reviews/states.md"
+      ]
+    },
+    {
+      "id": "C021",
+      "title": "A blocker that must distinguish all positive variable indices",
+      "status": "established",
+      "path": "research/claims/C021.md",
+      "owner": "Codex TLCA-7-colors",
+      "next_step": "Test certificates that compare names across both words and preserve them through applications.",
+      "depends_on": [
+        "A025",
+        "C019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Colors.lean",
+        "formal/FrontierResearch/Traces.lean",
+        "formal/FrontierResearch/Head.lean",
+        "formal/FrontierResearch/Lambda.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "notes/2026-12-13-states.md"
+      ],
+      "reviews": [
+        "reviews/colors.md",
+        "reviews/states.md"
+      ]
     }
   ]
 }

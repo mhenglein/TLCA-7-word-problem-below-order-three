@@ -102,6 +102,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-states
   - Next: Test states carrying variable names through applications, with the same names shared by both words.
 
+- [A025: Test the finite variable requirement on two projections](../research/approaches/A025.md) (completed)
+  - Owner: Codex TLCA-7-colors
+  - Next: Test certificates that compare names across both words and preserve them through applications.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -183,6 +187,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C020: Exact verification for a given state table](../research/claims/C020.md) (supported)
   - Owner: Codex TLCA-7-states
   - Next: Test states carrying variable names through applications, with the same names shared by both words.
+
+- [C021: A blocker that must distinguish all positive variable indices](../research/claims/C021.md) (established)
+  - Owner: Codex TLCA-7-colors
+  - Next: Test certificates that compare names across both words and preserve them through applications.
 
 ## Experiments
 
