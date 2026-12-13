@@ -2075,6 +2075,45 @@
         "reviews/tagged-paper.md",
         "reviews/tagged-formal.md"
       ]
+    },
+    {
+      "id": "A053",
+      "title": "Recover words under an arbitrary unary update",
+      "status": "completed",
+      "path": "research/approaches/A053.md",
+      "owner": "Codex TLCA-7-shape-recovery",
+      "next_step": "Test mixtures by reducing pairs of different shapes to single-atom comparisons.",
+      "depends_on": [
+        "C019",
+        "C041",
+        "C043"
+      ],
+      "evidence": [
+        "notes/2026-12-13-shape-recovery.md"
+      ],
+      "reviews": [
+        "reviews/shape-recovery.md"
+      ]
+    },
+    {
+      "id": "C045",
+      "title": "Every common unary shape cancels on a larger binary family",
+      "status": "supported",
+      "path": "research/claims/C045.md",
+      "owner": "Codex TLCA-7-shape-recovery",
+      "next_step": "Check when two different shapes on different bases can agree.",
+      "depends_on": [
+        "A053",
+        "C019",
+        "C041",
+        "C043"
+      ],
+      "evidence": [
+        "notes/2026-12-13-shape-recovery.md"
+      ],
+      "reviews": [
+        "reviews/shape-recovery.md"
+      ]
     }
   ]
 }

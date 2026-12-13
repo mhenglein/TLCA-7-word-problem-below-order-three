@@ -214,6 +214,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-tagged-paper
   - Next: Test arbitrary unary updates and identify which cancellation arguments survive.
 
+- [A053: Recover words under an arbitrary unary update](../research/approaches/A053.md) (completed)
+  - Owner: Codex TLCA-7-shape-recovery
+  - Next: Test mixtures by reducing pairs of different shapes to single-atom comparisons.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -391,6 +395,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C044: A verified decision procedure for mixed counted binary heads](../research/claims/C044.md) (established)
   - Owner: Codex TLCA-7-tagged-formal
   - Next: Distinguish injectivity from an effective comparison of different updates.
+
+- [C045: Every common unary shape cancels on a larger binary family](../research/claims/C045.md) (supported)
+  - Owner: Codex TLCA-7-shape-recovery
+  - Next: Check when two different shapes on different bases can agree.
 
 ## Experiments
 
