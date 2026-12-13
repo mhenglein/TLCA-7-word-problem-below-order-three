@@ -82,6 +82,8 @@ The [four-page paper on the mixed binary family](output/pdf/tagged.pdf) proves C
 
 [C046](research/claims/C046.md) reduces the arbitrary-update family to one algorithm that takes a single atom and two trees over it. The [proof](notes/2026-12-13-shape-reduction.md) shows that two non-bare words generating a common value must be related by a unary tree. The [review](reviews/shape-reduction.md) records a corrected ambiguity about recovering the whole partial.
 
+[C047](research/claims/C047.md) decides full conversion for all mixtures of P_A x y = (x x) A(y) x. This [ordinary proof](notes/2026-12-13-shape-decision.md) needs only Sections 1 to 3 of C046. It bounds a finite set of pairs and shows why a cycle proves inequality. The [reader](reviews/shape-decision.md) checked both implications. The Lean decision procedure C044 still uses only diagonal powers.
+
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
 The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) now proves the full unary comparison in Lean using [general βη Church-Rosser](formal/FrontierResearch/ChurchRosser.lean). The mixed specialization is a common-reduct criterion. It gives no termination test for arbitrary pairs. See [review](reviews/church-rosser.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/28).

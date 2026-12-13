@@ -2153,6 +2153,45 @@
       "reviews": [
         "reviews/shape-reduction.md"
       ]
+    },
+    {
+      "id": "A055",
+      "title": "A finite graph for arbitrary unary updates",
+      "status": "completed",
+      "path": "research/approaches/A055.md",
+      "owner": "Codex TLCA-7-shape-decision",
+      "next_step": "Test the comparator on actual steps, with both orders of comparison.",
+      "depends_on": [
+        "C019",
+        "C045",
+        "C046"
+      ],
+      "evidence": [
+        "notes/2026-12-13-shape-decision.md"
+      ],
+      "reviews": [
+        "reviews/shape-decision.md"
+      ]
+    },
+    {
+      "id": "C047",
+      "title": "A finite decision procedure for arbitrary mixtures of unary updates",
+      "status": "supported",
+      "path": "research/claims/C047.md",
+      "owner": "Codex TLCA-7-shape-decision",
+      "next_step": "Study what fails if the body omits the final copy of the first argument.",
+      "depends_on": [
+        "A055",
+        "C019",
+        "C045",
+        "C046"
+      ],
+      "evidence": [
+        "notes/2026-12-13-shape-decision.md"
+      ],
+      "reviews": [
+        "reviews/shape-decision.md"
+      ]
     }
   ]
 }
