@@ -10,6 +10,8 @@
 * [C068](research/claims/C068.md) gives a computable reduction of each enumerable equivalence relation to one fixed sequence. [A080](research/approaches/A080.md) verifies the transfer in Lean assuming a local return condition. The stage machine and the universal fixed-program argument remain ordinary mathematical proofs.
 * [A081](research/approaches/A081.md) records fresh checks of 673 declarations across 50 modules. The verification and reviews are internal. No priority claim is made.
 
+[C070](research/claims/C070.md) decides equality for all trees over T and the composite D T. It excludes a standalone D. [A087](research/approaches/A087.md) records the latest [clean replay](results/data-check.json) of 699 declarations in 51 modules.
+
 The next formal question is a source compiler with a proved simulation and a formal model of computable reductions. See [the plan](research/PLAN.md#stronger-questions).
 
 ## Research history

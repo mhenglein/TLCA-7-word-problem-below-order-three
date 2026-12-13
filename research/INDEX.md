@@ -338,9 +338,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-two-bases
   - Next: Test standalone D separately.
 
-- [A087: Review and replay the decision procedure for the data grammar](../research/approaches/A087.md) (active)
+- [A087: Review and replay the decision procedure for the data grammar](../research/approaches/A087.md) (completed)
   - Owner: Codex TLCA-7-data-integrate
-  - Next: Compare the fresh receipt with the integrated source.
+  - Next: See issue 192 for the remote readback.
 
 ## Claims
 

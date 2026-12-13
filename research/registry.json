@@ -3295,7 +3295,8 @@
       ],
       "evidence": [
         "formal/FrontierResearch/DataWords.lean",
-        "formal/audit.json"
+        "formal/audit.json",
+        "results/data-check.json"
       ],
       "reviews": [
         "reviews/data-words.md"
@@ -3304,15 +3305,16 @@
     {
       "id": "A087",
       "title": "Review and replay the decision procedure for the data grammar",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A087.md",
       "owner": "Codex TLCA-7-data-integrate",
-      "next_step": "Compare the fresh receipt with the integrated source.",
+      "next_step": "See issue 192 for the remote readback.",
       "depends_on": [
         "C070"
       ],
       "evidence": [
-        "formal/audit.json"
+        "formal/audit.json",
+        "results/data-check.json"
       ],
       "reviews": [
         "reviews/data-words.md"

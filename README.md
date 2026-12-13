@@ -20,6 +20,8 @@ Choose the arithmetic for one universal machine. On input n, each of these tests
 
 The conclusion for the [original mixed question](research/claims/C064.md) follows by inclusion. No general equivalence between weak rewriting and full conversion is assumed.
 
+Without P, equality is [decidable for every tree built from T and G](research/claims/C070.md). Each such tree reduces to T or G with some number of T prefixes. Whether two binary letters suffice when they can occur freely remains open.
+
 ## A small example
 
 The machine with one instruction decrements its first counter and jumps to zero on success. Starting with one unit, the two initial heights differ by one prefix. Our [verified example](formal/FrontierResearch/Compact.lean) uses 36 table rows.

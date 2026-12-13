@@ -9,6 +9,8 @@ From the repository root run `python3.12 scripts/check_formal.py` with Lean and 
 * [Enumerate.equal_iff](FrontierResearch/Enumerate.lean) relates arbitrary mixed equations to a total Boolean test with an existential depth. It covers small heights. No depth is asserted sufficient for a negative answer.
 * [Meeting.meet_iff](FrontierResearch/Meeting.lean) reflects arbitrary clipped machine meetings. [Checkpoint.transfer](FrontierResearch/Checkpoint.lean) verifies the implication from the explicit local first-return specification. The construction of a universal simulator and its computability are external. See [the formal boundary](../notes/2026-12-13-fixed-sources.md).
 
+[DataWords.compare_iff](FrontierResearch/DataWords.lean) gives a total comparison for trees built from T and D T. It does not handle a bare D. See the [51-module replay](../results/data-check.json).
+
 ## A fixed comparison word
 
 [Fixed.reduction](FrontierResearch/Fixed.lean) takes one program and an arbitrary configuration. It checks the literal target, forward weak reachability and the adjacent comparison on the same three letters. [Drain](FrontierResearch/Drain.lean) handles jumps to arbitrary missing addresses before clearing both counters. The program fixes the target before the configuration is supplied. No assertion of source universality is an axiom.
