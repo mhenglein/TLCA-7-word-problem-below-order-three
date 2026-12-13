@@ -2336,7 +2336,8 @@
         "experiments/stack_normal/README.md",
         "experiments/stack_normal/stack.py",
         "experiments/stack_normal/check_stack.py",
-        "results/stack-normal.json"
+        "results/stack-normal.json",
+        "results/stack-normal-check.json"
       ],
       "reviews": [
         "reviews/stack-normal.md"

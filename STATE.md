@@ -94,6 +94,8 @@ The [four-page paper on the mixed binary family](output/pdf/tagged.pdf) proves C
 
 [E010](experiments/records/E010.md) checks the [single-atom implementation](experiments/stack_normal/README.md) against direct reduction on 4,536 closed inputs and 9,396 additional weak products. All conclusive results agreed. Direct β contraction left 1,003 of the closed inputs inconclusive.
 
+[Clean checkout be71576](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/be71576aceb9ff4838aec9d0db9be55b6ac6106d) passed 35 tooling tests and all ten experiments. The integrator matched 365 source hashes and every result byte for byte against the [receipt](results/stack-normal-check.json). Formal status in this run is NOT_RUN. The Lean tree is identical to the earlier [249-declaration replay](results/tagged-check.json). C048 through C050 are ordinary arguments.
+
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
 The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) now proves the full unary comparison in Lean using [general βη Church-Rosser](formal/FrontierResearch/ChurchRosser.lean). The mixed specialization is a common-reduct criterion. It gives no termination test for arbitrary pairs. See [review](reviews/church-rosser.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/28).
