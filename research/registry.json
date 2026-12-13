@@ -3579,6 +3579,25 @@
       "reviews": [
         "reviews/diagonal-paper.md"
       ]
+    },
+    {
+      "id": "A102",
+      "title": "Publication and branch inventory",
+      "status": "completed",
+      "path": "research/approaches/A102.md",
+      "owner": "Codex TLCA-7-tidy",
+      "next_step": "Keep the canonical PDF and its sources together.",
+      "depends_on": [
+        "A095"
+      ],
+      "evidence": [
+        "results/branch-review.json",
+        "results/latex-check.json",
+        "README.md"
+      ],
+      "reviews": [
+        "reviews/publication.md"
+      ]
     }
   ]
 }
