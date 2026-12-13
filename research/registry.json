@@ -603,10 +603,15 @@
       ],
       "evidence": [
         "notes/2026-12-13-numeral.md",
-        "sources/bibliography.md"
+        "sources/bibliography.md",
+        "paper/numerals.tex",
+        "output/pdf/numerals.pdf",
+        "formal/FrontierResearch/Nonlinear.lean"
       ],
       "reviews": [
-        "reviews/numeral.md"
+        "reviews/numeral.md",
+        "reviews/numeral-paper.md",
+        "reviews/nonlinear.md"
       ]
     },
     {

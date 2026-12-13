@@ -82,3 +82,5 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 ## Which closed numerals can be represented?
 
 [C015](research/claims/C015.md) proposes that the [Barendregt numerals in CMU 88-33](sources/bibliography.md) admit a proper mixed representation exactly at zero and one. This would rule out the particular closed successor route in [issue 43](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/43). The argument covers every allowed word as a candidate representation. It does not exclude other encodings or settle the word problem.
+
+The [four-page paper](output/pdf/numerals.pdf) gives the example P F for one, the identity lemma and the final two-argument test. The [first reading and response](reviews/numeral-paper.md) record objections to the original draft and the revised proof. Only the [nonlinear terminal case](formal/FrontierResearch/Nonlinear.lean) of the lemma is formally verified. [Issue 46](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/46) tracks the paper.
