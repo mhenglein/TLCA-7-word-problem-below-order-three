@@ -36,9 +36,10 @@
       "status": "established",
       "path": "research/claims/C001.md",
       "owner": "Codex TLCA-7-unary",
-      "next_step": "Test the partial binary head obstruction.",
+      "next_step": "Use the mixed join criterion to check any general decision argument.",
       "depends_on": [
-        "A002"
+        "A002",
+        "A011"
       ],
       "evidence": [
         "formal/FrontierResearch.lean",
@@ -46,10 +47,13 @@
         "formal/FrontierResearch/Controls.lean",
         "output/pdf/unary.pdf",
         "formal/audit.json",
-        "results/unary-check.json"
+        "results/unary-check.json",
+        "formal/FrontierResearch/Substitution.lean",
+        "formal/FrontierResearch/ChurchRosser.lean"
       ],
       "reviews": [
-        "reviews/unary.md"
+        "reviews/unary.md",
+        "reviews/church-rosser.md"
       ]
     },
     {
@@ -364,6 +368,24 @@
         "results/flip.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A011",
+      "title": "Church-Rosser for unrestricted beta-eta conversion",
+      "status": "completed",
+      "path": "research/approaches/A011.md",
+      "owner": "Codex TLCA-7-church-rosser",
+      "next_step": "Use the mixed join criterion to check any general decision argument.",
+      "depends_on": [
+        "A002"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Substitution.lean",
+        "formal/FrontierResearch/ChurchRosser.lean"
+      ],
+      "reviews": [
+        "reviews/church-rosser.md"
+      ]
     }
   ]
 }

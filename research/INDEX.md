@@ -46,11 +46,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-flip
   - Next: Test general two-variable bodies beyond a single incoming application.
 
+- [A011: Church-Rosser for unrestricted beta-eta conversion](../research/approaches/A011.md) (completed)
+  - Owner: Codex TLCA-7-church-rosser
+  - Next: Use the mixed join criterion to check any general decision argument.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
   - Owner: Codex TLCA-7-unary
-  - Next: Test the partial binary head obstruction.
+  - Next: Use the mixed join criterion to check any general decision argument.
 
 - [C002: Terminal atoms under mixed weak reduction](../research/claims/C002.md) (established)
   - Owner: Codex TLCA-7-origins
