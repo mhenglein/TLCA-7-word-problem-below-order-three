@@ -1674,6 +1674,46 @@
       "reviews": [
         "reviews/source.md"
       ]
+    },
+    {
+      "id": "A043",
+      "title": "Erasure at a recursive head",
+      "status": "completed",
+      "path": "research/approaches/A043.md",
+      "owner": "Codex TLCA-7-marked-orbit",
+      "next_step": "Check whether every marked failure admits a finite certificate of its own.",
+      "depends_on": [
+        "C006",
+        "C034",
+        "C035"
+      ],
+      "evidence": [
+        "notes/2026-12-13-marked-orbit.md"
+      ],
+      "reviews": [
+        "reviews/marked-orbit.md"
+      ]
+    },
+    {
+      "id": "C037",
+      "title": "Persistence of failed marks and a recursive erasure test",
+      "status": "supported",
+      "path": "research/claims/C037.md",
+      "owner": "Codex TLCA-7-marked-orbit",
+      "next_step": "Distinguish different erasing contexts in the proof of a single failure.",
+      "depends_on": [
+        "A043",
+        "C006",
+        "C034",
+        "C035",
+        "C011"
+      ],
+      "evidence": [
+        "notes/2026-12-13-marked-orbit.md"
+      ],
+      "reviews": [
+        "reviews/marked-orbit.md"
+      ]
     }
   ]
 }

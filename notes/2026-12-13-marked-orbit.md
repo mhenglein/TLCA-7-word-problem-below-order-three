@@ -40,7 +40,7 @@ For arbitrary marked t we have
     E(R t)    iff    E(Fⁿ(t)) for some n ≥ 0
               iff    E(t) or b omits y.
 
-For the first equivalence, R t is never ready. Its only head step is R t → R (F(t)). Any finite proof must eventually split. The right child of the split is an iterate, and the closed left child R always passes. Conversely take the specified number of steps and split.
+Here P is a single proper binary atom. For the first equivalence, R t is never ready. The only head step is the root contraction R t → R (F(t)), since P P is still unsaturated. After each update the outer form is again R applied to one argument, so it stays unready. Any finite proof must eventually split. The right child of the split is an iterate, and the closed left child R always passes. Conversely take the specified number of steps and split.
 
 If b omits y, the first update is closed and passes. Otherwise P uses both arguments. R t and every Fⁿ(t) are then trees over the nonerasing P and at least one copy of t. Apply Section 1. This proves the second equivalence. With b = x the update erases immediately. With b = y or b = y y even infinitely many trials cannot help a failed input.
 

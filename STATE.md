@@ -54,6 +54,8 @@ The [disjunction paper](output/pdf/disjoin.pdf) gives the closed theorem, the tw
 
 [C036](research/claims/C036.md) rules out the specific collision examples of C028 and C031 for positive bounds. No single side reached from closed inputs even shares a weak reduct with them. The [ordinary proof](notes/2026-12-13-source.md) uses one common source for the pieces at an application. The [two readings](reviews/source.md) record the repairs and the distinction from arbitrary βη representatives.
 
+[C037](research/claims/C037.md) proves persistence of failure in trees over failed pieces and nonerasing atoms. The [ordinary proof](notes/2026-12-13-marked-orbit.md) eliminates an unbounded search for erasure at the recursive head of C006. As the [review](reviews/marked-orbit.md) notes, an automaton working uniformly on every marked input is impossible even over K and I. Certificates chosen after the input remain possible.
+
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
 The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) now proves the full unary comparison in Lean using [general βη Church-Rosser](formal/FrontierResearch/ChurchRosser.lean). The mixed specialization is a common-reduct criterion. It gives no termination test for arbitrary pairs. See [review](reviews/church-rosser.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/28).
