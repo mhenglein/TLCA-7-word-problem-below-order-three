@@ -20,6 +20,8 @@ import FrontierResearch.Tagged
 import FrontierResearch.Diagonal
 import FrontierResearch.Describe
 import FrontierResearch.DecideTagged
+import FrontierResearch.Balance
+import FrontierResearch.FiniteBalance
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -270,3 +272,37 @@ import FrontierResearch.DecideTagged
 #print axioms FrontierResearch.DecideTagged.views
 #print axioms FrontierResearch.DecideTagged.comparePowers
 #print axioms FrontierResearch.DecideTagged.equal
+#print axioms FrontierResearch.Balance.T
+#print axioms FrontierResearch.Balance.P
+#print axioms FrontierResearch.Balance.tower
+#print axioms FrontierResearch.Balance.input
+#print axioms FrontierResearch.Balance.residual
+#print axioms FrontierResearch.Balance.core
+#print axioms FrontierResearch.Balance.Normal
+#print axioms FrontierResearch.Balance.Normalizes
+#print axioms FrontierResearch.Balance.cancel_towers
+#print axioms FrontierResearch.Balance.zero_diverges
+#print axioms FrontierResearch.Balance.chain
+#print axioms FrontierResearch.Balance.result
+#print axioms FrontierResearch.Balance.stack_form
+#print axioms FrontierResearch.Balance.positive_form
+#print axioms FrontierResearch.Balance.result_normal
+#print axioms FrontierResearch.Balance.result_inj
+#print axioms FrontierResearch.Balance.equal_iff
+#print axioms FrontierResearch.Balance.equal
+#print axioms FrontierResearch.Balance.decide_iff
+#print axioms FrontierResearch.Balance.target_iff
+#print axioms FrontierResearch.Balance.normalizes_iff
+#print axioms FrontierResearch.Balance.adjacent
+#print axioms FrontierResearch.Balance.different
+#print axioms FrontierResearch.Balance.opposite
+#print axioms FrontierResearch.FiniteBalance.collide
+#print axioms FrontierResearch.FiniteBalance.no_finite_target
+#print axioms FrontierResearch.FiniteBalance.no_finite_normalizes
+#print axioms FrontierResearch.FiniteBalance.WeakNF
+#print axioms FrontierResearch.FiniteBalance.input_weak
+#print axioms FrontierResearch.FiniteBalance.tailP
+#print axioms FrontierResearch.FiniteBalance.weakInput
+#print axioms FrontierResearch.FiniteBalance.weak_diagonal
+#print axioms FrontierResearch.FiniteBalance.weak_above
+#print axioms FrontierResearch.FiniteBalance.no_finite_weak
