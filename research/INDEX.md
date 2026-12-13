@@ -238,6 +238,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-normal-reduction
   - Next: Analyze a common terminal under different strings of binary prefixes.
 
+- [A059: The first failing stack over one binary atom](../research/approaches/A059.md) (completed)
+  - Owner: Codex TLCA-7-threshold
+  - Next: Test a finite quotient of the closed calculation.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -439,6 +443,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C050: Mixed nonerasing normalization reduces to closed stack products](../research/claims/C050.md) (supported)
   - Owner: Codex TLCA-7-normal-reduction
   - Next: Decide weak normalization of products of two arbitrary closed stacks or find a different way to decide lambda normalization.
+
+- [C051: A sharp cutoff at the second closed prefix](../research/claims/C051.md) (supported)
+  - Owner: Codex TLCA-7-threshold
+  - Next: Check how many states are sufficient to evaluate the whole tree.
 
 ## Experiments
 

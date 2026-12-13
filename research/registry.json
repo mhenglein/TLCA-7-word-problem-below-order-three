@@ -2342,6 +2342,43 @@
       "reviews": [
         "reviews/stack-normal.md"
       ]
+    },
+    {
+      "id": "A059",
+      "title": "The first failing stack over one binary atom",
+      "status": "completed",
+      "path": "research/approaches/A059.md",
+      "owner": "Codex TLCA-7-threshold",
+      "next_step": "Test a finite quotient of the closed calculation.",
+      "depends_on": [
+        "C048",
+        "C049"
+      ],
+      "evidence": [
+        "notes/2026-12-13-threshold.md"
+      ],
+      "reviews": [
+        "reviews/threshold.md"
+      ]
+    },
+    {
+      "id": "C051",
+      "title": "A sharp cutoff at the second closed prefix",
+      "status": "supported",
+      "path": "research/claims/C051.md",
+      "owner": "Codex TLCA-7-threshold",
+      "next_step": "Check how many states are sufficient to evaluate the whole tree.",
+      "depends_on": [
+        "A059",
+        "C048",
+        "C049"
+      ],
+      "evidence": [
+        "notes/2026-12-13-threshold.md"
+      ],
+      "reviews": [
+        "reviews/threshold.md"
+      ]
     }
   ]
 }
