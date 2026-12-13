@@ -756,7 +756,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A188: Compare a context with its own proper subterm](../research/approaches/A188.md) (completed)
   - Owner: Codex TLCA-7-subterm
-  - Next: Test whether a forced comparison can control a bare second input.
+  - Next: See C107 for partial second arguments and C108 for a different comparison at a bare ending.
 
 - [A189: Check each restart and each bare-input estimate](../research/approaches/A189.md) (completed)
   - Owner: Codex TLCA-7-subterm-reader
@@ -781,6 +781,34 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A194: Reconstruct the paper from its stated problem](../research/approaches/A194.md) (completed)
   - Owner: Codex TLCA-7-subterm-paper-reader
   - Next: Check the counterexamples again if either test changes.
+
+- [A195: Charge the growing bare-input chain to the opposite subtree](../research/approaches/A195.md) (completed)
+  - Owner: Codex TLCA-7-bare-chain
+  - Next: See A198 for the last y y. See A200 for a nested site.
+
+- [A196: Check every branch of the special comparison](../research/approaches/A196.md) (completed)
+  - Owner: Codex TLCA-7-bare-chain-reader
+  - Next: Retain both signs of the control at arbitrary depth.
+
+- [A197: Record the bare-input comparison and the previous publication](../research/approaches/A197.md) (completed)
+  - Owner: Codex TLCA-7-bare-release
+  - Next: Issue 309 records the revision, public CI and readback.
+
+- [A198: Keep the smaller height only at bare endings](../research/approaches/A198.md) (completed)
+  - Owner: Codex TLCA-7-bare-mark
+  - Next: See A200 for branching sites.
+
+- [A199: Test closure at a partial last argument](../research/approaches/A199.md) (completed)
+  - Owner: Codex TLCA-7-bare-mark-reader
+  - Next: Keep the three height allowances separate.
+
+- [A200: Follow the other tree through arbitrary branching at a bare input](../research/approaches/A200.md) (completed)
+  - Owner: Codex TLCA-7-nested-bare
+  - Next: Allow a partial value at a leaf of the branching grammar.
+
+- [A201: Check both branches, the three exclusions and proof descent](../research/approaches/A201.md) (completed)
+  - Owner: Codex TLCA-7-nested-bare-reader
+  - Next: Preserve the induction on the number of successive last arguments.
 
 ## Claims
 
@@ -1202,7 +1230,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C105: Decide a class with arbitrarily nested calls](../research/claims/C105.md) (established)
   - Owner: Codex TLCA-7-subterm
-  - Next: Control a growing stored input at a bare second argument.
+  - Next: See C106 for the bare example and a different comparison.
+
+- [C106: Decide a chain of sites with a growing stored argument](../research/claims/C106.md) (established)
+  - Owner: Codex TLCA-7-bare-chain
+  - Next: See C108 for another bare site inside the stored input.
+
+- [C107: Restrict the second test to bare final arguments](../research/claims/C107.md) (established)
+  - Owner: Codex TLCA-7-bare-mark
+  - Next: Allow partial leaf values together with nested bare sites.
+
+- [C108: Decide arbitrary branching of the form (y C(U)) V](../research/claims/C108.md) (established)
+  - Owner: Codex TLCA-7-nested-bare
+  - Next: Test a partial right child in a mixed tree.
 
 ## Experiments
 
@@ -1270,4 +1310,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q005: Does one fixed binary letter suffice?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-7-sole
-  - Next: Control the bare second input when the stored term grows, or find a one-letter reduction.
+  - Next: Allow partial leaf values in the branching comparison or find a fixed-letter reduction.

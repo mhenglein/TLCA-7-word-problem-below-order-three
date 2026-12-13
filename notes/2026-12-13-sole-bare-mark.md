@@ -1,6 +1,6 @@
 # Only a bare last argument needs the smaller bound
 
-13 December 2026 · [A198](../research/approaches/A198.md) · ordinary proof for review
+13 December 2026 · [A198](../research/approaches/A198.md) · ordinary proof · [reading](../reviews/bare-mark.md)
 
 **Theorem.** In the [nested-call decision](../output/pdf/subterm.pdf#page=1) keep the grammar and test 1. Replace the entire second test by the following condition.
 
@@ -22,7 +22,7 @@ Use all words of height at most H with the following conditions on every site (P
 2. At any other site require h(a)≤T and h(u)≤L. Only if u=P impose the stronger h(a)≤M.
 3. At all sites require h(u)≤T if u is partial.
 
-The inputs qualify. The conditions are inherited by subtrees and decidable by finite checks. In particular any s in the test of item 1 is a subtree of u. The new stored-input cap T also applies when both data are saturated. We prove closure from scratch.
+The inputs qualify. The conditions are inherited by subtrees and decidable by finite checks. In particular any s in the test of item 1 is a subtree of u. The new stored-input cap T also applies when both data are saturated. We check closure only for the children requested at a split, after the selected root steps on the words being compared. No closure under reductions in an arbitrary surrounding context is needed. In particular, reducing inside the last argument of a larger site can take its height beyond T.
 
 ## Children of a non-call
 

@@ -4381,7 +4381,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-7-sole",
-      "next_step": "Control the bare second input when the stored term grows, or find a one-letter reduction.",
+      "next_step": "Allow partial leaf values in the branching comparison or find a fixed-letter reduction.",
       "depends_on": [
         "C005",
         "C019",
@@ -4415,7 +4415,10 @@
         "research/claims/C102.md",
         "research/claims/C103.md",
         "research/claims/C104.md",
-        "research/claims/C105.md"
+        "research/claims/C105.md",
+        "research/claims/C106.md",
+        "research/claims/C107.md",
+        "research/claims/C108.md"
       ],
       "reviews": []
     },
@@ -6072,7 +6075,7 @@
       "status": "completed",
       "path": "research/approaches/A188.md",
       "owner": "Codex TLCA-7-subterm",
-      "next_step": "Test whether a forced comparison can control a bare second input.",
+      "next_step": "See C107 for partial second arguments and C108 for a different comparison at a bare ending.",
       "depends_on": [
         "A186",
         "C102"
@@ -6254,7 +6257,7 @@
       "status": "established",
       "path": "research/claims/C105.md",
       "owner": "Codex TLCA-7-subterm",
-      "next_step": "Control a growing stored input at a bare second argument.",
+      "next_step": "See C106 for the bare example and a different comparison.",
       "depends_on": [
         "A188",
         "A189",
@@ -6271,6 +6274,200 @@
       "reviews": [
         "reviews/subterm-ordinary.md",
         "reviews/subterm-paper.md"
+      ]
+    },
+    {
+      "id": "A195",
+      "title": "Charge the growing bare-input chain to the opposite subtree",
+      "status": "completed",
+      "path": "research/approaches/A195.md",
+      "owner": "Codex TLCA-7-bare-chain",
+      "next_step": "See A198 for the last y y. See A200 for a nested site.",
+      "depends_on": [
+        "C088",
+        "C102",
+        "C104",
+        "C105"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-bare-chain.md"
+      ],
+      "reviews": [
+        "reviews/bare-chain.md"
+      ]
+    },
+    {
+      "id": "A196",
+      "title": "Check every branch of the special comparison",
+      "status": "completed",
+      "path": "research/approaches/A196.md",
+      "owner": "Codex TLCA-7-bare-chain-reader",
+      "next_step": "Retain both signs of the control at arbitrary depth.",
+      "depends_on": [
+        "A195"
+      ],
+      "evidence": [
+        "reviews/bare-chain.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A197",
+      "title": "Record the bare-input comparison and the previous publication",
+      "status": "completed",
+      "path": "research/approaches/A197.md",
+      "owner": "Codex TLCA-7-bare-release",
+      "next_step": "Issue 309 records the revision, public CI and readback.",
+      "depends_on": [
+        "A192",
+        "A195",
+        "A196",
+        "A198",
+        "A199",
+        "A200",
+        "A201"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-bare-chain.md",
+        "notes/2026-12-13-sole-bare-mark.md",
+        "notes/2026-12-13-sole-nested-bare.md",
+        "results/subterm-check.json"
+      ],
+      "reviews": [
+        "reviews/bare-chain.md",
+        "reviews/bare-mark.md",
+        "reviews/nested-bare.md"
+      ]
+    },
+    {
+      "id": "C106",
+      "title": "Decide a chain of sites with a growing stored argument",
+      "status": "established",
+      "path": "research/claims/C106.md",
+      "owner": "Codex TLCA-7-bare-chain",
+      "next_step": "See C108 for another bare site inside the stored input.",
+      "depends_on": [
+        "A195",
+        "A196",
+        "C104",
+        "C105"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-bare-chain.md",
+        "research/approaches/A195.md"
+      ],
+      "reviews": [
+        "reviews/bare-chain.md"
+      ]
+    },
+    {
+      "id": "A198",
+      "title": "Keep the smaller height only at bare endings",
+      "status": "completed",
+      "path": "research/approaches/A198.md",
+      "owner": "Codex TLCA-7-bare-mark",
+      "next_step": "See A200 for branching sites.",
+      "depends_on": [
+        "C104",
+        "C105"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-bare-mark.md"
+      ],
+      "reviews": [
+        "reviews/bare-mark.md"
+      ]
+    },
+    {
+      "id": "A199",
+      "title": "Test closure at a partial last argument",
+      "status": "completed",
+      "path": "research/approaches/A199.md",
+      "owner": "Codex TLCA-7-bare-mark-reader",
+      "next_step": "Keep the three height allowances separate.",
+      "depends_on": [
+        "A198"
+      ],
+      "evidence": [
+        "reviews/bare-mark.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C107",
+      "title": "Restrict the second test to bare final arguments",
+      "status": "established",
+      "path": "research/claims/C107.md",
+      "owner": "Codex TLCA-7-bare-mark",
+      "next_step": "Allow partial leaf values together with nested bare sites.",
+      "depends_on": [
+        "A198",
+        "A199",
+        "C104",
+        "C105"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-bare-mark.md",
+        "research/approaches/A198.md"
+      ],
+      "reviews": [
+        "reviews/bare-mark.md"
+      ]
+    },
+    {
+      "id": "A200",
+      "title": "Follow the other tree through arbitrary branching at a bare input",
+      "status": "completed",
+      "path": "research/approaches/A200.md",
+      "owner": "Codex TLCA-7-nested-bare",
+      "next_step": "Allow a partial value at a leaf of the branching grammar.",
+      "depends_on": [
+        "C088",
+        "C104",
+        "C105"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-nested-bare.md"
+      ],
+      "reviews": [
+        "reviews/nested-bare.md"
+      ]
+    },
+    {
+      "id": "A201",
+      "title": "Check both branches, the three exclusions and proof descent",
+      "status": "completed",
+      "path": "research/approaches/A201.md",
+      "owner": "Codex TLCA-7-nested-bare-reader",
+      "next_step": "Preserve the induction on the number of successive last arguments.",
+      "depends_on": [
+        "A200"
+      ],
+      "evidence": [
+        "reviews/nested-bare.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C108",
+      "title": "Decide arbitrary branching of the form (y C(U)) V",
+      "status": "established",
+      "path": "research/claims/C108.md",
+      "owner": "Codex TLCA-7-nested-bare",
+      "next_step": "Test a partial right child in a mixed tree.",
+      "depends_on": [
+        "A200",
+        "A201",
+        "C088",
+        "C104",
+        "C105"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-nested-bare.md",
+        "research/approaches/A200.md"
+      ],
+      "reviews": [
+        "reviews/nested-bare.md"
       ]
     }
   ]
