@@ -1,6 +1,7 @@
 import FrontierResearch.Origins
 import FrontierResearch.Controls
 import FrontierResearch.ChurchRosser
+import FrontierResearch.Nonlinear
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -35,3 +36,14 @@ import FrontierResearch.ChurchRosser
 #print axioms FrontierResearch.ChurchRosser.convert_iff_join
 #print axioms FrontierResearch.ChurchRosser.mixed_iff_join
 #print axioms FrontierResearch.ChurchRosser.unary_equal
+#print axioms FrontierResearch.Nonlinear.Rich.substituting
+#print axioms FrontierResearch.Nonlinear.Safe.substituting
+#print axioms FrontierResearch.Nonlinear.Rich.eta
+#print axioms FrontierResearch.Nonlinear.preserve
+#print axioms FrontierResearch.Nonlinear.Safe.steps
+#print axioms FrontierResearch.Nonlinear.not_identity
+#print axioms FrontierResearch.Nonlinear.Stack.reduce
+#print axioms FrontierResearch.Nonlinear.stack_excludes_identity
+#print axioms FrontierResearch.Nonlinear.inhabited_stack
+#print axioms FrontierResearch.Nonlinear.double_example
+#print axioms FrontierResearch.Nonlinear.dropping_example
