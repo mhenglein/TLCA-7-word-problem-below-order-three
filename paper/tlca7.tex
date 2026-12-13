@@ -470,4 +470,129 @@ the model. The upper bound for $R$ on page 4 uses enumeration.
 \lean{Hardness}{73}{diagonal}, \lean{Packed}{60}{input\_computable},
 \lean{Packed}{114}{fixed\_target}, \lean{Packed}{117}{adjacent\_pair},
 \lean{Packed}{120}{weak\_target}.}
+\newpage
+\renewcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/2bce36fa819ad16d46757223650ff83f5b36a5bb}
+\runhead{APPENDIX E \quad / \quad RECOGNITION AT EVERY HEIGHT}
+\parthead{Keep one more bit of data}
+\textbf{Theorem.} For each compiled table, a two-counter program recognizes
+the relation $W_a\equiv W_b$ on all paired heights. All three tests $R$
+of Appendix D are complete in that model on the original input $n$.
+
+Code $G_n$ by $2n$ and $T_n$ by $2n+1$. Every application tree on $G,T$
+has a directed path to one of these stacks. Evaluate from the leaves using
+Appendix A. For $G_i\,G_j$ use $F(j-i)$ if $i\le j$, and $F(i-j-1)$ otherwise.
+The recursion for $F$ subtracts six until the index is at most seven.
+
+These codes distinguish full conversion classes. Cancel common prefixes as
+on page 2. Both $G\,a\,b$ and $T\,a\,b$ have head $b$, unlike $(T\,u)\,a\,b$.
+To separate $G,T$, cancel one prefix from $G\,a$ and $T\,a$. This would
+equate a stack with six prefixes to $a$. Applying each to fresh $b$ gives
+different heads. This also decides equality of arbitrary trees on $T,D\,T$.
+It leaves open what happens when $D$ can occur by itself.
+
+For the update tree $A$ let $u(c)$ be the code obtained by evaluating $A$
+on stack $c$. Even $A(y)=y\,y$ can switch bases, sending $0$ to $51$, then
+to $3$, then to $3$ again. By induction each iterate reduces to its computed
+stack. The orbit lemma and separation therefore give, without a lower bound,
+\[
+ W_a\equiv W_b\quad\Longleftrightarrow\quad
+ \exists i,j\ge0\quad u^i(2a)=u^j(2b).
+\]
+If $b$ is high and stationary, a meeting gives a forward weak path to
+$W_b$ itself. Unfold the call and evaluate its argument at each step.
+
+\parthead{A finite program for the update}
+Put $K=6^k$ and $L=12K$. For some even cutoff $C$ and naturals $s_r$,
+\[
+ u(C+r+Lq)=u(C+r)+q s_r \qquad(0\le r<L,\ q\ge0).
+\]
+Indeed, adding $6K$ to a high $G$ height preserves its row $j$ and adds
+$K$ to the quotient, even for $k=0$. The subtraction is exact by Appendix C.
+Thus $s_r=2(1+e_j)K$ for even $r$. On tall $T_n$ every tree gives a positive
+constant height or $n-a$ for fixed $a\ge0$. Start with $a=0$. For two children
+with constants or shifts indexed by $a,b$, the four products on page 5
+give $a*b,n-(a+b-1),n-(a+b),b*a$ respectively, once $n>a+b+1$ and
+both child rules hold. In the second case $a>0$. Thus odd slopes are zero
+or $L$. Choose $C$ large enough for both proofs.
+
+Test and decrement the input up to $C$ times, using fixed outputs for early
+zeros. Then count full groups of $L$ in scratch. The remainder $r$ selects
+the starting output and the amount to add per group. This implements $u$.
+
+\parthead{Two clocks}
+Write $\langle i,j\rangle=2^i(2j+1)-1$. At trials $m=0,1,\ldots$ decode
+$m=\langle i,j\rangle$. Restore the seeds from the saved input, iterate and
+compare. Use $(a,b)$ from the input pair, $(n,h_*)$ or $(n,n+1)$.
+Of the ten registers in Appendix D, reserve two for the input and trial,
+two for clocks, three for values and three for scratch. Subtract in pairs
+to test equality. Each failed trial advances in positive finite time.
+Hence the program halts exactly at a witness. Appendix D supplies the
+reductions and the diagonal. \hfill$\square$
+\checks{\lean{DataWords}{117}{unique}, \lean{DataOrbit}{97}{word\_iff},
+\lean{DataOrbit}{115}{forward}, \lean{TotalUpdate}{102}{affine},
+\lean{AffineCode}{258}{realize}, \lean{TimePairs}{136}{complete},
+\lean{Raw}{110}{paired}, \lean{Raw}{127}{adjacent\_pair}.}
+\newpage
+\runhead{APPENDIX F \quad / \quad UNIVERSAL EQUIVALENCE}
+\parthead{A reduction that acts on each input separately}
+\textbf{Theorem.} One choice of the three letters gives all three complete
+tests and a universal computably enumerable equivalence relation
+$E(a,b)\iff W_a\equiv W_b$. For each equivalence relation $S$ with a
+recognizable graph there is a total computable $g$ with
+\[
+ x\,S\,y\quad\Longleftrightarrow\quad E(g(x),g(y))\qquad\text{for all }x,y.
+\]
+Use Appendix D with output at the list length. Appendix E recognizes $E$.
+The link to Turing computability uses the external simulation on page 4.
+Ershov described these relations by intersecting orbits of partial functions
+(\href{https://arxiv.org/pdf/1012.0944\#page=3}{Gao and Gerdes, \S2, Def.~2.1}).
+Here we use a total function with a stage counter.
+
+\textbf{Find a representative.} Fix a recognizer $p$ of the paired graph of
+$S$. Start at $\langle 0,x\rangle$. At $\langle t,z\rangle$, take $y$ to be
+the exponent of two in $t+1$. Give $p$ on $\langle z,y\rangle$ up to $t$
+instruction lookups. If it sees a missing instruction replace $z$ by
+$\min(z,y)$. Otherwise keep $z$. In either case raise $t$ by one.
+
+Each update stays in the class and never increases $z$, so $z$ stabilizes.
+Any smaller member $y$ would be tried at arbitrarily late stages
+$\langle y,j\rangle$ with enough time to force a decrease. Thus related inputs
+meet at their class minimum at a common late stage. Conversely any meeting
+implies relatedness.
+
+Keep $z,t,y$ in registers 3, 4, 8. Build the input power by doubling.
+Use 0--2 for the counters and address, 9 for the budget, 7 for success
+and 5, 6 for scratch. With budget left, consume a unit, then scan the fixed
+list by decrementing the address. Execute at zero. Running out of list
+sets success and clears the budget. Take the minimum by simultaneous
+decrements on success. Repack in register zero and clear all others.
+
+\parthead{One repeating interpreter}
+For any program $q$ computing a total function $f$, mark input $m$ at
+address zero in the interpreter state of Appendix D with $e=\mathrm{code}(q)$
+and $x=m$. Run to a missing instruction, clear the simulated address,
+restore the guard and return to zero. The output convention makes the next
+mark exactly that for $f(m)$.
+
+To certify the \emph{first} return, start the compiled command at address 2
+with continuation 0. Put two decrements of the empty physical scratch
+counter at 0 and 1, each jumping to 0 on success. Temporarily replace the
+first by an increment. Now every visit to 0 repeats the same state every
+two steps. The command from 2 reaches the specified output at 0, so its
+first visit already has that output. Restoring the first instruction
+preserves the run through that visit. Any meeting between marks advances
+to a common future mark. Marks determine $m$ by prime factorization.
+Thus machine meetings are exactly intersections of $f$-orbits.
+
+\textbf{Share the letters.} Append the halting interpreter at address $j$
+and clean once. Returning runs never leave the first part. The second uses
+$h(e,x)+2j$ with the joint $B$, even on the diagonal. For $g(x)$ use
+$h(\mathrm{code}(q),2x)$ with $q$ computing the update, since
+$\langle 0,x\rangle=2x$. Lean uses $6N+1$ in place of $1441$ here, with $N$
+the joint cutoff. Both preserve the zero tests. States are recovered by
+residue and prime factorization, so the orbit lemma gives the result. \hfill$\square$
+\checks{\lean{Ceer}{129}{meeting}, \lean{Budget}{150}{check\_ok},
+\lean{CeerCode}{163}{computable}, \lean{FirstReturn}{166}{first},
+\lean{UniversalOrbit}{156}{universal}, \lean{Combined}{137}{all\_tests},
+\lean{CeerUniversal}{44}{together}.}
 \end{document}
