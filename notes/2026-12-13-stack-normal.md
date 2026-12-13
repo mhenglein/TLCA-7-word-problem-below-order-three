@@ -12,7 +12,9 @@ The proof has two parts. Decide weak normalization even in the presence of free 
 
 A weak step contracts a saturated P in any application context. It translates to two β contractions. Write Pⁱ t for i successive prefixes P, associated to the right. The closed stacks are Sᵢ = Pⁱ P. A weak normal form need not be a lambda normal form.
 
-We use the [nonerasing normalization results](../sources/bibliography.md#nonerasing-reduction-and-normal-forms). A term built by application from P and variables has no vacuous abstraction. The same holds in all its β reducts. Each β contraction uses its argument at least once, so it cannot remove the last occurrence witnessing use of a surrounding binder. In this fragment an infinite β reduction rules out any β normal form, even one reached by a different choice of steps. Existence of a β normal form is equivalent to existence of a βη normal form. We may therefore reject from an infinite β path, or accept by constructing a β normal form. Normalize the latter by η alone. This terminates by size and preserves β normality, since the removed abstraction could not have been the operator of an application.
+We use the [nonerasing normalization results](../sources/bibliography.md#nonerasing-reduction-and-normal-forms). Here is the closure argument in detail. Say a term is nonerasing when the body of every abstraction contains its bound variable free. Translated atoms and variables have this property, and application preserves it. For nonerasing M,N, capture-avoiding substitution M[x:=N] preserves the property. The variable and application cases follow directly by induction. Under a binder λv choose v fresh for N and distinct from x. The induction hypothesis applies to the body, and each free v in the old body is still present. By the same induction the free variables of M[x:=N] are those of M except x, together with those of N if x was free in M. In a nonerasing redex (λx.M) N that condition always holds. Consequently the contractum has exactly the free variables of the redex. In any enclosing context the free-variable sets are therefore unchanged up to the root and the enclosing binders stay nonvacuous. Induction gives closure under every finite β path. In particular weak steps on words preserve their full sets of free variables.
+
+In this fragment an infinite β reduction rules out any β normal form, even one reached by a different choice of steps. Existence of a β normal form is equivalent to existence of a βη normal form. We may therefore reject from an infinite β path, or accept by constructing a β normal form. Normalize the latter by η alone. This terminates by size and preserves β normality, since the removed abstraction could not have been the operator of an application.
 
 If x x occurs as a subtree of b, reject every closed input except P itself. Every application tree with at least two leaves has a subtree P P. One β step there produces λz.b[P,z], containing another P P. Repeating at that occurrence gives the required infinite path. P itself is already β normal.
 
@@ -25,7 +27,7 @@ In addition to P, allow variable leaves. Every weak normal form is exactly one o
     Cᵢ       meaning Sᵢ,
     Oᵢ(V)    meaning Pⁱ V, where V = z W₁ … Wₘ,
 
-with z a variable, m ≥ 0 and all Wⱼ weak normal forms. This follows by inspecting the left spine. At a P head at most one argument is permitted. Strip such prefixes until the remaining word is P or has variable head. Write Oᵢ when recording only the index. A word with a variable cannot reduce to a closed word, since weak reductions preserve the set of free variables.
+with z a variable, m ≥ 0 and all Wⱼ weak normal forms. This follows by inspecting the left spine. At a P head at most one argument is permitted. Strip such prefixes until the remaining word is P or has variable head. Write Oᵢ when recording only the index. By Section 1 the free variables after a product are exactly the union of the operand sets. In particular a fork above an open leaf stays open, even if its other operand is closed.
 
 A product of two records is defined by finite evaluation. On a bare P and an inert head the answers are
 
@@ -60,7 +62,30 @@ Thus a bound is the maximum of zero, the starting closed index if present and th
 
 ### 2.3. The stopping test
 
-Use the strict rules depth first, evaluating every needed fork of b from its two children. Handle base cases, closed lookups and the immediate failure above directly. Keep earlier unfinished product calls on a path. If any earlier such pair is ≤ the current one, reject.
+Use the following algorithm on **actual** weak normal forms L,R. Write rec for the record projection. The path starts empty. All failures propagate immediately.
+
+    product(L,R,path):
+        p := (rec(L),rec(R))
+        if p is closed on both sides:
+            return the actual stack from the table, or fail
+        if L is the bare P or has variable head:
+            return the application L R
+        if p = (Oᵢ₊₁,Cⱼ), j > 0 and b contains y y:
+            fail
+        if q ≤ p for some q in path:
+            fail
+        write L = P M
+        return body(b,M,R,path extended with p)
+
+    body(tree,M,R,path):
+        at x return M
+        at y return R
+        at a fork (s t):
+            U := body(s,M,R,path)
+            V := body(t,M,R,path)
+            return product(U,V,path)
+
+Only unfinished calls are on the path. Sibling calculations share their ancestors but do not inherit each other's completed calls. The input tree itself is evaluated bottom up with an empty path at each product. A variable name or a list of its arguments may be ignored in the stopping test, never when inspecting the returned word below binders.
 
 This is sound. A successful computation for the original call would force a strictly smaller subproof for this later call. By Section 2.1 this gives a proof for the earlier call of smaller height than its own subproof. To rule out a nonminimal earlier subproof, start with a proof for the original call of least height **at every node**. This is possible by determinism of results and replacing each premise by a least-height proof, recursively. The contradiction follows. Equivalently, the least height strictly decreases on every required edge of a successful computation. A failure propagates since all constituent applications are needed.
 
@@ -70,7 +95,9 @@ If the computation did not stop there would be an infinite path, because each bo
 
 We next decide the existence of a β normal form for Pⁱ z, with z an inert variable. Call this test B(i). A weak normal form Pⁱ V, where V = v W₁ … Wₘ has variable head, is β normalizable exactly when B(i) holds and each Wⱼ is β normalizable.
 
-For necessity, each Wⱼ is a subterm. An infinite reduction of Pⁱ z would also lift after substituting V for a fresh z. Each β step remains a β step under capture-avoiding substitution. Either type of infinite path precludes normalization by Section 1. For sufficiency take a β normal form of Pⁱ z and substitute the variable-headed normal form of V for z. This is reachable by the corresponding substitutions and reductions of the copies of V. No new redex appears, because the inserted term has variable head. This works even when names elsewhere coincide, choosing z and the local binders fresh.
+For necessity, any infinite β path in Wⱼ lifts one step at a time at its fixed position in Pⁱ V, with all surrounding applications unchanged. If a term has no β normal form it has such a path, by repeatedly choosing a redex. Also any infinite β path from Pⁱ z lifts after substituting V for a fresh z. Indeed rename binders in each step to avoid capture. Each redex still contracts to the substituted contractum by the substitution rule, including when several copies of V occur. Section 1 rules out both kinds of infinite path when Pⁱ V normalizes.
+
+For sufficiency reduce Pⁱ z to a β normal form N. Substituting V for z throughout this path reaches N[z:=V]. Normalize each Wⱼ under the head v in each substituted copy. These occurrences are disjoint since they replaced distinct variable leaves. The resulting term is N with the same variable-headed normal form inserted at each free z. No new redex appears at a boundary, since the inserted head is a variable. This works even if the original V shares variable names with the surrounding term. Only the placeholder z and the local binders need to be fresh.
 
 B(0) succeeds. For i > 0 take the first β step
 
@@ -89,6 +116,12 @@ First weakly normalize the given closed input by the closed table. If that fails
 Use Section 2 on the body. Failure rejects. On success take a weak normal form and decompose it by the grammar of Section 2. At each open component use Section 3 and continue through the actual arguments of its variable head. At each closed component Sⱼ stop the traversal there. If j < i, test the closed stack recursively. If j ≥ i, reject. In fact Sⱼ contains a literal Sᵢ, so the displayed nonempty β reduction sequence has returned an occurrence of its own starting term. Repeating at that occurrence gives an infinite β path. The component is closed even beneath the new binder.
 
 Traversal is finite, all calls of B terminate and the only other recursive calls reduce i. This proves the theorem.
+
+### 4.1. A right comb where the second prefix fails
+
+Avoiding x x is insufficient, even for right combs. Take P x y = x (x (y y)). For a variable z, put D = z z. Opening S₁ gives λz.P (P D). This normalizes. In fact P D applied to any normalizing U reduces to D (D (U U)), which normalizes **when U U does**. To check P (P D), open to λt.(P D) ((P D) (t t)). Here the inner application on t t reduces to a term with variable head z and normal arguments. Its self-application is again normalizable, so the outer application also normalizes.
+
+Now S₂ opens to λz.S₁ (S₁ D). Weakly, S₁ D reduces to T = P (P (D D)). The outer S₁ T reduces to P (P (T T)). With M = P (D D) we have T T → M (M (T T)), and can repeat inside. Thus S₂ has no βη normal form. The infinite path is entirely below a binder after the opening step.
 
 ## 5. What equality tests follow
 
