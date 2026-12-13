@@ -4,6 +4,8 @@ import FrontierResearch.ChurchRosser
 import FrontierResearch.Nonlinear
 import FrontierResearch.Traces
 import FrontierResearch.Colors
+import FrontierResearch.WeakOpen
+import FrontierResearch.ReadyBound
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -74,3 +76,18 @@ import FrontierResearch.Colors
 #print axioms FrontierResearch.Colors.raise_pair
 #print axioms FrontierResearch.Colors.all_distances
 #print axioms FrontierResearch.Colors.no_finite_colors
+#print axioms FrontierResearch.WeakOpen.Parallel.triangle
+#print axioms FrontierResearch.WeakOpen.Parallel.path
+#print axioms FrontierResearch.WeakOpen.confluence
+#print axioms FrontierResearch.ReadyBound.Small.after
+#print axioms FrontierResearch.ReadyBound.no_terminal
+#print axioms FrontierResearch.ReadyBound.Good.step
+#print axioms FrontierResearch.ReadyBound.reflect_terminal
+#print axioms FrontierResearch.ReadyBound.Good.renamed
+#print axioms FrontierResearch.ReadyBound.Reach.move
+#print axioms FrontierResearch.ReadyBound.Reach.probe
+#print axioms FrontierResearch.ReadyBound.Reach.good
+#print axioms FrontierResearch.ReadyBound.ready_small
+#print axioms FrontierResearch.ReadyBound.keeps_one
+#print axioms FrontierResearch.ReadyBound.two_names
+#print axioms FrontierResearch.ReadyBound.impossible_partial

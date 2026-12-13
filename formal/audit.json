@@ -516,6 +516,107 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.WeakOpen.Parallel.triangle",
+      "module": "FrontierResearch.WeakOpen",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.WeakOpen.Parallel.path",
+      "module": "FrontierResearch.WeakOpen",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.WeakOpen.confluence",
+      "module": "FrontierResearch.WeakOpen",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ReadyBound.Small.after",
+      "module": "FrontierResearch.ReadyBound",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ReadyBound.no_terminal",
+      "module": "FrontierResearch.ReadyBound",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ReadyBound.Good.step",
+      "module": "FrontierResearch.ReadyBound",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ReadyBound.reflect_terminal",
+      "module": "FrontierResearch.ReadyBound",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ReadyBound.Good.renamed",
+      "module": "FrontierResearch.ReadyBound",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ReadyBound.Reach.move",
+      "module": "FrontierResearch.ReadyBound",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ReadyBound.Reach.probe",
+      "module": "FrontierResearch.ReadyBound",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ReadyBound.Reach.good",
+      "module": "FrontierResearch.ReadyBound",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ReadyBound.ready_small",
+      "module": "FrontierResearch.ReadyBound",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ReadyBound.keeps_one",
+      "module": "FrontierResearch.ReadyBound",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ReadyBound.two_names",
+      "module": "FrontierResearch.ReadyBound",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ReadyBound.impossible_partial",
+      "module": "FrontierResearch.ReadyBound",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }
