@@ -78,6 +78,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-nonlinear
   - Next: Justify the decomposition at the final unsaturated head for the rest of the identity lemma.
 
+- [A019: Repeated arguments as freely supplied values](../research/approaches/A019.md) (completed)
+  - Owner: Codex TLCA-7-repeat
+  - Next: Test a bare binary atom receiving different expressions of its second argument.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -139,6 +143,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C015: Closed Barendregt numerals in the full alphabet](../research/claims/C015.md) (supported)
   - Owner: Codex TLCA-7-numeral
   - Next: Test other representations against the identity condition.
+
+- [C016: Freely passing K and repeated arguments](../research/claims/C016.md) (supported)
+  - Owner: Codex TLCA-7-repeat
+  - Next: Test a bare binary atom receiving different expressions of its second argument.
 
 ## Experiments
 

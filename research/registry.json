@@ -632,6 +632,39 @@
       "reviews": [
         "reviews/nonlinear.md"
       ]
+    },
+    {
+      "id": "A019",
+      "title": "Repeated arguments as freely supplied values",
+      "status": "completed",
+      "path": "research/approaches/A019.md",
+      "owner": "Codex TLCA-7-repeat",
+      "next_step": "Test a bare binary atom receiving different expressions of its second argument.",
+      "depends_on": [
+        "C012",
+        "C013"
+      ],
+      "evidence": [
+        "notes/2026-12-13-repeat.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C016",
+      "title": "Freely passing K and repeated arguments",
+      "status": "supported",
+      "path": "research/claims/C016.md",
+      "owner": "Codex TLCA-7-repeat",
+      "next_step": "Test a bare binary atom receiving different expressions of its second argument.",
+      "depends_on": [
+        "A019"
+      ],
+      "evidence": [
+        "notes/2026-12-13-repeat.md"
+      ],
+      "reviews": [
+        "reviews/repeat.md"
+      ]
     }
   ]
 }
