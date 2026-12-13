@@ -514,16 +514,19 @@ operator $a$. Thus
  \le h(S(a)\,u)+b+b\,h(a)
  = h(S(a)\,u)+b\,h(S(a))\le L.
 \]
-Finally let $u=P$. The new height is at most $J+b$. A partial used as
-a child of a new site comes either from $x$, giving $a$, or from a proper
-subtree $y\,T$, of height at most $b$ after substitution by test 3.
-If $x$ supplies the argument of a new call, the operator giving $R$ is
-either $x$ with $a=R$, or $y\,y$. Test 2 excludes the latter.
+Finally let $u=P$. The height is at most $J+b$. A partial child of a
+new site is $a$ from $x$, or comes from a proper $y\,T$ and has height
+at most $b$ by test 3. The whole $B$, even $y\,(x\,x)$, is exempt.
+$D(a)\,B(a,u)$ places it on the right. We request $B(a,u)$ alone,
+so its root cannot be a child of a site within that request.
+If $x$ supplies a call's argument, its operator $R$ can only come
+from $x$ with $a=R$, or from $y\,y$ (excluded by test 2).
 \end{proof}
 
 \begin{lemma}\label{iterate}
 For admissible $R\,u$, every $F^i(u)$ is admissible and has height
-at most $L+ib$.
+at most $L+ib$. This concerns the state alone. The search removes
+$R$ before visiting it and needs no such bound on all $R\,F^i(u)$.
 \end{lemma}
 \begin{proof}
 Initially $h(u)\le L$, and $h(u)\le M$ if partial. Each step adds at
@@ -538,29 +541,35 @@ becomes a partial. For an application to become a partial operator we
 would need $(x\,T)\,U$, excluded by test 2. This proves the induction.
 \end{proof}
 
+A certificate for $s,t$ at cost $n$ proves either $s\eqb t$ or
+$D(s)\eqb D(t)$ at that cost. Both imply equality by Lemma~\ref{copies}.
+
+\begin{lemma}\label{cert}
+For distinct $s,t$ with a certificate of cost $n$, some successful
+clause uses only children with certificate costs strictly below $n$.
+For partials it suffices to request their stored arguments.
+\end{lemma}
+\begin{proof}
+For direct proofs of $S(a)\eqb S(c)$, Lemma~\ref{copies} gives
+$a\eqb c$ or $D(a)\eqb D(c)$ at cost $j<n$. For saturated words use
+the cheaper premises of Section~\ref{clauses}. Separation excludes all other cases.
+
+For a proof on doubles, the ranks of $s,t$ agree and exceed one since
+they differ. Lemma~\ref{both} at cost $n$ gives either a direct proof
+on $s,t$ at $j<n$, or $s=S(a),t=S(c)$ with a proof of $D(a)\eqb D(c)$
+at $j<n$. In the first case use the direct argument at $j$. In the
+second the proof at $j$ certifies $a,c$.
+\end{proof}
+
 \begin{proof}[Proof of Theorem~\ref{site}]
-The clock bound in Section~\ref{clauses} is at most
-$N_*=4L+2b+\ell$ for two admissible calls since rank never exceeds
-height. At a non-call site, $D(a)$ and $B(a,u)$ have height at
-most $L+b$. By Lemma~\ref{iterate} the required call states have height
-at most $H=L+N_* b$. Since all other direct requests are subtrees,
-these bounds cover all required choices except possibly the double
-alternative for partials. We show it is dispensable.
-
-Certify a pair $s,t$ at cost $n$ by a proof at that cost of either
-$s\eqb t$ or $D(s)\eqb D(t)$. Lemma~\ref{copies} makes the second
-sufficient. Accept identical trees. For a direct proof on distinct
-partials, Lemma~\ref{copies} gives a cheaper certificate for their stored
-arguments. For a direct proof on saturated words use Section~\ref{clauses}.
-
-For a proof on the doubles, $s,t$ have equal rank, above one since they
-differ. By Lemma~\ref{both} there is a cheaper direct proof on $s,t$,
-or $s=S(a),t=S(c)$ with a cheaper proof on $D(a),D(c)$. In the latter
-case request just $a,c$. Thus minimum certificate costs decrease along
-one successful choice. Taking $K=H$ in the search below keeps these
-choices inside the bounds. Indeed a required vertex has rank at most
-$H$, so the preliminary split above rank $K+1$ is never needed on
-these paths. Other successes are sound as before.
+For admissible calls the clock in Section~\ref{clauses} is at most
+$N_*=4L+2b+\ell$ since rank is bounded by height. By Lemma~\ref{iterate}
+the requested states have height at most $H=L+N_*b$. At a non-call site
+$D(a),B(a,u)$ have height at most $L+b$ and satisfy Lemma~\ref{local}.
+Other required children are subtrees. Take $K=H$ below. On the choices
+of Lemma~\ref{cert} ranks stay at most $H$, so no high-rank split occurs.
+Minimum certificate costs strictly decrease, preventing any repetition
+on a successful path chosen this way. Other successes are sound as before.
 \end{proof}
 
 \clearpage
