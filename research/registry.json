@@ -1059,6 +1059,30 @@
       "reviews": [
         "reviews/bounded-reducts.md"
       ]
+    },
+    {
+      "id": "E008",
+      "title": "Concrete checks for name comparisons",
+      "status": "completed",
+      "path": "experiments/records/E008.md",
+      "owner": "Codex TLCA-7-names-check",
+      "next_step": "Test new examples that require information at unready applications.",
+      "depends_on": [
+        "C022",
+        "C021",
+        "E007"
+      ],
+      "evidence": [
+        "experiments/names/README.md",
+        "experiments/names/names.py",
+        "experiments/names/controls.py",
+        "experiments/names/check_names.py",
+        "experiments/states/blocks.py",
+        "experiments/states/check_states.py",
+        "experiments/states/examples.py",
+        "results/names.json"
+      ],
+      "reviews": []
     }
   ]
 }

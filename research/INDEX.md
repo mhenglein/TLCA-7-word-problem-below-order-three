@@ -238,6 +238,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-states-check
   - Next: Use the C K and K K obstruction as a test for certificates with shared variable names.
 
+- [E008: Concrete checks for name comparisons](../experiments/records/E008.md) (completed)
+  - Owner: Codex TLCA-7-names-check
+  - Next: Test new examples that require information at unready applications.
+
 ## Questions
 
 - [Q001: Does each unequal pair admit a finite table?](../research/questions/Q001.md) (resolved)
