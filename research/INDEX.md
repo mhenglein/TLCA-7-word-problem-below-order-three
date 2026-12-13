@@ -206,6 +206,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-tagged
   - Next: Verify the exact comparator and diagonal cancellation in Lean.
 
+- [A051: Verify the comparator for mixtures of counted binary atoms](../research/approaches/A051.md) (completed)
+  - Owner: Codex TLCA-7-tagged-formal
+  - Next: Test larger families that retain the final argument but use other updates.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -379,6 +383,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C043: Deciding arbitrary mixtures of the atoms Pₘ](../research/claims/C043.md) (supported)
   - Owner: Codex TLCA-7-tagged
   - Next: Test updates given by arbitrary trees instead of diagonal powers.
+
+- [C044: A verified decision procedure for mixed counted binary heads](../research/claims/C044.md) (established)
+  - Owner: Codex TLCA-7-tagged-formal
+  - Next: Distinguish injectivity from an effective comparison of different updates.
 
 ## Experiments
 

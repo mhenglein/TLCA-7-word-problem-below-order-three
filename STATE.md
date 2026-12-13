@@ -72,6 +72,10 @@ The [four-page two-name paper](output/pdf/two.pdf) gives the exact comparison, t
 
 [C043](research/claims/C043.md) gives a decision algorithm for all closed application trees over Pₘ x y = (x x) Dᵐ(y) x, where D(t) = t t and each leaf may have any index m ≥ 0. [The proof](notes/2026-12-13-tagged.md) recovers words from their self-applications and descends the original input trees. [The review](reviews/tagged.md) covers the mixed cases. This excludes erasing and other proper atoms.
 
+[C044](research/claims/C044.md) proves in Lean that [the executable comparator](formal/FrontierResearch/DecideTagged.lean#L128) decides unrestricted βη on this binary family. [The static review](reviews/tagged-formal.md) checks the grammar, list convention and termination. [A051](research/approaches/A051.md) includes a separate executable check on 221,841 small pairs.
+
+[Clean replay of 3f04e84](results/tagged-check.json) passed 35 tooling tests, all eight experiments, 249 exact axiom reports and kernel replay for 26 modules. All 325 tracked source hashes and eight saved outputs matched. The complete audit built the previously missing Origins module. Reproduce with `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-tagged-replay` using an unused output path.
+
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
 The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) now proves the full unary comparison in Lean using [general βη Church-Rosser](formal/FrontierResearch/ChurchRosser.lean). The mixed specialization is a common-reduct criterion. It gives no termination test for arbitrary pairs. See [review](reviews/church-rosser.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/28).
