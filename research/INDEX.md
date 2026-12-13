@@ -150,6 +150,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-collisions-formal
   - Next: Test whether the examples can occur in comparisons of closed inputs.
 
+- [A037: Disjunction in four pages](../research/approaches/A037.md) (completed)
+  - Owner: Codex TLCA-7-disjoin-paper
+  - Next: Limit merging of names to comparisons where one side can discard all but one.
+
+- [A038: Three names in every proof from closed inputs](../research/approaches/A038.md) (completed)
+  - Owner: Codex TLCA-7-three
+  - Next: Check that the finite set of names is maintained through all premises in Lean.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -275,6 +283,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C031: No fixed range reflects equality on passive words in Lean](../research/claims/C031.md) (established)
   - Owner: Codex TLCA-7-collisions-formal
   - Next: Characterize which generators can appear together after a closed input acquires variable arguments.
+
+- [C032: Three names suffice at every comparison from closed inputs](../research/claims/C032.md) (supported)
+  - Owner: Codex TLCA-7-three
+  - Next: Test coverage for fixed finite states under the modified probe rule.
 
 ## Experiments
 
