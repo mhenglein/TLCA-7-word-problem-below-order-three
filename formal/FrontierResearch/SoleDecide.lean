@@ -76,8 +76,8 @@ def Clear (A : Body) (n : Nat) (ps : Seen) : Prop :=
 theorem cheaper (g : Clear A n ps) (h : i ≤ n) : Clear A i ps :=
   fun p q => g p (Nat.le_trans q h)
 
-theorem complete (safe : Safe A) (a : FromY A (d+1)) (b : 1 ≤ k) (c : size A ≤ k)
-    (p : Good k s) (q : Good k t) (g : Clear A n ps)
+theorem completeOn {Q : Shape → Prop} (dom : Domain A k Q) (a : FromY A (d+1))
+    (p : Q s) (q : Q t) (g : Clear A n ps)
     (e : D n (word A s) (word A t)) : visit A d k ps s t = true := by
   induction n using Nat.strongRecOn generalizing s t ps with
   | ind n ih =>
@@ -95,24 +95,29 @@ theorem complete (safe : Safe A) (a : FromY A (d+1)) (b : 1 ≤ k) (c : size A �
         cases t with
         | x => cases Nat.not_lt_zero _ z
         | fork m w =>
-          obtain ⟨⟨i,h,f⟩,⟨j,o,f'⟩⟩ := children e (high p y _) (high q z _)
+          obtain ⟨⟨i,h,f⟩,⟨j,o,f'⟩⟩ := children e (high (dom.good p) y _) (high (dom.good q) z _)
             (use_word A (.fork l o₁)) (use_word A (.fork m w))
           exact Bool.and_eq_true_iff.mpr
-            ⟨ih i h (left p) (left q) (cheaper g (Nat.le_of_lt h)) f,
-              ih j o (right p) (right q) (cheaper g (Nat.le_of_lt o)) f'⟩
+            ⟨ih i h (dom.parts p).1 (dom.parts q).1 (cheaper g (Nat.le_of_lt h)) f,
+              ih j o (dom.parts p).2 (dom.parts q).2 (cheaper g (Nat.le_of_lt o)) f'⟩
     · rename_i y
       have bound : ∀ u, Good k u → r u ≤ k+1 → ht u ≤ limit k :=
         fun _ h l => Nat.le_trans (height_bound h) (Nat.mul_le_mul_left k (Nat.succ_le_succ l))
       have fresh : Fresh k ps s t :=
-        ⟨bound s p (by omega),bound t q (by omega),fun f => g f (Nat.le_refl _) e⟩
+        ⟨bound s (dom.good p) (by omega),bound t (dom.good q) (by omega),fun f => g f (Nat.le_refl _) e⟩
       rw [dif_pos fresh]
-      refine SoleGraph.complete safe a b c ?_ p q e
+      refine dom.complete a ?_ p q e
       rintro u v l r ⟨i,h,w⟩
       refine ih i h l r ?_ w
       intro s₁ t₁ j m z f
       rcases List.mem_cons.mp m with m|m
       · cases m; exact short ⟨_,by omega,f⟩
       · exact g m (by omega) f
+
+theorem complete (safe : Safe A) (a : FromY A (d+1)) (b : 1 ≤ k) (c : size A ≤ k)
+    (p : Good k s) (q : Good k t) (g : Clear A n ps)
+    (e : D n (word A s) (word A t)) : visit A d k ps s t = true :=
+  completeOn (safeDomain safe b c) a p q g e
 
 def unary (s : Shape) := s.fill Word.app (.atom (.fork .x .x))
 
