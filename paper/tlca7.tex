@@ -470,4 +470,258 @@ the model. The upper bound for $R$ on page 4 uses enumeration.
 \lean{Hardness}{73}{diagonal}, \lean{Packed}{60}{input\_computable},
 \lean{Packed}{114}{fixed\_target}, \lean{Packed}{117}{adjacent\_pair},
 \lean{Packed}{120}{weak\_target}.}
+\newpage
+\renewcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/2bce36fa819ad16d46757223650ff83f5b36a5bb}
+\setlength{\parskip}{4.5pt}
+\runhead{APPENDIX E \quad / \quad RECOGNITION AT EVERY HEIGHT}
+\parthead{Keep one more bit of data}
+\textbf{Theorem.} For each compiled table, a two-counter program recognizes
+the relation $W_a\equiv W_b$ on all paired heights. All three tests $R$
+of Appendix D are complete in that model on the original input $n$.
+
+Code $G_n$ by $2n$ and $T_n$ by $2n+1$. Every application tree on $G,T$
+has a directed path to one of these stacks. Evaluate from the leaves using
+Appendix A. For $G_i\,G_j$ use $F(j-i)$ if $i\le j$, and $F(i-j-1)$ otherwise.
+The recursion for $F$ subtracts six until the index is at most seven.
+
+Cancel equal prefixes by page 2. If only one side has prefixes left,
+apply both to fresh $a,b$. Both bare bases give head $b$, whereas
+$(T\,u)\,a\,b$ gives head $a$. At equal heights only $G$ versus $T$ needs
+a test. From $G\,a\equiv T\,a$ cancel one prefix, using Appendix A.
+This would give $T^6v\equiv a$ for some $v$. Applying both to $b$ again
+gives heads $b$ and $a$. Thus codes decide conversion. No bare $D$ is
+needed since the seeds use $G=D\,T$ and updates only copy and apply.
+
+For the update tree $A$ let $u(c)$ be the code obtained by evaluating $A$
+on stack $c$. Even $A(y)=y\,y$ can switch bases, sending $0$ to $51$, then
+to $3$, then to $3$ again. By induction each iterate reduces to its computed
+stack. The orbit lemma and separation therefore give, without a lower bound,
+\[
+ W_a\equiv W_b\quad\Longleftrightarrow\quad
+ \exists i,j\ge0\quad u^i(2a)=u^j(2b).
+\]
+If $b$ is high and stationary, a meeting gives a forward weak path to
+$W_b$ itself. Unfold the call and evaluate its argument at each step.
+
+\parthead{A finite program for the update}
+Put $K=6^k$ and $L=12K$. For some even cutoff $C$ and naturals $s_r$,
+\[
+ u(C+r+Lq)=u(C+r)+q s_r \qquad(0\le r<L,\ q\ge0).
+\]
+Indeed, adding $6K$ to a high $G$ height preserves its row $j$ and adds
+$K$ to the quotient, even for $k=0$. The subtraction is exact by Appendix C.
+Thus $s_r=2(1+e_j)K$ for even $r$. On tall $T_n$ every tree gives a positive
+constant height or $n-a$ for fixed $a\ge0$. Start with $a=0$. For two children
+with constants or shifts indexed by $a,b$, the four products on page 5
+give $a*b,n-(a+b-1),n-(a+b),b*a$ respectively, once $n>a+b+1$ and
+both child rules hold. In the second case $a>0$. Thus odd slopes are zero
+or $L$. At each fork take the maximum of both child bounds and $a+b+2$,
+starting at zero. Let $C/2$ exceed the resulting bound, the last offset
+and $N$. Evaluate every code below $C+L$ by Appendix A. Subtract
+$u(C+r)$ from $u(C+r+L)$ to compute $s_r$ by the same method.
+
+Test and decrement the input up to $C$ times, using fixed outputs for early
+zeros. Then count full groups of $L$ in scratch. The remainder $r$ selects
+the starting output and the amount to add per group. This implements $u$.
+
+\parthead{Two clocks}
+Write $\langle i,j\rangle=2^i(2j+1)-1$. At trials $m=0,1,\ldots$ decode
+$m=\langle i,j\rangle$. Restore the seeds from the saved input, iterate and
+compare. Use $(a,b)$ from the input pair, $(n,h_*)$ or $(n,n+1)$.
+Of the ten registers in Appendix D, reserve two for the input and trial,
+two for clocks, three for values and three for scratch. Subtract in pairs
+to test equality. Each failed trial advances in positive finite time.
+Hence the program halts exactly at a witness. Appendix D supplies the
+reductions and the diagonal. \hfill$\square$
+\checks{\lean{DataWords}{117}{unique}, \lean{DataOrbit}{97}{word\_iff},
+\lean{DataOrbit}{115}{forward}, \lean{TotalUpdate}{102}{affine},
+\lean{AffineCode}{258}{realize}, \lean{TimePairs}{136}{complete},
+\lean{Raw}{110}{paired}, \lean{Raw}{127}{adjacent\_pair}.}
+\newpage
+\runhead{APPENDIX F \quad / \quad UNIVERSAL EQUIVALENCE}
+\parthead{A reduction that acts on each input separately}
+\textbf{Theorem.} One choice of the three letters gives all three complete
+tests and a universal computably enumerable equivalence relation
+$E(a,b)\iff W_a\equiv W_b$. For each equivalence relation $S$ with a
+recognizable graph there is a total computable $g$ with
+\[
+ x\,S\,y\quad\Longleftrightarrow\quad E(g(x),g(y))\qquad\text{for all }x,y.
+\]
+Use Appendix D with output at the list length. Appendix E recognizes $E$.
+The link to Turing computability uses the external simulation on page 4.
+Ershov described these relations by intersecting orbits of partial functions
+(\href{https://arxiv.org/pdf/1012.0944\#page=3}{Gao and Gerdes, \S2, Def.~2.1}).
+Here we use a total function with a stage counter.
+
+\textbf{Find a representative.} Fix a recognizer $p$ of the paired graph of
+$S$. Start at $\langle 0,x\rangle$. At $\langle t,z\rangle$, take $y$ to be
+the exponent of two in $t+1$. Give $p$ on $\langle z,y\rangle$ up to $t$
+instruction lookups. If it sees a missing instruction replace $z$ by
+$\min(z,y)$. Otherwise keep $z$. In either case raise $t$ by one.
+
+Each update stays in the class and never increases $z$, so $z$ stabilizes.
+Any smaller member $y$ would be tried at arbitrarily late stages
+$\langle y,j\rangle$ with enough time to force a decrease. Thus related inputs
+meet at their class minimum at a common late stage. Conversely any meeting
+implies relatedness.
+
+\parthead{A total program for one stage}
+Use Appendix D with registers numbered from zero. The input is a single
+number $\langle t,z\rangle$ held in the first virtual register. Divide its
+successor by two until odd to recover $t$ and $z$. Do the same on a copy
+of $t+1$ to recover $y$. Keep $z,t,y$ in registers 3, 4, 8. Make $2y+1$, multiply it by two $z$ times and subtract one.
+This forms $\langle z,y\rangle$. Starting with one, double that many times
+to get the simulated first counter.
+
+Registers 0--2 now hold $2^{\langle z,y\rangle},0,0$ for the two counters
+and the address. Put a copy of $t$ in register 9. Keep 5, 6 for scratch
+and 7 for a success bit, initially zero. While there is budget, consume
+one unit and dispatch down the fixed list $p$ by testing and decrementing
+the address. At zero, execute the selected instruction and write its new
+address. If the list runs out first, clear address and budget and set
+success. Thus $t=0$ never accepts, even on an empty list. A halt after
+$r$ live steps is detected for every $t\ge r+1$.
+
+Clear the simulation registers. On success count simultaneous decrements
+of $z,y$ to obtain the minimum. On failure use $z$. Pair the new value
+with $t+1$ as before. Clear all but register zero. Every loop is bounded
+by a finite value at entry or by the decreasing budget.
+
+The blocks of Appendix D implement these operations by the four physical
+instructions. Assign block addresses in sequence. A block exits to its
+continuation, a test branches to its two blocks and a loop body returns
+to the guard. Use the jump on page 4 for transfers. Induction on the
+command evaluation gives a positive finite path to the continuation,
+with scratch zero. Use list length for the outer continuation. Thus the
+program $q$ for one stage sends $(0,2^m,0)$ to $(|q|,2^{f(m)},0)$ for
+every $m$, where $f$ is this total update. The list $q$ depends only on $p$.
+\checks{\lean{Ceer}{61}{fair}, \lean{Ceer}{120}{least},
+\lean{Ceer}{129}{meeting}, \lean{Budget}{150}{check\_ok},
+\lean{CeerCode}{158}{round\_ok}, \lean{CeerCode}{163}{computable},
+\lean{Assembler}{100}{compiled}.}
+\newpage
+\runhead{APPENDIX F \quad / \quad RETURNING TO THE SAME ADDRESS}
+\parthead{One interpreter for every total function}
+Take any $q$ with the output convention on the previous page. Put
+$e=\mathrm{code}(q)$ and $V(e,m)=2^{2^m}\cdot7^e\cdot11$.
+The \emph{mark} for $m$ is the physical state $(0,V(e,m),0)$.
+The ten exponents start with $(2^m,0,0,e,1)$ followed by zeros.
+
+Use the interpreter of Appendix D to run $q$ until a missing instruction.
+At that point the first five exponents are $(2^{f(m)},0,|q|,e,0)$ and
+the others are zero. Clear the simulated address, restore the guard and
+return to physical address zero. The resulting state is exactly the mark
+for $f(m)$. This command is fixed. Only the initial counter contains $e$.
+
+\parthead{Why this is the first return}
+Start the compiled command at address 2 with continuation 0. At addresses
+0 and 1 put decrements of the physical scratch counter, each jumping to 0
+on success. From a mark both see zero and fall through to 2.
+
+For the proof only, replace instruction 0 by an increment of scratch.
+Starting at 2, the compiled command still reaches the prescribed output
+at 0. Its block proof uses only the instructions within that block.
+But once this modified run hits 0 it alternates between
+$(0,a,b)$ and $(1,a,b+1)$ for fixed $a,b$. Its first hit is therefore
+already the prescribed output. The real run from 2 agrees through that
+first hit since the two lists differ only at 0.
+
+It follows by iteration that all visits to address 0 from a mark are
+successive marks and occur arbitrarily late. If two runs meet anywhere,
+follow their identical futures to the next such visit. Their marks agree,
+so the corresponding iterates agree by injectivity of $V(e,\cdot)$.
+Conversely equal iterates give a meeting at the respective visits.
+
+\parthead{One table, two entries}
+Let $j$ be the length of this returning program. Append a second copy of
+the halting interpreter, starting at $j$ with continuation at the joint end.
+Redirect exits and add the two clearing loops of page 4 just once.
+A returning run never leaves its original list. A missing address there
+would block its next return. Thus neither the appended code nor cleanup
+changes any of its steps. The second entry stays in its own blocks until
+it exits to cleanup. It halts at the new length $\ell$ with both counters
+zero exactly when its simulated program halts.
+
+Use the joint $B$ and $N=1440B$ from page 3. Encode both starts with bit zero.
+\[
+\begin{array}{ll}
+ \text{Returning entry }0:&g(x)=B(6N+1)\,2^{V(\mathrm{code}(q),2x)},\\
+ \text{Halting entry }j:&h(e,x)+2j=1441B\,2^{V(e,x)}+2j .
+\end{array}
+\]
+Throughout either run the factor multiplying $B$ is its fixed padding
+times $2^a3^b$. Both paddings are one modulo six and at least $1441$,
+so every transient height exceeds $N$. Within each family read the
+control by residue and the counters by prime factorization. Page 2 now
+identifies conversion with machine meetings. In the first line use the
+stage program and $\langle0,x\rangle=2x$. In the second line the same
+fixed offset applies to the reduction and diagonal of Appendix D.
+All new constants are fixed before the input. \hfill$\square$
+\checks{\lean{FirstReturn}{166}{first}, \lean{UniversalOrbit}{94}{cycle\_ok},
+\lean{UniversalOrbit}{55}{transfer}, \lean{Combined}{28}{preserve},
+\lean{Combined}{93}{arithmetic\_eq}, \lean{Combined}{137}{all\_tests},
+\lean{CeerUniversal}{44}{together}.}
+\newpage
+\renewcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/9448f59915dd579b73e05c0bc29e8bd491ef02ef}
+\setlength{\parskip}{6pt}
+\runhead{APPENDIX G \quad / \quad A LIMIT ON TWO LETTERS}
+\parthead{Can we remove the third letter?}
+\textbf{Theorem.} No open word over $T,D$ is convertible to $P$ or to
+$(P\,P)\,u_1\cdots u_r$, for any $r\ge0$ and any open words $u_i$ over
+the full alphabet. This holds for every update tree $A$, even $A(y)=y$.
+
+More generally, allow any non-erasing unary and binary source alphabet in
+which no parameter occurs exactly twice. A different encoding could preserve
+the answers to equations without preserving individual conversion classes.
+
+\parthead{A count that survives tests with fresh variables}
+We use the
+\href{\src/output/pdf/head.pdf}{finite head criterion proved in the companion paper}.
+An open word can also have variables as leaves. Count these leaves in the
+word itself. Two translations are convertible exactly when their words
+have a finite proof using these rules.
+
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item Match identical variables.
+\item Compare applications by comparing both pairs of children.
+\item Contract a saturated head on either side, retaining trailing arguments.
+\item If either head is an unsaturated letter, apply both to the same fresh variable.
+\end{enumerate}
+
+The fresh test accounts for eta. The criterion includes steps under binders.
+Suppose every argument of each letter in $s$ occurs once or more than $k$
+times in its defining body. Suppose $s\equiv t$ where $t$ is a tree of
+variables alone. If a variable occurs at most $k$ times in $t$, its count
+in $s$ is exactly the same.
+
+Induct on the comparison proof. Matching variables gives the claim.
+At a split each target child satisfies the bound, so add the two counts.
+The target has no head step. A left head step stays in the same alphabet.
+By induction its result has the target count. Every argument containing
+the tracked variable must therefore have been copied just once. Finally,
+a fresh test leaves the target a pure tree and changes neither count.
+
+The multiplicities for $T$ are $1,1$, and for $D$ they are $21,3$.
+If even an open word $s$ on these letters equalled $P$, apply both to fresh
+$x,y$. The count of $x$ in $s\,x\,y$ is one. The pure target $(x\,x)\,A(y)$
+has two. Take $k=2$. Erasure would spoil the proof. With
+$B\,x\,z=(x\,x)(z\,x)$ and $K\,y\,u=y$, the word $B\,x\,(K\,y)$
+reduces to $(x\,x)\,y$ although no parameter occurs twice.
+
+\parthead{Why replacing the loop also fails}
+Induct on a proposed proof comparing an allowed open word to
+$(P\,P)\,u_1\cdots u_r$. The variable rule cannot apply. A left step
+preserves the allowed alphabet. A right step requires $r>0$ and replaces
+$u_1$ by $A(u_1)$, retaining the head $P\,P$. A fresh test adds an argument.
+In each case a smaller proof would have the same forbidden form.
+At a split, keep the comparison of the left children. It has one fewer
+argument if $r>0$. If $r=0$ it compares an allowed word to $P$, already
+excluded. This exhausts the rules. \hfill$\square$
+
+Whether some fixed pair suffices for undecidability remains open here.
+\checks{\lean{Traces}{177}{open\_iff}, \lean{Multiplicity}{94}{small},
+\lean{Multiplicity}{122}{open\_obstruction}, \lean{Multiplicity}{180}{erase},
+\lean{SpineBarrier}{33}{exclude}, \lean{SpineBarrier}{45}{no\_loop},
+\lean{SpineBarrier}{49}{no\_word}.}
 \end{document}
