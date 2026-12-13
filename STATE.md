@@ -1,6 +1,6 @@
 # Research state
 
-**The mixed βη problem remains open here.** [C019](research/claims/C019.md) gives an exact four-rule proof criterion for **all** inputs. [The proof](notes/2026-12-13-extensional.md) and [review](reviews/extensional.md) cover arbitrary conversion below binders. A fair search finds proofs of equality. The missing result is how to decide failure on every unequal pair, or prove that impossible. [Issue 62](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/62) records this distinction.
+**A candidate negative solution is under verification.** See [C059](research/claims/C059.md). [C019](research/claims/C019.md) gives an exact four-rule proof criterion for **all** inputs. [The proof](notes/2026-12-13-extensional.md) and [review](reviews/extensional.md) cover arbitrary conversion below binders. A fair search finds proofs of equality. The proposed reduction would rule out a decision procedure. [Issue 62](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/62) records this distinction.
 
 [The four-page counterexample](output/pdf/counter.pdf) has a [blind reconstruction](reviews/counter-paper.md), a [formal audit](reviews/counter-formal.md) and a [clean kernel replay](results/counter-check.json) covering 341 declarations in 30 modules. [C055](research/claims/C055.md) gives the precise formal statement.
 
@@ -113,6 +113,14 @@ The [independent review of C054](reviews/counter.md) checks the forward head ste
 [Fresh verification of 1494b99](results/counter-check.json) passed using Python 3.12.5 and Lean 4.33.1. The combined check for C053 and C055 matched 390 tracked file hashes and all ten experiment outputs byte for byte. It passed 35 tooling tests, audited 341 exact axiom sets and replayed all 30 listed modules with the kernel checker.
 
 The [four-page argument](output/pdf/counter.pdf) uses a direct closure proof under binders. [Related work](sources/bibliography.md#finite-separation-and-proof-by-tree-automata) separates regular nonseparability from the use of automata to witness nontermination.
+
+[C056](research/claims/C056.md) gives a restricted comparison by keeping one unbounded count. The [review](reviews/drift.md) also records the failed two-block extension. This is separate from the exact mixed question.
+
+[C057](research/claims/C057.md) gives an explicit binary word changing six prefixes into seven, with the output base selected by the residue. The [bounded search](research/approaches/A066.md) only motivated the unbounded proof.
+
+[C058](research/claims/C058.md) gives a table compiler using application of the same argument alone. [Section 6](notes/2026-12-13-six.md#6-explicit-bound-for-the-formal-implementation) supplies all bounds for the version used in Lean.
+
+[C059](research/claims/C059.md) gives a candidate negative answer by [a reduction from two-counter halting](notes/2026-12-13-cm2.md). The three letters use both arguments. The [source audit](sources/bibliography.md#the-source-problem-and-arithmetic-precedents) identifies the external undecidability result. Formal verification and independent reading remain to be checked.
 
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
