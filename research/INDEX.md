@@ -96,7 +96,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A023: Verify the head comparison for every mixed word](../research/approaches/A023.md) (completed)
   - Owner: Codex TLCA-7-traces
-  - Next: Test whether finite automata can certify every inequality under the four rules.
+  - Next: Test states carrying variable names through applications, with the same names shared by both words.
+
+- [A024: Failure relations read by a finite automaton](../research/approaches/A024.md) (completed)
+  - Owner: Codex TLCA-7-states
+  - Next: Test states carrying variable names through applications, with the same names shared by both words.
 
 ## Claims
 
@@ -174,7 +178,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C019: Four proof rules on the full mixed alphabet](../research/claims/C019.md) (established)
   - Owner: Codex TLCA-7-extensional
-  - Next: Test whether finite automata can certify every inequality under the four rules.
+  - Next: Test states carrying variable names through applications, with the same names shared by both words.
+
+- [C020: Exact verification for a given state table](../research/claims/C020.md) (supported)
+  - Owner: Codex TLCA-7-states
+  - Next: Test states carrying variable names through applications, with the same names shared by both words.
 
 ## Experiments
 
@@ -204,4 +212,6 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Questions
 
-No records yet.
+- [Q001: Does each unequal pair admit a finite table?](../research/questions/Q001.md) (resolved)
+  - Owner: Codex TLCA-7-states
+  - Next: Test states carrying variable names through applications, with the same names shared by both words.
