@@ -96,8 +96,8 @@ alone would miss $A\equiv I$ in the example.
 
 \parthead{Why the labels retain both components}
 The only head step of $\Omega$ reproduces $\Omega$. So at the comparison
-of two labels, steps on either side change nothing. Neither side is ready.
-A finite proof must split. Apply the same reasoning twice more to the
+of two labels, steps on either side change nothing. Neither side is ready,
+so rule 4 is unavailable. Only a split can finish this stage. Apply the same reasoning twice more to the
 left children, exposing the two components. Conversely use congruence.
 Thus
 \[
@@ -118,8 +118,8 @@ No such word $w$ equals $I$. Otherwise $w z\equiv z$ for a fresh $z$.
 Only a left head step is possible, and it leaves the same situation.
 A finite proof is impossible.
 
-Suppose a label equals a tree. Steps keep those two classes, so a finite
-proof must split. Its right premise compares the label's final $I$ with
+Suppose a label equals a tree. Steps keep those two classes. Neither side
+is ready, so a finite proof must split. Its right premise compares the label's final $I$ with
 a label at a leaf or with a tree at a fork. Both are impossible.
 This explains the $I$ in $T$. See \lean{Shift}{120}{Shift.tag\_tree}.
 \newpage
@@ -149,7 +149,7 @@ Let $\sq W=W W$. For any trees $U,V$,
  \delta^m(U)\equiv\delta^n(V)\quad\text{for some }m,n\geq 0 .
 \]
 Indeed, until the first split, either side can only alternate
-$g W\to L g W\to g(\sq W)$. Neither form is ready. A finite proof
+$g W\to L g W\to g(\sq W)$. Neither form is ready, so rule 4 is unavailable. A finite proof
 must split, and its right premise gives exactly the displayed equality.
 Even a split of $g W$ against $L g Z$ compares $W$ with $Z$ on the right.
 The left comparison holds by $g\to L g$. Conversely unfold both sides
@@ -201,9 +201,10 @@ table is at most a constant plus 16 times the sum of the input sizes,
 counting copies. Each original symbol and each added symbol is therefore
 copied at most $16^{\lceil\log_2 k\rceil}$ times.
 
-\parthead{Every ready subword stays closed}
-Before substitution the words are application trees over variables
-and the closed pieces $g,h,\Omega,I$. A stack is a bare binary atom or
+\parthead{Ready subwords before substitution}
+This part applies only to $S_n,R_n$ \emph{before} substitution. Substituting
+$A x$ can introduce a ready subword with free $x$. The original pair
+consists of application trees over variables and the closed pieces $g,h,\Omega,I$. A stack is a bare binary atom or
 a binary atom applied to a stack. None of the four pieces can weakly
 reduce to a stack. The reducts of $g$ are $g$ with zero or more $L$
 prefixes, since only the innermost $g$ can step. For $h$ use $B$
