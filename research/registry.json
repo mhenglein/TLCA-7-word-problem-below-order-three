@@ -1455,6 +1455,45 @@
       "reviews": [
         "reviews/disjoin-paper.md"
       ]
+    },
+    {
+      "id": "A038",
+      "title": "Three names in every proof from closed inputs",
+      "status": "completed",
+      "path": "research/approaches/A038.md",
+      "owner": "Codex TLCA-7-three",
+      "next_step": "Check that the finite set of names is maintained through all premises in Lean.",
+      "depends_on": [
+        "C019",
+        "C025",
+        "C031"
+      ],
+      "evidence": [
+        "notes/2026-12-13-three.md"
+      ],
+      "reviews": [
+        "reviews/three.md"
+      ]
+    },
+    {
+      "id": "C032",
+      "title": "Three names suffice at every comparison from closed inputs",
+      "status": "supported",
+      "path": "research/claims/C032.md",
+      "owner": "Codex TLCA-7-three",
+      "next_step": "Test coverage for fixed finite states under the modified probe rule.",
+      "depends_on": [
+        "A038",
+        "C019",
+        "C025",
+        "C031"
+      ],
+      "evidence": [
+        "notes/2026-12-13-three.md"
+      ],
+      "reviews": [
+        "reviews/three.md"
+      ]
     }
   ]
 }

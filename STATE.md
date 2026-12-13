@@ -42,6 +42,8 @@ The [four-page paper](output/pdf/head.pdf) and [Lean equivalence](formal/Frontie
 
 The [disjunction paper](output/pdf/disjoin.pdf) gives the closed theorem, the two shifts and the limit of any fixed range of replacement names in four pages. The [blind reading](reviews/disjoin-paper.md) prompted an explicit example showing why the ready-subword assertion is only for the words before substitution.
 
+[C032](research/claims/C032.md) bounds variable names in a modified proof system for every original input. Keep each old name in turn, merge the rest and introduce a fresh variable. All three tests are required. The [proof](notes/2026-12-13-three.md) and [reading](reviews/three.md) show why the ready guard and reached domain matter. Word sizes remain unbounded.
+
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
 The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) now proves the full unary comparison in Lean using [general βη Church-Rosser](formal/FrontierResearch/ChurchRosser.lean). The mixed specialization is a common-reduct criterion. It gives no termination test for arbitrary pairs. See [review](reviews/church-rosser.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/28).
