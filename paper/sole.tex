@@ -93,7 +93,7 @@ Until Section~\ref{finite} assume only that $B$ has leftmost leaf $y$ at depth $
 \begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
 \item Compare a variable with itself.
 \item Split two applications and compare corresponding children.
-\item Take one head step on either side. This contracts $P\,u\,v$ to $D(u)\,B(u,v)$, leaving any further arguments in place.
+\item Take one \emph{head} step on either side. Contract the leading $P\,u\,v$ to $D(u)\,B(u,v)$, retaining all extra arguments. Never step inside an argument by this rule.
 \item If either word is $P$ or $P\,u$, apply both to the same fresh variable and compare the results.
 \end{enumerate}
 Fresh means absent from both words. Cost is the largest number of splits and fresh tests along a branch. Head steps are free, but proofs must be finite.
@@ -115,7 +115,7 @@ For saturated $h,k$, $h\,u\eqb k\,v$ exactly when $h\eqb k$ and $u\eqb v$.
 \end{lemma}
 
 \begin{proof}
-Until the first split, steps can only affect $h,k$ and keep them saturated. Restore these steps to the left premise. Both comparisons now have strictly lower cost. The converse is congruence. See \lean{SoleProof}{children}{89}.
+Until the first split, only head steps can occur. Each changes $h$ or $k$ and preserves saturation, leaving $u,v$ fixed. Prepend these same steps to the left premise at zero cost. Both premises cost strictly less. The converse is congruence. See \lean{SoleProof}{children}{89}.
 \end{proof}
 
 \paragraph{Three classes.} A closed word is bare $P$, partial $S(a)$, or saturated. Rank separates the bare word. A partial cannot equal a saturated word $h$, even an open one. Otherwise choose a least-cost proof. Rank forces $a$ to be an application. Steps on $h$ preserve saturation. A split would compare $P$ with an application, so we must test on a fresh $z$. At the first split of $S(a)\,z$ and $h'\,z$, the left side has either stayed put or stepped to $D(a)\,B(a,z)$ and then moved only in $D(a)$. In the first case we recover a cheaper counterexample. In the second, $B(a,z)$ must equal $z$, impossible by rank.
@@ -464,8 +464,12 @@ Here $A$ stores ordered pairs of literal closed trees on the current path.
 \quad Section~\ref{clauses}. Return true if any choice gives $V(l,k)\land V(u,v)$.
 \end{quote}
 The last line ranges over a Cartesian product of at most four choices.
-Rejecting different classes early only discards impossible alternatives.
-Each sibling uses its own copy of the path. The height check matters for the second theorem because some alternatives leave the bounds.
+Each sibling uses its own path. Rejecting different classes early is sound.
+On an out-of-bounds branch the high-rank split can lose an equality.
+Its success still proves equality by congruence. Completeness uses only the
+cheaper choices inside the bounds, where Lemma~\ref{result:61} makes that split
+exact. Every high-rank split decreases height, even outside the bounds.
+Only bounded pairs can extend the path.
 
 \section*{Lean verification}
 \raggedright
