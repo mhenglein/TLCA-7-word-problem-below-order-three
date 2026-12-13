@@ -6,7 +6,7 @@
 
     d(L) < 2   implies   U is a leaf.
 
-A uniform algorithm decides full untyped βη equality of all closed application trees over these letters together. Here η-normal means B is not M(x) y with y absent from M. Both bodies and inputs may be arbitrarily large.
+A uniform algorithm decides full untyped βη equality of all closed application trees over these letters together. Here η-normal means B is not M(x) y with y absent from M. There are no inner binders, so this is exactly the root test. Both bodies and inputs may be arbitrarily large.
 
 For example, P x y = x x x (y y) passes. More generally we may put any tree of the prescribed syntax in the third argument, provided the whole body passes the variable and η tests. In x x x (y y), y occurs only inside the last argument. This case is intentional.
 
@@ -28,19 +28,19 @@ U contains both inputs and is closed under taking children. Only additions of th
 
 **Key fact.** Every P a in U has a in A. Every P a b in U has both a,b in A. These are literal statements, before reduction.
 
-Inside A the assertions follow by taking subtrees. In a substituted body, a node is either inside an inserted argument or comes from a literal node L T. In the latter case the substituted operator has left depth at least d(L). If the node is P a or P a b, this operator has depth zero or one. Thus T was a leaf. Its value, the final argument, belongs to A. Repeating this argument at the operator P a gives the first argument as well. Finally a node added by the second part has last argument z and operator in V. This proves the fact.
+Inside A the assertions follow by taking subtrees. In a substituted body, a node is either inside an inserted argument or comes from a literal node L T. In the latter case the substituted operator has left depth at least d(L). If the node is P a or P a b, this operator has depth zero or one. Thus T was a leaf. Its value, the final argument, belongs to A. In P a b, the child P a also belongs to V by subtree closure. If this child falls inside an inserted word, a belongs to A by subtree closure of the input. Otherwise the same literal-node argument applied to P a gives a in A. Finally a node added by the second part has last argument z and operator in V. This proves the fact.
 
 ## Decision and proof
 
 On the finite square of U start with identical pairs. Repeatedly add a pair when one of the following conditions holds, in either orientation.
 
 1. Both words are applications, and both corresponding child pairs are present.
-2. One is exactly P a b, and the pair obtained by replacing it with B(a,b) is present.
+2. One entire word is exactly P a b with no trailing argument, and the pair obtained by replacing it with B(a,b) is present.
 3. Both words are closed, at least one is a partial, and their applications to z form a pair already present.
 
 The key fact and the definition of U keep all premises inside the square. The process stops. Soundness follows respectively from congruence, β and the fresh-variable rule.
 
-For completeness take a four-rule proof and induct on its cost. On either side keep the exact root steps before the first split, variable match or test. Once a head step is internal to an operator, it stays there until that rule because the operator remains unready. Omit these internal steps for the moment. A variable match is identical. At a split restore the steps in the operator premise. Both premises now compare children in U at strictly smaller cost. At a test restore the omitted steps inside the applications to the fresh variable. Readiness and free variables have not changed. A bare side forces identity. An open ready side must be P z by the key fact, and forces identity as well. In every remaining test the pair is closed with a partial side. Rename the fresh variable to z. The premise before any internal steps belongs to the square and has smaller proof cost. Induction supplies the required premises. Finally restore the retained exact root steps by condition 2. This proves completeness. In particular the procedure does not require a uniform size bound on internal reductions.
+For completeness take a four-rule proof and induct on its cost. On either side keep the exact root steps before the first split, variable match or test. Once a head step is internal to an operator, it stays there until that rule because the operator remains unready. For instance a head step on P a b c is internal to its operator P a b. Omit these internal steps for the moment. A variable match is identical. At a split restore the steps in the operator premise. Both premises now compare children in U at strictly smaller cost. At a test restore the omitted steps inside the applications to the fresh variable. Readiness and free variables have not changed. A bare side forces identity. An open ready side must be P z by the key fact, and forces identity as well. In every remaining test the pair is closed with a partial side. Rename the fresh variable to z. The premise before any internal steps belongs to the square and has smaller proof cost. Induction supplies the required premises. Finally restore the retained exact root steps by condition 2. This proves completeness. In particular the procedure does not require a uniform size bound on internal reductions.
 
 ## What breaks at the early positions
 

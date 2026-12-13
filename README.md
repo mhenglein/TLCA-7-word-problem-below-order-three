@@ -8,7 +8,7 @@
 
 **What changed.** [Lean now checks the simulation](formal/FrontierResearch/PairTape.lean) from any supplied binary Turing table to both two-letter comparisons. The same letter X does two jobs. With T it computes the next state. With itself it repeats the computation. Even [comparing consecutive inputs](research/claims/C082.md) is as hard as the halting problem.
 
-**What remains open.** [One fixed binary letter](research/questions/Q005.md) is the next question. For P x y = (x x) B(x,y), the [working paper](output/pdf/sole.pdf) gives two decision theorems. One covers [a grammar of mixed updates](formal/FrontierResearch/SoleDecide.lean#L137). The other covers [B = (y (y^m x)) y for every m](formal/FrontierResearch/SoleEdgeDecide.lean#L99), even though the next comparison can grow indefinitely. The gap is comparing two divergent inputs for the remaining non-erasing letters. The [earlier three-letter proof](output/pdf/three.pdf) also gives a forward weak reduction test and [represents every computably enumerable equivalence relation](research/claims/C076.md). We have not proved these stronger properties for the pair.
+**One fixed binary letter remains open.** The gap is comparing two divergent inputs for [the remaining non-erasing letters](research/questions/Q005.md). The [one-letter paper](output/pdf/sole.pdf) gives three Lean-checked decisions for P x y = (x x) B(x,y). The [latest](formal/FrontierResearch/SoleSiteDecide.lean#L73) bounds height only where an argument can change. Separate ordinary proofs cover [all left-associated bodies](research/claims/C096.md), [some nested arguments](research/claims/C097.md) and [nested calls](research/claims/C100.md).
 
 ## Why two letters work
 
@@ -22,9 +22,11 @@ For consecutive inputs, keep one bit different until halt. A one-instruction exa
 
     (17292, 17293) → (8646, 8647) → (8648, 8649) → (8648, 8648)
 
+The [earlier three-letter proof](output/pdf/three.pdf) also gives a forward weak reduction test and [represents every computably enumerable equivalence relation](research/claims/C076.md). These stronger properties remain unproved for the pair.
+
 ## What is verified
 
-[Lean](formal/README.md) checks the fixed alphabet, both directions of each reduction, the two-counter diagonal argument and finite positive certificates at every height. [The simulation](notes/minsky-1967.md) implements Minsky’s Theorem 14.1-1 for a specified tape model. [Page 8](output/pdf/tlca7.pdf#page=8) explains which ordinary computability facts still enter the classical statement. Codex wrote the proofs and papers. Both the [mathematical](reviews/pair-paper.md) and [formal](reviews/pair-formal.md) reviews are internal. The same applies to the [one-letter paper review](reviews/edge-paper.md), [formal review](reviews/edge-formal.md) and [simulation audit](reviews/sole-tape.md). We make no priority claim.
+[Lean](formal/README.md) checks the fixed alphabet, both directions of each reduction, the two-counter diagonal argument and finite positive certificates at every height. [The simulation](notes/minsky-1967.md) implements Minsky’s Theorem 14.1-1 for a specified tape model. [Page 8](output/pdf/tlca7.pdf#page=8) explains which ordinary computability facts still enter the classical statement. Codex wrote the proofs and papers. Both the [mathematical](reviews/pair-paper.md) and [formal](reviews/pair-formal.md) reviews are internal. The same applies to the [one-letter paper review](reviews/site-paper.md), [formal review](reviews/site-formal.md) and [simulation audit](reviews/sole-tape.md). We make no priority claim.
 
 Use Python 3.12 and Lean with Lake 4.33.1. No external Lean packages are needed.
 
@@ -32,7 +34,7 @@ Use Python 3.12 and Lean with Lake 4.33.1. No external Lean packages are needed.
 python3.12 scripts/check_formal.py
 ```
 
-For a clean run with experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See the [receipt](results/edge-check.json) and [exact axiom sets](formal/audit.json).
+For a clean run with experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See the [combined receipt](results/transfer-check.json), [replay record](research/approaches/A169.md) and [exact axiom sets](formal/audit.json).
 
 ## Papers and build instructions
 

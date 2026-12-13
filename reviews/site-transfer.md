@@ -1,0 +1,11 @@
+# Independent reading of CostTransfer
+
+13 December 2026 · [A180](../research/approaches/A180.md) · [revision 5514d7a](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/5514d7ab502bc889fc527da168a5c65c7180b4d7/formal/FrontierResearch/CostTransfer.lean)
+
+The independent Codex reader checked the Lean source and its imports without editing or running a build. The reader accepted the generic statement and found no Lean-level objection.
+
+* Given [WeakOpen.Path](../formal/FrontierResearch/WeakOpen.lean#L14) from x to s and from y to t, [backwards](../formal/FrontierResearch/CostTransfer.lean#L129) sends [D n s t](../formal/FrontierResearch/SoleProof.lean#L8) to D n x y. Symmetry supplies the second direction of transport on the other input. The conclusion uses exactly the same n. A split retains its two smaller bounds. A fresh test adds the same one to its premise index. Hence witnesses below n stay below n.
+* [Batch and Args](../formal/FrontierResearch/CostTransfer.lean#L10) separate a selected move along the head spine from contractions inside arguments. [commute](../formal/FrontierResearch/CostTransfer.lean#L69) copies each argument batch through the defining tree, including the case of zero copies. [Batch.probe](../formal/FrontierResearch/CostTransfer.lean#L93) shifts the original free variables before adding the fresh one. All open words are allowed.
+* [duplicate](../formal/FrontierResearch/CostTransfer.lean#L134) exercises an argument under duplication. [fresh](../formal/FrontierResearch/CostTransfer.lean#L144) uses a partial first projection and a fresh test. [needSplit](../formal/FrontierResearch/CostTransfer.lean#L153) rules out a matching variable application at index zero.
+
+The reader flagged the exact remaining formal gap. [A177](../research/approaches/A177.md) must separately show that the compressed states reduce to the actual states. The ordinary induction there gives a finite sequence by contracting each copy in its own context. A Lean application must provide those paths. The module does not prove the state equation, finite domain or [C100](../research/claims/C100.md). See [the independent ordinary reading](site-frozen.md) and [replay](../results/transfer-check.json).

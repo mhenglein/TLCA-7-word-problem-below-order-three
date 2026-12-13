@@ -2,9 +2,17 @@
 
 From the repository root run `python3.12 scripts/check_formal.py` with Lean and Lake 4.33.1 on PATH. This uses Lean core and the standard distribution. No external Lean package is needed.
 
-The [combined replay](../results/edge-check.json) covers 1,695 named declarations and 114 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
+The [formal check](../research/approaches/A169.md) covers 1,749 named declarations and 119 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
+
+## A proof rule on the full alphabet
+
+[CostTransfer.backwards](FrontierResearch/CostTransfer.lean#L129) keeps the index of a counted comparison when pulling it back along [weak reductions](FrontierResearch/WeakOpen.lean#L14) of either or both words. Both paths may contract inside arguments. The result holds for open words, including duplication and erasure. The [nested-call decision](../research/claims/C100.md) uses this lemma and an ordinary argument for a finite set of comparisons.
 
 ## One fixed letter
+
+[SoleSiteDecide.correct](FrontierResearch/SoleSiteDecide.lean#L73) compares arbitrary closed trees for P x y = (x x) B(x,y) under the three [literal subtree tests](FrontierResearch/SoleSite.lean#L24). First check `Clean B` using its decidable instance. Follow left children from the root to verify that B is an application with leftmost leaf y. Let d be [levels B](FrontierResearch/SoleMixedBound.lean#L24) minus one. Call `SoleSiteDecide.compare B d s t`. The theorem requires `FromY B (d+1)`. It gives no guarantee for a mismatched d or failed syntax test.
+
+[uniform](FrontierResearch/SoleSiteDecide.lean#L122) specializes to B=y (x^(m+1) G(y)) for arbitrary m and any G with a fork at the root. Here powers mean nested prefixes. [The paper](../output/pdf/sole.pdf#page=8) explains why this covers unbalanced trees. The separate decision for [left-associated letters](../research/claims/C096.md) and [deeper arguments](../research/claims/C097.md) is an ordinary proof.
 
 [SoleEdgeDecide.correct](FrontierResearch/SoleEdgeDecide.lean#L99) decides the family P x y = (x x) ((y (y^m x)) y) for any natural m and any two closed trees over that one letter. The power means m nested prefixes. [SoleTower](FrontierResearch/SoleTower.lean) gives cheaper proofs at matching bare endings, [SoleEdge](FrontierResearch/SoleEdge.lean) bounds the necessary children, and [SoleGraph.Domain](FrontierResearch/SoleGraph.lean#L121) isolates the assumptions on the set of requested words. [SoleDecide.completeOn](FrontierResearch/SoleDecide.lean#L79) reuses the same search and path check. The [ordinary collision](../research/approaches/A149.md) for a different letter and [further class](../research/approaches/A155.md) are outside this Lean statement.
 

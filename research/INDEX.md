@@ -568,7 +568,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A141: Permit a large partial only at the root of a request](../research/approaches/A141.md) (active)
   - Owner: Codex TLCA-7-mixed-release
-  - Next: Use C093 and C094 to test whether one-sided expansion descends for arbitrary right subtrees.
+  - Next: Test a call on the square of the current state.
 
 - [A142: Inverse shrinking and a check on η](../research/approaches/A142.md) (completed)
   - Owner: Codex TLCA-7-sole-inverse
@@ -653,6 +653,78 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A162: Test the square charges and both rejection rules](../research/approaches/A162.md) (completed)
   - Owner: Codex TLCA-7-square-reader
   - Next: Preserve both tests when changing the charges.
+
+- [A163: Bound the height at applications that can expand](../research/approaches/A163.md) (completed)
+  - Owner: Codex TLCA-7-wild
+  - Next: Seek a bound allowing a new partial to be used as operator.
+
+- [A164: Test a machine encoded in an argument list](../research/approaches/A164.md) (completed)
+  - Owner: Codex TLCA-7-stream
+  - Next: Use A171 to exclude a stream encoding on y x x.
+
+- [A165: Test a rank decrease across two forced comparisons](../research/approaches/A165.md) (completed)
+  - Owner: Codex TLCA-7-two-steps
+  - Next: Separate a failed rank estimate from a cycle of necessary requests.
+
+- [A166: Verify local height bounds and a cheaper certificate](../research/approaches/A166.md) (completed)
+  - Owner: Codex TLCA-7-site-lean
+  - Next: Keep the theorem conditional on the exact syntax and depth.
+
+- [A167: Check the Lean hypotheses and proof costs](../research/approaches/A167.md) (completed)
+  - Owner: Codex TLCA-7-site-formal
+  - Next: Require correct syntax and depth in the caller.
+
+- [A168: Explain the new decision theorem in the working paper](../research/approaches/A168.md) (completed)
+  - Owner: Codex TLCA-7-site-paper
+  - Next: Retain both the unrestricted question and the exact height criterion.
+
+- [A169: Integrate the decision at partial operators and the finite argument tests](../research/approaches/A169.md) (completed)
+  - Owner: Codex TLCA-7-site-release
+  - Next: Record readback in issue 281 and continue Q005.
+
+- [A170: Reconstruct the third decision theorem from the article](../research/approaches/A170.md) (completed)
+  - Owner: Codex TLCA-7-site-reader
+  - Next: Keep the strict descent and the scope of state bounds explicit.
+
+- [A171: Decide letters that only pass individual arguments](../research/approaches/A171.md) (completed)
+  - Owner: Codex TLCA-7-left-comb
+  - Next: Extend the test to nested arguments as in A173.
+
+- [A172: Test the argument list and delayed operator steps](../research/approaches/A172.md) (completed)
+  - Owner: Codex TLCA-7-comb-reader
+  - Next: Preserve the counterexample to separation for arbitrary partials.
+
+- [A173: Keep compound arguments out of exact roots](../research/approaches/A173.md) (completed)
+  - Owner: Codex TLCA-7-reserve
+  - Next: Test a compound first or second argument supplied to a partial operator.
+
+- [A174: Test closure at the first two positions of every spine](../research/approaches/A174.md) (completed)
+  - Owner: Codex TLCA-7-reserve-reader
+  - Next: Keep the distinctions between full conversion and weak reduction.
+
+- [A175: Allow unbounded sites if they cannot create further sites](../research/approaches/A175.md) (completed)
+  - Owner: Codex TLCA-7-outward
+  - Next: Investigate a fresh call inside an update.
+
+- [A176: Check the four substitution tests and larger terminal sites](../research/approaches/A176.md) (completed)
+  - Owner: Codex TLCA-7-outward-reader
+  - Next: Do not confuse inherited sites and newly formed sites.
+
+- [A177: Reuse an earlier call without increasing proof cost](../research/approaches/A177.md) (completed)
+  - Owner: Codex TLCA-7-frozen
+  - Next: Test an update inserting a call on a square.
+
+- [A178: Check the original-call comparison and its proof cost](../research/approaches/A178.md) (completed)
+  - Owner: Codex TLCA-7-frozen-reader
+  - Next: Retain the distinction between related states and a proof at smaller cost.
+
+- [A179: Pull back a counted derivation through reductions in application contexts](../research/approaches/A179.md) (completed)
+  - Owner: Codex TLCA-7-transfer
+  - Next: Use the lemma in a formal comparison on compressed states.
+
+- [A180: Review the quantified proof transfer on open inputs](../research/approaches/A180.md) (completed)
+  - Owner: Codex TLCA-7-transfer-review
+  - Next: Distinguish the bound at an index from the minimum cost.
 
 ## Claims
 
@@ -1030,7 +1102,31 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C094: Decide a chain ending in the square of the second input](../research/claims/C094.md) (established)
   - Owner: Codex TLCA-7-square-weight
-  - Next: Seek a criterion for a larger tree in place of the square.
+  - Next: C095 handles every non-leaf tree of y leaves by a different estimate.
+
+- [C095: Bound the height at partial operators](../research/claims/C095.md) (established)
+  - Owner: Codex TLCA-7-site-lean
+  - Next: Try a saturated input s creating (P s) (s s).
+
+- [C096: Decide every single left-associated binary body](../research/claims/C096.md) (established)
+  - Owner: Codex TLCA-7-left-comb
+  - Next: Recognize closed pairs requiring a fresh test even across classes.
+
+- [C097: Permit compound arguments after the second position](../research/claims/C097.md) (established)
+  - Owner: Codex TLCA-7-reserve
+  - Next: Look for other finite sets of stored arguments.
+
+- [C098: Distinguish expansions on two saturated arguments](../research/claims/C098.md) (established)
+  - Owner: Codex TLCA-7-outward
+  - Next: Test B=y ((x x) y) where R s reappears in its own successor.
+
+- [C099: Pull a proof back through arbitrary weak reductions at the same cost bound](../research/claims/C099.md) (established)
+  - Owner: Codex TLCA-7-transfer
+  - Next: Formalize the application to the nested-call family.
+
+- [C100: Decide updates that copy the call on its current state](../research/claims/C100.md) (established)
+  - Owner: Codex TLCA-7-frozen
+  - Next: Test calls on squares or other transformed states.
 
 ## Experiments
 
@@ -1098,4 +1194,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q005: Does one fixed binary letter suffice?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-7-sole
-  - Next: Control more general mixed right subtrees on forced expansion, or find a one-letter undecidability reduction.
+  - Next: Compare two divergent trees outside the established families, including B=y ((x x) (y y)), or build a single-letter reduction.

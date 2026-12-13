@@ -2,7 +2,7 @@
 
 **Two fixed non-erasing binary letters suffice.** [C081](research/claims/C081.md) and [C082](research/claims/C082.md) give computably enumerable complete equality tests against one fixed word and between consecutive indices. The original problem therefore remains undecidable on this alphabet alone.
 
-[Paper](output/pdf/tlca7.pdf) · [LaTeX](paper/tlca7.tex) · [Lean](formal/FrontierResearch/PairResult.lean) · [Blind review](reviews/pair-paper.md) · [Formal review](reviews/pair-formal.md) · [Replay](results/edge-check.json) · [Publication](reviews/edge-publication.md)
+[Paper](output/pdf/tlca7.pdf) · [LaTeX](paper/tlca7.tex) · [Lean](formal/FrontierResearch/PairResult.lean) · [Blind review](reviews/pair-paper.md) · [Formal review](reviews/pair-formal.md) · [Replay](research/approaches/A169.md) · [Publication](reviews/site-publication.md)
 
 The [loop](research/claims/C079.md) turns simultaneous meetings into equality and forces a meeting at possibly different times in the converse direction. The [arithmetic](research/claims/C080.md) uses the same letter with a different argument. This suffices for the two tests. It does not supply the older weak path or universal equivalence results for this pair. [C083](research/claims/C083.md) formalizes the two-counter simulation of a supplied binary Turing table. [C084](research/claims/C084.md) connects it to the pair on both arbitrary tapes and unary inputs. The [scope note](notes/2026-12-13-fixed-sources.md#the-same-interpreter-for-the-pair) separates external coding and classical computability facts.
 
@@ -12,9 +12,11 @@ The [loop](research/claims/C079.md) turns simultaneous meetings into equality an
 
 [C093](research/claims/C093.md) uses the weight of a single path to decide B=y (x^m z) for either leaf z and every m≥1. [C094](research/claims/C094.md) extends the decision to z=y y by lowering the charge on literal squares. The weight estimates are ordinary arguments, outside the Lean results.
 
+[C095](research/claims/C095.md) bounds the height at applications with a partial operator. This gives a Lean decision including B=y (x^m G(y)) for m≥1 and any non-leaf G made of y. A different [finite comparison](research/claims/C096.md) covers all single left-associated bodies. [C097](research/claims/C097.md) permits arbitrary later arguments when the first two positions on each left spine contain only leaves. [C098](research/claims/C098.md) permits large sites with two saturated data, including B=y ((x y) (y y)). These last three are ordinary arguments. [C099](research/claims/C099.md) is a Lean theorem about proof cost on all open words. [C100](research/claims/C100.md) applies it to compare recursive calls containing a copy of themselves by an ordinary argument. General P remains open. [Issue 281](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/281) records the integration and verification of [A169](research/approaches/A169.md).
+
 [Issue 236](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/236) tracks the goal. The integrator retains [issue 253](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/253) for one-sided expansion. [Issue 264](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/264) records the release revision, checks and handoff for [A152](research/approaches/A152.md). [Issue 272](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/272) records the subsequent reviews and publication of the weight arguments.
 
-[Working paper](output/pdf/sole.pdf) · [LaTeX](paper/sole.tex) · [Lean](formal/FrontierResearch/SoleEdgeDecide.lean#L99) · [Paper reading](reviews/edge-paper.md) · [Formal reading](reviews/edge-formal.md)
+[Working paper](output/pdf/sole.pdf) · [LaTeX](paper/sole.tex) · [Lean](formal/FrontierResearch/SoleSiteDecide.lean#L73) · [Paper reading](reviews/site-paper.md) · [Formal reading](reviews/site-formal.md)
 
 ## The earlier solution
 

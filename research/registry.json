@@ -4381,7 +4381,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-7-sole",
-      "next_step": "Control more general mixed right subtrees on forced expansion, or find a one-letter undecidability reduction.",
+      "next_step": "Compare two divergent trees outside the established families, including B=y ((x x) (y y)), or build a single-letter reduction.",
       "depends_on": [
         "C005",
         "C019",
@@ -4404,7 +4404,13 @@
         "research/approaches/A158.md",
         "research/claims/C092.md",
         "research/claims/C093.md",
-        "research/claims/C094.md"
+        "research/claims/C094.md",
+        "research/claims/C095.md",
+        "research/claims/C096.md",
+        "research/claims/C097.md",
+        "research/claims/C098.md",
+        "research/claims/C099.md",
+        "research/claims/C100.md"
       ],
       "reviews": []
     },
@@ -4847,7 +4853,7 @@
       "status": "active",
       "path": "research/approaches/A141.md",
       "owner": "Codex TLCA-7-mixed-release",
-      "next_step": "Use C093 and C094 to test whether one-sided expansion descends for arbitrary right subtrees.",
+      "next_step": "Test a call on the square of the current state.",
       "depends_on": [
         "A137",
         "A140",
@@ -5393,7 +5399,7 @@
       "status": "established",
       "path": "research/claims/C094.md",
       "owner": "Codex TLCA-7-square-weight",
-      "next_step": "Seek a criterion for a larger tree in place of the square.",
+      "next_step": "C095 handles every non-leaf tree of y leaves by a different estimate.",
       "depends_on": [
         "C088",
         "C093",
@@ -5406,6 +5412,485 @@
       ],
       "reviews": [
         "reviews/edge-square.md"
+      ]
+    },
+    {
+      "id": "A163",
+      "title": "Bound the height at applications that can expand",
+      "status": "completed",
+      "path": "research/approaches/A163.md",
+      "owner": "Codex TLCA-7-wild",
+      "next_step": "Seek a bound allowing a new partial to be used as operator.",
+      "depends_on": [
+        "A141",
+        "C088",
+        "C094"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-wild.md"
+      ],
+      "reviews": [
+        "reviews/site-paper.md",
+        "reviews/site-formal.md"
+      ]
+    },
+    {
+      "id": "A164",
+      "title": "Test a machine encoded in an argument list",
+      "status": "completed",
+      "path": "research/approaches/A164.md",
+      "owner": "Codex TLCA-7-stream",
+      "next_step": "Use A171 to exclude a stream encoding on y x x.",
+      "depends_on": [
+        "C019",
+        "C085"
+      ],
+      "evidence": [
+        "research/approaches/A164.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A165",
+      "title": "Test a rank decrease across two forced comparisons",
+      "status": "completed",
+      "path": "research/approaches/A165.md",
+      "owner": "Codex TLCA-7-two-steps",
+      "next_step": "Separate a failed rank estimate from a cycle of necessary requests.",
+      "depends_on": [
+        "A141",
+        "C088",
+        "C094"
+      ],
+      "evidence": [
+        "research/approaches/A165.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A166",
+      "title": "Verify local height bounds and a cheaper certificate",
+      "status": "completed",
+      "path": "research/approaches/A166.md",
+      "owner": "Codex TLCA-7-site-lean",
+      "next_step": "Keep the theorem conditional on the exact syntax and depth.",
+      "depends_on": [
+        "A163",
+        "C088",
+        "C089"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SoleSite.lean",
+        "formal/FrontierResearch/SoleSiteGraph.lean",
+        "formal/FrontierResearch/SoleSiteEnds.lean",
+        "formal/FrontierResearch/SoleSiteDecide.lean",
+        "notes/2026-12-13-sole-wild.md"
+      ],
+      "reviews": [
+        "reviews/site-formal.md",
+        "reviews/site-paper.md"
+      ]
+    },
+    {
+      "id": "A167",
+      "title": "Check the Lean hypotheses and proof costs",
+      "status": "completed",
+      "path": "research/approaches/A167.md",
+      "owner": "Codex TLCA-7-site-formal",
+      "next_step": "Require correct syntax and depth in the caller.",
+      "depends_on": [
+        "A166"
+      ],
+      "evidence": [
+        "reviews/site-formal.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A168",
+      "title": "Explain the new decision theorem in the working paper",
+      "status": "completed",
+      "path": "research/approaches/A168.md",
+      "owner": "Codex TLCA-7-site-paper",
+      "next_step": "Retain both the unrestricted question and the exact height criterion.",
+      "depends_on": [
+        "A154",
+        "A163",
+        "A166"
+      ],
+      "evidence": [
+        "paper/sole.tex",
+        "output/pdf/sole.pdf"
+      ],
+      "reviews": [
+        "reviews/site-paper.md",
+        "reviews/site-publication.md"
+      ]
+    },
+    {
+      "id": "A169",
+      "title": "Integrate the decision at partial operators and the finite argument tests",
+      "status": "completed",
+      "path": "research/approaches/A169.md",
+      "owner": "Codex TLCA-7-site-release",
+      "next_step": "Record readback in issue 281 and continue Q005.",
+      "depends_on": [
+        "A160",
+        "A164",
+        "A165",
+        "A166",
+        "A167",
+        "A168",
+        "A170",
+        "A171",
+        "A172",
+        "A173",
+        "A174",
+        "A175",
+        "A176",
+        "A177",
+        "A178",
+        "A179",
+        "A180"
+      ],
+      "evidence": [
+        "results/site-check.json",
+        "results/transfer-check.json",
+        "formal/audit.json",
+        "formal/AxiomAudit.lean"
+      ],
+      "reviews": [
+        "reviews/site-formal.md",
+        "reviews/site-paper.md",
+        "reviews/site-publication.md",
+        "reviews/site-comb.md",
+        "reviews/site-reserve.md",
+        "reviews/site-outward.md",
+        "reviews/site-frozen.md",
+        "reviews/site-transfer.md"
+      ]
+    },
+    {
+      "id": "A170",
+      "title": "Reconstruct the third decision theorem from the article",
+      "status": "completed",
+      "path": "research/approaches/A170.md",
+      "owner": "Codex TLCA-7-site-reader",
+      "next_step": "Keep the strict descent and the scope of state bounds explicit.",
+      "depends_on": [
+        "A168"
+      ],
+      "evidence": [
+        "reviews/site-paper.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A171",
+      "title": "Decide letters that only pass individual arguments",
+      "status": "completed",
+      "path": "research/approaches/A171.md",
+      "owner": "Codex TLCA-7-left-comb",
+      "next_step": "Extend the test to nested arguments as in A173.",
+      "depends_on": [
+        "A164",
+        "C001",
+        "C005",
+        "C019"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-left-comb.md"
+      ],
+      "reviews": [
+        "reviews/site-comb.md"
+      ]
+    },
+    {
+      "id": "A172",
+      "title": "Test the argument list and delayed operator steps",
+      "status": "completed",
+      "path": "research/approaches/A172.md",
+      "owner": "Codex TLCA-7-comb-reader",
+      "next_step": "Preserve the counterexample to separation for arbitrary partials.",
+      "depends_on": [
+        "A171"
+      ],
+      "evidence": [
+        "reviews/site-comb.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A173",
+      "title": "Keep compound arguments out of exact roots",
+      "status": "completed",
+      "path": "research/approaches/A173.md",
+      "owner": "Codex TLCA-7-reserve",
+      "next_step": "Test a compound first or second argument supplied to a partial operator.",
+      "depends_on": [
+        "A171",
+        "C019"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-reserve.md"
+      ],
+      "reviews": [
+        "reviews/site-reserve.md"
+      ]
+    },
+    {
+      "id": "A174",
+      "title": "Test closure at the first two positions of every spine",
+      "status": "completed",
+      "path": "research/approaches/A174.md",
+      "owner": "Codex TLCA-7-reserve-reader",
+      "next_step": "Keep the distinctions between full conversion and weak reduction.",
+      "depends_on": [
+        "A173"
+      ],
+      "evidence": [
+        "reviews/site-reserve.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C095",
+      "title": "Bound the height at partial operators",
+      "status": "established",
+      "path": "research/claims/C095.md",
+      "owner": "Codex TLCA-7-site-lean",
+      "next_step": "Try a saturated input s creating (P s) (s s).",
+      "depends_on": [
+        "C088",
+        "C089",
+        "A163",
+        "A166",
+        "A167",
+        "A168",
+        "A170"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SoleSite.lean",
+        "formal/FrontierResearch/SoleSiteGraph.lean",
+        "formal/FrontierResearch/SoleSiteEnds.lean",
+        "formal/FrontierResearch/SoleSiteDecide.lean",
+        "paper/sole.tex",
+        "output/pdf/sole.pdf",
+        "notes/2026-12-13-sole-wild.md",
+        "research/approaches/A169.md"
+      ],
+      "reviews": [
+        "reviews/site-paper.md",
+        "reviews/site-formal.md"
+      ]
+    },
+    {
+      "id": "C096",
+      "title": "Decide every single left-associated binary body",
+      "status": "established",
+      "path": "research/claims/C096.md",
+      "owner": "Codex TLCA-7-left-comb",
+      "next_step": "Recognize closed pairs requiring a fresh test even across classes.",
+      "depends_on": [
+        "C001",
+        "C005",
+        "C019",
+        "A171",
+        "A172"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-left-comb.md",
+        "research/approaches/A171.md"
+      ],
+      "reviews": [
+        "reviews/site-comb.md"
+      ]
+    },
+    {
+      "id": "C097",
+      "title": "Permit compound arguments after the second position",
+      "status": "established",
+      "path": "research/claims/C097.md",
+      "owner": "Codex TLCA-7-reserve",
+      "next_step": "Look for other finite sets of stored arguments.",
+      "depends_on": [
+        "C019",
+        "C096",
+        "A173",
+        "A174"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-reserve.md",
+        "research/approaches/A173.md"
+      ],
+      "reviews": [
+        "reviews/site-reserve.md"
+      ]
+    },
+    {
+      "id": "A175",
+      "title": "Allow unbounded sites if they cannot create further sites",
+      "status": "completed",
+      "path": "research/approaches/A175.md",
+      "owner": "Codex TLCA-7-outward",
+      "next_step": "Investigate a fresh call inside an update.",
+      "depends_on": [
+        "A163",
+        "C086",
+        "C088",
+        "C095"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-outward.md"
+      ],
+      "reviews": [
+        "reviews/site-outward.md"
+      ]
+    },
+    {
+      "id": "A176",
+      "title": "Check the four substitution tests and larger terminal sites",
+      "status": "completed",
+      "path": "research/approaches/A176.md",
+      "owner": "Codex TLCA-7-outward-reader",
+      "next_step": "Do not confuse inherited sites and newly formed sites.",
+      "depends_on": [
+        "A175"
+      ],
+      "evidence": [
+        "reviews/site-outward.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C098",
+      "title": "Distinguish expansions on two saturated arguments",
+      "status": "established",
+      "path": "research/claims/C098.md",
+      "owner": "Codex TLCA-7-outward",
+      "next_step": "Test B=y ((x x) y) where R s reappears in its own successor.",
+      "depends_on": [
+        "C086",
+        "C088",
+        "C095",
+        "A175",
+        "A176"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-outward.md",
+        "research/approaches/A175.md"
+      ],
+      "reviews": [
+        "reviews/site-outward.md"
+      ]
+    },
+    {
+      "id": "A177",
+      "title": "Reuse an earlier call without increasing proof cost",
+      "status": "completed",
+      "path": "research/approaches/A177.md",
+      "owner": "Codex TLCA-7-frozen",
+      "next_step": "Test an update inserting a call on a square.",
+      "depends_on": [
+        "C019",
+        "C086",
+        "A163"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-frozen.md"
+      ],
+      "reviews": [
+        "reviews/site-frozen.md"
+      ]
+    },
+    {
+      "id": "A178",
+      "title": "Check the original-call comparison and its proof cost",
+      "status": "completed",
+      "path": "research/approaches/A178.md",
+      "owner": "Codex TLCA-7-frozen-reader",
+      "next_step": "Retain the distinction between related states and a proof at smaller cost.",
+      "depends_on": [
+        "A177"
+      ],
+      "evidence": [
+        "reviews/site-frozen.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A179",
+      "title": "Pull back a counted derivation through reductions in application contexts",
+      "status": "completed",
+      "path": "research/approaches/A179.md",
+      "owner": "Codex TLCA-7-transfer",
+      "next_step": "Use the lemma in a formal comparison on compressed states.",
+      "depends_on": [
+        "C019",
+        "A177"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CostTransfer.lean"
+      ],
+      "reviews": [
+        "reviews/site-transfer.md"
+      ]
+    },
+    {
+      "id": "A180",
+      "title": "Review the quantified proof transfer on open inputs",
+      "status": "completed",
+      "path": "research/approaches/A180.md",
+      "owner": "Codex TLCA-7-transfer-review",
+      "next_step": "Distinguish the bound at an index from the minimum cost.",
+      "depends_on": [
+        "A179"
+      ],
+      "evidence": [
+        "reviews/site-transfer.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C099",
+      "title": "Pull a proof back through arbitrary weak reductions at the same cost bound",
+      "status": "established",
+      "path": "research/claims/C099.md",
+      "owner": "Codex TLCA-7-transfer",
+      "next_step": "Formalize the application to the nested-call family.",
+      "depends_on": [
+        "C019",
+        "A179",
+        "A180"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CostTransfer.lean",
+        "research/approaches/A179.md",
+        "results/transfer-check.json"
+      ],
+      "reviews": [
+        "reviews/site-transfer.md"
+      ]
+    },
+    {
+      "id": "C100",
+      "title": "Decide updates that copy the call on its current state",
+      "status": "established",
+      "path": "research/claims/C100.md",
+      "owner": "Codex TLCA-7-frozen",
+      "next_step": "Test calls on squares or other transformed states.",
+      "depends_on": [
+        "C086",
+        "C099",
+        "A177",
+        "A178"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-frozen.md",
+        "research/approaches/A177.md"
+      ],
+      "reviews": [
+        "reviews/site-frozen.md"
       ]
     }
   ]
