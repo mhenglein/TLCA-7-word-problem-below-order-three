@@ -2,7 +2,7 @@
 
 13 December 2026 · [A046](../research/approaches/A046.md) · ordinary proof
 
-Take the two-name rules of [C035](../research/claims/C035.md). Fix a finite alphabet of proper atoms containing all those needed below. Say a collection of ordered pairs **has a certificate** if a single deterministic finite bottom-up table on these atoms and variables 0,1 reads both failure predicates of [Two.Blocks](../formal/FrontierResearch/Two.lean#L135) and forbids every listed pair. The table assigns a state to each leaf and combines states by a total binary operation. Its negative predicates are a set of states N for marked failures and a set of state pairs F for failed comparisons. Require the rules on all words of this alphabet.
+Take the two-name rules of [C035](../research/claims/C035.md). Fix a finite alphabet of proper atoms containing all those needed below. Say a collection of ordered pairs **has a certificate** if a single deterministic finite bottom-up table on these atoms and variables 0,1 reads both failure predicates of [Two.Blocks](../formal/FrontierResearch/Two.lean#L135) and forbids every listed pair. The table assigns a state to each leaf and combines states by a total binary operation. Its negative predicates are a set of states N for marked failures and a set of state pairs F for failed comparisons. Require the rules on all words of this alphabet. For the unrestricted index type in Lean, send all other variables and all other atoms to an extra absorbing state. Forbid no judgment containing it. Every premise of a judgment in this alphabet remains in it, so this extension satisfies all global conditions.
 
 Let b be a nonempty application tree over x,y. Choose **one** row. P is the single proper binary atom given by that row. Set R = P P and f(t) = b[P,t]. Take any two closed words u,v.
 
@@ -17,7 +17,7 @@ Compare [C006](../research/claims/C006.md) and [C011](../research/claims/C011.md
 
 ## 1. Necessary failures
 
-Write s # t for a forbidden pair. A split at two applications requires at least one forbidden pair of corresponding children. Either head step must preserve #. No identical pair occurs, since every word has a D proof against itself. For the last fact, variables have the initial rule and applications use splitting. Atoms are closed, so [Two.mixed_iff](../formal/FrontierResearch/Two.lean#L128) applies to each atom with itself.
+Write s # t for a forbidden pair. A split at two applications requires at least one forbidden pair of corresponding children. Either head step must preserve #. The only identical pairs needed below are P against P and R against R. Both are closed. By [Two.mixed_iff](../formal/FrontierResearch/Two.lean#L128) both have a D proof and cannot be forbidden.
 
 In the first row, take i steps on the left and j on the right. Split the resulting pair. Its left children are both R, so the right children must be forbidden. In the second row take n steps on each side. On each word this adds n separate final copies of P. Split n times. Each split must keep the left children because the final arguments coincide. Split once more to get the required pair. The original table works simultaneously in every case.
 
@@ -71,7 +71,12 @@ Add the following comparisons and their reversals. The letter l denotes any call
 
 In a row with R on the right, a probe of the right side gives R 0, a call. A probe of P or P i on the left gives P 0 or P 1 0. In a row with R on the left, probing gives R 0 against a call ending in the extra argument 0. Renaming preserves the call class. These statements cover all ready cases and both choices of permitted name, since the comparison of the collapsed probes suffices.
 
-For head steps, the step on P i j gives (i i) b[i,j] i, a member of V. The step on R i in the penultimate row gives (R f(i)) P. A step of any call preserves its extra arguments in order. Thus all steps and all splits are covered. Each condition here and in Section 3 is recognized by finite states. For instance, store the leftmost variable if there is one, the exact variable or atom at a leaf, and membership in each listed shape. A call is obtained by applying R to anything or by appending one argument to a call.
+For head steps, the step on P i j gives (i i) b[i,j] i, a member of V. The step on R i in the penultimate row gives (R f(i)) P. A step of any call preserves its extra arguments in order. Thus all steps and all splits are covered. Here are explicit transition instructions for all added tests. Keep q, and the following further components. At each application consult only the states of its left and right children.
+
+1. Store the exact leaf symbol or a nonleaf marker. Store the head variable of a variable-headed word, or none. At a leaf this comes from its symbol. At a fork inherit the left head. Store the last argument's leaf symbol if it is a leaf, taken from the right child, and none otherwise.
+2. At leaves all composite shape flags are false. At a fork set R for two P leaves. Set call if the left child is R or a call. Set the flags for P i and P i j when the left child is respectively P and P i and the right is a variable. For R i, l j and l P test the indicated left flag and the right leaf. The head and last fields supply the N tests and the variable conditions of Section 3.
+3. For W store an absent marker at leaves. When the left child is R store the right q state and the identity transformation. When the left has a W record and the right is P, keep its recorded state and postcompose the recorded transformation by h. Otherwise store the absent marker. These two nondefault cases are disjoint. For the first row of the theorem use only the R prefix and the right q state, with no continuation rule.
+4. Read the new pairs by the comparisons above, in union with the old predicates on the q fields. Take all tuples reachable under these transitions. This is a finite set with a total binary operation. All instructions are mechanical, including computation of Z by repetition.
 
 The two auxiliary predicates are now closed under every failure obligation, including when one count has reached zero and the other has not. The verification never needs y to occur in b or x to occur in b. This finishes the sufficiency proof.
 
@@ -89,7 +94,7 @@ Use empty N. In addition to the parity pairs forbid the following pairs and thei
 4. M against B.
 5. M 0 against B with at least one extra argument.
 
-Here is the check. In row 1 split to the head side whenever possible. In row 2 a split keeps the left children, since the left child of B is B or M. Probing M gives row 3. There the split keeps M against V, while the head step gives 0 0 against a word with head 1. In row 4 no split is possible. The probe gives row 5. Its split keeps M against B, and the step on M 0 gives row 2. The only other steps are the loops on B. All these tests, including the parity change at a T fork, are finite bottom-up computations.
+Here is the check. In row 1 split to the head side whenever possible. In row 2 a split keeps the left children, since the left child of B is B or M. Probing M gives row 3. There the split keeps M against V, while the head step gives 0 0 against a word with head 1. In row 4 no split is possible. The probe gives row 5. Its split keeps M against B, and the step on M 0 gives row 2. The only other steps are the loops on B. For the table, use the leaf and head fields of Section 4. At an application flag Ω for two M leaves, B for Ω or a left B, an extra argument for a left B, and M 0 for exactly those two leaves. Store parity zero at Ω. When both children have a parity, flip the left parity. In all other cases store no parity. Leaf symbols have none of these extra flags or parities. This suffices for every row.
 
 Consequently the second row of the theorem gives a finite certificate for the original two calls. The first row would give equality on these very arguments since d(u) = v. The example shows why two unbounded counts and exponential growth, without another obstruction, do not disprove finite coverage.
 
