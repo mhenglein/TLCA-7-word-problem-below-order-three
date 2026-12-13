@@ -2,13 +2,15 @@
 
 **Two fixed non-erasing binary letters suffice.** [C081](research/claims/C081.md) and [C082](research/claims/C082.md) give computably enumerable complete equality tests against one fixed word and between consecutive indices. The original problem therefore remains undecidable on this alphabet alone.
 
-[Paper](output/pdf/tlca7.pdf) · [LaTeX](paper/tlca7.tex) · [Lean](formal/FrontierResearch/PairResult.lean) · [Blind review](reviews/pair-paper.md) · [Formal review](reviews/pair-formal.md) · [Replay](results/pair-check.json) · [Publication](reviews/pair-publication.md)
+[Paper](output/pdf/tlca7.pdf) · [LaTeX](paper/tlca7.tex) · [Lean](formal/FrontierResearch/PairResult.lean) · [Blind review](reviews/pair-paper.md) · [Formal review](reviews/pair-formal.md) · [Replay](results/sole-check.json) · [Publication](reviews/sole-publication.md)
 
-The [loop](research/claims/C079.md) turns simultaneous meetings into equality and forces a meeting at possibly different times in the converse direction. The [arithmetic](research/claims/C080.md) uses the same letter with a different argument. This suffices for the two tests. It does not supply the older weak path or universal equivalence results for this pair. Ordinary Turing simulation is [external](notes/2026-12-13-fixed-sources.md#the-same-interpreter-for-the-pair).
+The [loop](research/claims/C079.md) turns simultaneous meetings into equality and forces a meeting at possibly different times in the converse direction. The [arithmetic](research/claims/C080.md) uses the same letter with a different argument. This suffices for the two tests. It does not supply the older weak path or universal equivalence results for this pair. [C083](research/claims/C083.md) formalizes the two-counter simulation of a supplied binary Turing table. [C084](research/claims/C084.md) connects it to the pair on both arbitrary tapes and unary inputs. The [scope note](notes/2026-12-13-fixed-sources.md#the-same-interpreter-for-the-pair) separates external coding and classical computability facts.
 
 ## One fixed letter
 
-[Q005](research/questions/Q005.md) asks whether a single binary atom can have an undecidable word problem. The gap concerns two non-normalizing inputs for a non-erasing atom. The [new attempts](research/PLAN.md#one-fixed-binary-letter) leave the pair proof unchanged.
+[Q005](research/questions/Q005.md) asks whether a single binary atom can have an undecidable word problem. The gap concerns two non-normalizing inputs for a non-erasing atom. [C085](research/claims/C085.md) blocks direct replacement of T and X. [C086](research/claims/C086.md) bounds the two comparison times for some recursive calls. [C087](research/claims/C087.md) gives a decision for all P x y = (x x) A(y). The [next attack](research/PLAN.md#one-fixed-binary-letter) asks which mixed updates still admit finite search.
+
+[Working paper](output/pdf/sole.pdf) · [LaTeX](paper/sole.tex) · [Lean](formal/FrontierResearch/SoleDecide.lean) · [Paper reading](reviews/sole-paper.md) · [Formal reading](reviews/sole-formal.md)
 
 ## The earlier solution
 
@@ -26,7 +28,7 @@ The [loop](research/claims/C079.md) turns simultaneous meetings into equality an
 
 [C071](research/claims/C071.md) gives a literal program for all two-counter programs. [C072](research/claims/C072.md) proves all three raw lower bounds and excludes a recognizer for each complement. [C073](research/claims/C073.md) includes recognition on the selected heights. All reductions have verified two-counter outputs. [A095](research/approaches/A095.md) records the [clean replay of 889 declarations in 65 modules](results/universal-check.json), the [paper review](reviews/diagonal-paper.md) and the [source review](reviews/universal-formal.md).
 
-[C074](research/claims/C074.md) supplies the missing two-counter recognizers on every height. [C075](research/claims/C075.md) embeds the orbits of each total two-counter function in one fixed sequence. [C076](research/claims/C076.md) uses two entry addresses in one physical machine. The same three letters give all three complete tests and a universal equivalence relation. The implication from ordinary Turing computability to this model is [external](notes/2026-12-13-fixed-sources.md). [A108](research/approaches/A108.md) records the clean source check of 1,138 declarations in 80 modules.
+[C074](research/claims/C074.md) supplies the missing two-counter recognizers on every height. [C075](research/claims/C075.md) embeds the orbits of each total two-counter function in one fixed sequence. [C076](research/claims/C076.md) uses two entry addresses in one physical machine. The same three letters give all three complete tests and a universal equivalence relation. [C083](research/claims/C083.md) now supplies the translation for a given binary graph recognizer. Other machine conventions and canonical external indices remain separate. [A108](research/approaches/A108.md) records the clean source check of 1,138 declarations in 80 modules.
 
 [C077](research/claims/C077.md) rules out replacing the third letter with any convertible T,D word. [C078](research/claims/C078.md) proves this even for the closed loop and any of its calls. These are [limits on expression](reviews/multiplicity.md). The pair in [C081](research/claims/C081.md) still satisfies that obstruction. It changes the form of every recursive call.
 

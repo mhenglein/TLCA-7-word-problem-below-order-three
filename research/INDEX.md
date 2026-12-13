@@ -498,13 +498,69 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-pair-integrate
   - Next: Retain public revision and CI evidence on issue 234. Keep the separate simulation task independent.
 
-- [A124: Residuals and finite comparison for a single letter](../research/approaches/A124.md) (active)
+- [A124: Residuals and finite comparison for a single letter](../research/approaches/A124.md) (completed)
   - Owner: Codex TLCA-7-sole-decision
-  - Next: Give a proof or isolate the first failed invariant.
+  - Next: Test the mixed-state closure in A137.
 
-- [A125: Testing a single-letter simulation](../research/approaches/A125.md) (active)
+- [A125: Testing a single-letter simulation](../research/approaches/A125.md) (completed)
   - Owner: Codex TLCA-7-sole-hardness
-  - Next: Test both directions, including divergence.
+  - Next: Seek a simulation that does not literally express reversal.
+
+- [A126: Rank and finite comparison for asynchronous unary updates](../research/approaches/A126.md) (completed)
+  - Owner: Codex TLCA-7-sole-orbit
+  - Next: Compare with the simpler proof cost in A130.
+
+- [A127: Independent review of asynchronous comparison](../research/approaches/A127.md) (completed)
+  - Owner: Codex TLCA-7-sole-orbit-review
+  - Next: Keep all graph vertices closed.
+
+- [A128: Sole-order obstruction for a nonlinear letter](../research/approaches/A128.md) (completed)
+  - Owner: Codex TLCA-7-sole-order
+  - Next: Test other representations of control.
+
+- [A129: A rank and a bound on both comparison times](../research/approaches/A129.md) (completed)
+  - Owner: Codex TLCA-7-sole-rank
+  - Next: Use the time bound without assuming residual equality.
+
+- [A130: A total Lean decision procedure for an arbitrary unary update](../research/approaches/A130.md) (completed)
+  - Owner: Codex TLCA-7-sole-graph
+  - Next: Check which mixed children preserve a finite set of vertices.
+
+- [A131: Audit of the one-letter Lean results](../research/approaches/A131.md) (completed)
+  - Owner: Codex TLCA-7-sole-formal
+  - Next: Retain the distinction between paths and conversion.
+
+- [A132: Combined integration and clean verification](../research/approaches/A132.md) (completed)
+  - Owner: Codex TLCA-7-sole-integrate
+  - Next: Retain GitHub revision and checks in issue 245. Continue Q005.
+
+- [A133: Comparing one recursive binary combinator](../research/approaches/A133.md) (completed)
+  - Owner: Codex TLCA-7-sole-paper
+  - Next: Keep the full statement restricted to unary updates.
+
+- [A134: Blind reconstruction of the one-letter paper](../research/approaches/A134.md) (completed)
+  - Owner: Codex TLCA-7-sole-reader
+  - Next: Keep the companion trace theorem explicit.
+
+- [A135: A binary Turing table for the public two-letter tests](../research/approaches/A135.md) (completed)
+  - Owner: Codex TLCA-7-sole-tape
+  - Next: Keep the public pair and the older three-letter words separate.
+
+- [A136: Standalone mathematical articles](../research/approaches/A136.md) (completed)
+  - Owner: Codex TLCA-7-sole-typeset
+  - Next: Preserve matching articles, sources and public URLs.
+
+- [A137: Mixed updates and the height bound](../research/approaches/A137.md) (completed)
+  - Owner: Codex TLCA-7-sole-binary
+  - Next: Test cancellation before expanding a pair of partial operators.
+
+- [A138: Minsky’s binary tape simulation on two counters](../research/approaches/A138.md) (completed)
+  - Owner: Codex TLCA-7-minsky
+  - Next: Preserve both instruction conventions and the numerical input contract.
+
+- [A139: Check the machine and pair interfaces together](../research/approaches/A139.md) (completed)
+  - Owner: Codex TLCA-7-composed-reader
+  - Next: Keep external computability assumptions distinct.
 
 ## Claims
 
@@ -836,6 +892,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-pair-integrate
   - Next: Preserve the same index and check bit clearing on a halt.
 
+- [C083: A binary Turing table on two counters](../research/claims/C083.md) (established)
+  - Owner: Codex TLCA-7-minsky
+  - Next: Distinguish program-specific, shared and numerical indices.
+
+- [C084: Two fixed letters for every supplied binary Turing table](../research/claims/C084.md) (established)
+  - Owner: Codex TLCA-7-sole-tape
+  - Next: Keep forward reduction separate from both pair equivalences.
+
+- [C085: A nonlinear non-erasing letter cannot express reversal](../research/claims/C085.md) (established)
+  - Owner: Codex TLCA-7-sole-order
+  - Next: Allow indirect encodings in Q005.
+
+- [C086: Bounded comparison times for recursive calls](../research/claims/C086.md) (established)
+  - Owner: Codex TLCA-7-sole-rank
+  - Next: Determine how many mixed residuals need comparison.
+
+- [C087: A uniform decision for every unary update](../research/claims/C087.md) (established)
+  - Owner: Codex TLCA-7-sole-graph
+  - Next: Seek a bound for nonuniform updates.
+
 ## Experiments
 
 - [E001: Independent beta steps for the eraser comparison](../experiments/records/E001.md) (completed)
@@ -902,4 +978,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q005: Does one fixed binary letter suffice?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-7-sole
-  - Next: Compare two non-normalizing inputs or produce a fixed one-letter simulation.
+  - Next: Decide the remaining two-divergent cases or encode a fixed computation directly.

@@ -40,7 +40,7 @@ tail -5 "$proof_dir/audit.log"
 | Those two plus `Classical.choice` | 24 | 5 |
 | Total | 129 | 15 |
 
-The last row of dependencies includes the main equivalences. `program` uses `propext` and `Quot.sound`. `encode` and `input` use no axioms. No new axiom, proof placeholder or native decision shortcut occurs. The shared audit inventory does not yet include the new modules. Run this scoped audit explicitly.
+The last row of dependencies includes the main equivalences. `program` uses `propext` and `Quot.sound`. `encode` and `input` use no axioms. No new axiom, proof placeholder or native decision shortcut occurs. At the contribution revision, the shared inventory did not yet include these modules. The [combined replay](../sole-check.json) now includes all of them and also runs this scoped audit.
 
 ## Executable controls
 
@@ -93,8 +93,10 @@ LEAN_NUM_THREADS=2 python3.12 scripts/reproduce.py --formal --output "$checks_di
 
 The first clean attempt passed 35 tooling tests and nine experiments. E006 reached its 120-second limit, so its status was UNKNOWN and that attempt stopped before the shared formal gate. A fresh retry on the same revision and unchanged limits passed all 35 tests and all ten experiments. E006 took 74.762 seconds. The individual experiments retain their own finite scope and inconclusive cases.
 
-**PASS.** The [fresh-clone receipt](repository-check.json) has SHA-256 `5ff71b41c4a3d5521f9d105f6b8d07a05f9ab8d7c0fcd2153295c1a37f744260`. Its 562 source digests matched an independent Git archive of the proof revision. The shared formal gate passed 1,138 exact axiom checks and kernel replay of 80 existing modules. The separate ten-module replay above is essential because the shared gate does not include this work.
+**PASS.** The [fresh-clone receipt](repository-check.json) has SHA-256 `5ff71b41c4a3d5521f9d105f6b8d07a05f9ab8d7c0fcd2153295c1a37f744260`. Its 562 source digests matched an independent Git archive of the proof revision. The shared formal gate passed 1,138 exact axiom checks and kernel replay of 80 existing modules. That historical gate did not include the new proof. The subsequent joint replay includes the ten modules.
 
 ## Integration boundary
 
 The branch started on live main at the stated base. Main advanced to `8fa20d588c8947457a3df3a4ceebef5aebeecc52` during verification. No imported module changed and none of the new paths overlap that update. This branch preserves the original base. The shared records and imports, including references to the earlier external argument, remain for the integrator to update. No combined build of the two branches is claimed here.
+
+The [combined check](../sole-check.json) and [composition review](../../reviews/sole-tape.md) now cover the released simulation and the public pair. The initial publication evidence above refers to the original layout. For the later edition see [the article check](../../reviews/sole-publication.md).

@@ -4381,7 +4381,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-7-sole",
-      "next_step": "Compare two non-normalizing inputs or produce a fixed one-letter simulation.",
+      "next_step": "Decide the remaining two-divergent cases or encode a fixed computation directly.",
       "depends_on": [
         "C005",
         "C019",
@@ -4392,37 +4392,424 @@
       ],
       "evidence": [
         "research/claims/C049.md",
-        "research/claims/C081.md"
+        "research/claims/C081.md",
+        "research/claims/C085.md",
+        "research/claims/C086.md",
+        "research/claims/C087.md"
       ],
       "reviews": []
     },
     {
       "id": "A124",
       "title": "Residuals and finite comparison for a single letter",
-      "status": "active",
+      "status": "completed",
       "owner": "Codex TLCA-7-sole-decision",
       "path": "research/approaches/A124.md",
-      "next_step": "Give a proof or isolate the first failed invariant.",
+      "next_step": "Test the mixed-state closure in A137.",
       "depends_on": [
         "C019",
         "C052"
       ],
-      "evidence": [],
+      "evidence": [
+        "research/approaches/A126.md",
+        "research/claims/C049.md"
+      ],
       "reviews": []
     },
     {
       "id": "A125",
       "title": "Testing a single-letter simulation",
-      "status": "active",
+      "status": "completed",
       "owner": "Codex TLCA-7-sole-hardness",
       "path": "research/approaches/A125.md",
-      "next_step": "Test both directions, including divergence.",
+      "next_step": "Seek a simulation that does not literally express reversal.",
       "depends_on": [
         "C019",
         "C052"
       ],
-      "evidence": [],
+      "evidence": [
+        "research/approaches/A128.md",
+        "research/claims/C081.md"
+      ],
       "reviews": []
+    },
+    {
+      "id": "A126",
+      "title": "Rank and finite comparison for asynchronous unary updates",
+      "status": "completed",
+      "path": "research/approaches/A126.md",
+      "owner": "Codex TLCA-7-sole-orbit",
+      "next_step": "Compare with the simpler proof cost in A130.",
+      "depends_on": [
+        "C006",
+        "C019",
+        "C047"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-orbit.md"
+      ],
+      "reviews": [
+        "reviews/sole-orbit.md"
+      ]
+    },
+    {
+      "id": "A127",
+      "title": "Independent review of asynchronous comparison",
+      "status": "completed",
+      "path": "research/approaches/A127.md",
+      "owner": "Codex TLCA-7-sole-orbit-review",
+      "next_step": "Keep all graph vertices closed.",
+      "depends_on": [
+        "A126"
+      ],
+      "evidence": [
+        "reviews/sole-orbit.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A128",
+      "title": "Sole-order obstruction for a nonlinear letter",
+      "status": "completed",
+      "path": "research/approaches/A128.md",
+      "owner": "Codex TLCA-7-sole-order",
+      "next_step": "Test other representations of control.",
+      "depends_on": [
+        "C019",
+        "C077"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SoleOrder.lean",
+        "results/sole-check.json"
+      ],
+      "reviews": [
+        "reviews/sole-formal.md"
+      ]
+    },
+    {
+      "id": "A129",
+      "title": "A rank and a bound on both comparison times",
+      "status": "completed",
+      "path": "research/approaches/A129.md",
+      "owner": "Codex TLCA-7-sole-rank",
+      "next_step": "Use the time bound without assuming residual equality.",
+      "depends_on": [
+        "C019",
+        "C042"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SoleRank.lean",
+        "formal/FrontierResearch/SoleClock.lean",
+        "results/sole-check.json"
+      ],
+      "reviews": [
+        "reviews/sole-formal.md"
+      ]
+    },
+    {
+      "id": "A130",
+      "title": "A total Lean decision procedure for an arbitrary unary update",
+      "status": "completed",
+      "path": "research/approaches/A130.md",
+      "owner": "Codex TLCA-7-sole-graph",
+      "next_step": "Check which mixed children preserve a finite set of vertices.",
+      "depends_on": [
+        "A126",
+        "A129"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SoleProof.lean",
+        "formal/FrontierResearch/SoleBound.lean",
+        "formal/FrontierResearch/SoleGraph.lean",
+        "formal/FrontierResearch/SoleDecide.lean",
+        "results/sole-check.json"
+      ],
+      "reviews": [
+        "reviews/sole-formal.md"
+      ]
+    },
+    {
+      "id": "A131",
+      "title": "Audit of the one-letter Lean results",
+      "status": "completed",
+      "path": "research/approaches/A131.md",
+      "owner": "Codex TLCA-7-sole-formal",
+      "next_step": "Retain the distinction between paths and conversion.",
+      "depends_on": [
+        "A128",
+        "A129",
+        "A130"
+      ],
+      "evidence": [
+        "reviews/sole-formal.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A132",
+      "title": "Combined integration and clean verification",
+      "status": "completed",
+      "path": "research/approaches/A132.md",
+      "owner": "Codex TLCA-7-sole-integrate",
+      "next_step": "Retain GitHub revision and checks in issue 245. Continue Q005.",
+      "depends_on": [
+        "A131",
+        "A134",
+        "A135",
+        "A136",
+        "A138",
+        "A139"
+      ],
+      "evidence": [
+        "results/sole-check.json",
+        "results/sole-publication.json",
+        "formal/audit.json",
+        "scripts/check_formal.py"
+      ],
+      "reviews": [
+        "reviews/sole-formal.md",
+        "reviews/sole-paper.md",
+        "reviews/sole-tape.md",
+        "reviews/sole-publication.md"
+      ]
+    },
+    {
+      "id": "A133",
+      "title": "Comparing one recursive binary combinator",
+      "status": "completed",
+      "path": "research/approaches/A133.md",
+      "owner": "Codex TLCA-7-sole-paper",
+      "next_step": "Keep the full statement restricted to unary updates.",
+      "depends_on": [
+        "A130"
+      ],
+      "evidence": [
+        "paper/sole.tex",
+        "output/pdf/sole.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-paper.md"
+      ]
+    },
+    {
+      "id": "A134",
+      "title": "Blind reconstruction of the one-letter paper",
+      "status": "completed",
+      "path": "research/approaches/A134.md",
+      "owner": "Codex TLCA-7-sole-reader",
+      "next_step": "Keep the companion trace theorem explicit.",
+      "depends_on": [
+        "A133"
+      ],
+      "evidence": [
+        "reviews/sole-paper.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A135",
+      "title": "A binary Turing table for the public two-letter tests",
+      "status": "completed",
+      "path": "research/approaches/A135.md",
+      "owner": "Codex TLCA-7-sole-tape",
+      "next_step": "Keep the public pair and the older three-letter words separate.",
+      "depends_on": [
+        "C081",
+        "C082",
+        "A138"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PairTape.lean",
+        "results/sole-check.json"
+      ],
+      "reviews": [
+        "reviews/sole-tape.md"
+      ]
+    },
+    {
+      "id": "A136",
+      "title": "Standalone mathematical articles",
+      "status": "completed",
+      "path": "research/approaches/A136.md",
+      "owner": "Codex TLCA-7-sole-typeset",
+      "next_step": "Preserve matching articles, sources and public URLs.",
+      "depends_on": [
+        "A133",
+        "A138"
+      ],
+      "evidence": [
+        "README.md",
+        "results/sole-publication.json"
+      ],
+      "reviews": [
+        "reviews/sole-publication.md"
+      ]
+    },
+    {
+      "id": "A137",
+      "title": "Mixed updates and the height bound",
+      "status": "completed",
+      "path": "research/approaches/A137.md",
+      "owner": "Codex TLCA-7-sole-binary",
+      "next_step": "Test cancellation before expanding a pair of partial operators.",
+      "depends_on": [
+        "A126",
+        "A129",
+        "A130"
+      ],
+      "evidence": [
+        "research/approaches/A129.md",
+        "research/approaches/A130.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A138",
+      "title": "Minsky’s binary tape simulation on two counters",
+      "status": "completed",
+      "path": "research/approaches/A138.md",
+      "owner": "Codex TLCA-7-minsky",
+      "next_step": "Preserve both instruction conventions and the numerical input contract.",
+      "depends_on": [
+        "C071",
+        "C076"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Minsky.lean",
+        "formal/FrontierResearch/Minsky/Simulation.lean",
+        "results/minsky-1967/verification.json",
+        "notes/minsky-1967.md",
+        "results/sole-check.json"
+      ],
+      "reviews": [
+        "reviews/sole-tape.md"
+      ]
+    },
+    {
+      "id": "A139",
+      "title": "Check the machine and pair interfaces together",
+      "status": "completed",
+      "path": "research/approaches/A139.md",
+      "owner": "Codex TLCA-7-composed-reader",
+      "next_step": "Keep external computability assumptions distinct.",
+      "depends_on": [
+        "A135",
+        "A138"
+      ],
+      "evidence": [
+        "reviews/sole-tape.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C083",
+      "title": "A binary Turing table on two counters",
+      "status": "established",
+      "path": "research/claims/C083.md",
+      "owner": "Codex TLCA-7-minsky",
+      "next_step": "Distinguish program-specific, shared and numerical indices.",
+      "depends_on": [
+        "A138",
+        "C076"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Minsky/Simulation.lean",
+        "formal/FrontierResearch/Minsky/Behavior.lean",
+        "formal/FrontierResearch/Minsky/Words.lean",
+        "formal/FrontierResearch/Minsky.lean",
+        "results/sole-check.json"
+      ],
+      "reviews": [
+        "reviews/sole-tape.md"
+      ]
+    },
+    {
+      "id": "C084",
+      "title": "Two fixed letters for every supplied binary Turing table",
+      "status": "established",
+      "path": "research/claims/C084.md",
+      "owner": "Codex TLCA-7-sole-tape",
+      "next_step": "Keep forward reduction separate from both pair equivalences.",
+      "depends_on": [
+        "C081",
+        "C082",
+        "C083",
+        "A135"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PairTape.lean",
+        "paper/minsky-1967.tex",
+        "results/sole-check.json"
+      ],
+      "reviews": [
+        "reviews/sole-tape.md"
+      ]
+    },
+    {
+      "id": "C085",
+      "title": "A nonlinear non-erasing letter cannot express reversal",
+      "status": "established",
+      "path": "research/claims/C085.md",
+      "owner": "Codex TLCA-7-sole-order",
+      "next_step": "Allow indirect encodings in Q005.",
+      "depends_on": [
+        "C019",
+        "C077",
+        "A128"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SoleOrder.lean",
+        "results/sole-check.json"
+      ],
+      "reviews": [
+        "reviews/sole-formal.md"
+      ]
+    },
+    {
+      "id": "C086",
+      "title": "Bounded comparison times for recursive calls",
+      "status": "established",
+      "path": "research/claims/C086.md",
+      "owner": "Codex TLCA-7-sole-rank",
+      "next_step": "Determine how many mixed residuals need comparison.",
+      "depends_on": [
+        "C019",
+        "C042",
+        "A129"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SoleRank.lean",
+        "formal/FrontierResearch/SoleClock.lean",
+        "results/sole-check.json"
+      ],
+      "reviews": [
+        "reviews/sole-formal.md"
+      ]
+    },
+    {
+      "id": "C087",
+      "title": "A uniform decision for every unary update",
+      "status": "established",
+      "path": "research/claims/C087.md",
+      "owner": "Codex TLCA-7-sole-graph",
+      "next_step": "Seek a bound for nonuniform updates.",
+      "depends_on": [
+        "C001",
+        "C019",
+        "C086",
+        "A130"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SoleDecide.lean",
+        "formal/FrontierResearch/SoleGraph.lean",
+        "paper/sole.tex",
+        "results/sole-check.json"
+      ],
+      "reviews": [
+        "reviews/sole-paper.md",
+        "reviews/sole-formal.md",
+        "reviews/sole-orbit.md"
+      ]
     }
   ]
 }

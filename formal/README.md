@@ -2,6 +2,16 @@
 
 From the repository root run `python3.12 scripts/check_formal.py` with Lean and Lake 4.33.1 on PATH. This uses Lean core and the standard distribution. No external Lean package is needed.
 
+The [combined replay](../results/sole-check.json) covers 1,608 named declarations and 109 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
+
+## One fixed letter
+
+[SoleDecide.correct](FrontierResearch/SoleDecide.lean#L133) decides full βη equality for every shape A in P x y = (x x) A(y). It includes the η case. [SoleProof](FrontierResearch/SoleProof.lean), [SoleBound](FrontierResearch/SoleBound.lean) and [SoleGraph](FrontierResearch/SoleGraph.lean) separate proof cost, finite storage and the graph clauses. [SoleClock](FrontierResearch/SoleClock.lean) also bounds the two times for certain mixed updates, using [SoleRank](FrontierResearch/SoleRank.lean). [SoleOrder](FrontierResearch/SoleOrder.lean) blocks direct expression of both letters of the pair. No declaration here decides the [general question](../research/questions/Q005.md).
+
+## From Turing tables to comparisons
+
+[Minsky](FrontierResearch/Minsky.lean) imports the [binary table simulation](FrontierResearch/Minsky/Simulation.lean) with [two numerical input conventions](FrontierResearch/Minsky/Words.lean). Its `shared` and `tests` use three letters. [PairTape](FrontierResearch/PairTape.lean) connects the same interpreter and height to the public **two** letters. See [the scope audit](../reviews/sole-tape.md) for the difference between arbitrary tape, unary input and external enumeration.
+
 ## Two fixed letters
 
 Start with [PairResult.result](FrontierResearch/PairResult.lean#L52) and [reduction](FrontierResearch/PairResult.lean#L36). The witness, W and H are definitions independent of both the source program and its input. The two equivalences use the same input map. The controls `yes` and `no` compare against that H. See [the review](../reviews/pair-formal.md) and [joint replay](../results/pair-check.json).
@@ -9,7 +19,7 @@ Start with [PairResult.result](FrontierResearch/PairResult.lean#L52) and [reduct
 1. [Dual](FrontierResearch/Dual.lean) defines the two-variable tree. [PairStacks](FrontierResearch/PairStacks.lean) proves its data laws for every circuit. [PairSwitch](FrontierResearch/PairSwitch.lean) needs just two circuit outputs to update the state.
 2. [PairGates](FrontierResearch/PairGates.lean), [PairArithmetic](FrontierResearch/PairArithmetic.lean) and [PairCompiler](FrontierResearch/PairCompiler.lean) build the finite tree. PairResult.laws and verified discharge the interfaces.
 3. [Wrapped](FrontierResearch/Wrapped.lean) unfolds equal numbers of calls. [Reflection](FrontierResearch/Reflection.lean) allows unequal numbers in the other direction. [PairOrbit](FrontierResearch/PairOrbit.lean) proves the alphabet restriction and transfers the bounds to heights.
-4. [PairMachine](FrontierResearch/PairMachine.lean) proves the equivalences for any machine configuration. [Universal.universal](FrontierResearch/Universal.lean#L39) therefore accepts the encoded tape configuration of the [external simulation](../notes/2026-12-13-fixed-sources.md). The specific [Hardness](FrontierResearch/Hardness.lean) input convention is needed only for the internal diagonal and hardness theorems.
+4. [PairMachine](FrontierResearch/PairMachine.lean) proves the equivalences for any machine configuration. [Universal.universal](FrontierResearch/Universal.lean#L39) therefore accepts the encoded tape configuration of the [checked simulation](../notes/minsky-1967.md). The specific [Hardness](FrontierResearch/Hardness.lean) input convention is needed only for the internal diagonal and hardness theorems.
 
 `Enumerate.equal_iff` certifies all heights by a terminating test per depth. It does not compile this search into two counters. The stronger all-height machine recognizers below refer to the three-letter construction.
 

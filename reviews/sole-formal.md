@@ -1,0 +1,12 @@
+# Formal scope of the one-letter results
+
+13 December 2026 · [issue 244](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/244) · internal read-only review by a separate Codex reader, summarized by the integrator.
+
+The reader checked [d9eb946](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/d9eb946de416aca63d4242264573f474400eda22/formal/FrontierResearch) and the local order proof at f52f869 against [Statman's question](https://tlca.di.unito.it/opltlca/problem7.pdf), [RTA 96](https://www.cs.tau.ac.il/~nachum/rtaloop/problems/96.html) and the restricted question. [SoleOrder](../formal/FrontierResearch/SoleOrder.lean) was integrated at 217cffa with the source unchanged, then simplified at ab2e3e1 to address lint. The integrator checked the diff and the full replay.
+
+* The inputs to [correct](../formal/FrontierResearch/SoleDecide.lean#L133) are arbitrary shapes. Each leaf is translated to the same closed binary atom. A leaf update uses η and unary conversion. A fork uses the finite proof criterion, which is complete for unrestricted βη under abstractions. The fresh test is guarded by readiness. The proof handles open probes while the executable search keeps closed vertices.
+* Counting only splits and fresh tests makes it possible to restore any number of prefix steps at zero cost. A successful clause has strictly cheaper children, including the first split of two calls. Agreement can occur at different times. The time bound for mixed updates still has a conversion premise.
+* [Good](../formal/FrontierResearch/SoleBound.lean) bounds the height of the partials and of all prepared vertices. The path invariant excludes revisiting an ancestor on a least-cost successful branch. A rejected branch does not rule out the other alternatives. Forced splits decrease height. The finite list used in termination need not be enumerated by the algorithm.
+* The controls include the η exception, different clock readings and same-rank failure. The order argument needs both non-erasure and a duplicated parameter, and treats the linear case by a different theorem. It excludes expressing reversal, not a reduction between word problems.
+
+Verdict was positive for these precise statements. This was a source audit. The reader did not run another compiler. The [combined check](../results/sole-check.json) records independent build and replay evidence. Neither the open one-letter question nor the weak-conversion corollary of the ordinary note is a conclusion of the decider theorem.

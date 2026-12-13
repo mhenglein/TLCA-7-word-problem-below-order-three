@@ -6,6 +6,8 @@
 
 Every current paper and every future revision must have editable LaTeX in [paper](../paper), all required local inputs, and its matching PDF in [output/pdf](../output/pdf) on public main. Keep direct links and build instructions in the [README](../README.md#papers-and-build-instructions). Credit the original authors of prior work and distinguish ordinary arguments, checked declarations, conjectures and remaining gaps. Build from clean sources, inspect all pages and links, then check the public default branch and file contents before reporting publication complete. See [issue 196](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/196). This is repository publication only.
 
+[Issue 249](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/249) applies the conventional article format to all twelve current papers. Use A4, 11pt Latin Modern, 3 cm margins, numbered claims with proofs, references and a separate Lean verification section. Retain each article's complete argument, attribution, links and stable PDF path. [Issue 245](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/245) covers the combined clean build of the two-counter simulation with both two-letter tests. Q005 proceeds separately. Preserve branches, worktrees and files.
+
 ## Original routes
 
 13 December 2026 · Codex TLCA-7-scope · base b4b0413 · exploratory outline
@@ -172,3 +174,10 @@ The one-count grammar in [C056](claims/C056.md) is decidable. Test whether arbit
 13 December 2026 · [Q005](questions/Q005.md) · [issue 236](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/236). Preserve the two-letter solution and the separate simulation work in issue 235.
 
 Check the ordinary reductions for erasure and normalization. Test a general [comparison method](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/237) and a [single-letter simulation](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/238) independently. For [asynchronous calls](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/239), test rank and finite descent. Retain counterexamples. Separate membership in a decidable subfamily from a solution for every body. Use the publication requirement above, fresh Lean replay and separate reviews before declaring a resolution.
+
+1. [A124](approaches/A124.md) and [A125](approaches/A125.md) show why a normal-form test or direct replacement of both letters is insufficient. [A128](approaches/A128.md) formalizes the second obstruction.
+2. [A126](approaches/A126.md) and [A127](approaches/A127.md) establish the ordinary comparison argument. [A129](approaches/A129.md) bounds independent clocks. [A130](approaches/A130.md) and [A131](approaches/A131.md) give the verified decision on unary updates and its review. [A133](approaches/A133.md) and [A134](approaches/A134.md) cover the working paper and its independent reading.
+3. [A138](approaches/A138.md) is the released Minsky simulation. [A135](approaches/A135.md) and [A139](approaches/A139.md) check composition with both two-letter tests. [A132](approaches/A132.md) records the combined replay and [A136](approaches/A136.md) covers standalone publication.
+4. [A137](approaches/A137.md) tests mixed updates. To extend the finite graph one needs a bound on the partial words generated when both arguments occur in the updated state, or a method that avoids storing them. This would still leave other binary bodies.
+
+The mixed test produced an infinite chain of optional requests between equal inputs. Try cancelling matched partials before expansion, then isolate the case with just one partial operator. A failed bound on a particular graph does not prove undecidability.

@@ -1,8 +1,10 @@
 # A Turing table on two counters
 
-13 December 2026 · [Issue 235](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/235) · [Three-page proof](../output/pdf/minsky-1967.pdf) · [LaTeX](../paper/minsky-1967.tex) · [Lean example](../results/minsky-1967/Example.lean)
+13 December 2026 · [Issue 235](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/235) · [Paper](../output/pdf/minsky-1967.pdf) · [LaTeX](../paper/minsky-1967.tex) · [Lean example](../results/minsky-1967/Example.lean)
 
 **Result.** A finite deterministic binary Turing table gives one finite list of the four CM2 instructions. The list starts at address 0 on every tape. It halts exactly when the Turing machine halts. Its first counter then encodes the final tape and its second counter is zero. A second construction proves the result with the successor and subtraction convention in Minsky's Theorem 14.1-1.
+
+[PairTape](../formal/FrontierResearch/PairTape.lean) now gives the fixed and consecutive **two-letter** comparisons for these machines, including positive and negative controls. The original three comparisons below concern the **three-letter** sequence. See [the composition](../research/claims/C084.md).
 
 ## Use the result
 
