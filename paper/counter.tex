@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{125870}
+\usepackage[colorlinks,urlcolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Two closed words no finite tree automaton can separate up to conversion}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\parthead}[1]{\vspace{3pt}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\runhead}[1]{{\small\color{ink} TLCA 7 \quad / \quad #1 \hfill 13 December 2026}\par\vspace{5pt}}
+\newcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/1f9dd571d5356abc2f5c98c8e445e186cda707c4}
+\newcommand{\lean}[3]{\href{\src/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
+\newcommand{\be}{\beta\eta}
+\newcommand{\many}{\mathrel{\to^{*}}}
+\newcommand{\head}{\mathrel{\to_{\mathrm h}^{*}}}
+\begin{document}
+\fontsize{12}{16}\selectfont
+\runhead{THE RESULT}
+{\LARGE\bfseries Two closed words whose conversion classes\\[3pt] no finite tree automaton can separate}
+
+Take four binary combinators and form two words $R\,H$ and $R\,V$.
+\[
+\begin{array}{ll@{\qquad}ll}
+ T\,x\,y=y\,x & K\,x\,y=x & B\,x\,y=y\,x\,x &
+ P\,x\,y=(x\,x)((y\,y)\,y)\\[3pt]
+ C=K\,T & H=B\,C & V=T\,T & R=P\,P
+\end{array}
+\]
+The first row gives all the letters. The second gives abbreviations.
+Application associates to the left. A word is a finite application tree
+over these letters. Translate a letter with body $b$ as $\lambda x\,y.b$.
+Write $\equiv$ for unrestricted $\be$ conversion of the translations,
+including steps under binders, modulo renaming.
+
+\textbf{Theorem.} $R\,H\not\equiv R\,V$. Yet for every finite bottom-up
+tree automaton with state function $q$, there are words $a,b$ with
+\[
+          R\,H\head a,\qquad q(a)=q(b),\qquad b\many R\,V.
+\]
+Here a weak step $\to$ fires a first-row rule in any application context.
+A head step fires the leftmost letter with its first two arguments on
+the outer application spine. Stars allow zero or more steps.
+Every weak step translates to two $\beta$ steps. Hence no regular tree
+language can contain the entire class of $R\,H$ and exclude the entire
+class of $R\,V$, even for weak conversion.
+
+\parthead{Why use these words?}
+Define $f(t)=(t\,t)\,t$. One head step takes $R\,t$ to $R\,f(t)$.
+Starting at $H$, each update adds one more $T$ after simplification.
+Starting at $V$, every update simplifies back to $V$. Page 2 explains
+why disjoint orbits really give inequality for full $\be$ conversion.
+
+The automaton must repeat a state somewhere on the growing orbit.
+Change just one of the three copies in an update, using that repeat.
+The machine sees the same state, but the next update now simplifies to
+$V$. This works even when the machine is chosen after seeing both inputs.
+It rules out a proposed method of proving inequality in
+\href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Statman's problem}.
+The general decidability question remains open here.
+
+\newpage
+\runhead{THE INEQUALITY}
+\parthead{Why the two orbits would have to meet}
+
+On this page use the same letters for their lambda translations. For
+closed $s,t$ we claim
+\[
+ R\,s\equiv R\,t\quad\Longleftrightarrow\quad
+ f^i(s)\equiv f^j(t)\ \text{ for some }i,j\geq 0.
+\]
+One direction follows by unfolding each side as often as needed.
+For the other, we must account for steps made inside the operator,
+including those below a lambda.
+
+Define a family of closed terms inductively. Include $R$. For $W$ in
+the family include $\lambda z.W\,u$ whenever $u$ has no free variables
+except possibly $z$ and $u\equiv f^k(z)$ for some $k\geq 0$.
+This family is closed under forward $\be$ steps. Indeed $P$ is normal,
+so the only step from $R$ gives $\lambda z.R\,f(z)$. In the second
+clause an outer $\eta$ step returns $W$. A step in $W$ uses induction.
+A step in $u$ preserves the conditions. A contraction of $W\,u$ itself
+requires $W=\lambda w.J\,v$ with $v\equiv f^m(w)$. The result under
+the outer binder is $J\,(v[w:=u])$. Capture-avoiding substitution gives
+$v[w:=u]\equiv f^{m+k}(z)$, as required.
+
+Thus every reduct of $R\,s$ has the syntactic form $W\,u$, with $W$
+in the family and $u\equiv f^i(s)$. Steps in either child preserve the
+claim. A root $\beta$ step adds the outer exponent of $W$ by the same
+substitution. Church--Rosser gives a common reduct for convertible
+inputs. Its right child witnesses the required meeting.
+
+\parthead{The normal forms that distinguish the orbits}
+Put $u_i=f^i(H)$, $G_0=H$, $G_{i+1}=T\,G_i$. Page 3 gives weak
+reductions $u_i\many G_i$ and $f^j(V)\many V$. Write
+$\tau=\lambda x\,y.y\,x$ and $c=\lambda a.\tau$. The respective normal
+forms of $G_i$ and $V$ are
+\[
+     g_0=\lambda z.z\,c\,c,\qquad
+     g_{i+1}=\lambda z.z\,g_i,\qquad v=\lambda z.z\,\tau .
+\]
+Indeed $C$ contracts to $c$ and $H$ to $g_0$. Each $T$ prefix gives
+the displayed abstraction. The variable heads and final arguments
+exclude further steps. The head $z$ has two arguments in $g_0$ and
+one in $v$. No $g_i$ begins with two lambdas as $\tau$ does, so
+$g_{i+1}\ne v$ too. By confluence the orbits never meet.
+
+\newpage
+\runhead{THE COLLISION}
+\parthead{Equal and unequal heights}
+
+Return to literal words. We have $C\,a\to T$ and $H\,a\to a\,C\,C$.
+In particular
+\[
+ H\,H\to H\,C\,C\to C\,C\,C\,C\to T\,C\,C\to C\,C\to T.
+\]
+Cancel a prefix on each side by $(T\,a)(T\,b)\to(T\,b)\,a\to a\,b$.
+Thus $G_i\,G_i\many T$. Inductively $u_i\many G_i$, since the step
+from $i$ to $i+1$ uses
+\[
+   (u_i\,u_i)\,u_i\many(G_i\,G_i)\,G_i\many T\,G_i=G_{i+1}.
+\]
+Also $V\,V\many V$ by cancellation, so $f(V)\many V$ and the same
+holds for all iterates. For $j>i$, put $d=j-i>0$. Then
+\[
+ G_i\,G_j\many H\,G_d\to G_d\,C\,C\to C\,G_{d-1}\,C\to T\,C .
+\]
+The extra argument $C$ makes the following change possible.
+
+\parthead{One different copy}
+
+Choose any finite set of states, one state for each letter and any
+operation computing $q(a\,b)$ from $q(a),q(b)$. This includes
+nondeterministic automata by keeping sets of all possible states.
+We impose no compatibility with reduction.
+
+Pick $1\le i<j$ with $q(u_i)=q(u_j)$ by finiteness. Form
+\[
+    w=(u_i\,u_j)\,u_i,\qquad z=(u_{i+1}\,u_{i+1})\,w.
+\]
+Then $q(w)=q(u_{i+1})$ and $q(z)=q(u_{i+2})$. On the other hand,
+\[
+\begin{aligned}
+ w&\many (G_i\,G_j)\,G_i\many(T\,C)\,G_i
+      \to G_i\,C\to C\,G_{i-1}\to T,\\
+ z&\many (G_{i+1}\,G_{i+1})\,T\many T\,T=V.
+\end{aligned}
+\]
+For example, at $i=1,j=2$ the final part of the first line is
+$(T\,C)(T\,H)\to(T\,H)\,C\to C\,H\to T$. These indices illustrate
+the reduction. The actual repeated state may occur much later.
+
+Take $a=R\,u_{i+2}$ and $b=R\,z$. The first takes $i+2$ head steps
+from $R\,H$. The second reduces inside its argument to $R\,V$.
+Their states agree, proving the theorem.
+
+\newpage
+\runhead{CONSEQUENCES AND CHECKS}
+\parthead{Which proposed proofs of inequality fail?}
+
+Keep $R\,V$ fixed as the right input. Suppose a set $D$ of left inputs
+has the following three properties.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item $R\,H\in D$.
+\item If $s\in D$ and $s$ makes a head step to $t$, then $t\in D$.
+\item Every $s\in D$ satisfies $s\not\equiv R\,V$.
+\end{enumerate}
+No such $D$ is regular. Otherwise apply the theorem to its automaton.
+The first two properties put $a$ in $D$. State equality puts $b$ in $D$.
+Its reduction to $R\,V$ contradicts the third property.
+
+This refutes two proposed ways to represent failure of a comparison.
+Both require a sound negative relation preserved by a left head step.
+Both allow a separate finite program for each input pair.
+
+\textbf{Shared names.} A program carries a finite tag and a bounded
+list of variable names per subtree. A closed letter has an empty list.
+Application can select names only from the two child lists. Thus all
+lists here stay empty. The equality pattern of names is fixed. After
+fixing the right input the remaining test uses only a finite left tag.
+
+\textbf{Two available names.} A finite table on letters and two
+variable symbols, with a predicate on pairs of states, restricts
+directly to our four letters. Again fixing the right state gives $D$.
+
+The proof leaves room for tests that compare subtrees using unbounded
+information. It gives no reduction from an undecidable problem.
+
+\parthead{Sources and formal verification}
+\small
+The input convention follows
+\href{https://tlca.di.unito.it/opltlca/problem7.pdf}{TLCA 7, p.~1}
+and \href{https://www.cs.tau.ac.il/~nachum/rtaloop/problems/96.html}{RTA 96}.
+For $\be$ Church--Rosser see Hindley and Seldin, \emph{Lambda-Calculus
+and Combinators} (2008), Corollary 7.16.1.
+
+For the orbit argument Lean uses
+\lean{Orbit}{162}{independent\_mixed}.
+See \lean{Counter}{252}{unequal},
+\lean{Counter}{274}{altered\_path},
+\lean{CounterTables}{54}{inseparable} and
+\lean{CounterTables}{77}{no\_separator}.
+The condition on a fixed right input is
+\lean{CounterTables}{85}{Column}. See
+\lean{CounterTables}{88}{no\_trace\_table} and
+\lean{CounterTables}{96}{no\_two\_table}.
+The two elementary reductions to that condition are given above.
+\end{document}
