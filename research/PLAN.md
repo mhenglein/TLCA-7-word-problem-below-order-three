@@ -2,6 +2,12 @@
 
 [The combined problem is undecidable](claims/C064.md). This plan preserves the questions, rejected routes and proof obligations in order. The final section records the outcome.
 
+## Publication requirement
+
+Every current paper and every future revision must have editable LaTeX in [paper](../paper), all required local inputs, and its matching PDF in [output/pdf](../output/pdf) on public main. Keep direct links and build instructions in the [README](../README.md#papers-and-build-instructions). Credit the original authors of prior work and distinguish ordinary arguments, checked declarations, conjectures and remaining gaps. Build from clean sources, inspect all pages and links, then check the public default branch and file contents before reporting publication complete. See [issue 196](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/196). This is repository publication only.
+
+## Original routes
+
 13 December 2026 · Codex TLCA-7-scope · base b4b0413 · exploratory outline
 
 1. [A001](approaches/A001.md) checks the original quantifiers against existing results. Stop if an exact solution is verified. Otherwise isolate what each family leaves out.

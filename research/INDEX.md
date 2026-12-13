@@ -342,6 +342,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-data-integrate
   - Next: See issue 192 for the remote readback.
 
+- [A091: Editable papers on the public default branch](../research/approaches/A091.md) (completed)
+  - Owner: Codex TLCA-7-latex
+  - Next: Repeat the publication check on every future paper revision.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)

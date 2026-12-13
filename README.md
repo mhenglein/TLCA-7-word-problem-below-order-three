@@ -2,7 +2,7 @@
 
 **Three fixed binary combinators suffice for an undecidable word problem.** Even the word on the right can be fixed. On the left only the number of T prefixes changes. Each combinator uses both arguments.
 
-[Read the four-page argument and three appendices](output/pdf/tlca7.pdf) · [Statman's question](https://tlca.di.unito.it/opltlca/problem7.pdf) · [Definitions](research/problem.md) · [Fixed theorem](research/claims/C066.md) · [Sources](sources/bibliography.md)
+[Paper and appendices](output/pdf/tlca7.pdf) · [LaTeX source](paper/tlca7.tex) · [Statman's question](https://tlca.di.unito.it/opltlca/problem7.pdf) · [Definitions](research/problem.md) · [Fixed theorem](research/claims/C066.md) · [Sources](sources/bibliography.md)
 
 ## What one prefix can do
 
@@ -45,6 +45,31 @@ python3.12 scripts/check_formal.py
 For fresh sources, all experiments and the formal checks, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)` with a new output directory. See the [clean receipt](results/fixed-check.json), [check scope](research/approaches/A081.md) and [exact axiom inventory](formal/audit.json). The expanded words can be enormous.
 
 Codex developed the construction, Lean proof and paper. The [blind mathematical reading](reviews/fixed-paper.md) and [formal review](reviews/fixed-formal.md) are internal. We make no priority or external peer-review claim.
+
+## Papers and build instructions
+
+The first paper gives the current answer. The earlier papers record separate results and attempts. Statements there about the main problem being open describe that earlier stage.
+
+| Paper | Editable source | Typeset paper |
+| --- | --- | --- |
+| **Three fixed binary combinators suffice for an undecidable word problem** | [LaTeX](paper/tlca7.tex) | [PDF](output/pdf/tlca7.pdf) |
+| Four proof rules for equality below order three | [LaTeX](paper/head.tex) | [PDF](output/pdf/head.pdf) |
+| Two names for equality below order three | [LaTeX](paper/two.tex) | [PDF](output/pdf/two.pdf) |
+| Disjunction below order three | [LaTeX](paper/disjoin.tex) | [PDF](output/pdf/disjoin.pdf) |
+| Two closed words whose conversion classes no finite tree automaton can separate | [LaTeX](paper/counter.tex) | [PDF](output/pdf/counter.pdf) |
+| Recovering a word from its self-application | [LaTeX](paper/tagged.tex) | [PDF](output/pdf/tagged.pdf) |
+| Comparing unary and erasing binary combinators · ordinary proof | [LaTeX](paper/erasing.tex) | [PDF](output/pdf/erasing.pdf) |
+| Which Barendregt numerals can proper combinators below order three express? · proof candidate | [LaTeX](paper/numerals.tex) | [PDF](output/pdf/numerals.pdf) |
+| Folding self-application in unary words | [LaTeX](paper/unary.tex) | [PDF](output/pdf/unary.pdf) |
+
+Each source is self-contained. References are inline. From the repository root with Tectonic 0.17.0, rebuild the main paper in a fresh directory.
+
+```sh
+out="$(mktemp -d)"
+tectonic -o "$out" paper/tlca7.tex
+```
+
+To build all nine, replace the second command with `for f in paper/*.tex; do tectonic -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. The [publication check](reviews/latex.md) compares the rendered pages, text and links with the tracked PDFs.
 
 ## Research history
 

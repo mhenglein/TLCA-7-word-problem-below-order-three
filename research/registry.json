@@ -3319,6 +3319,26 @@
       "reviews": [
         "reviews/data-words.md"
       ]
+    },
+    {
+      "id": "A091",
+      "title": "Editable papers on the public default branch",
+      "status": "completed",
+      "path": "research/approaches/A091.md",
+      "owner": "Codex TLCA-7-latex",
+      "next_step": "Repeat the publication check on every future paper revision.",
+      "depends_on": [
+        "A081"
+      ],
+      "evidence": [
+        "results/latex-check.json",
+        "paper/tlca7.tex",
+        "output/pdf/tlca7.pdf",
+        "README.md"
+      ],
+      "reviews": [
+        "reviews/latex.md"
+      ]
     }
   ]
 }
