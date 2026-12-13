@@ -434,9 +434,9 @@ The other five start clear and hold a list suffix, opcode count, temporary
 quotient, parity and repeat flag. Consume the guard. Copy the code to the
 suffix and the address to the guard, using the quotient register to restore
 each original. Skip one cell per guard unit, leaving an empty list empty.
-To peel a positive cell, halve repeatedly through the first odd remainder.
-Count all halvings, giving $u+1$. The last quotient is $v$. A zero cell
-gives count zero without halving. Read the next instruction this way.
+For a positive cell, count from zero. Increment before each division by
+two, including the last division of $2v+1$. This gives $u$ even divisions
+and one odd division, count $u+1$ and quotient $v$. A zero cell skips the loop. Read the next instruction this way.
 A zero count leaves the guard zero and exits. Otherwise decode $u$ by
 parity and halving, execute the instruction, clear scratch and set the
 guard to one. Every live step takes a positive finite time.
@@ -456,8 +456,9 @@ the first value $z$ by $2^z$ by doubling one $z$ times. Multiply by seven
 per unit of the second register, then by eleven. Exponentiate once more
 and multiply by $1441B$. Zeroing the other registers returns the required
 power of two. If $q$ recognizes the complement of $R$, build $d$ with
-the code of $q$ fixed. Compute $y=h(x,x)$, load $(2^y,0,0,\mathrm{code}(q),1)$
-and run the interpreter. At $x=\mathrm{code}(d)$ this halts exactly if it does not halt.
+$q$ fixed. Compute $y=h(x,x)$. Exponentiate virtual register zero again
+to get $2^y$, write $\mathrm{code}(q)$ and guard one, then interpret.
+At $x=\mathrm{code}(d)$ this halts exactly if it does not halt.
 
 \textbf{Selected heights.} Set $S(m)=R(h(e,x))$ for $m+1=2^e(2x+1)$.
 Peel $m+1$ to load $e,x$ and run the interpreter on $p(x)$.
