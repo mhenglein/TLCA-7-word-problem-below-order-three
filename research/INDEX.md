@@ -258,6 +258,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-counter-formal
   - Next: Check clean kernel replay and paper reconstruction.
 
+- [A064: Two fixed classes beyond finite separation](../research/approaches/A064.md) (completed)
+  - Owner: Codex TLCA-7-counter-paper
+  - Next: Use the example as a test of an arithmetic comparison.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)

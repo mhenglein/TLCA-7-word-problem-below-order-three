@@ -1,0 +1,11 @@
+# Blind reconstruction of the finite separation paper
+
+13 December 2026 · [issue 160](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/160) · [candidate PDF](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/43be25de75f76d6d3cbe35e3c857138b6011e8f9/output/pdf/counter.pdf)
+
+A new reader read the original [TLCA 7](https://tlca.di.unito.it/opltlca/problem7.pdf) and [RTA 96](https://www.cs.tau.ac.il/~nachum/rtaloop/problems/96.html), then read just the paper before opening Lean. They reconstructed the four proper atoms, the update, the growing and fixed arguments, the equivalence with independent orbit counts, and the distinct normal forms. Their reconstruction chose positive i < j with equal states on the literal iterates. It recovered w, z and the two endpoint states, in the required directions from the left input and to the right input. The same witnesses also give nonseparability for weak conversion.
+
+The reader initially suggested η might remove the binder in c = λa.τ. They withdrew the suggestion. Its body is an abstraction, so it cannot end in an application to a. The [revised paper](../output/pdf/counter.pdf) spells this out. It also defines regularity on page 1.
+
+The subsequent comparison checked [the orbit equivalence](../formal/FrontierResearch/Orbit.lean), [the actual terms](../formal/FrontierResearch/Counter.lean), [the table theorem](../formal/FrontierResearch/CounterTables.lean) and the trace and two-name failure rules. The reader distinguished the direct family proof on page 2 from the more general Lean proof via head rules. They accepted the result and emphasized that unrestricted failure relations still exist. The elementary passage from particular programs to a single closed column is on paper. It is not a Lean implementation of those programs.
+
+After the blind reading, page 4 added the parallel three-name consequence and the links were updated to the verified revision. [Reader 159](counter-formal.md) checked that additional implication against the three-name definitions separately. The integrator rechecked the revised PDF, the atom definitions, the substitutions in the family proof, both directions and all nine pinned declarations. No unresolved dissent. There is no claim of priority or of a resolution of TLCA 7.

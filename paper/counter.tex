@@ -10,7 +10,7 @@
 \setlength{\belowdisplayskip}{6pt}
 \newcommand{\parthead}[1]{\vspace{3pt}{\large\bfseries\color{ink}#1}\par}
 \newcommand{\runhead}[1]{{\small\color{ink} TLCA 7 \quad / \quad #1 \hfill 13 December 2026}\par\vspace{5pt}}
-\newcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/1f9dd571d5356abc2f5c98c8e445e186cda707c4}
+\newcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/1494b9914e2802b0153f17127481f2f81b6ae48f}
 \newcommand{\lean}[3]{\href{\src/formal/FrontierResearch/#1.lean\#L#2}{\texttt{#3}}}
 \newcommand{\be}{\beta\eta}
 \newcommand{\many}{\mathrel{\to^{*}}}
@@ -39,6 +39,10 @@ tree automaton with state function $q$, there are words $a,b$ with
 \[
           R\,H\head a,\qquad q(a)=q(b),\qquad b\many R\,V.
 \]
+A table gives each letter a state and uses one binary operation on
+states for application. A language is regular if some such finite table
+decides membership by the final state.
+
 Here a weak step $\to$ fires a first-row rule in any application context.
 A head step fires the leftmost letter with its first two arguments on
 the outer application spine. Stars allow zero or more steps.
@@ -102,7 +106,8 @@ forms of $G_i$ and $V$ are
 \]
 Indeed $C$ contracts to $c$ and $H$ to $g_0$. Each $T$ prefix gives
 the displayed abstraction. The variable heads and final arguments
-exclude further steps. The head $z$ has two arguments in $g_0$ and
+exclude further steps. In particular $c$ has a lambda as its body
+and the argument $x$ in $\tau$ differs from the inner bound variable $y$. The head $z$ has two arguments in $g_0$ and
 one in $v$. No $g_i$ begins with two lambdas as $\tau$ does, so
 $g_{i+1}\ne v$ too. By confluence the orbits never meet.
 
@@ -171,9 +176,9 @@ No such $D$ is regular. Otherwise apply the theorem to its automaton.
 The first two properties put $a$ in $D$. State equality puts $b$ in $D$.
 Its reduction to $R\,V$ contradicts the third property.
 
-This refutes two proposed ways to represent failure of a comparison.
-Both require a sound negative relation preserved by a left head step.
-Both allow a separate finite program for each input pair.
+This refutes three proposed ways to represent failure of a comparison.
+All require a sound negative relation preserved by a left head step.
+All allow a separate finite program for each input pair.
 
 \textbf{Shared names.} A program carries a finite tag and a bounded
 list of variable names per subtree. A closed letter has an empty list.
@@ -181,9 +186,11 @@ Application can select names only from the two child lists. Thus all
 lists here stay empty. The equality pattern of names is fixed. After
 fixing the right input the remaining test uses only a finite left tag.
 
-\textbf{Two available names.} A finite table on letters and two
-variable symbols, with a predicate on pairs of states, restricts
-directly to our four letters. Again fixing the right state gives $D$.
+\textbf{Two or three available names.} Both proposals use a finite table
+on letters and a fixed set of variable symbols, with a predicate on pairs
+of states. Restrict to our four letters and fix the right state. This gives
+$D$ in either case, regardless of the different rules for testing
+unsaturated heads.
 
 The proof leaves room for tests that compare subtrees using unbounded
 information. It gives no reduction from an undecidable problem.
@@ -200,11 +207,12 @@ For the orbit argument Lean uses
 \lean{Orbit}{162}{independent\_mixed}.
 See \lean{Counter}{252}{unequal},
 \lean{Counter}{274}{altered\_path},
-\lean{CounterTables}{54}{inseparable} and
-\lean{CounterTables}{77}{no\_separator}.
+\lean{CounterTables}{55}{inseparable} and
+\lean{CounterTables}{78}{no\_separator}.
 The condition on a fixed right input is
-\lean{CounterTables}{85}{Column}. See
-\lean{CounterTables}{88}{no\_trace\_table} and
-\lean{CounterTables}{96}{no\_two\_table}.
-The two elementary reductions to that condition are given above.
+\lean{CounterTables}{86}{Column}. See
+\lean{CounterTables}{89}{no\_trace\_table},
+\lean{CounterTables}{97}{no\_two\_table} and
+\lean{CounterTables}{114}{no\_three\_table}.
+The elementary reductions to that condition are given above.
 \end{document}

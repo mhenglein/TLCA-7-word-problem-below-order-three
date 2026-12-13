@@ -2567,6 +2567,28 @@
       "reviews": [
         "reviews/counter-formal.md"
       ]
+    },
+    {
+      "id": "A064",
+      "title": "Two fixed classes beyond finite separation",
+      "status": "completed",
+      "path": "research/approaches/A064.md",
+      "owner": "Codex TLCA-7-counter-paper",
+      "next_step": "Use the example as a test of an arithmetic comparison.",
+      "depends_on": [
+        "C054",
+        "C055"
+      ],
+      "evidence": [
+        "paper/counter.tex",
+        "output/pdf/counter.pdf",
+        "sources/bibliography.md",
+        "results/counter-check.json"
+      ],
+      "reviews": [
+        "reviews/counter-paper.md",
+        "reviews/counter-formal.md"
+      ]
     }
   ]
 }

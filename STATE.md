@@ -2,6 +2,8 @@
 
 **The mixed βη problem remains open here.** [C019](research/claims/C019.md) gives an exact four-rule proof criterion for **all** inputs. [The proof](notes/2026-12-13-extensional.md) and [review](reviews/extensional.md) cover arbitrary conversion below binders. A fair search finds proofs of equality. The missing result is how to decide failure on every unequal pair, or prove that impossible. [Issue 62](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/62) records this distinction.
 
+[The four-page counterexample](output/pdf/counter.pdf) has a [blind reconstruction](reviews/counter-paper.md), a [formal audit](reviews/counter-formal.md) and a [clean kernel replay](results/counter-check.json) covering 341 declarations in 30 modules. [C055](research/claims/C055.md) gives the precise formal statement.
+
 [C054](research/claims/C054.md) answers [Q002](research/questions/Q002.md) and [Q003](research/questions/Q003.md) negatively. Two fixed unequal closed words defeat **every** finite bottom-up failure table. The [argument](notes/2026-12-13-counter.md) also covers the three-name variant. The unresolved step now needs a different description of failure or an undecidability proof.
 
 The [four-page paper](output/pdf/head.pdf) and [Lean equivalence](formal/FrontierResearch/Traces.lean) give the result. The [blind reader](reviews/head-paper.md) and [definition reviewer](reviews/traces.md) checked the argument separately. [Fresh replay of f5ca2e0](results/traces-check.json) passed all 64 exact axiom checks, kernel replay of nine modules, 35 tooling tests and six experiments. See [issue 65](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/65) for integration.
@@ -109,6 +111,8 @@ The [independent review of C054](reviews/counter.md) checks the forward head ste
 [C055](research/claims/C055.md) formalizes the [fixed pair](formal/FrontierResearch/Counter.lean), [nonseparability and all three consequences](formal/FrontierResearch/CounterTables.lean). [Review 159](reviews/counter-formal.md) distinguishes the ordinary reductions to the column condition from the Lean statements.
 
 [Fresh verification of 1494b99](results/counter-check.json) passed using Python 3.12.5 and Lean 4.33.1. The combined check for C053 and C055 matched 390 tracked file hashes and all ten experiment outputs byte for byte. It passed 35 tooling tests, audited 341 exact axiom sets and replayed all 30 listed modules with the kernel checker.
+
+The [four-page argument](output/pdf/counter.pdf) uses a direct closure proof under binders. [Related work](sources/bibliography.md#finite-separation-and-proof-by-tree-automata) separates regular nonseparability from the use of automata to witness nontermination.
 
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 

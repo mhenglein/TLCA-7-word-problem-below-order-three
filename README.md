@@ -10,7 +10,13 @@ Can one algorithm decide βη equality of **all mixtures** of proper unary and b
 
 The search can run forever on unequal pairs. For example P x = x x x gives P P, then P P P, then P P P P and so on. Comparing with D D for D x = x x generates endlessly many different pairs. One invariant excludes them all. The missing step is to find effective proofs of failure for every unequal pair or prove that this is impossible.
 
+## A limit on proofs of inequality
+
+[Two closed words whose conversion classes no finite tree automaton can separate](output/pdf/counter.pdf) gives a fixed unequal pair of words on four proper binary letters. Every finite table gives the same state to some head reduct of the first word and some word reducing to the second. The table can depend on both inputs. This rules out three proposed representations of failure. See [the Lean proof](formal/FrontierResearch/CounterTables.lean), [paper review](reviews/counter-paper.md), [independent definition check](reviews/counter-formal.md) and [clean replay](results/counter-check.json).
+
 ## Partial results
+
+For one nonerasing binary atom, [four states](notes/2026-12-13-mixed-sign.md) suffice to test whether a normal form exists. Two such atoms can defeat any fixed finite table. For [two products of reversal stacks](notes/2026-12-13-balance.md), an integer records the result instead. [Lean](formal/FrontierResearch/Balance.lean) proves that comparing these integers decides βη equality, including the divergent case.
 
 The [four-page paper on the closed Barendregt numerals](output/pdf/numerals.pdf) gives a proof candidate that only zero and one can be represented by a word in the full alphabet. This would block the specific encoding in Statman's larger system. Other encodings remain possible. Lean verifies the [nonlinear case of the identity lemma](formal/FrontierResearch/Nonlinear.lean). The full numeral theorem remains a mathematical argument.
 
