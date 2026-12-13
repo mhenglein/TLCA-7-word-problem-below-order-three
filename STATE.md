@@ -6,6 +6,7 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 
 - [Exact question](research/problem.md) and [source audit](sources/bibliography.md). The larger HOT language permits constants in bodies.
 - [Lean definitions](formal/FrontierResearch/Lambda.lean) include all mixed inputs. K I is a weak normal form that still consumes an argument. The unary procedure cannot simply freeze such expressions.
+- [Clean run of 60756ea](results/nonlinear-check.json) passed 35 tooling tests, 44 Lean axiom audits, kernel replay and four finite experiments. [A018](research/approaches/A018.md) proves the nonlinear case of the identity lemma for C015. See [review](reviews/nonlinear.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/48). The remaining numeral argument is outside Lean.
 - [Clean run of 59c1f99](results/church-rosser-check.json) passed all 33 named axiom audits, kernel replay and all three finite experiments. The Lean result concerns the unary comparison and the general conversion criterion. The Python fragments have no Lean verification.
 - [First clean proof run](results/unary-check.json) at [2243878](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/224387892de893f0c1d108e8d7ad947c313a50e5) passed 35 tests, 16 exact axiom checks and kernel replay. No registered experiments ran.
 - [Plan](research/PLAN.md) and [index](research/INDEX.md). A central missing case is passing unrestricted binary atoms as arguments. The iteration route also lacks a machine encoding.

@@ -608,6 +608,25 @@
       "reviews": [
         "reviews/numeral.md"
       ]
+    },
+    {
+      "id": "A018",
+      "title": "Direct preservation of a repeated variable",
+      "status": "completed",
+      "path": "research/approaches/A018.md",
+      "owner": "Codex TLCA-7-nonlinear",
+      "next_step": "Justify the decomposition at the final unsaturated head for the rest of the identity lemma.",
+      "depends_on": [
+        "A011",
+        "A017"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Nonlinear.lean",
+        "results/nonlinear-check.json"
+      ],
+      "reviews": [
+        "reviews/nonlinear.md"
+      ]
     }
   ]
 }
