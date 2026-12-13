@@ -1,0 +1,247 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{165770}
+\usepackage[colorlinks,urlcolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Comparing unary and erasing binary combinators}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\topic}[1]{\vspace{4pt}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\topline}[1]{{\small\color{ink} TLCA 7 \quad / \quad ERASING FRAGMENT \hfill #1}\par}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\code}[2]{\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/main/#1}{#2}}
+\newcommand{\ap}{\mathbin{\star}}
+\begin{document}
+\topline{13 December 2026}
+{\LARGE\bfseries Comparing unary and erasing binary combinators}
+
+\textbf{Theorem.}
+One can decide $\beta\eta$ equality of closed application trees over all proper unary
+combinators and all proper binary combinators that omit one argument, taken together.
+
+The idea is to count how many arguments a constant function will discard.
+When self-application gives no usable head, we keep a finite equation for the
+residual expression. We compare those equations by ordinary ground congruence,
+without assuming that reduction terminates.
+
+\textbf{Scope.} This is a partial result for
+\href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Statman's TLCA 7}.
+Statman records the unary case, Lark alone and other decidable families.
+We make no priority claim. A head using both arguments, such as
+$Lxy=x(yy)$, can retain the second variable in its body after the first
+application. The constant-function argument below does not cover that case.
+
+\textbf{Example.} Let $Dxy=xx$ and $Mt=tt$. Write $C(t)=\lambda z.t$
+for closed $t$. Then $DD$ reduces to $C(DD)$, so expanding inside
+binders need never stop. Yet $M(DD)\to (DD)(DD)\to C(DD)(DD)\to DD$.
+Our algorithm gives $DD$ its own symbol $W_D$. Applying that value
+returns it, and wrapping it in $C$ returns it as well. This is why
+$M(DD)$ and $DD$ receive the same answer without unfolding the cycle.
+
+\topic{1. A grammar closed under forward steps}
+
+A shape $a$ is a nonempty binary application tree of leaves $x$. Write $a[t]$
+for replacement of every leaf by $t$. Use atoms $U_a=\lambda x.a[x]$ and
+$D_a=\lambda x y.a[x]$, with $D_x=K$. Add application and the constructor
+$C(t)=\lambda z.t$ for closed $t$. The remaining binary atoms are
+$\lambda x y.a[y]=C(U_a)$. The rules in arbitrary contexts are
+\[
+ U_a\,t\to a[t],\qquad D_a\,t\to C(a[t]),\qquad C(t)\,u\to t.
+\]
+Every term decodes uniquely up to bound names. At a lambda the body is
+closed for $C$, an open lambda for $D_a$, and a tree of the bound variable
+for $U_a$. Decode applications and closed bodies recursively.
+
+All translations are closed and $\eta$-normal by induction. An application
+body in an atom uses its bound variable in the operator, or ignores the
+inner binder entirely. The body of $C$ is closed. No atom has an internal
+$\beta$ step. At $C(t)$ only $t$ can step. At application a step is in a
+child or is one of the three root substitutions above. Thus every forward
+step decodes to a rule, and conversely. Induction lifts this to paths.
+By untyped $\beta\eta$ Church-Rosser, convertible translations have a common
+forward reduct. Its unique decoding proves that translation equality is
+exactly the congruence of these rules, even for conversions leaving the grammar.
+
+\topic{2. Values}
+
+Keep the atoms and $C$. Add inert symbols and inert pairs $\pair{s}{t}$,
+where $s$ must be inert and $t$ is any value. A pair reads back as application.
+Some $D$ also get a distinct value $W_D$ with $C(W_D)=W_D$.
+Always suppress that binder. These values will be justified by finite conversions.
+No infinite unfolding is used as an equality test.
+
+\newpage
+\topline{The finite lookup for a unary head}
+\topic{3. Application and the only recursive question}
+
+Write $s\ap t$ for application of values. $C(v)$ returns $v$,
+$K$ returns $C(t)$, an inert $s$ returns $\pair{s}{t}$, and $W_D$ returns
+itself. Let $E(a,t)$ evaluate a shape with each leaf $t$ and each fork $\star$.
+For unary $b=U_a$ we want $b\ap t=E(a,t)$ up to our equations. For
+$D=D_a\ne K$ we want $D\ap t=C(E(a,t))$.
+
+These instructions alone would be circular. Write $b_i=C^i(b)$ for an
+atom $b$. For $b\ne K$, when applying $b$ to $b_i$, use a direct entry $Y_i$ indexed by
+$b$ instead of calling $E$. The following observations explain why these
+entries suffice to evaluate $E$ by finite traversal.
+
+\begin{itemize}\setlength\itemsep{1pt}
+\item On leaves $C^i(K)$ each result is another such tower. Positive
+left depth decrements and $K$ increments the right depth.
+\item On leaves $C^i(u)$ for inert $u$, every result is a tower over
+an inert core. Positive left depth decrements, and at zero form a pair.
+On leaves $W_D$ the result is $W_D$.
+\item On leaves $b_i$ for any remaining atom $b$, the tables below return
+only towers over the same $b$, towers over inert cores, or $W_b$ when defined.
+Thus the only bare operator that can arise is $b$. On a tower over itself
+it uses the entry. On all other arguments the preceding cases suffice.
+\end{itemize}
+
+So for different atoms the outer operator only asks for a finite traversal
+using the argument's table. We must justify the entries against their defining
+rules, including when no reduction to a normal form exists.
+
+\topic{4. The unary table}
+
+Fix $b=U_a$ and a bound $n$. For $0\le i\le n$ let $T_i$ be unknown or a
+level $k\le i$. Evaluate a shape at level $i$ by putting $i$ at every leaf.
+At a fork with left and right results $p,q$ use
+\[
+ \begin{cases}
+ p-1 & p>0\text{ known},\\
+ T_q & p=0,\ q\text{ known},\\
+ \text{unknown} & \text{otherwise}.
+ \end{cases}
+\]
+Start with all unknown. Simultaneously replace each $T_i$ by the result for
+shape $a$ at level $i$. Induction on the shape bounds known results by $i$.
+The map is monotone with unknown below incomparable levels, so after at most
+$n+1$ strict rounds the table stabilizes. Lower entries never depend on higher
+ones. Use bound $i$ to compute any requested entry $i$.
+
+Whenever $T_i=k$ is known, $b\,b_i$ converts to $b_k$. Induct on the round,
+then on the evaluation of $a[b_i]$. A positive left level discards the right
+regardless of its status. A zero left level uses the preceding table.
+Set $Y_i=b_k$ when known. Otherwise use an inert symbol $X_{b,i}$ read as
+$b\,b_i$ and impose $X_{b,i}=E(a,b_i)$.
+
+\newpage
+\topline{The critical depth for a binary eraser}
+
+The last equation has an inert right side. Indeed local evaluation projects
+to the fixed table by sending inert results to unknown. Pairing stays inert,
+and $b$ on inert input makes only copies of that input with inert pairs.
+All symbols produced have the same $b$ and index at most $i$, since each
+lookup uses a level at most $i$. This induction also proves that known
+entries agree literally with $E(a,b_i)$. Every lookup respects readback, so
+induction over the forks justifies each ground equation. For example,
+$p\,x=(x\,x)x$ gives $X_{p,0}=\pair{X_{p,0}}{p}$.
+
+\topic{5. The eraser table}
+
+Fix $D=D_a\ne K$. Write $a=x\,a_1\cdots a_\ell$ with applications associated
+to the left, $\ell>0$. Set $j=\ell-1$, $r=a_\ell$ and $d_i=C^i(D)$.
+A right comb is $x$ or $x\,u$ for a right comb $u$.
+The entry $Y_i$ for $D\,d_i$ is
+\[
+\begin{array}{c|l}
+ i\ge\ell & d_{i-\ell+1}\\
+ i<j & C(Z_i)\\
+ i=j,\quad r=x\ \text{or}\ (\ell=1\ \text{and }r\text{ a right comb}) & W_D\\
+ i=j,\quad\text{otherwise} & C(C(Z_j)).
+\end{array}
+\]
+Symbols $Z$ are inert and tagged by $D$. Read $Z_i$ for $i<j$ as $a[d_i]$,
+and $Z_j$ as $a[r[d_j]]$. The first row peels $\ell$ binders and adds one.
+At the critical depth the first $j$ peels give
+\[
+ D\,d_j \longrightarrow^* C(D\,(r[d_j]))
+ \longrightarrow^* C(C(a[r[d_j]])).
+\]
+For $r=x$ this first expression shows $D\,d_j=C(D\,d_j)$ by conversion.
+For $\ell=1$ put $R_0=D$, $R_{h+1}=D\,R_h$. We have $R_1=C(v)$ for some $v$.
+If $R_h=C(v)$ then $R_{h+1}=C(R_h\,(r[R_h]))=C(v)$.
+For a right comb $r$, $r[D]$ is some $R_h$, so $R_1=C(R_1)$.
+Thus reading $W_D$ as $D\,d_j$ justifies both of its operations.
+
+\textbf{Root checks.} On $C^m(u)$ for inert $u$, application of $D$ gives
+depth $1+\max(0,m-\ell)$ over an inert core, by peeling along the left spine.
+
+For $i<j$, any shape of left length $h\le i$ on leaves $d_i$ gives $d_{i-h}$.
+If $h>i$, after $i$ peels the next operator is $D$. Inductively its argument
+is a level at most $i$ or has depth at most one over an inert core.
+In either case $D$ gives one binder over an inert core. Further arguments
+peel it and then form pairs. Thus $E(a,d_i)$ is inert since $\ell\ge i+2$.
+Impose $Z_i=E(a,d_i)$.
+
+At $i=j$ in the finite case, the same induction bounds inert depths by two.
+Only a leaf gives $d_j$. A non-leaf either gives a lower level or reaches
+$D$, which gives depth at most two by the table and the depth formula.
+We need $D$ on $E(r,d_j)$ to give exactly one binder. For $\ell\ge2$
+this follows from $r\ne x$ and the formula. For $\ell=1$, any shape giving
+depth two must be a right comb. Its left length must be one since another
+argument would peel a binder. Writing the shape as $x\,u$, either $u=x$
+or $u$ gives depth two by the formula. Induct on $u$. This excludes depth
+two for $r$ in the finite case, as required.
+
+Consequently $E(a,d_j)=C(v)$ with $v$ inert. Impose $Z_j=v$. This respects
+readback because the last lookup on a lower $d_k$ gives $C(Z_k)$, or on an
+inert tower it directly computes $C$ of the shape on that tower. In both
+cases $v$ represents $a[r[d_j]]$. In the infinite case $E(a,d_j)=W_D$:
+the last argument is a leaf, or the first fork of the right comb returns
+$W_D$ and $D$ preserves it. No equation on inert symbols is needed there.
+
+\newpage
+\topline{Ground equations and the decision procedure}
+\topic{6. Correctness and finiteness}
+
+Evaluate inputs bottom up by $C$ and $\star$. Write $\sim$ for congruence
+of the ground equations under $C$ and pairing. Each equation replaces an
+inert expression by another. Ground equations compare finite trees with no variables. For example
+a fresh inert symbol can equal a tree containing another copy of itself.
+A step in either direction preserves outer
+$C$ depth and the base category. Bare atoms and $W$ cannot change. At
+positive depth the step is strictly under the binder, so removing one
+binder throughout a chain preserves equivalence.
+
+Thus $\star$ respects $\sim$. An inert operator pairs and a constant
+operator strips one binder. For a fixed atom only arguments over inert cores
+can change. On equivalent such arguments, induction on the shape gives
+equivalent results of equal depth. At a fork strip the two positive left
+results or pair both children at depth zero. Also $C$ respects equivalence
+since only $W$ suppresses a binder. All raw rules hold modulo $\sim$ by
+the table checks. Hence convertible inputs give equivalent values.
+Conversely each evaluated value reads back to a convertible word, and each
+ground equation respects readback. This proves the converse.
+
+\topic{7. A terminating test for the remaining equations}
+
+Orient each inert symbol toward its unique right side. Distinct steps at different
+leaves commute. At the same leaf they agree. Allowing identity steps gives
+diamonds, so pasting finite rectangles joins any two paths. Joinability is
+therefore transitive: for two joins sharing a middle term, join the
+two forward paths out of that term. Every equivalent pair thus has
+a common forward reduct.
+Only finitely many equations are reachable from the two values by the unary
+index bound and the finite eraser tables. To list them, start with
+the symbols in the two values. Add the equation of each unvisited
+symbol and enqueue any further symbols in its right side. No path can
+introduce a new atom label or a larger unary index. In particular an
+unreachable equation cannot be needed to witness the join.
+
+On their subterms and the input
+values' subterms, merge equation sides and repeatedly merge equal constructors
+with merged children. This terminates. Every merge is sound. For completeness
+use the final classes plus a default element as a model. Interpret constructors
+by the class of a listed instance on those child classes, or the default
+if absent. Stability gives well-defined operations, so distinct classes are
+separated. This ground test may treat pairing and $C$ as unrestricted tree
+constructors. Each equation replaces an inert expression by an inert
+expression, so every step from a well-formed value preserves the
+pair constraint and cannot create an explicit $C(W_D)$.
+
+{\small\textbf{Checks.} \code{experiments/erasing/README.md}{Executable comparison}
+and \code{results/erasing.json}{finite tests}. The
+\code{formal/FrontierResearch/Lambda.lean}{Lean comparator proof} covers the unary
+control only. For Church-Rosser see Hindley and Seldin (2008), Corollary 7.16.1.}
+\end{document}
