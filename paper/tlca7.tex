@@ -666,19 +666,20 @@ All new constants are fixed before the input. \hfill$\square$
 \setlength{\parskip}{6pt}
 \runhead{APPENDIX G \quad / \quad A LIMIT ON TWO LETTERS}
 \parthead{Can we remove the third letter?}
-\textbf{Theorem.} Allow $T$ and $D$ in arbitrary positions. No such word
-is convertible to $P$, to $P\,P$, or to $P\,P$ applied to any list of arguments.
-This holds for every update tree $A$, even $A(y)=y$.
+\textbf{Theorem.} No open word over $T,D$ is convertible to $P$ or to
+$(P\,P)\,u_1\cdots u_r$, for any $r\ge0$ and any open words $u_i$ over
+the full alphabet. This holds for every update tree $A$, even $A(y)=y$.
 
-This holds for every non-erasing alphabet of unary and binary letters with
-no parameter occurring exactly twice. A different encoding could preserve
+More generally, allow any non-erasing unary and binary source alphabet in
+which no parameter occurs exactly twice. A different encoding could preserve
 the answers to equations without preserving individual conversion classes.
 
 \parthead{A count that survives tests with fresh variables}
 We use the
 \href{\src/output/pdf/head.pdf}{finite head criterion proved in the companion paper}.
-Open words may also have free variable leaves. Their translations are
-convertible exactly when they have a finite comparison proof using these rules.
+An open word can also have variables as leaves. Count these leaves in the
+word itself. Two translations are convertible exactly when their words
+have a finite proof using these rules.
 
 \begin{enumerate}
 \setlength{\itemsep}{0pt}
@@ -688,7 +689,7 @@ convertible exactly when they have a finite comparison proof using these rules.
 \item If either head is an unsaturated letter, apply both to the same fresh variable.
 \end{enumerate}
 
-In particular this criterion accounts for eta and for steps under binders.
+The fresh test accounts for eta. The criterion includes steps under binders.
 Suppose every argument of each letter in $s$ occurs once or more than $k$
 times in its defining body. Suppose $s\equiv t$ where $t$ is a tree of
 variables alone. If a variable occurs at most $k$ times in $t$, its count
