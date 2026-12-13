@@ -895,6 +895,28 @@
       "reviews": [
         "reviews/states.md"
       ]
+    },
+    {
+      "id": "E007",
+      "title": "Failure certificates for unbounded comparisons",
+      "status": "completed",
+      "path": "experiments/records/E007.md",
+      "owner": "Codex TLCA-7-states-check",
+      "next_step": "Use the C K and K K obstruction as a test for certificates with shared variable names.",
+      "depends_on": [
+        "C020",
+        "C006",
+        "C011",
+        "Q001"
+      ],
+      "evidence": [
+        "experiments/states/blocks.py",
+        "experiments/states/examples.py",
+        "experiments/states/check_states.py",
+        "experiments/closed_binders/check_binders.py",
+        "results/states.json"
+      ],
+      "reviews": []
     }
   ]
 }

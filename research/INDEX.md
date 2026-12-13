@@ -210,6 +210,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-transform-check
   - Next: Test an unrestricted comparison criterion on the mixed examples.
 
+- [E007: Failure certificates for unbounded comparisons](../experiments/records/E007.md) (completed)
+  - Owner: Codex TLCA-7-states-check
+  - Next: Use the C K and K K obstruction as a test for certificates with shared variable names.
+
 ## Questions
 
 - [Q001: Does each unequal pair admit a finite table?](../research/questions/Q001.md) (resolved)
