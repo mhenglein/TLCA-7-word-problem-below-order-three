@@ -73,3 +73,7 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 ## Passing K as data
 
 [C013](research/claims/C013.md) extends C012 to application trees on K and G. For instance (W I) K reduces to K K, while Ω K never uses its K. The [proof](notes/2026-12-13-bare-k.md) distinguishes these cases and counts only binders that use their variable. It is conditional on C012. See [review](reviews/bare-k.md) and [issue 39](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/39). This leaves W K and arbitrary binary arguments outside the grammar.
+
+## A limit on transferring Statman's larger language
+
+[C014](research/claims/C014.md) excludes the operation λx y.y H x on an arbitrary input for every fixed closed H, including Statman's false selector. The [proof](notes/2026-12-13-live-input.md) allows H to diverge. It also gives a comparison for two inputs with witnesses that a test can recover their fresh argument exactly. See [review](reviews/live-input.md) and [issue 41](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/41). This does not exclude a successor that works only on closed encodings.

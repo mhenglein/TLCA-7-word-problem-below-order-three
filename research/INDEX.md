@@ -66,6 +66,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-bare-k
   - Next: Control a newly introduced binder that uses its argument.
 
+- [A016: A recovered input and a fixed closed argument](../research/approaches/A016.md) (completed)
+  - Owner: Codex TLCA-7-live-input
+  - Next: Test the successor only on closed numeral encodings.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -119,6 +123,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C013: Passing K to arbitrary closed abstractions](../research/claims/C013.md) (supported)
   - Owner: Codex TLCA-7-bare-k
   - Next: Control a newly introduced binder that uses its argument.
+
+- [C014: Exclusion of the literal HOT successor](../research/claims/C014.md) (supported)
+  - Owner: Codex TLCA-7-live-input
+  - Next: Test the successor only on closed numeral encodings.
 
 ## Experiments
 

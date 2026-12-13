@@ -538,6 +538,41 @@
       "reviews": [
         "reviews/bare-k.md"
       ]
+    },
+    {
+      "id": "A016",
+      "title": "A recovered input and a fixed closed argument",
+      "status": "completed",
+      "path": "research/approaches/A016.md",
+      "owner": "Codex TLCA-7-live-input",
+      "next_step": "Test the successor only on closed numeral encodings.",
+      "depends_on": [
+        "A012",
+        "C012"
+      ],
+      "evidence": [
+        "notes/2026-12-13-live-input.md",
+        "sources/bibliography.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C014",
+      "title": "Exclusion of the literal HOT successor",
+      "status": "supported",
+      "path": "research/claims/C014.md",
+      "owner": "Codex TLCA-7-live-input",
+      "next_step": "Test the successor only on closed numeral encodings.",
+      "depends_on": [
+        "A016"
+      ],
+      "evidence": [
+        "notes/2026-12-13-live-input.md",
+        "sources/bibliography.md"
+      ],
+      "reviews": [
+        "reviews/live-input.md"
+      ]
     }
   ]
 }
