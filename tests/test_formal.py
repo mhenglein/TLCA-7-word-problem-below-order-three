@@ -72,6 +72,12 @@ class FormalCheckTests(unittest.TestCase):
             "lean-toolchain",
         ):
             shutil.copy2(ROOT / "formal" / name, root / "formal" / name)
+        # Keep the simulated Lake transcript independent of the live theorem inventory.
+        fixture = {"version": 1, "declarations": [{
+            "name": "FrontierResearch.infrastructure_smoke",
+            "module": "FrontierResearch", "allowed_axioms": [],
+        }]}
+        (root / "formal" / "audit.json").write_text(json.dumps(fixture), encoding="utf-8")
         fake_bin = root / "fake-bin"
         fake_bin.mkdir()
         lake = fake_bin / "lake"

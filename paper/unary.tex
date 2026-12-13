@@ -1,0 +1,165 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{ink}{HTML}{165770}
+\usepackage[colorlinks,urlcolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Folding self-application in unary combinator words}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\newcommand{\parthead}[1]{\vspace{5pt}{\large\bfseries\color{ink}#1}\par}
+\newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/main/formal/#1.lean}{\texttt{#2}}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\D}{D_b}
+\newcommand{\F}{\mathcal F}
+\begin{document}
+{\small\color{ink} TLCA 7 \quad / \quad RESEARCH NOTE \hfill 13 December 2026}
+
+{\LARGE\bfseries Folding self-application in unary words}
+
+\textbf{Theorem (order-one control).}
+Given any two application trees of proper unary combinators, one can decide
+whether their untyped lambda translations are $\beta\eta$-convertible.
+Statman records this result in \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{TLCA 7, p.~1}.
+We give a proof with an executable comparison. The full question allows
+binary combinators in the same tree and remains unresolved here.
+
+\parthead{Why a finite comparison is possible}
+
+A unary atom $a$ is a binary tree with all leaves labelled $x$.
+Write $a[t]$ for the tree with $t$ at each leaf, so that
+$a\,t\to a[t]$. The same letter denotes the atom $\lambda x.a[x]$.
+Application associates to the left. Write $I$ for the one-leaf shape.
+
+Consider $q=\lambda x.x(xx)$ and $D=q\,q$. Then
+\[
+ D\longrightarrow qD\longrightarrow D(DD).
+\]
+There is no reason to expand $D$ forever. Keep a token for it.
+Evaluate the outer $q$ on the token, then fold the resulting tree
+back to the token. In contrast, for $p=\lambda x.xx x$ the expansion
+of $p\,p$ is $(p\,p)p$, which keeps an atom on the right.
+We therefore keep the full tree, including any lone atoms.
+
+\parthead{First pass. Evaluate while freezing self-application}
+
+Values are atoms, tokens $D_b$ denoting $b\,b$ for $b\ne I$, and pairs
+$\pair{s}{t}$ denoting application. Call a token or pair frozen.
+A frozen left child always forms a pair with its argument.
+An atom $a$ applied to a frozen value $t$ builds $a[t]$ with pairs for
+all internal nodes. This result is frozen even when $a=I$.
+
+For two atoms $a,b$, build $H_b(a)$ by traversing the shape $a$ from the
+leaves up. Put $b$ at each leaf. Use the two preceding instructions at
+each fork, with one extra instruction for two atoms. Both must be $b$.
+Return $I$ if $b=I$ and $D_b$ otherwise. This auxiliary traversal never
+calls the two-atom procedure recursively.
+
+Write $s*t$ for these three cases, using $H_b(a)$ in the two-atom case.
+Compute $R(w)$ on an input word by keeping its atoms and replacing each
+application by $*$. Every traversal is structural on a finite tree.
+The procedure may copy large values. We make no efficiency claim.
+
+\newpage
+{\small\color{ink} TLCA 7 \quad / \quad UNARY CONTROL \hfill The comparison invariant}
+
+\parthead{Second pass. Fold one ground equation per atom}
+
+Put $P_b=H_b(b)$ for $b\ne I$. This value is frozen because $b$ has
+a fork at the root and each local fork produces a frozen result.
+Read a token as its atom label when finding the leftmost label of a tree.
+
+Define $C$ from the leaves up. Keep atoms and tokens. At a pair, first
+process both children. If the resulting pair is exactly $P_b$ for its
+leftmost label $b\ne I$, return $D_b$. Otherwise keep the pair.
+The label test suffices since every label in $P_b$ is $b$.
+Computing $P_b$ only uses the first pass. The algorithm compares
+$C(R(u))$ and $C(R(v))$ for literal equality.
+
+\textbf{Folding lemma.} $C(P_b)=D_b$.
+Indeed all proper subtrees of $P_b$ are smaller than $P_b$ and have only
+label $b$. By induction none changes. Hence the root folds, or was
+already the token. Also $C$ preserves frozen status and is idempotent.
+For idempotence, a surviving pair has processed children which cannot
+change again, so it survives the same test.
+
+\textbf{Compatibility.} Write $s\sim t$ when $C(s)=C(t)$.
+Pair formation respects $\sim$ by definition. So does copying a
+fixed shape with pairs, by induction on that shape.
+Consequently $*$ respects $\sim$ in both arguments. Indeed an atom is
+equivalent only to itself, so equivalent inputs select the same case.
+The frozen-left case uses pair formation, the atom-on-frozen case uses
+copying, and two atoms give identical inputs.
+
+\textbf{Rule lemma.} Let $a_*[t]$ evaluate the shape $a$ with leaves $t$
+and forks $*$. Then
+\[
+                     a*t\ \sim\ a_*[t].
+\]
+For frozen $t$ all subtrees stay frozen, so each fork forms a pair.
+For $t=b$ an atom, compare $H_b(a)$ with $a_*[b]$ by induction on $a$.
+At each fork compatibility lets us use the two local child values on
+both sides. The operations agree except possibly at two atoms $b,b$.
+There they give $D_b$ and $H_b(b)$, equivalent by the folding lemma.
+For $I,I$ both give $I$.
+
+\textbf{Conclusion for unary rules.} Compatibility and the rule lemma
+show that the code $C\circ R$ is invariant under any sequence of unary
+rules, in either direction and in any application context. Conversely,
+reading a value back as a word preserves conversion to the input.
+Each first-pass operation is justified by the unary rule or unchanged
+application. In particular $H_b(a)$ reads back to a word convertible
+to $a[b]$, by induction over its forks. Thus $P_b$ reads back to a word
+convertible to $b\,b$, justifying every second-pass fold. Equal codes
+therefore imply conversion. See \lean{FrontierResearch}{compare\_iff}.
+
+\newpage
+{\small\color{ink} TLCA 7 \quad / \quad UNARY CONTROL \hfill Equality in the lambda calculus}
+
+\parthead{Why arbitrary intermediate lambda terms cause no problem}
+
+Each unary rule is a $\beta$ step after translation. Conversely, from a
+translated unary word every forward $\beta\eta$ step is a unary rule.
+An atom's body contains only variables and applications. An $\eta$ step
+at its binder would need a nonempty operator subtree with no occurrence
+of its only variable. This is impossible. At an application, either
+one child steps or the left child is literally an atom and the root
+contracts by $\beta$. This proves the assertion by induction and also
+shows the image is closed under forward steps. Translation is injective
+up to bound names by inspection of the outer constructor and the shape.
+
+By the Church-Rosser theorem for untyped $\beta\eta$ reduction
+(Hindley and Seldin, \emph{Lambda-Calculus and Combinators}, 2008,
+Theorem 7.13 and its conversion consequence), convertible lambda terms
+have a common forward reduct. The two paths from translated words stay
+in the image. They therefore give the same code by the rule lemma.
+Together with readback this proves the theorem.
+
+\parthead{What the kernel checks}
+
+\lean{FrontierResearch/Lambda}{unary\_join} proves that the test accepts
+exactly when the translations have a common $\beta\eta$ reduct.
+\lean{FrontierResearch/Lambda}{unary\_sound} proves acceptance implies
+unrestricted conversion. The general Church-Rosser implication from
+conversion to a common reduct is used in this paper, outside that check.
+
+For the forward half of the common-reduct statement the formal proof
+also constructs a join without calling general confluence. A parallel
+step keeps an atom, steps both children, or contracts $a\,u$ to $a[v]$
+after stepping $u$ to $v$ in parallel. Develop a word recursively by
+contracting every original redex in this way. Each parallel reduct steps
+in parallel to that development. At a root redex the reduct either
+kept the root and can now contract it, or contracted it and can step
+each copy of the argument. Otherwise step the children. This triangle
+gives diamonds. Pasting diamonds along finite paths gives confluence,
+so unary conversion gives a common reduct. Parallel steps serialize by
+first stepping the children and then contracting the selected root.
+
+\parthead{The missing mixed case}
+
+A binary atom $A=\lambda x y.x y$ and $I$ already agree by $\eta$ even
+though neither has a weak step. Moreover $K I$ is an application with
+no weak step, yet $(K I)t$ returns $I$ for every $t$. The frozen-left
+case therefore fails if one treats all such applications as frozen.
+The open task is to compare partially applied binary heads that can
+still consume data, including terms with no normal form.
+\end{document}

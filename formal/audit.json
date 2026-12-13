@@ -2,9 +2,123 @@
   "version": 1,
   "declarations": [
     {
-      "name": "FrontierResearch.infrastructure_smoke",
+      "name": "FrontierResearch.compare_iff",
       "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.invariant",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.represents",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Val.token_law",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Lambda.unary_join",
+      "module": "FrontierResearch.Lambda",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Lambda.unary_sound",
+      "module": "FrontierResearch.Lambda",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Lambda.join_code",
+      "module": "FrontierResearch.Lambda",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Lambda.eta_example",
+      "module": "FrontierResearch.Lambda",
       "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lambda.erase_example",
+      "module": "FrontierResearch.Lambda",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lambda.lark_example",
+      "module": "FrontierResearch.Lambda",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Lambda.partial_example",
+      "module": "FrontierResearch.Lambda",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Controls.loop",
+      "module": "FrontierResearch.Controls",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Controls.growth",
+      "module": "FrontierResearch.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Controls.copied",
+      "module": "FrontierResearch.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Controls.distinct",
+      "module": "FrontierResearch.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Controls.distinctAtoms",
+      "module": "FrontierResearch.Controls",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

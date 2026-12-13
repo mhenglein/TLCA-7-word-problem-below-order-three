@@ -1,31 +1,9 @@
-# Optional Lean lane
+# Checking the unary control
 
-This directory is an optional proof lane for a frontier-research repository.
-The included theorem is an infrastructure smoke test. It says nothing about a
-future project's scientific problem.
+From the repository root run `python3.12 scripts/check_formal.py` with Lean and Lake 4.33.1 on PATH. This uses Lean core and the standard distribution. No external Lean package is needed.
 
-The pinned toolchain is Lean `v4.33.1`. From the repository root, run:
+- [Comparator](FrontierResearch.lean) defines shapes, words, conversion, raw evaluation and canonical folding.
+- [Lambda terms](FrontierResearch/Lambda.lean) defines the full mixed problem as `Lambda.Equal` and proves `Lambda.unary_join` for the unary subset. The kernel result concerns a common reduct. [Page 3](../output/pdf/unary.pdf) explains the use of general Church-Rosser outside Lean.
+- [Controls](FrontierResearch/Controls.lean) include a self-loop, two growing examples and two negative comparisons.
 
-```sh
-python3 scripts/check_formal.py
-```
-
-The check builds the package, checks the runtime version, audits every
-declaration listed in `formal/audit.json`, and runs `lake env leanchecker
-FrontierResearch` against the compiled `.olean`. `leanchecker` replays the
-compiled declaration through Lean's kernel; it does not replace an independent
-mathematical review.
-
-When adding a reviewed formal claim:
-
-1. Put definitions and theorems in a named module under `formal/`.
-2. Add an `#print axioms` line for the declaration to `AxiomAudit.lean`.
-3. Add its fully qualified name, source module, and permitted axioms to
-   `formal/audit.json`.
-4. Record the exact statement, quantifiers, hypotheses, and semantic mapping in
-   the relevant research claim and review files.
-
-The audit inventory is intentionally explicit. A declaration is not covered by
-the formal check until it appears in both the Lean audit module and the JSON
-inventory. A passing build or kernel replay does not promote a conjecture to an
-established research result.
+The checker compares the runtime with [the pin](lean-toolchain), builds every [listed module](audit.json), reads [the exact axiom outputs](AxiomAudit.lean) and replays each audited module with `leanchecker`. The inventory allows only the stated subset of Lean's standard `propext`, `Quot.sound` and `Classical.choice` for each theorem. The comparator computes by recursion on trees and uses derived decidable equality.
