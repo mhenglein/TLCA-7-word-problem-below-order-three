@@ -1736,6 +1736,184 @@
       "reviews": [
         "reviews/two-paper.md"
       ]
+    },
+    {
+      "id": "A045",
+      "title": "A table for the two negative predicates",
+      "status": "completed",
+      "path": "research/approaches/A045.md",
+      "owner": "Codex TLCA-7-two-tables",
+      "next_step": "Study one table on infinitely many comparisons of arguments.",
+      "depends_on": [
+        "C019",
+        "C020",
+        "C035",
+        "C037"
+      ],
+      "evidence": [
+        "notes/2026-12-13-two-tables.md"
+      ],
+      "reviews": [
+        "reviews/two-tables.md"
+      ]
+    },
+    {
+      "id": "C038",
+      "title": "Finite verification of both failures and a necessary infinite path",
+      "status": "supported",
+      "path": "research/claims/C038.md",
+      "owner": "Codex TLCA-7-two-tables",
+      "next_step": "Test whether the path obstruction can occur on closed words.",
+      "depends_on": [
+        "A045",
+        "C035",
+        "C023"
+      ],
+      "evidence": [
+        "notes/2026-12-13-two-tables.md"
+      ],
+      "reviews": [
+        "reviews/two-tables.md"
+      ]
+    },
+    {
+      "id": "Q003",
+      "title": "Does every unequal closed pair have a two-name certificate?",
+      "status": "open",
+      "path": "research/questions/Q003.md",
+      "owner": "Codex TLCA-7-two-tables",
+      "next_step": "Force a family of comparisons needing infinitely many states, or prove coverage.",
+      "depends_on": [
+        "A045",
+        "C038"
+      ],
+      "evidence": [
+        "notes/2026-12-13-two-tables.md"
+      ],
+      "reviews": [
+        "reviews/two-tables.md"
+      ]
+    },
+    {
+      "id": "A046",
+      "title": "Carrying a finite table through recursive calls",
+      "status": "completed",
+      "path": "research/approaches/A046.md",
+      "owner": "Codex TLCA-7-lift-tables",
+      "next_step": "Replace the synchronized comparison by an independent one at a suitable stride.",
+      "depends_on": [
+        "C006",
+        "C011",
+        "C035",
+        "C038"
+      ],
+      "evidence": [
+        "notes/2026-12-13-lift-tables.md"
+      ],
+      "reviews": [
+        "reviews/lift-tables.md"
+      ]
+    },
+    {
+      "id": "C039",
+      "title": "Finite certificates lift through two recursive heads",
+      "status": "supported",
+      "path": "research/claims/C039.md",
+      "owner": "Codex TLCA-7-lift-tables",
+      "next_step": "Look for pairs of iterates that no one finite table can separate.",
+      "depends_on": [
+        "A046",
+        "C006",
+        "C011",
+        "C035",
+        "C038"
+      ],
+      "evidence": [
+        "notes/2026-12-13-lift-tables.md"
+      ],
+      "reviews": [
+        "reviews/lift-tables.md"
+      ]
+    },
+    {
+      "id": "A047",
+      "title": "Independent counts at a larger stride",
+      "status": "completed",
+      "path": "research/approaches/A047.md",
+      "owner": "Codex TLCA-7-stride",
+      "next_step": "Look for an unbounded sequence of periods forced by one input.",
+      "depends_on": [
+        "C006",
+        "C011",
+        "C038",
+        "C039"
+      ],
+      "evidence": [
+        "notes/2026-12-13-stride.md"
+      ],
+      "reviews": [
+        "reviews/stride.md"
+      ]
+    },
+    {
+      "id": "C040",
+      "title": "Skipping updates detects synchronized failure",
+      "status": "supported",
+      "path": "research/claims/C040.md",
+      "owner": "Codex TLCA-7-stride",
+      "next_step": "Extend the reduction if the original head occurs in the update.",
+      "depends_on": [
+        "A047",
+        "C006",
+        "C011",
+        "C038",
+        "C039"
+      ],
+      "evidence": [
+        "notes/2026-12-13-stride.md"
+      ],
+      "reviews": [
+        "reviews/stride.md"
+      ]
+    },
+    {
+      "id": "A048",
+      "title": "A recursive step with any list of outputs",
+      "status": "completed",
+      "path": "research/approaches/A048.md",
+      "owner": "Codex TLCA-7-history",
+      "next_step": "Formalize the open and mixed statements with the same output order.",
+      "depends_on": [
+        "C019",
+        "C006",
+        "C011"
+      ],
+      "evidence": [
+        "notes/2026-12-13-history.md"
+      ],
+      "reviews": [
+        "reviews/history.md"
+      ]
+    },
+    {
+      "id": "C041",
+      "title": "Agreement of every earlier output for recursive calls",
+      "status": "supported",
+      "path": "research/claims/C041.md",
+      "owner": "Codex TLCA-7-history",
+      "next_step": "Test when the witness can be eliminated by injectivity of an update.",
+      "depends_on": [
+        "A048",
+        "C019",
+        "C006",
+        "C011"
+      ],
+      "evidence": [
+        "notes/2026-12-13-history.md"
+      ],
+      "reviews": [
+        "reviews/history.md"
+      ]
     }
   ]
 }
