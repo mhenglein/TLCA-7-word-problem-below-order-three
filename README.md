@@ -8,7 +8,7 @@
 
 **What changed.** We answered the [two-letter question](research/questions/Q004.md). The same letter X does two jobs. With T it computes the next state. With itself it repeats the computation. Even [comparing consecutive inputs](research/claims/C082.md) is as hard as the halting problem.
 
-**Limits.** The [earlier three-letter proof](output/pdf/three.pdf) also gives a forward weak reduction test and [represents every computably enumerable equivalence relation](research/claims/C076.md). We have not proved these stronger properties for the pair. Whether a single binary letter suffices is a separate question.
+**Limits.** The [earlier three-letter proof](output/pdf/three.pdf) also gives a forward weak reduction test and [represents every computably enumerable equivalence relation](research/claims/C076.md). We have not proved these stronger properties for the pair. [Whether a single binary letter suffices](research/questions/Q005.md) is under investigation.
 
 ## Why two letters work
 
