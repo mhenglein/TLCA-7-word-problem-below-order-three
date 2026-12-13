@@ -2,8 +2,8 @@ import FrontierResearch.Dual
 
 /-! The stack calculations work for *every* circuit, including projections.
 The only fact about m needed in this file is idempotence on T₁. -/
-namespace FrontierResearch.Dual
-open Lambda Head WeakOpen
+namespace FrontierResearch.PairStacks
+open Dual Lambda Head WeakOpen
 open TowerProducts (T t tower turn mul tt cancel past join under)
 
 def cut (y : W) (i j : Nat) := W.ap (.ap (.ap (.ap y (t i)) y) (t j)) y
@@ -181,4 +181,4 @@ theorem testPair (m : Body) (h : 1 ≤ n) :
       unfold mul; split <;> omega]
     exact .refl _
 
-end FrontierResearch.Dual
+end FrontierResearch.PairStacks

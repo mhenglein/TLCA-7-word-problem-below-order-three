@@ -4,8 +4,8 @@ import FrontierResearch.GateCompiler
 /-! Two uses of the same switch. The first row supplies the argument
 for computing C in the second. Both only require previously proved stack
 products. In particular no termination of arbitrary words is needed. -/
-namespace FrontierResearch.Dual
-open Lambda Head WeakOpen Heights
+namespace FrontierResearch.PairSwitch
+open Dual PairStacks Lambda Head WeakOpen Heights
 open TowerProducts (T t tower turn tt)
 
 variable {m : Body} {i j k n : Nat}
@@ -104,4 +104,4 @@ theorem update (e : Codes m tab) (h : GateCompiler.limit tab ≤ n) :
   rw [show tab.step n+185-85 = tab.step n+100 by omega] at q
   exact p.trans q
 
-end FrontierResearch.Dual
+end FrontierResearch.PairSwitch
