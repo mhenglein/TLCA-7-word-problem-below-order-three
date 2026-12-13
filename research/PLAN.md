@@ -166,3 +166,9 @@ The one-count grammar in [C056](claims/C056.md) is decidable. Test whether arbit
 2. [A114](approaches/A114.md) and [A121](approaches/A121.md) prove the two bounds for full conversion. [A115](approaches/A115.md), [A116](approaches/A116.md) and [A119](approaches/A119.md) prove the arithmetic and build the circuit without assuming the simulation.
 3. [A117](approaches/A117.md) combines the two implications for a fixed target and adjacent indices. Preserve the old three-letter results and the limit of C078. [A118](approaches/A118.md) records the new LaTeX paper. [A120](approaches/A120.md) and [A122](approaches/A122.md) check the argument and formal scope separately.
 4. [A123](approaches/A123.md) links replay, rendering, release and public readback. Keep the model distinction explicit. A separate [simulation project](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/235) concerns the external theorem. The pair proof does not settle equality on a single binary letter or the old unrestricted T,D alphabet.
+
+## One fixed binary letter
+
+13 December 2026 · [Q005](questions/Q005.md) · [issue 236](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/236). Preserve the two-letter solution and the separate simulation work in issue 235.
+
+Check the ordinary reductions for erasure and normalization. Test a general [comparison method](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/237) and a [single-letter simulation](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/238) independently. For [asynchronous calls](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/239), test rank and finite descent. Retain counterexamples. Separate membership in a decidable subfamily from a solution for every body. Use the publication requirement above, fresh Lean replay and separate reviews before declaring a resolution.

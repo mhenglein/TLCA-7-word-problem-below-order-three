@@ -6,6 +6,10 @@
 
 The [loop](research/claims/C079.md) turns simultaneous meetings into equality and forces a meeting at possibly different times in the converse direction. The [arithmetic](research/claims/C080.md) uses the same letter with a different argument. This suffices for the two tests. It does not supply the older weak path or universal equivalence results for this pair. Ordinary Turing simulation is [external](notes/2026-12-13-fixed-sources.md#the-same-interpreter-for-the-pair).
 
+## One fixed letter
+
+[Q005](research/questions/Q005.md) asks whether a single binary atom can have an undecidable word problem. The gap concerns two non-normalizing inputs for a non-erasing atom. The [new attempts](research/PLAN.md#one-fixed-binary-letter) leave the pair proof unchanged.
+
 ## The earlier solution
 
 **TLCA 7 has a negative answer.** [C064](research/claims/C064.md) records the [original answer](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/b581a0f36837becabb8639b8bfe942ceb205b2b9/output/pdf/tlca7.pdf). The [stronger theorem](research/claims/C066.md) fixes all three binary letters and one comparison word. The [same sequence](research/claims/C076.md) has a universal computably enumerable equality relation and three complete tests at all heights. The [two-letter answer](research/questions/Q004.md) uses a different encoding.

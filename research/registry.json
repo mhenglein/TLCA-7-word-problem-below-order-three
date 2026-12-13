@@ -4374,6 +4374,55 @@
         "reviews/pair-paper.md",
         "reviews/pair-formal.md"
       ]
+    },
+    {
+      "id": "Q005",
+      "title": "Does one fixed binary letter suffice?",
+      "status": "open",
+      "path": "research/questions/Q005.md",
+      "owner": "Codex TLCA-7-sole",
+      "next_step": "Compare two non-normalizing inputs or produce a fixed one-letter simulation.",
+      "depends_on": [
+        "C005",
+        "C019",
+        "C048",
+        "C049",
+        "C052",
+        "C081"
+      ],
+      "evidence": [
+        "research/claims/C049.md",
+        "research/claims/C081.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A124",
+      "title": "Residuals and finite comparison for a single letter",
+      "status": "active",
+      "owner": "Codex TLCA-7-sole-decision",
+      "path": "research/approaches/A124.md",
+      "next_step": "Give a proof or isolate the first failed invariant.",
+      "depends_on": [
+        "C019",
+        "C052"
+      ],
+      "evidence": [],
+      "reviews": []
+    },
+    {
+      "id": "A125",
+      "title": "Testing a single-letter simulation",
+      "status": "active",
+      "owner": "Codex TLCA-7-sole-hardness",
+      "path": "research/approaches/A125.md",
+      "next_step": "Test both directions, including divergence.",
+      "depends_on": [
+        "C019",
+        "C052"
+      ],
+      "evidence": [],
+      "reviews": []
     }
   ]
 }

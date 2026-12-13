@@ -498,6 +498,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-pair-integrate
   - Next: Retain public revision and CI evidence on issue 234. Keep the separate simulation task independent.
 
+- [A124: Residuals and finite comparison for a single letter](../research/approaches/A124.md) (active)
+  - Owner: Codex TLCA-7-sole-decision
+  - Next: Give a proof or isolate the first failed invariant.
+
+- [A125: Testing a single-letter simulation](../research/approaches/A125.md) (active)
+  - Owner: Codex TLCA-7-sole-hardness
+  - Next: Test both directions, including divergence.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -891,3 +899,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [Q004: Do two fixed binary letters suffice?](../research/questions/Q004.md) (resolved)
   - Owner: Codex TLCA-7-pair-integrate
   - Next: Answered for a non-erasing pair. The one-letter question is separate.
+
+- [Q005: Does one fixed binary letter suffice?](../research/questions/Q005.md) (open)
+  - Owner: Codex TLCA-7-sole
+  - Next: Compare two non-normalizing inputs or produce a fixed one-letter simulation.

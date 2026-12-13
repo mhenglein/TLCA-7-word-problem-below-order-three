@@ -93,3 +93,9 @@ Rechecked 13 December 2026 for [Q004](../research/questions/Q004.md). [Statman, 
 * Nakano and Iwami, [Disproving Termination of Non-Erasing Sole Combinatory Calculus with Tree Automata](https://arxiv.org/abs/2406.14305), 20 June 2024, abstract. Termination for a single rule does not decide unrestricted βη conversion on a pair.
 
 The search included proper combinators of order two, binary bases, Statman, RTA 96 and recent preprints. GitHub searches included repositories matching TLCA-7 and Lean code for “TLCA 7” or “proper combinators”. No earlier resolution for the fixed pair was identified in the results checked. These searches are bounded and make no priority claim.
+
+## A single fixed binary letter
+
+Rechecked 13 December 2026 for [Q005](../research/questions/Q005.md). The [original statement](https://tlca.di.unito.it/opltlca/problem7.pdf) and [RTA 96](https://www.cs.tau.ac.il/~nachum/rtaloop/problems/96.html) concern the combined alphabet. The order-one theorem, Lark and the compositor results cited above cover specific families. The [termination literature](#nonerasing-reduction-and-normal-forms) on a sole combinator asks a different question from βη equality between two divergent inputs.
+
+Searches combined “sole combinatory calculus”, “single combinator”, word problem, βη, proper combinators, order two, Statman, Lark, decidability and 2026. The GitHub searches for “sole combinator” in Lean and “sole combinatory calculus” in repository names or descriptions did not identify a resolution. These were bounded searches. There is no priority inference.
