@@ -226,6 +226,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-shape-decision
   - Next: Test the comparator on actual steps, with both orders of comparison.
 
+- [A056: The domain of application for one nonerasing binary atom](../research/approaches/A056.md) (completed)
+  - Owner: Codex TLCA-7-stack-domain
+  - Next: Inspect normalization of a stack below its outer lambda.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -415,6 +419,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C047: A finite decision procedure for arbitrary mixtures of unary updates](../research/claims/C047.md) (supported)
   - Owner: Codex TLCA-7-shape-decision
   - Next: Study what fails if the body omits the final copy of the first argument.
+
+- [C048: Exact domain of weak normalization for one nonerasing binary atom](../research/claims/C048.md) (supported)
+  - Owner: Codex TLCA-7-stack-domain
+  - Next: Use stack heights in open weak products and track where a binder can reappear.
 
 ## Experiments
 
