@@ -2,6 +2,8 @@
 
 **The mixed βη problem remains open here.** [C019](research/claims/C019.md) gives an exact four-rule proof criterion for **all** inputs. [The proof](notes/2026-12-13-extensional.md) and [review](reviews/extensional.md) cover arbitrary conversion below binders. A fair search finds proofs of equality. The missing result is how to decide failure on every unequal pair, or prove that impossible. [Issue 62](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/62) records this distinction.
 
+[C054](research/claims/C054.md) answers [Q002](research/questions/Q002.md) and [Q003](research/questions/Q003.md) negatively. Two fixed unequal closed words defeat **every** finite bottom-up failure table. The [argument](notes/2026-12-13-counter.md) also covers the three-name variant. The unresolved step now needs a different description of failure or an undecidability proof.
+
 The [four-page paper](output/pdf/head.pdf) and [Lean equivalence](formal/FrontierResearch/Traces.lean) give the result. The [blind reader](reviews/head-paper.md) and [definition reviewer](reviews/traces.md) checked the argument separately. [Fresh replay of f5ca2e0](results/traces-check.json) passed all 64 exact axiom checks, kernel replay of nine modules, 35 tooling tests and six experiments. See [issue 65](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/65) for integration.
 
 [C020](research/claims/C020.md) computes which inequalities a fixed finite state table certifies. [Q001](research/questions/Q001.md) is resolved negatively. For C x y = x (x y) and K x y = x, no such table can certify C K unequal to K K. The [proof](notes/2026-12-13-states.md#5-two-closed-words-refute-coverage) forces every descending pair of positive variable indices. See [the two readings](reviews/states.md) and [issue 69](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/69).
@@ -10,9 +12,9 @@ The [four-page paper](output/pdf/head.pdf) and [Lean equivalence](formal/Frontie
 
 [E007](experiments/records/E007.md) checks the [verifier](experiments/states/README.md). A ten-state table certifies every pair in the growing example on page 4 of the paper. The recursive tests include cases with and without a common step count. A second implementation checked the negative conditions and all 60,462 candidate relations on 196 small tables. These are finite checks, with [issue 72](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/72) tracking verification.
 
-[Clean verification of e251181](results/states-check.json) passed 35 tooling tests, all seven experiments, 69 exact axiom audits and kernel replay for ten modules. The [next question](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/75) allows a bounded list of actual variable names to travel through applications.
+[Clean verification of e251181](results/states-check.json) passed 35 tooling tests, all seven experiments, 69 exact axiom audits and kernel replay for ten modules. The [second proposal](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/75) allows a bounded list of actual variable names to travel through applications.
 
-[C022](research/claims/C022.md) verifies a program that carries shared variable names in its states. One slot is enough for C K versus K K. This repairs the specific failure of Q001. [Q002](research/questions/Q002.md) asks whether such programs cover all unequal pairs. See [the proof](notes/2026-12-13-names.md), [review](reviews/names.md) and [issue 75](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/75).
+[C022](research/claims/C022.md) verifies a program that carries shared variable names in its states. One slot is enough for C K versus K K. This repairs the specific failure of Q001. [Q002](research/questions/Q002.md) asked whether such programs cover all unequal pairs. C054 rules this out. See [the proof](notes/2026-12-13-names.md), [review](reviews/names.md) and [issue 75](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/75).
 
 [C023](research/claims/C023.md) proves that all comparison paths stay bounded in size if the two translations have bounded sizes among all their β reducts. The comparison then terminates after joint renaming. This includes some cycles. See [the bound](notes/2026-12-13-bounded-reducts.md) and [review](reviews/bounded-reducts.md).
 
@@ -22,7 +24,7 @@ The [four-page paper](output/pdf/head.pdf) and [Lean equivalence](formal/Frontie
 
 [C025](research/claims/C025.md) proves the full branch bound in [Lean](formal/FrontierResearch/ReadyBound.lean), including every variable renaming. [Open weak confluence](formal/FrontierResearch/WeakOpen.lean) joins competing reductions. [Independent audit](reviews/ready-formal.md) and [issue 84](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/84) cover the definitions and controls. The extra unsplit conclusion remains an ordinary proof.
 
-[Clean verification of ec5f9d1](results/names-check.json) passed all eight experiments, 35 tooling tests, 84 exact axiom audits and kernel replay of 12 modules. All 228 source hashes and every experiment output matched. The [remaining question](research/questions/Q002.md) includes unready applications that never return to a ready head.
+[Clean verification of ec5f9d1](results/names-check.json) passed all eight experiments, 35 tooling tests, 84 exact axiom audits and kernel replay of 12 modules. All 228 source hashes and every experiment output matched. The [second proposal](research/questions/Q002.md) includes unready applications that never return to a ready head.
 
 [C026](research/claims/C026.md) strengthens the bound. After one weak reduction sequence, one name suffices simultaneously for all ready subwords in every later weak reduct. [The counterexample](notes/2026-12-13-common-name.md) shows why the initial reduction matters. See [the ordinary review](reviews/common-name.md) and [issue 86](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/86).
 
@@ -56,9 +58,9 @@ The [disjunction paper](output/pdf/disjoin.pdf) gives the closed theorem, the tw
 
 [C037](research/claims/C037.md) proves persistence of failure in trees over failed pieces and nonerasing atoms. The [ordinary proof](notes/2026-12-13-marked-orbit.md) eliminates an unbounded search for erasure at the recursive head of C006. As the [review](reviews/marked-orbit.md) notes, an automaton working uniformly on every marked input is impossible even over K and I. Certificates chosen after the input remain possible.
 
-The [four-page two-name paper](output/pdf/two.pdf) gives the exact comparison, the one-name lemma and a worked example. Its [blind reader](reviews/two-paper.md) rechecked the revised proof after asking for a more precise invariant. [Issue 114](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/114) asks if one finite table per input pair suffices to prove failure.
+The [four-page two-name paper](output/pdf/two.pdf) gives the exact comparison, the one-name lemma and a worked example. Its [blind reader](reviews/two-paper.md) rechecked the revised proof after asking for a more precise invariant. [Issue 114](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/114) asked if one finite table per input pair suffices to prove failure. C054 gives a negative answer.
 
-[C038](research/claims/C038.md) checks both failure predicates for any fixed finite table on the two names. A missed inequality requires an infinite path of distinct missed judgments. The bounded case of C023 is covered. [Q003](research/questions/Q003.md) asks for a finite table for each unequal closed pair. See [the review](reviews/two-tables.md).
+[C038](research/claims/C038.md) checks both failure predicates for any fixed finite table on the two names. A missed inequality requires an infinite path of distinct missed judgments. The bounded case of C023 is covered. [Q003](research/questions/Q003.md) fails on two fixed closed words, without invalidating this verifier. See [the review](reviews/two-tables.md).
 
 [C039](research/claims/C039.md) shows exactly when a finite table covers the two recursive comparisons of C006 and C011. One table must cover every required pair of iterates. The [construction](notes/2026-12-13-lift-tables.md) covers a pair of exponentially growing arguments with unbounded lists of extra arguments.
 
@@ -95,6 +97,14 @@ The [four-page paper on the mixed binary family](output/pdf/tagged.pdf) proves C
 [E010](experiments/records/E010.md) checks the [single-atom implementation](experiments/stack_normal/README.md) against direct reduction on 4,536 closed inputs and 9,396 additional weak products. All conclusive results agreed. Direct β contraction left 1,003 of the closed inputs inconclusive.
 
 [Clean checkout be71576](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/be71576aceb9ff4838aec9d0db9be55b6ac6106d) passed 35 tooling tests and all ten experiments. The integrator matched 365 source hashes and every result byte for byte against the [receipt](results/stack-normal-check.json). Formal status in this run is NOT_RUN. The Lean tree is identical to the earlier [249-declaration replay](results/tagged-check.json). C048 through C050 are ordinary arguments.
+
+[C051](research/claims/C051.md) proves that the second prefix is the last possible first failure of βη normalization for a stack over one nonerasing binary atom. The bound is sharp. See [review 151](reviews/threshold.md).
+
+[C052](research/claims/C052.md) gives four states for weak and βη normalization over a single nonerasing binary atom. Two fixed nonerasing atoms suffice to defeat every such uniform finite test. [Issue 149](reviews/mixed-sign.md) also refutes two extensions of the open stopping test to closed stacks.
+
+[C053](research/claims/C053.md) decides conversion of two products of reversal stacks using one integer per product. The [formal proof](formal/FrontierResearch/Balance.lean) includes the divergent case. [Review 156](reviews/balance.md) checks the separate finite-state impossibilities too.
+
+The [independent review of C054](reviews/counter.md) checks the forward head steps and backward weak reachability needed for one fixed class obstruction. No transfer of states across a reduction is assumed.
 
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
