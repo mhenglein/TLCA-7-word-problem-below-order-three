@@ -347,6 +347,23 @@
       "reviews": [
         "reviews/flip.md"
       ]
+    },
+    {
+      "id": "E003",
+      "title": "Independent beta steps with application reversal",
+      "status": "completed",
+      "path": "experiments/records/E003.md",
+      "owner": "Codex TLCA-7-flip-check",
+      "next_step": "Check two live occurrences on the left spine.",
+      "depends_on": [
+        "C009"
+      ],
+      "evidence": [
+        "experiments/flip/compare_flip.py",
+        "experiments/flip/check_flip.py",
+        "results/flip.json"
+      ],
+      "reviews": []
     }
   ]
 }

@@ -52,3 +52,5 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 ## Application reversal
 
 [C009](research/claims/C009.md) proposes a comparison for arbitrary mixtures with F x y = y x and Lark. It replaces the previous lookup with an induction on the number of V wrappers and the leading constant depth. For b x = x x x and w = λy.y (λz.b), w w reduces to b. Thus b w may call itself. The [argument](notes/2026-12-13-flip.md) handles this cycle by an inert equation. See [review](reviews/flip.md) and [issue 23](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/23). This is a mathematical proof candidate. It leaves arbitrary two-variable bodies open.
+
+[E003](experiments/records/E003.md) exercises the [stack comparator](experiments/flip/README.md). The direct lambda check covers 16,352 contractions and 961 normal pairs. The table check covers 5,120 stack entries and shares operations with the implementation. These are finite tests. [Issue 27](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/27) records clean verification.

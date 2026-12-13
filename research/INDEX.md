@@ -94,6 +94,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-lark-check
   - Next: Check an extension with the new argument in operator position.
 
+- [E003: Independent beta steps with application reversal](../experiments/records/E003.md) (completed)
+  - Owner: Codex TLCA-7-flip-check
+  - Next: Check two live occurrences on the left spine.
+
 ## Questions
 
 No records yet.
