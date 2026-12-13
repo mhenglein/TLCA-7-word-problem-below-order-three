@@ -14,4 +14,10 @@ The direct step and comparison checks in [issue 53](https://github.com/mhenglein
 
 ## Independent readings
 
-[Core recognition](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/51) and [rank and closure](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/52) are separate read-only assignments. Their verdicts are pending.
+[Core recognition](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/51). The independent AI reader found the table complete and no counterexample in Sections 2 to 4. They requested an explicit projection that keeps the trailing arguments visible. They also asked that equal towers share symbols across inputs, including the private constant at zero increment. They distinguished an enclosing η step from one that would cross a mark. The [revision](../notes/2026-12-13-repeat.md) spells out these points. The result preserves and reflects a relation between two inputs. It does not assert equality of a concrete call with its implementation. The constants inside H are allowed to be unprotected in the final comparison.
+
+[Rank and closure](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/52). The second independent AI reader checked the core period, the two sorts of base towers, and the boundary examples. They found no counterexample to termination assuming the comparison lemma. They requested distinct names for the new binder and the supplied head, the exact zero-rank cases and the finite iteration on tower heights. Section 5 now gives these explicitly.
+
+They also gave T = λx.x I to show that R₂ need not decrease rank. This is a useful control. The argument needs nonincrease for Rₙ and strict decrease only for calls below a counted binder in case 4. The reader conditioned their verdict on the treatment of arbitrary X(D) contexts, including wrappers and repeated d(D) arguments. The separate reading above addresses that dependency.
+
+The integrator checked the revisions against the implementation and original formulas. These two readings concern mathematical arguments. They are neither an independent audit of the entire Python program nor a Lean proof. The revisions have not had a further independent reading.
