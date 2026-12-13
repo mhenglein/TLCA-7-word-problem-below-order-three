@@ -4,11 +4,19 @@ Can one algorithm decide βη equality of **all mixtures** of proper unary and b
 
 [Original statement](https://tlca.di.unito.it/opltlca/problem7.pdf) · [Definitions](research/problem.md) · [State](STATE.md) · [Sources](sources/bibliography.md) · [Index](research/INDEX.md)
 
+## A proof criterion for the full question
+
+[Four proof rules for equality below order three](output/pdf/head.pdf) gives an exact test for a proposed finite proof. Compare the same variable, split applications, step at the head, or try both sides on a fresh variable when one atom lacks an argument. [Lean](formal/FrontierResearch/Traces.lean) proves that such a finite proof exists exactly when the original translations are βη-convertible. See [the rules](formal/FrontierResearch/Head.lean) and [the proof with an example of failure](notes/2026-12-13-extensional.md).
+
+The search can run forever on unequal pairs. For example P x = x x x gives P P, then P P P, then P P P P and so on. Comparing with D D for D x = x x generates endlessly many different pairs. One invariant excludes them all. The missing step is to find effective proofs of failure for every unequal pair or prove that this is impossible.
+
 ## Partial results
 
 The [four-page paper on the closed Barendregt numerals](output/pdf/numerals.pdf) gives a proof candidate that only zero and one can be represented by a word in the full alphabet. This would block the specific encoding in Statman's larger system. Other encodings remain possible. Lean verifies the [nonlinear case of the identity lemma](formal/FrontierResearch/Nonlinear.lean). The full numeral theorem remains a mathematical argument.
 
 The [first argument comparison](notes/2026-12-13-closed-binders.md) permits every proper binary body when each binary leaf has its own first argument in the input. See the [finite tests including η](experiments/closed_binders/README.md). A [further argument](notes/2026-12-13-bare-k.md) allows K alongside these terms. There is no general procedure here for passing arbitrary binary heads as arguments.
+
+The [square argument comparison](notes/2026-12-13-transform.md) covers another family alongside K and the closed abstraction terms. It includes both W x y = x y y and B x y = x (y y) y passed freely as data. See the [separate program and test limits](experiments/records/E006.md).
 
 The [four-page paper and proof appendix](output/pdf/erasing.pdf) give a mathematical decision procedure for all unary atoms together with all binary atoms that ignore one argument. The procedure handles divergent inputs. See the [independent reading](reviews/eraser-paper.md) and [Python comparator](experiments/erasing/README.md). The finite tests cover examples. This extension has no Lean proof yet.
 
