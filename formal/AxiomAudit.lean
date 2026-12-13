@@ -92,6 +92,8 @@ import FrontierResearch.SoleClock
 import FrontierResearch.SoleOrder
 import FrontierResearch.SoleProof
 import FrontierResearch.SoleBound
+import FrontierResearch.SoleCancel
+import FrontierResearch.SoleMixedBound
 import FrontierResearch.SoleGraph
 import FrontierResearch.SoleDecide
 
@@ -1673,24 +1675,71 @@ import FrontierResearch.SoleDecide
 #print axioms FrontierResearch.SoleBound.growth
 #print axioms FrontierResearch.SoleBound.height
 #print axioms FrontierResearch.SoleBound.lower_height
-#print axioms FrontierResearch.SoleBound.factor
-#print axioms FrontierResearch.SoleBound.repeated
-#print axioms FrontierResearch.SoleBound.double
+#print axioms FrontierResearch.SoleBound.positive
+#print axioms FrontierResearch.SoleBound.deep_word
+#print axioms FrontierResearch.SoleBound.rank_one
 #print axioms FrontierResearch.SoleBound.parts
 #print axioms FrontierResearch.SoleBound.left
 #print axioms FrontierResearch.SoleBound.right
+#print axioms FrontierResearch.SoleBound.stored
 #print axioms FrontierResearch.SoleBound.partial_small
 #print axioms FrontierResearch.SoleBound.high
 #print axioms FrontierResearch.SoleBound.height_bound
+#print axioms FrontierResearch.SoleBound.factor
+#print axioms FrontierResearch.SoleBound.repeated
+#print axioms FrontierResearch.SoleBound.double
 #print axioms FrontierResearch.SoleBound.present
+#print axioms FrontierResearch.SoleCancel.grow
+#print axioms FrontierResearch.SoleCancel.view
+#print axioms FrontierResearch.SoleCancel.of_less
+#print axioms FrontierResearch.SoleCancel.paired
+#print axioms FrontierResearch.SoleCancel.sq_rank
+#print axioms FrontierResearch.SoleCancel.zero
+#print axioms FrontierResearch.SoleCancel.tiny
+#print axioms FrontierResearch.SoleCancel.diagonal
+#print axioms FrontierResearch.SoleCancel.allowed
+#print axioms FrontierResearch.SoleCancel.grow_tree
+#print axioms FrontierResearch.SoleCancel.rank_body
+#print axioms FrontierResearch.SoleCancel.operators
+#print axioms FrontierResearch.SoleCancel.recover
+#print axioms FrontierResearch.SoleCancel.cancel_nonbare
+#print axioms FrontierResearch.SoleCancel.matched
+#print axioms FrontierResearch.SoleCancel.atom
+#print axioms FrontierResearch.SoleCancel.next_tree
+#print axioms FrontierResearch.SoleCancel.progress
+#print axioms FrontierResearch.SoleCancel.advance_rank
+#print axioms FrontierResearch.SoleCancel.aligned
+#print axioms FrontierResearch.SoleCancel.cancel_P
+#print axioms FrontierResearch.SoleCancel.cross
+#print axioms FrontierResearch.SoleCancel.split_iff
+#print axioms FrontierResearch.SoleCancel.later
+#print axioms FrontierResearch.SoleCancel.state_tree
+#print axioms FrontierResearch.SoleCancel.meeting
+#print axioms FrontierResearch.SoleCancel.expansion
+#print axioms FrontierResearch.SoleCancel.reduce
+#print axioms FrontierResearch.SoleCancel.both_nonbare
+#print axioms FrontierResearch.SoleCancel.readback
+#print axioms FrontierResearch.SoleCancel.equality
+#print axioms FrontierResearch.SoleCancel.cancellation
+#print axioms FrontierResearch.SoleCancel.examplePath
+#print axioms FrontierResearch.SoleCancel.exampleSplit
+#print axioms FrontierResearch.SoleCancel.exampleNo
+#print axioms FrontierResearch.SoleCancel.exampleOffset
+#print axioms FrontierResearch.SoleMixedBound.shape
+#print axioms FrontierResearch.SoleMixedBound.word_substShape
+#print axioms FrontierResearch.SoleMixedBound.height_substShape
+#print axioms FrontierResearch.SoleMixedBound.slope
+#print axioms FrontierResearch.SoleMixedBound.rises
+#print axioms FrontierResearch.SoleMixedBound.unary_word
+#print axioms FrontierResearch.SoleMixedBound.unary_size
+#print axioms FrontierResearch.SoleMixedBound.guard
+#print axioms FrontierResearch.SoleMixedBound.iterated
+#print axioms FrontierResearch.SoleMixedBound.powers
 #print axioms FrontierResearch.SoleGraph.choice_step
 #print axioms FrontierResearch.SoleGraph.via_square
 #print axioms FrontierResearch.SoleGraph.sound
 #print axioms FrontierResearch.SoleGraph.ranks
-#print axioms FrontierResearch.SoleGraph.positive
-#print axioms FrontierResearch.SoleGraph.deep_word
 #print axioms FrontierResearch.SoleGraph.no_cross
-#print axioms FrontierResearch.SoleGraph.rank_one
 #print axioms FrontierResearch.SoleGraph.expose
 #print axioms FrontierResearch.SoleGraph.complete
 #print axioms FrontierResearch.SoleDecide.available
@@ -1699,7 +1748,11 @@ import FrontierResearch.SoleDecide
 #print axioms FrontierResearch.SoleDecide.cheaper
 #print axioms FrontierResearch.SoleDecide.complete
 #print axioms FrontierResearch.SoleDecide.eta
+#print axioms FrontierResearch.SoleDecide.mixed_correct
 #print axioms FrontierResearch.SoleDecide.correct
 #print axioms FrontierResearch.SoleDecide.leaf
 #print axioms FrontierResearch.SoleDecide.asynchronous
 #print axioms FrontierResearch.SoleDecide.mismatch
+#print axioms FrontierResearch.SoleDecide.loopSafe
+#print axioms FrontierResearch.SoleDecide.mixed_yes
+#print axioms FrontierResearch.SoleDecide.mixed_no
