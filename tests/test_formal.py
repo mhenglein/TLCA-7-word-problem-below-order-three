@@ -181,6 +181,22 @@ class FormalCheckTests(unittest.TestCase):
             self.assertIn("env leanchecker FrontierResearch", commands)
             self.assertIn("env leanchecker ExtraModule", commands)
 
+    def test_replays_nested_file_sharing_the_parent_namespace(self) -> None:
+        with self.fixture() as (root, environment):
+            nested = root / "formal" / "FrontierResearch" / "Sub"
+            nested.mkdir(parents=True)
+            (nested / "Proof.lean").write_text(
+                "theorem FrontierResearch.Sub.shared (p : Prop) : p → p := id\n",
+                encoding="utf-8",
+            )
+            log = root / "lake.log"
+            environment["FAKE_LAKE_LOG"] = str(log)
+            result = self.run_check(root, environment)
+            self.assertEqual(result.returncode, 0, result.stdout)
+            commands = log.read_text(encoding="utf-8")
+            self.assertIn("build +FrontierResearch.Sub.Proof", commands)
+            self.assertIn("env leanchecker FrontierResearch.Sub.Proof", commands)
+
     def test_sorry_axiom_cannot_be_allowlisted(self) -> None:
         with self.fixture(lake_mode="sorry-axiom") as (root, environment):
             audit_path = root / "formal" / "audit.json"

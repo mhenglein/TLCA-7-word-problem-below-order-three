@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -98,6 +99,12 @@ def main() -> int:
         names.append(name)
         modules.add(module)
 
+    # Several source files may share a namespace. Replay the files behind
+    # each audited namespace even if no declaration bears the file name.
+    modules.update(
+        ".".join(path.relative_to(FORMAL).with_suffix("").parts)
+        for path in (FORMAL / "FrontierResearch").rglob("*.lean")
+    )
     for module in sorted(modules):
         run(["lake", "build", f"+{module}"], cwd=FORMAL)
 
@@ -121,11 +128,16 @@ def main() -> int:
                 f"found {sorted(actual) if actual is not None else 'unreported'}"
             )
 
+    if "FrontierResearch.Minsky" in modules:
+        # Also check the example proofs and both instruction conventions.
+        example = ROOT / "results" / "minsky-1967" / "audit.py"
+        print(run([sys.executable, str(example)], cwd=FORMAL).strip())
+
     # Recheck each compiled module with Lean's kernel checker. This consumes the
     # .olean emitted by `lake build`; it does not re-elaborate source files.
     for module in sorted(modules):
         run(["lake", "env", "leanchecker", module], cwd=FORMAL)
-    print(f"formal checks: PASS ({TOOLCHAIN}; {len(names)} audited declaration(s); kernel replay)")
+    print(f"formal checks: PASS ({TOOLCHAIN}; {len(names)} audited declaration(s); kernel replay of {len(modules)} modules)")
     return 0
 
 
