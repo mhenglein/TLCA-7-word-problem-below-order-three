@@ -2213,6 +2213,76 @@
         "results/shapes-check.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A056",
+      "title": "The domain of application for one nonerasing binary atom",
+      "status": "completed",
+      "path": "research/approaches/A056.md",
+      "owner": "Codex TLCA-7-stack-domain",
+      "next_step": "Inspect normalization of a stack below its outer lambda.",
+      "depends_on": [
+        "C002"
+      ],
+      "evidence": [
+        "notes/2026-12-13-stack-domain.md"
+      ],
+      "reviews": [
+        "reviews/stack-domain.md"
+      ]
+    },
+    {
+      "id": "C048",
+      "title": "Exact domain of weak normalization for one nonerasing binary atom",
+      "status": "supported",
+      "path": "research/claims/C048.md",
+      "owner": "Codex TLCA-7-stack-domain",
+      "next_step": "Use stack heights in open weak products and track where a binder can reappear.",
+      "depends_on": [
+        "A056",
+        "C002"
+      ],
+      "evidence": [
+        "notes/2026-12-13-stack-domain.md"
+      ],
+      "reviews": [
+        "reviews/stack-domain.md"
+      ]
+    },
+    {
+      "id": "A057",
+      "title": "Normal forms below binders for one binary atom",
+      "status": "completed",
+      "path": "research/approaches/A057.md",
+      "owner": "Codex TLCA-7-stack-normal",
+      "next_step": "Test mixed inputs with several different binary prefixes.",
+      "depends_on": [
+        "C048"
+      ],
+      "evidence": [
+        "notes/2026-12-13-stack-normal.md"
+      ],
+      "reviews": [
+        "reviews/stack-normal.md"
+      ]
+    },
+    {
+      "id": "C049",
+      "title": "Existence of a βη normal form for one nonerasing binary atom",
+      "status": "supported",
+      "path": "research/claims/C049.md",
+      "owner": "Codex TLCA-7-stack-normal",
+      "next_step": "Classify which closed weak products a mixed normalization test needs.",
+      "depends_on": [
+        "A057",
+        "C048"
+      ],
+      "evidence": [
+        "notes/2026-12-13-stack-normal.md"
+      ],
+      "reviews": [
+        "reviews/stack-normal.md"
+      ]
     }
   ]
 }

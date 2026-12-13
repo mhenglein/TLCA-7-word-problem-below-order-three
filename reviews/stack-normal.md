@@ -1,0 +1,11 @@
+# Independent reading of the tests below binders
+
+13 December 2026 · [A057](../research/approaches/A057.md) · [review 145](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/145)
+
+The read-only reader first examined [6952b32](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/commit/6952b325b1d14f11b394fc64c9866c091cd98bbc). They found no counterexample to the record semantics but judged the initial proof a sketch. They requested closure of the nonerasing property, free-variable preservation, an algorithm with active paths and least heights, and an explicit substitution argument. They also requested executable or formal checks before calling this verified.
+
+At [18676e6](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/commit/18676e60955d84a05363282c8420d8da4c22c122) the same reader accepted the four expansions at the level of an ordinary mathematical argument. They checked that the stopping test compares kinds and closed values exactly, forgets finished siblings and rejects a pure y y obstruction before recursing. They requested a more explicit statement of mutual traversal at closed components. The [proof](../notes/2026-12-13-stack-normal.md) now describes it at a fixed bound.
+
+[Independent attempt 142](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/142) also found the obstruction from x x. Its tentative suggestion that right combs avoiding that pair might always work fails for P x y = x (x (y y)). The reader for 145 checked both the positive S₁ and the infinite path for S₂ in Section 4.1. This negative example does not use weak failure of the original stack.
+
+At [bd22274](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/commit/bd22274d5c3b7f6cde106ce12858d913063f8487) the reader checked the shortcut for B(i), the exponent kⁱ for the Church family and the set projection. Their verdict was positive for all three, subject to retaining closed components and testing them at the current bound. The projected result is insufficient to reconstruct a normal form on its own. [Experiment 148](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/148) tests the implementation separately. This review is not a Lean audit or a proof of the mixed theorem.
