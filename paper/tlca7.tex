@@ -339,10 +339,11 @@ $N=\max(240\cdot6^k,6(H+1))$. Use $c=H+4$ on page 5 to get
 $L\ge(H+4)n$. Initialize $U$ by dividing $y$, giving $G_m$. Build all
 row tests and selected values from fresh copies of $y$, independently of $U$.
 
-In row $j$, set $U\gets\dec(\add(U,V))$ with $V$ the selected multiple
-$e_j$ times, then with $V$ the selected unit $p_j$ times. These updates add
-$m$ and $1$ respectively when selected, zero otherwise. Then set $U\gets B\,U$
-$q_j$ times. Only the matching row takes $m$ to $(1+e_j)m+p_j-q_j$.
+In row $j$, repeat $U\gets\dec(\add(U,V))$ first $e_j$ times with $V$ the
+selected multiple, then $p_j$ times with $V$ the selected unit. Each update
+adds $m$ or $1$ respectively if selected, zero otherwise. Finally repeat
+$U\gets B\,U$ exactly $q_j$ times. Only the matching row takes $m$ to
+$(1+e_j)m+p_j-q_j$.
 
 Indeed $m\ge H+1$. The largest sum, including the transient one, is at
 most $m+Hm+H+1$, at least 14 below $L$. The final decrements leave
