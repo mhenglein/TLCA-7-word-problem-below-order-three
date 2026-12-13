@@ -33,7 +33,7 @@
     {
       "id": "C001",
       "title": "Unary comparison by canonical folding",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C001.md",
       "owner": "Codex TLCA-7-unary",
       "next_step": "Test the partial binary head obstruction.",
@@ -45,9 +45,12 @@
         "formal/FrontierResearch/Lambda.lean",
         "formal/FrontierResearch/Controls.lean",
         "output/pdf/unary.pdf",
-        "formal/audit.json"
+        "formal/audit.json",
+        "results/unary-check.json"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/unary.md"
+      ]
     }
   ]
 }

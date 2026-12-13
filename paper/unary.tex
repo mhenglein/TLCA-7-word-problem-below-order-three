@@ -54,6 +54,20 @@ each fork, with one extra instruction for two atoms. Both must be $b$.
 Return $I$ if $b=I$ and $D_b$ otherwise. This auxiliary traversal never
 calls the two-atom procedure recursively.
 
+More explicitly, let $L_b$ use the frozen cases above and the extra
+instruction at $(b,b)$. For a shape with subtrees $l,r$ put
+\[
+ H_b(x)=b,\qquad H_b((l\,r))=L_b(H_b(l),H_b(r)).
+\]
+Only $b$ can occur as a lone atom in this calculation. This follows
+by induction since pairing and copying never add another label.
+In equations, $x[t]=t$ and $(l\,r)[t]=\pair{l[t]}{r[t]}$ on values.
+For frozen $s$ and arbitrary $t$ we have
+\[
+ L_b(s,t)=\pair{s}{t},\quad L_b(b,s)=b[s],\quad
+ L_b(b,b)=\begin{cases}I&b=I,\\D_b&b\ne I.\end{cases}
+\]
+
 Write $s*t$ for these three cases, using $H_b(a)$ in the two-atom case.
 Compute $R(w)$ on an input word by keeping its atoms and replacing each
 application by $*$. Every traversal is structural on a finite tree.
@@ -76,14 +90,18 @@ Computing $P_b$ only uses the first pass. The algorithm compares
 $C(R(u))$ and $C(R(v))$ for literal equality.
 
 \textbf{Folding lemma.} $C(P_b)=D_b$.
-Indeed all proper subtrees of $P_b$ are smaller than $P_b$ and have only
-label $b$. By induction none changes. Hence the root folds, or was
+Count each atom, token and pair once. Every tree with only label $b$ and
+size below $|P_b|$ stays fixed. Leaves are fixed, and at a pair both
+children are smaller and stay fixed by induction. The unchanged pair
+is too small to equal $P_b$. No $P_c$ with $c\ne b$ has leftmost label $b$. Apply this to
+the children of $P_b$. Hence the root folds, or was
 already the token. Also $C$ preserves frozen status and is idempotent.
 For idempotence, a surviving pair has processed children which cannot
 change again, so it survives the same test.
 
 \textbf{Compatibility.} Write $s\sim t$ when $C(s)=C(t)$.
-Pair formation respects $\sim$ by definition. So does copying a
+By idempotence, $C(\pair{s}{t})=C(\pair{C(s)}{C(t)})$.
+Thus pair formation respects $\sim$. So does copying a
 fixed shape with pairs, by induction on that shape.
 Consequently $*$ respects $\sim$ in both arguments. Indeed an atom is
 equivalent only to itself, so equivalent inputs select the same case.
@@ -91,7 +109,7 @@ The frozen-left case uses pair formation, the atom-on-frozen case uses
 copying, and two atoms give identical inputs.
 
 \textbf{Rule lemma.} Let $a_*[t]$ evaluate the shape $a$ with leaves $t$
-and forks $*$. Then
+and forks $*$. Thus $x_*[t]=t$ and $(l\,r)_*[t]=l_*[t]*r_*[t]$. Then
 \[
                      a*t\ \sim\ a_*[t].
 \]
@@ -102,9 +120,12 @@ both sides. The operations agree except possibly at two atoms $b,b$.
 There they give $D_b$ and $H_b(b)$, equivalent by the folding lemma.
 For $I,I$ both give $I$.
 
-\textbf{Conclusion for unary rules.} Compatibility and the rule lemma
-show that the code $C\circ R$ is invariant under any sequence of unary
-rules, in either direction and in any application context. Conversely,
+\textbf{Conclusion for unary rules.} Induction on $a$ gives
+$R(a[w])=a_*[R(w)]$. The rule lemma therefore equates the two codes
+at a redex. Moving one level toward the root preserves that equality
+by compatibility with the unchanged sibling on either side. Induct on
+depth and then on the length of the conversion, using symmetry for
+backwards steps. Conversely,
 reading a value back as a word preserves conversion to the input.
 Each first-pass operation is justified by the unary rule or unchanged
 application. In particular $H_b(a)$ reads back to a word convertible
@@ -121,7 +142,8 @@ Each unary rule is a $\beta$ step after translation. Conversely, from a
 translated unary word every forward $\beta\eta$ step is a unary rule.
 An atom's body contains only variables and applications. An $\eta$ step
 at its binder would need a nonempty operator subtree with no occurrence
-of its only variable. This is impossible. At an application, either
+of its only variable. Hence no forward $\eta$ step occurs anywhere
+in the image. At an application, either
 one child steps or the left child is literally an atom and the root
 contracts by $\beta$. This proves the assertion by induction and also
 shows the image is closed under forward steps. Translation is injective
@@ -130,8 +152,9 @@ up to bound names by inspection of the outer constructor and the shape.
 By the Church-Rosser theorem for untyped $\beta\eta$ reduction
 (Hindley and Seldin, \emph{Lambda-Calculus and Combinators}, 2008,
 Theorem 7.13 and its conversion consequence), convertible lambda terms
-have a common forward reduct. The two paths from translated words stay
-in the image. They therefore give the same code by the rule lemma.
+have a common forward reduct. Apply the one-step argument at every step on
+both paths. Injectivity gives one word $z$ at their common endpoint up to renaming bound variables,
+so both original codes equal $C(R(z))$.
 Together with readback this proves the theorem.
 
 \parthead{What the kernel checks}

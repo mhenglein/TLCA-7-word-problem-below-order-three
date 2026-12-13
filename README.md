@@ -1,9 +1,13 @@
 # TLCA 7. The word problem below order three
 
-Can one algorithm decide βη equality of **all mixtures** of proper unary and binary combinators? The question remains open in this project.
+Can one algorithm decide βη equality of **all mixtures** of proper unary and binary combinators? The question remains open here.
 
 [Original statement](https://tlca.di.unito.it/opltlca/problem7.pdf) · [Definitions](research/problem.md) · [State](STATE.md) · [Sources](sources/bibliography.md) · [Index](research/INDEX.md)
 
-For example, the binary atom with rule A x y = x y and the unary identity I have identical meanings up to η. Neither atom takes a weak step alone.
+## A checked control
 
-Check the ledger and local links with `python3.12 scripts/check.py`. See [contributing](CONTRIBUTING.md) for file ownership and evidence rules.
+[Read the three-page note](output/pdf/unary.pdf) on deciding the known unary case, including divergent words. The [Lean comparator](formal/FrontierResearch.lean) folds self-application. The [lambda proof](formal/FrontierResearch/Lambda.lean) verifies equivalence with having a common βη reduct. The paper invokes general Church-Rosser to cover arbitrary conversion paths.
+
+The full mixed predicate is `FrontierResearch.Lambda.Equal`. For example, the binary rule A x y = x y and the unary identity I agree by η. Neither atom takes a weak step alone.
+
+With Python 3.12 and Lean 4.33.1, run `python3.12 scripts/check_formal.py` for [standalone verification](formal/README.md). To reproduce from a clean commit run `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. Use a fresh output path. [Contributing](CONTRIBUTING.md) covers ownership and evidence.

@@ -16,7 +16,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Claims
 
-- [C001: Unary comparison by canonical folding](../research/claims/C001.md) (supported)
+- [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
   - Owner: Codex TLCA-7-unary
   - Next: Test the partial binary head obstruction.
 
