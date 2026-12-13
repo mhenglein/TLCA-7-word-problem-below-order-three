@@ -20,7 +20,7 @@ For this section allow K and any heads
 
 where each aᵢ is a nonempty application tree on a single placeholder. A word is a finite application tree over these heads and the closed terms of the theorem. Write C(t) = λz.t with z fresh. A tower is D = Cᵏ(H) or Cᵏ(K) for k ≥ 0. These are βη normal.
 
-As in [the repetition proof](2026-12-13-repeat.md), use inert symbols d(D) for towers and further inert symbols for calls. An **ordinary term** is a closed auxiliary term in which every abstraction is closed. Each d(D) must be the immediate right child of an application T d(D) where T is closed and cannot reach an abstraction. Use the raw head test treating all symbols as inert, without equations. Call this condition protection and call a negative operator inert. Call symbols themselves need no protection. In concrete readings they denote particular closed terms. The two forms of value are towers and ordinary terms.
+As in [the repetition proof](2026-12-13-repeat.md), use inert symbols d(D) for towers and further inert symbols for calls. An **ordinary term** is a closed auxiliary term in which every abstraction is closed. Each d(D) must be the immediate right child of an application T d(D) where T is closed and cannot reach an abstraction. Use the raw head test treating all symbols as inert, without equations. Call this condition protection and call a negative operator inert. Call symbols themselves need no protection. In concrete readings they denote particular closed terms. The two forms of value are towers and ordinary terms. Every use of the raw test in the computation concerns the auxiliary syntax alone. It makes no assertion about a substituted concrete term. Section 4 separately proves the needed transfer for the calls of Section 2.
 
 The rank of a tower is zero. In an ordinary term take the maximum number of counted binders along a path. Omit the following binders, still counting those inside their subterms.
 
@@ -120,7 +120,7 @@ In A(t,u), the operator t u reaches B u and then a lambda. Every other final ope
 
 ### Xⱼ
 
-Fix 1 ≤ j < m, set D = Dⱼ, h = m−j−1 and s = h+2. Use the following list, with 0 ≤ l < j. Here U may be **any closed term**. It will be discarded. Thus we need no normalization argument for U.
+Fix 1 ≤ j < m, set D = Dⱼ, h = m−j−1 and s = h+2. Use the following list, with 0 ≤ l < j. Here U may be **any closed term**. It will be discarded. The table generates E only with U = Sₙ(D) or a reduct of that closed term. No forward step can add a free variable. Closedness also prevents an outside substitution from changing U. Thus we need no normalization argument for U.
 
     Aₗ   = Dₗ·D^(l+2)
     E(U) = (D U)·D^(j+1)
@@ -175,9 +175,11 @@ Let F(T) = λz.(T Sₙ(z))·zᵐ. In concrete terms this is B T after a β step.
 - An inert ordinary term of rank zero in which every abstraction body is an application. Call such a term N.
 - Fᵇ(Qᵢ) for b ≥ 0, 0 ≤ i < m, or Fᵇ(N) for b ≥ 1.
 
+In particular Y and every Xⱼ are N. Each is a single inert constant of the auxiliary language. It contains no binder, needs no protection and has rank zero. The fact that their concrete readings cannot reach a lambda follows from the two contraction tables, independently of this syntactic test.
+
 To materialize Fᵇ(Qᵢ), push each application to Sₙ(z) through the preceding unary definition by β, renaming as needed. This gives another pure unary body, still an application. For Fᵇ(N) with b ≥ 1, the same calculation gives an inert operator N followed by nonempty unary argument trees under one binder, of kind 3. Thus all nontower results have rank zero and every abstraction in them has an application as body.
 
-**Inert products.** Any application of two materialized nontower results is N. Indeed in the raw head table all entries start at bottom. Evaluating any letter body with these entries gives bottom because that body is an application. The initial table is already fixed. An application at the top therefore also gives bottom. This proof does not require an estimate of the time to divergence.
+**Inert products.** Any application of two materialized nontower results is N. Indeed in the raw head table all entries start at bottom. Evaluating any letter body with these entries gives bottom because that body is an application. The initial table is already fixed. An application at the top therefore also gives bottom. For precision, if T is Qᵢ or N, the materialization of Fᵃ(T) has this property about its abstraction bodies at every a ≥ 0. At zero it is part of the definition. A further wrapper either puts the inert T under a binder with an application body or substitutes Sₙ(z) in the preceding body and appends m arguments. The result still has an application body. It introduces no nested abstraction. Thus for every materialized nontower V, the product Fᵃ(T) V is N, including at a = 0. The table argument uses no bound on reduction length.
 
 The following operations only use already justified identities.
 

@@ -718,6 +718,41 @@
       "reviews": [
         "reviews/ground.md"
       ]
+    },
+    {
+      "id": "A020",
+      "title": "Different arguments at a binary head",
+      "status": "completed",
+      "path": "research/approaches/A020.md",
+      "owner": "Codex TLCA-7-transform",
+      "next_step": "Test an exact comparison criterion for unrestricted open words.",
+      "depends_on": [
+        "C012",
+        "C013",
+        "C016",
+        "C018"
+      ],
+      "evidence": [
+        "notes/2026-12-13-transform.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C017",
+      "title": "Mixtures of square iterates and repeated arguments",
+      "status": "supported",
+      "path": "research/claims/C017.md",
+      "owner": "Codex TLCA-7-transform",
+      "next_step": "Test an exact comparison criterion for unrestricted open words.",
+      "depends_on": [
+        "A020"
+      ],
+      "evidence": [
+        "notes/2026-12-13-transform.md"
+      ],
+      "reviews": [
+        "reviews/transform.md"
+      ]
     }
   ]
 }

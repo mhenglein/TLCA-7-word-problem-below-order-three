@@ -94,3 +94,9 @@ The [four-page paper](output/pdf/numerals.pdf) gives the example P F for one, th
 ## Ground equations on constants
 
 [C018](research/claims/C018.md) extends the closed abstraction method to βη conversion with a finite set of equations on trees of inert constants. For example A = A d and B = B d still distinguish A and B. The [argument](notes/2026-12-13-ground.md) imposes no termination condition on the equations. This is an auxiliary comparison. See the [review](reviews/ground.md) and [issue 57](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/57).
+
+## Square iterates and repeated arguments
+
+[C017](research/claims/C017.md) allows K, all the closed abstraction terms of C012 and all B(n,m) at once. Each B applies its first argument to its second argument squared n times, then to m further copies of the second argument. Here n ≥ 0 and m ≥ 1. The [proof](notes/2026-12-13-transform.md) includes C016 and handles the eight-step cycle in [issue 54](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/54). It uses C018 for different recurrent calls. See the [two readers](reviews/transform.md).
+
+The [single-generator obstruction](research/approaches/A020.md) shows that the protected tower representation alone cannot handle arbitrary binary atoms. The unrestricted problem remains open here. These arguments are outside Lean.
