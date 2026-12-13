@@ -1233,7 +1233,8 @@
       "evidence": [
         "formal/FrontierResearch/CommonName.lean",
         "formal/FrontierResearch/ReadyBound.lean",
-        "formal/FrontierResearch/WeakOpen.lean"
+        "formal/FrontierResearch/WeakOpen.lean",
+        "results/common-name-check.json"
       ],
       "reviews": [
         "reviews/common-formal.md"
@@ -1255,7 +1256,8 @@
         "formal/FrontierResearch/ReadyBound.lean",
         "formal/FrontierResearch/WeakOpen.lean",
         "formal/audit.json",
-        "formal/AxiomAudit.lean"
+        "formal/AxiomAudit.lean",
+        "results/common-name-check.json"
       ],
       "reviews": [
         "reviews/common-formal.md"

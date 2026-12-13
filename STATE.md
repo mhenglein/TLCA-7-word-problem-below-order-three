@@ -28,6 +28,8 @@ The [four-page paper](output/pdf/head.pdf) and [Lean equivalence](formal/Frontie
 
 [C027](research/claims/C027.md) verifies the simultaneous statement and its counterexample in [Lean](formal/FrontierResearch/CommonName.lean). The name and initial reduct are chosen before all later weak paths. See [the review](reviews/common-formal.md) and [issue 89](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/89).
 
+[Fresh replay of e91914b](results/common-name-check.json) passed 35 tooling tests, all eight experiments, 95 exact axiom checks and kernel replay of 13 modules. The integrator matched all 237 source hashes and all eight experiment outputs byte for byte.
+
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
 The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) now proves the full unary comparison in Lean using [general βη Church-Rosser](formal/FrontierResearch/ChurchRosser.lean). The mixed specialization is a common-reduct criterion. It gives no termination test for arbitrary pairs. See [review](reviews/church-rosser.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/28).
