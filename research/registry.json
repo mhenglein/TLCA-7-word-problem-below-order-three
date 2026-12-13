@@ -3013,6 +3013,41 @@
         "reviews/resolution-formal.md",
         "reviews/resolution-sources.md"
       ]
+    },
+    {
+      "id": "A075",
+      "title": "Drain both counters to one comparison word",
+      "status": "active",
+      "path": "research/approaches/A075.md",
+      "owner": "Codex TLCA-7-fixed",
+      "next_step": "Check the formal reading and fixed-program inference.",
+      "depends_on": [
+        "C063"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Drain.lean",
+        "formal/FrontierResearch/Fixed.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C065",
+      "title": "One target and adjacent starts for the same program",
+      "status": "supported",
+      "path": "research/claims/C065.md",
+      "owner": "Codex TLCA-7-fixed",
+      "next_step": "Review the reduction independently and replay the combined source.",
+      "depends_on": [
+        "A075",
+        "C063"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Drain.lean",
+        "formal/FrontierResearch/Fixed.lean",
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

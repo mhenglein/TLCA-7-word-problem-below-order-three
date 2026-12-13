@@ -130,3 +130,12 @@ The one-count grammar in [C056](claims/C056.md) is decidable. Test whether arbit
 ## Outcome for the original question
 
 [C064](claims/C064.md) answers [TLCA 7](problem.md) negatively. [A073](approaches/A073.md) gives the paper and independent reconstruction. [A074](approaches/A074.md) records the source check, Lean review, controls and kernel replay. The unrestricted equality question needs no remaining simulation lemma. Specific decidable subfamilies and the size of the construction are separate questions.
+
+## Stronger questions
+
+13 December 2026. Preserve C064 as the answer to the original question.
+
+1. [A075](approaches/A075.md) and [issue 177](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/177) fix the comparison word per program. Freeze a single universal machine separately. Joint undecidability does not imply a hard fixed slice.
+2. State the arithmetic representation and orbit correspondence together. [Issue 178](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/178) checks a smaller base, uniform padding and the proof bounds. Simplify the paper and Lean imports, retaining the original reduction and earlier checks.
+3. Give the exact model of computation behind the completeness claim and track what is internal to Lean. [Issue 179](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/179) asks for one fixed sequence representing all enumerable equivalence relations. Check synchronization at intermediate machine states.
+4. Test whether two fixed binary letters suffice. A universal iteration on data words with two letters still uses an extra letter for the recursion.

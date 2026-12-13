@@ -2,6 +2,10 @@
 
 From the repository root run `python3.12 scripts/check_formal.py` with Lean and Lake 4.33.1 on PATH. This uses Lean core and the standard distribution. No external Lean package is needed.
 
+## A fixed comparison word
+
+[Fixed.reduction](FrontierResearch/Fixed.lean) takes one program and an arbitrary configuration. It checks the literal target, forward weak reachability and the adjacent comparison on the same three letters. [Drain](FrontierResearch/Drain.lean) handles jumps to arbitrary missing addresses before clearing both counters. The program fixes the target before the configuration is supplied. No assertion of source universality is an axiom.
+
 ## The reduction
 
 Start with [Reduction.lean](FrontierResearch/Reduction.lean). The theorem `FrontierResearch.Reduction.reduction_iff` quantifies over all lists of instructions p and triples s. Its statement uses the two projections of `reduce p s` and exactly [Lambda.Equal](FrontierResearch/Lambda.lean). The entire pair uses a single common third letter by `letters`. The positive and negative equations `yes` and `no` use the same reduction. `pullback_iff` checks the specification of composing a proposed test with the reduction. All computation is by finite recursion. A choice function on propositions would not be an algorithm.

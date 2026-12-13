@@ -37,6 +37,8 @@ import FrontierResearch.ReductionOrbit
 import FrontierResearch.Machine
 import FrontierResearch.ReductionSource
 import FrontierResearch.Reduction
+import FrontierResearch.Drain
+import FrontierResearch.Fixed
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -613,3 +615,31 @@ import FrontierResearch.Reduction
 #print axioms FrontierResearch.Reduction.pullback_iff
 #print axioms FrontierResearch.Reduction.yes
 #print axioms FrontierResearch.Reduction.no
+#print axioms FrontierResearch.Drain.redirect
+#print axioms FrontierResearch.Drain.clean
+#print axioms FrontierResearch.Drain.finish
+#print axioms FrontierResearch.Drain.length
+#print axioms FrontierResearch.Drain.live
+#print axioms FrontierResearch.Drain.reflect
+#print axioms FrontierResearch.Drain.drain
+#print axioms FrontierResearch.Drain.reaches
+#print axioms FrontierResearch.Drain.clean_iff
+#print axioms FrontierResearch.Fixed.advance
+#print axioms FrontierResearch.Fixed.stationary
+#print axioms FrontierResearch.Fixed.goal
+#print axioms FrontierResearch.Fixed.input
+#print axioms FrontierResearch.Fixed.stays
+#print axioms FrontierResearch.Fixed.hit_iff
+#print axioms FrontierResearch.Fixed.Safe
+#print axioms FrontierResearch.Fixed.safe
+#print axioms FrontierResearch.Fixed.enough
+#print axioms FrontierResearch.Fixed.W
+#print axioms FrontierResearch.Fixed.letters
+#print axioms FrontierResearch.Fixed.fixed_iff
+#print axioms FrontierResearch.Fixed.forward_iff
+#print axioms FrontierResearch.Fixed.adjacent_iff
+#print axioms FrontierResearch.Fixed.N
+#print axioms FrontierResearch.Fixed.reduction
+#print axioms FrontierResearch.Fixed.overshoot
+#print axioms FrontierResearch.Fixed.initially_missing
+#print axioms FrontierResearch.Fixed.divergent

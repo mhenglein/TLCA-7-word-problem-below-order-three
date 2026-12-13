@@ -302,6 +302,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-replay
   - Next: See A073 and issue 173 for the combined paper and final checks.
 
+- [A075: Drain both counters to one comparison word](../research/approaches/A075.md) (active)
+  - Owner: Codex TLCA-7-fixed
+  - Next: Check the formal reading and fixed-program inference.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -559,6 +563,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C064: The combined word problem below order three is undecidable](../research/claims/C064.md) (established)
   - Owner: Codex TLCA-7-paper
   - Next: No remaining proof obligation for the combined question. Keep the source theorem attribution explicit.
+
+- [C065: One target and adjacent starts for the same program](../research/claims/C065.md) (supported)
+  - Owner: Codex TLCA-7-fixed
+  - Next: Review the reduction independently and replay the combined source.
 
 ## Experiments
 

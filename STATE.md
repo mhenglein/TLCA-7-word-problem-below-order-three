@@ -4,6 +4,10 @@
 
 Start with the [paper](output/pdf/tlca7.pdf). The [source check](reviews/resolution-sources.md), [independent reconstruction](reviews/tlca7-paper.md), [formal reading](reviews/resolution-formal.md) and [clean replay](results/resolution-check.json) cover different parts of the result. The replay at [8f0b9c1](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/8f0b9c19a80f7cec73da151b92ff6b466bbd69b0/formal) covers 575 declarations in 43 modules. These are internal checks. There is no claim of priority or external review. [Issue 173](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/173) tracks final integration and path release.
 
+## Strengthenings
+
+[C065](research/claims/C065.md) checks a common literal target for all initial states of each program, together with the adjacent comparison, in [Lean](formal/FrontierResearch/Fixed.lean). A single universal program and completeness need a separate argument. See [the plan](research/PLAN.md#stronger-questions).
+
 ## Research history
 
 The entries below describe earlier attempts. C064 supersedes the earlier open status for the combined word problem. [C019](research/claims/C019.md) gives an exact four-rule proof criterion for **all** inputs. [The proof](notes/2026-12-13-extensional.md) and [review](reviews/extensional.md) cover arbitrary conversion below binders. A fair search finds proofs of equality. By C064 it cannot decide every input. [Issue 62](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/62) records this distinction.
