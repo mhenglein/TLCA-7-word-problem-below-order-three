@@ -24,6 +24,11 @@ theorem count (e : Terminates p s) : ∃ n, Stops p s n := by
     obtain ⟨n,e⟩ := ih
     exact ⟨n+1, .next h e⟩
 
+theorem terminates {n} (h : Stops p s n) : Terminates p s := by
+  induction h with
+  | done h => exact .done h
+  | next h _ ih => exact .more h ih
+
 theorem decrease (h : Pos p s u) {n} (e : Stops p s n) : ∃ m, m < n ∧ Stops p u m := by
   induction h generalizing n with
   | single h =>
