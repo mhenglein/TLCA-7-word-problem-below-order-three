@@ -55,9 +55,9 @@ additional argument. With $\cat$ denoting concatenation, this is
 For example, $W_0(s,[a,b])$ steps to $W_0(s,[P_0,a,b])$.
 The state is unchanged at index zero, but the list still grows.
 
-We use the \href{\src/output/pdf/head.pdf}{four-rule theorem}
-(\lean{Traces}{177}{open\_iff}). Two words agree exactly when they
-have a finite comparison proof. One may finish at the same variable,
+The theorem relies on the \href{\src/output/pdf/head.pdf}{four-rule theorem}
+(\lean{Traces}{177}{open\_iff}). For all open words over proper unary and binary atoms, full
+$\be$ equality holds exactly when they have a finite comparison proof. One may finish at the same variable,
 split two applications and compare both pairs of children, take a head
 step on either side, or apply both sides to a fresh variable if one
 has a bare or insufficiently applied atom at its head.
@@ -168,6 +168,7 @@ Section 4, by cancellation or (2), $D^{i+h}(L)\equiv D^{j+h}(M)$
 for a common $h$. By (4), $i=j$, so $L\equiv M$.
 See \lean{Diagonal}{161}{diagonal\_iff}.
 \newpage
+\fontsize{11.8}{14.5}\selectfont
 \runhead{THE DECISION ALGORITHM}
 \parthead{6 \quad Comparing two descriptions}
 On closed inputs (2) now gives
@@ -179,10 +180,8 @@ Indeed the indices agree by Section 2, then Section 5 removes every
 common $D$. Congruence proves the converse.
 See \lean{Diagonal}{190}{core\_iff}.
 
-Store $D^a(u)$ as $(a,u)$. To compare it with $(b,v)$, subtract
-$\min(a,b)$ from both exponents using Section 5. Compute the shape
-and arguments of the two resulting words. At exponent zero use
-Section 3. For positive exponents use the following rules.
+Store $D^a(u)$ as $(a,u)$. Begin at $(0,u),(0,v)$. At exponent zero,
+describe the base itself using Section 3. For a positive exponent use these rules.
 
 \begin{itemize}
 \setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}
@@ -193,18 +192,26 @@ $D^2(P_r)$ steps to $W_r(D^{r+1}(P_r),[P_r])$.
 $(j,u)$ to obtain one for $D^{j+1}(u)$.
 \end{itemize}
 
-Different shapes return false. For bare atoms compare indices.
-For partials compare indices and recurse on the stored inputs.
-For calls compare indices and advance the shorter list by (1)
-until the lengths agree. Each step adds $m$ to its state exponent
-and prepends $(0,P_m)$. Recursively compare the states and each
-corresponding pair of arguments. Require all comparisons to succeed.
-Each step is reversible as an equality and cancellation is exact.
-See \lean{DecideTagged}{36}{lists\_iff}.
+Each description records the shape, the index, and a list of pairs.
+The list is empty for a bare atom, holds just the stored argument
+for a partial, and holds the state then the extras for a call.
+{\small
+\begin{verbatim}
+compare((a,u),(b,v))
+  d = min(a,b)
+  L = describe(a-d,u)          R = describe(b-d,v)
+  if shapes or indices differ, return false
+  while list lengths differ, advance the shorter call by (1)
+  return true iff compare succeeds on each corresponding pair
+\end{verbatim}}
+Subtraction uses Section 5 once, with no recursive call. Each advance
+adds $m$ to the state exponent and inserts $(0,P_m)$ just after the
+state, reducing the length difference by one. It preserves equivalence.
+Cancellation justifies the last line. See \lean{DecideTagged}{36}{lists\_iff}.
 
 \textbf{Termination.} Count the nodes of $u$ and $v$ together, ignoring
 the exponents. On each side every new base is a subtree. A positive
-exponent may retain the entire base. On at least one side the exponent
+exponent may retain the whole base, as in $D^2(P_r)$ above. On at least one side the exponent
 after subtraction is zero. On that side a bare atom ends the test,
 a partial passes only a strict subtree, and a call passes only strict
 subtrees by Section 3. Even an inserted atom comes from a leaf of
