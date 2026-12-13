@@ -1494,6 +1494,54 @@
       "reviews": [
         "reviews/three.md"
       ]
+    },
+    {
+      "id": "A039",
+      "title": "Checking the three-name proof system in Lean",
+      "status": "completed",
+      "path": "research/approaches/A039.md",
+      "owner": "Codex TLCA-7-three-formal",
+      "next_step": "Check a separate test for loss of unneeded variables.",
+      "depends_on": [
+        "C019",
+        "C025",
+        "C031",
+        "C032"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Separate.lean",
+        "formal/FrontierResearch/Three.lean",
+        "formal/FrontierResearch/ReadyBound.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/three-formal.md"
+      ]
+    },
+    {
+      "id": "C033",
+      "title": "A finite set of variable names in the Lean comparison",
+      "status": "established",
+      "path": "research/claims/C033.md",
+      "owner": "Codex TLCA-7-three-formal",
+      "next_step": "Test whether a finite relation on states can certify every failed comparison.",
+      "depends_on": [
+        "A039",
+        "C019",
+        "C025",
+        "C031"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Separate.lean",
+        "formal/FrontierResearch/Three.lean",
+        "formal/FrontierResearch/ReadyBound.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/three-formal.md"
+      ]
     }
   ]
 }

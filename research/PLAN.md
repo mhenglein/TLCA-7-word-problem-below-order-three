@@ -86,3 +86,5 @@ Return to the unrestricted problem. Can full βη comparison be recast exactly a
 [A037](approaches/A037.md) explains the collision construction. [Issue 100](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/100) tests a different use of renaming, restricted to times when one side is ready. This avoids assuming that arbitrary open terms can always be tested with a fixed set of names.
 
 [A038](approaches/A038.md) removes unbounded variable names from the proof search by requiring three premises only at a ready side. The covering question is now whether a finite table can express a suitable negative relation on that fixed alphabet. This changes the opening rule, so it leaves Q002 open.
+
+[A039](approaches/A039.md) checks the guard and every permitted variable label. A further approach separates the task of proving an old variable irrelevant from the task of comparing the words after that variable has been merged. See [issue 104](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/104).
