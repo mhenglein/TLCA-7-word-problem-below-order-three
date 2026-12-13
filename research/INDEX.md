@@ -142,6 +142,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-collision
   - Next: Investigate unbounded disjunction under a single recursive operation.
 
+- [A035: The disjunction gate in Lean](../research/approaches/A035.md) (completed)
+  - Owner: Codex TLCA-7-disjoin
+  - Next: Apply the gate to a list of name pairs.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -259,6 +263,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C029: Disjunction of two word equalities](../research/claims/C029.md) (supported)
   - Owner: Codex TLCA-7-collision
   - Next: Separate the closed operation from the unbounded open relabeling result in Lean.
+
+- [C030: Disjunction on all mixed inputs in Lean](../research/claims/C030.md) (established)
+  - Owner: Codex TLCA-7-disjoin
+  - Next: Determine if a single closed construction can produce unboundedly many disjuncts.
 
 ## Experiments
 

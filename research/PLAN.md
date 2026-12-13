@@ -78,3 +78,5 @@ Return to the unrestricted problem. Can full βη comparison be recast exactly a
 [A033](approaches/A033.md) refutes two-color reflection using two different shifts in a depth-three tree. Test the resulting three-label operation on closed ordered pairs. This would let one comparison stand for a disjunction without free variables.
 
 [A034](approaches/A034.md) supplies finite disjunction with only five fixed atoms beyond the original inputs. A negative solution would need to generate an unbounded family of relevant comparisons from finite data and exclude accidental conversions on diverging computations. A positive approach cannot simply identify the less active variables in all auxiliary open trees.
+
+[A035](approaches/A035.md) proves disjunction uniformly for closed and open inputs. Check whether the counterexamples obtained by combining many tests remain in the larger class of open words, even through every later weak reduction.

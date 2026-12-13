@@ -1337,6 +1337,50 @@
       "reviews": [
         "reviews/collision.md"
       ]
+    },
+    {
+      "id": "A035",
+      "title": "The disjunction gate in Lean",
+      "status": "completed",
+      "path": "research/approaches/A035.md",
+      "owner": "Codex TLCA-7-disjoin",
+      "next_step": "Apply the gate to a list of name pairs.",
+      "depends_on": [
+        "C019",
+        "C029"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Shift.lean",
+        "formal/FrontierResearch/Disjoin.lean",
+        "formal/FrontierResearch/Traces.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/disjoin.md"
+      ]
+    },
+    {
+      "id": "C030",
+      "title": "Disjunction on all mixed inputs in Lean",
+      "status": "established",
+      "path": "research/claims/C030.md",
+      "owner": "Codex TLCA-7-disjoin",
+      "next_step": "Determine if a single closed construction can produce unboundedly many disjuncts.",
+      "depends_on": [
+        "A035",
+        "C019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Shift.lean",
+        "formal/FrontierResearch/Disjoin.lean",
+        "formal/FrontierResearch/Traces.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/disjoin.md"
+      ]
     }
   ]
 }
