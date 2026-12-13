@@ -2589,6 +2589,45 @@
         "reviews/counter-paper.md",
         "reviews/counter-formal.md"
       ]
+    },
+    {
+      "id": "A065",
+      "title": "Decide recursive calls by tracking one unbounded length",
+      "status": "completed",
+      "path": "research/approaches/A065.md",
+      "owner": "Codex TLCA-7-drift",
+      "next_step": "Check what changes when an additional fixed binary letter is partly applied.",
+      "depends_on": [
+        "C041",
+        "C042",
+        "C054"
+      ],
+      "evidence": [
+        "notes/2026-12-13-drift.md"
+      ],
+      "reviews": [
+        "reviews/drift.md"
+      ]
+    },
+    {
+      "id": "C056",
+      "title": "Eventually periodic or steadily growing argument values on a restricted grammar",
+      "status": "supported",
+      "path": "research/claims/C056.md",
+      "owner": "Codex TLCA-7-drift",
+      "next_step": "Test a new base whose height changes by a nonconstant amount.",
+      "depends_on": [
+        "A065",
+        "C041",
+        "C042",
+        "C054"
+      ],
+      "evidence": [
+        "notes/2026-12-13-drift.md"
+      ],
+      "reviews": [
+        "reviews/drift.md"
+      ]
     }
   ]
 }
