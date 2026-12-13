@@ -3,7 +3,7 @@ import FrontierResearch.SoleGraph
 /-! Search simple paths. The enormous list of possible vertices is used
 only as a termination measure, never as an input to the algorithm. -/
 namespace FrontierResearch.SoleDecide
-open Lambda Head Traces SoleRank SoleProof SoleClock SoleBound SoleGraph Shape
+open Lambda Head Traces SoleRank SoleProof SoleClock SoleBound SoleGraph SoleMixedBound Shape
 
 abbrev Seen := List (Shape × Shape)
 
@@ -13,7 +13,7 @@ def remaining (k : Nat) : Seen → Seen
     ws.flatMap fun s => ws.map (fun t => (s,t))
   | p :: ps => (remaining k ps).filter fun q => decide (q ≠ p)
 
-variable {k n d : Nat} {s t u v A : Shape} {ps : Seen}
+variable {k n d : Nat} {s t u v : Shape} {A : Body} {ps : Seen}
 
 theorem available (l : ht s ≤ limit k) (r : ht t ≤ limit k) (h : (s,t) ∉ ps) :
     (s,t) ∈ remaining k ps := by
@@ -35,7 +35,7 @@ theorem drop (f : Fresh k ps s t) :
   exact List.length_filter_lt_length_iff_exists.mpr
     ⟨(s,t),available f.1 f.2.1 f.2.2,by simp⟩
 
-def visit (A : Shape) (d k : Nat) (ps : Seen) (s t : Shape) : Bool :=
+def visit (A : Body) (d k : Nat) (ps : Seen) (s t : Shape) : Bool :=
   if r s ≠ r t then false
   else if k+1 < r s then
     match s,t with
@@ -50,7 +50,7 @@ decreasing_by
   · apply Prod.Lex.right; rw [ht]; omega
   · exact Prod.Lex.left _ _ (drop _f)
 
-theorem sound (h : visit A d k ps s t = true) : Eqv A s t := by
+theorem sound (path : FromY A (d+1)) (h : visit A d k ps s t = true) : Eqv A s t := by
   induction ps,s,t using visit.induct k with
   | case1 _ _ _ p => rw [visit.eq_def,if_pos p] at h; cases h
   | case2 _ l a m c p q il ir =>
@@ -64,21 +64,21 @@ theorem sound (h : visit A d k ps s t = true) : Eqv A s t := by
     · cases h
   | case4 _ _ _ p q f ih =>
     rw [visit.eq_def,if_neg p,if_neg q,dif_pos f] at h
-    exact SoleGraph.sound ih h
+    exact SoleGraph.sound path ih h
   | case5 _ _ _ p q f =>
     rw [visit.eq_def,if_neg p,if_neg q,dif_neg f] at h
     cases h
 
 /-- Ancestors have no proof at the current price or below. -/
-def Clear (A : Shape) (n : Nat) (ps : Seen) : Prop :=
-  ∀ {s t i}, (s,t) ∈ ps → i ≤ n → D i (word (update A) s) (word (update A) t) → False
+def Clear (A : Body) (n : Nat) (ps : Seen) : Prop :=
+  ∀ {s t i}, (s,t) ∈ ps → i ≤ n → D i (word A s) (word A t) → False
 
 theorem cheaper (g : Clear A n ps) (h : i ≤ n) : Clear A i ps :=
   fun p q => g p (Nat.le_trans q h)
 
-theorem complete (a : FromY (update A) (d+1)) (b : 1 ≤ k) (c : ht A ≤ k)
+theorem complete (safe : Safe A) (a : FromY A (d+1)) (b : 1 ≤ k) (c : size A ≤ k)
     (p : Good k s) (q : Good k t) (g : Clear A n ps)
-    (e : D n (word (update A) s) (word (update A) t)) : visit A d k ps s t = true := by
+    (e : D n (word A s) (word A t)) : visit A d k ps s t = true := by
   induction n using Nat.strongRecOn generalizing s t ps with
   | ind n ih =>
     by_cases short : Below A n s t
@@ -96,7 +96,7 @@ theorem complete (a : FromY (update A) (d+1)) (b : 1 ≤ k) (c : ht A ≤ k)
         | x => cases Nat.not_lt_zero _ z
         | fork m w =>
           obtain ⟨⟨i,h,f⟩,⟨j,o,f'⟩⟩ := children e (high p y _) (high q z _)
-            (use_word (update A) (.fork l o₁)) (use_word (update A) (.fork m w))
+            (use_word A (.fork l o₁)) (use_word A (.fork m w))
           exact Bool.and_eq_true_iff.mpr
             ⟨ih i h (left p) (left q) (cheaper g (Nat.le_of_lt h)) f,
               ih j o (right p) (right q) (cheaper g (Nat.le_of_lt o)) f'⟩
@@ -106,7 +106,7 @@ theorem complete (a : FromY (update A) (d+1)) (b : 1 ≤ k) (c : ht A ≤ k)
       have fresh : Fresh k ps s t :=
         ⟨bound s p (by omega),bound t q (by omega),fun f => g f (Nat.le_refl _) e⟩
       rw [dif_pos fresh]
-      refine SoleGraph.complete a b c ?_ p q e
+      refine SoleGraph.complete safe a b c ?_ p q e
       rintro u v l r ⟨i,h,w⟩
       refine ih i h l r ?_ w
       intro s₁ t₁ j m z f
@@ -123,27 +123,36 @@ theorem eta (s) : Equal (mix .x s) (embed (unary s)) := by
   | x => exact .more (.under (.eta (.ap (.var 0) (.var 0)))) (.refl _)
   | fork _ _ l r => exact l.app r
 
-def compare (A s t : Shape) : Bool :=
-  match A with
-  | .x => decide (code (unary s) = code (unary t))
-  | .fork l _ => visit A (depth l) (max (ht A) (max (ht s) (ht t))) [] s t
+/-- One algorithm for the grammar in SoleMixedBound.Safe. -/
+def mixed (b : Body) (_ : Safe b) (s t : Shape) : Bool :=
+  match b with
+  | .fork l _ => visit b (levels l) (max (size b) (max (ht s) (ht t))) [] s t
+  | .x | .y => decide (code (unary s) = code (unary t))
 
-/-- All closed trees on the one binary letter P x y = (x x) A(y).
-The quantifier over A includes the leaf. Equality is full βη. -/
-theorem correct (A s t : Shape) :
-    compare A s t = true ↔ Equal (mix A s) (mix A t) := by
-  cases A with
-  | x =>
-    rw [compare,ChurchRosser.unary_equal]
+theorem mixed_correct (b : Body) (safe : Safe b) (s t : Shape) :
+    mixed b safe s t = true ↔ Equal (SoleCancel.input b s) (SoleCancel.input b t) := by
+  have path := shape safe
+  cases b with
+  | x => cases path
+  | y =>
+    rw [mixed,ChurchRosser.unary_equal]
     exact ⟨fun e => .trans (eta s) (.trans e (.symm (eta t))),
       fun e => .trans (.symm (eta s)) (.trans e (eta t))⟩
   | fork l r =>
-    rw [compare,mixed_iff,translation,translation]
-    refine ⟨fun e => sound e,?_⟩
+    change FromY (.fork l r) (levels l+1) at path
+    rw [mixed,SoleCancel.equality]
+    refine ⟨fun e => sound path e,?_⟩
     intro h
     obtain ⟨n,e⟩ := count h
-    exact complete (start (.fork l r)) (by rw [ht]; omega) (Nat.le_max_left _ _)
+    exact complete safe path (by rw [size]; omega) (Nat.le_max_left _ _)
       (.small (by omega)) (.small (by omega)) (by intro _ _ _ f; cases f) e
+
+def compare (A s t : Shape) : Bool := mixed (update A) (.unary A) s t
+
+/-- The original unary-update theorem, including the η case. -/
+theorem correct (A s t : Shape) :
+    compare A s t = true ↔ Equal (mix A s) (mix A t) :=
+  mixed_correct (update A) (.unary A) s t
 
 /-- η at the leaf, unequal classes and a clock discrepancy. -/
 theorem leaf : Equal (mix .x (.fork .x R)) (mix .x (.fork R R)) := by
@@ -164,5 +173,28 @@ theorem mismatch : ¬ Equal (mix R (.fork R .x)) (mix R (.fork .x R)) := by
 #guard compare R (.fork R .x) (.fork R R)
 #guard !(compare R (.fork R R) (.fork R (.fork .x R)))
 #guard compare .x (.fork .x R) (.fork R R)
+
+/-- P x y = (x x) ((y x) y). Taking a root step can reproduce the input. -/
+def loopBody : Body := .fork (.fork .y .x) .y
+theorem loopSafe : Safe loopBody := .more .pair (.unary .x)
+
+theorem mixed_yes :
+    Equal (SoleCancel.input loopBody (.fork R .x))
+      (SoleCancel.input loopBody (.fork R (.fork R .x))) := by
+  rw [SoleCancel.equality]
+  exact .first ((loop loopBody).empty_step rfl _) (same _)
+
+theorem mixed_no :
+    ¬ Equal (SoleCancel.input loopBody (.fork R (.fork .x R)))
+      (SoleCancel.input loopBody (.fork R (.fork R .x))) := by
+  have p : FromY loopBody (1+1) := .more (.more .here)
+  rw [SoleCancel.cancellation p (show r (.fork .x R) = r (.fork R .x) from rfl)]
+  intro g
+  exact SoleCancel.cross p (by decide : R ≠ .x) ((SoleCancel.equality _ _ _).mp g.2)
+
+#guard mixed loopBody loopSafe (.fork R .x) (.fork R (.fork R .x))
+#guard !(mixed loopBody loopSafe (.fork R .x) (.fork R R))
+
+#guard !(mixed loopBody loopSafe (.fork R (.fork .x R)) (.fork R (.fork R .x)))
 
 end FrontierResearch.SoleDecide

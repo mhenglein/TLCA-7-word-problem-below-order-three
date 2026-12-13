@@ -25,7 +25,7 @@ def r : Shape → Nat
   | .x => 0
   | .fork l t => (if r l = 0 then r t else r l) + 1
 
-variable {A s t u v a : Shape} {b : Body} {k : Nat}
+variable {A s t u v a l : Shape} {b : Body} {k : Nat}
 
 theorem start (A : Shape) : FromY (update A) (depth A) := by
   induction A with
@@ -83,15 +83,103 @@ theorem lower_height (s) : r s ≤ ht s := by
   | x => exact Nat.le_refl _
   | fork l t p q => rw [r,ht]; split <;> omega
 
-/-- Keep all subtrees of both inputs, and close under factors of bounded height. -/
-inductive Good (K : Nat) : Shape → Prop
-  | small {w : Shape} : ht w ≤ K → Good K w
-  | wrap {w a : Shape} : Good K w → 0 < r w → ht a ≤ K → Good K (applyTo a w)
+def R : Shape := .fork .x .x
+
+theorem positive (h : s ≠ .x) : 0 < r s := by
+  cases s with
+  | x => exact (h rfl).elim
+  | fork => exact pos _ _
+
+theorem deep_word (h : l ≠ .x) (b a) : Deep (word b (.fork l a)) := by
+  cases l with
+  | x => exact (h rfl).elim
+  | fork => exact .mk _ _ _
+
+theorem rank_one (p : 0 < r s) (q : r s = 1) : s = R := by
+  cases s with
+  | x => cases p
+  | fork l t =>
+    rw [r] at q
+    cases l with
+    | fork a c =>
+      have := pos a c
+      split at q <;> omega
+    | x =>
+      rw [r,if_pos rfl] at q
+      cases t with
+      | x => rfl
+      | fork a c => have := pos a c; omega
+
+/-- A non-bare operator precludes a newly formed partial. -/
+inductive Good (k : Nat) : Shape → Prop
+  | small {s : Shape} : ht s ≤ k → Good k s
+  | node {s t : Shape} : Good k s → Good k t → 0 < r s →
+      ht (.fork s t) ≤ k * (r (.fork s t) + 1) → Good k (.fork s t)
+
+theorem parts (p : Good k a) (e : a = .fork s t) : Good k s ∧ Good k t := by
+  subst a
+  cases p with
+  | small h => rw [ht] at h; exact ⟨.small (by omega),.small (by omega)⟩
+  | node l r _ _ => exact ⟨l,r⟩
+
+theorem left (p : Good k (.fork s t)) : Good k s := (parts p rfl).1
+theorem right (p : Good k (.fork s t)) : Good k t := (parts p rfl).2
+
+theorem stored (p : Good k (.fork .x s)) : ht s < k := by
+  cases p with
+  | small h => rw [ht] at h; omega
+  | node _ _ h => cases h
+
+theorem partial_small (p : Good k a) (e : a = .fork .x s) : ht a ≤ k := by
+  subst a
+  have := stored p
+  rw [ht,ht]
+  omega
+
+theorem high (p : Good k (.fork s t)) (g : k+1 < r (.fork s t)) (b) :
+    Deep (word b s) := by
+  cases s with
+  | x =>
+    have := stored p
+    have := lower_height (.fork .x t)
+    rw [ht,ht] at this
+    omega
+  | fork l u =>
+    cases l with
+    | x =>
+      have := stored (left p)
+      have l := lower_height (.fork .x u)
+      rw [ht,ht] at l
+      rw [r,if_neg (Nat.ne_of_gt (pos _ _))] at g
+      omega
+    | fork => exact .mk _ _ _
+
+theorem height_bound (p : Good k s) : ht s ≤ k * (r s + 1) := by
+  cases p with
+  | small h => rw [Nat.mul_succ]; omega
+  | node _ _ _ h => exact h
 
 theorem factor (p : Good k s) (h : ht A ≤ k) : Good k (applyTo A s) := by
   cases s with
   | x => exact .small (by rw [height]; simpa only [ht,Nat.zero_add] using h)
-  | fork => exact .wrap p (pos _ _) h
+  | fork u v =>
+    have g := pos u v
+    induction A with
+    | x => exact p
+    | fork l t il it =>
+      have initial := h
+      rw [ht] at h
+      refine .node (il (by omega)) (it (by omega)) ?_ ?_
+      · change 0 < r (applyTo l (.fork u v))
+        rw [growth g]
+        omega
+      change ht (applyTo (.fork l t) (.fork u v)) ≤ k * (r (applyTo (.fork l t) (.fork u v)) + 1)
+      rw [height,growth g]
+      have j := Nat.mul_le_mul_left k (show r (.fork u v) + 1 + 1 ≤
+          r (.fork u v) + depth (.fork l t) + 1 by rw [depth]; omega)
+      rw [Nat.mul_succ k (r (.fork u v)+1)] at j
+      have := height_bound p
+      omega
 
 theorem repeated (p : Good k s) (h : ht A ≤ k) (i) : Good k (power A i s) := by
   induction i generalizing s with
@@ -100,63 +188,6 @@ theorem repeated (p : Good k s) (h : ht A ≤ k) (i) : Good k (power A i s) := b
 
 theorem double (p : Good k s) (g : 1 ≤ k) : Good k (.fork s s) :=
   factor (A := .fork .x .x) p g
-
-theorem parts (p : Good k a) (e : a = .fork s t) : Good k s ∧ Good k t := by
-  induction p with
-  | small h => subst_vars; rw [ht] at h; exact ⟨.small (by omega),.small (by omega)⟩
-  | @wrap w a p g h ih =>
-    cases a with
-    | x => exact ih e
-    | fork l t =>
-      change Shape.fork (applyTo l w) (applyTo t w) = _ at e
-      cases e
-      rw [ht] at h
-      exact ⟨factor p (by omega),factor p (by omega)⟩
-
-theorem left (p : Good k (.fork s t)) : Good k s := (parts p rfl).1
-theorem right (p : Good k (.fork s t)) : Good k t := (parts p rfl).2
-
-theorem partial_small (p : Good k a) (e : a = .fork .x s) : ht a ≤ k := by
-  induction p with
-  | small h => exact h
-  | @wrap w a p g h ih =>
-    cases a with
-    | x => exact ih e
-    | fork l t =>
-      have m := (Shape.fork.inj e).1
-      have f := growth g l
-      change applyTo l w = .x at m
-      rw [m,r] at f
-      omega
-
-theorem high (p : Good k (.fork s t)) (g : k+1 < r (.fork s t)) (b) :
-    Deep (word b s) := by
-  cases s with
-  | x =>
-    have := partial_small p rfl
-    have := lower_height (.fork .x t)
-    omega
-  | fork l u =>
-    cases l with
-    | x =>
-      have m := partial_small (left p) rfl
-      have z := lower_height (.fork .x u)
-      rw [r,if_neg (Nat.ne_of_gt (pos _ _))] at g
-      omega
-    | fork => exact .mk _ _ _
-
-theorem height_bound (p : Good k s) : ht s ≤ k * (r s + 1) := by
-  induction p with
-  | small h => rw [Nat.mul_succ]; omega
-  | @wrap w a _ g h ih =>
-    cases a with
-    | x => exact ih
-    | fork l t =>
-      rw [height,growth g]
-      have j := Nat.mul_le_mul_left k (show r w + 1 + 1 ≤ r w + depth (.fork l t) + 1 by
-        rw [depth]; omega)
-      rw [Nat.mul_succ k (r w+1)] at j
-      omega
 
 /-- This finite list will only be needed to prove the fuel bound. -/
 def pool : Nat → List Shape
