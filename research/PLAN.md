@@ -98,3 +98,7 @@ Return to the unrestricted problem. Can full βη comparison be recast exactly a
 [A043](approaches/A043.md) separates erasure at a recursive head from equality of two calls. A failure certificate for the two-name system may still depend on both input trees. Check whether a single closed inequality can require infinitely many different states.
 
 [A044](approaches/A044.md) explains why two names suffice. Test a fixed finite table against the exact one-word and comparison rules, including a readiness test on either side. Then ask if such tables cover every unequal closed pair.
+
+[Q003](questions/Q003.md) asks for finite certificates for the rules of C035. Use [C038](claims/C038.md) to distinguish failure of a particular table from a counterexample to all finite tables. Test families of pairs forced by a single comparison.
+
+[C041](claims/C041.md) and [C042](claims/C042.md) isolate a synchronized collision with an entire history of output tests. For a final copy of the head and a diagonal update, test whether diagonal cancellation holds throughout the resulting mixed grammar. If so, compare states directly, tracking the size of the input subtree beneath each power.
