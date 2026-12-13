@@ -27,3 +27,9 @@ The controls `unchanged_control` and `altered_control` check the difference betw
 `Column` concerns just that fixed right input. For every closed word over the four letters, membership of the corresponding pair must be read by a predicate on its left state. There is no restriction on open words. In a program carrying variable names, the empty-list tags on these closed trees give such states. A two-name table also yields such a column. This last identification with program syntax is explained in the ordinary proof. The Lean implications are stated for all tables satisfying the column condition. A local two-name relation on the finite alphabet extends to all words by assigning false to the predicates outside the alphabet and variable range. Every premise at an in-range conclusion stays in range. For a shared-name program use the same extension only on atoms, retaining all variable indices.
 
 `witnesses` gives actual failure relations for both systems without a finite-table requirement. The inequality is true. The obstruction is specific to how one tries to represent its proof.
+
+## Three names
+
+The further theorem `no_three_table` has the same single-column hypothesis. It uses [Three.Blocks.first and Three.mixed_iff](../formal/FrontierResearch/Three.lean). The three-test rule uses no head premise outside the chosen four-letter alphabet on this argument. The closed pairs automatically lie in the required domain.
+
+Lean quantifies over deterministic tables. The extension to nondeterministic finite tree automata uses the ordinary set-of-states construction outside Lean.

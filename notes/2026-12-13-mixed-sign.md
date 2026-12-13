@@ -61,6 +61,29 @@ Now take A = P (P P), B = P. At i = j the reduced product A P has no weak normal
 
 For i > j the reduced product P (Tⁱ⁻ʲ⁻¹ A) is a literal stack and is weakly normal. Pick two left indices i < h with equal states for Tⁱ A and Tʰ A. Append Tⁱ P to both. Only the second product weakly normalizes. Thus no finite bottom-up test works even on products of two stacks with common terminal P.
 
-## 5. Limits
+## 5. Equal suffixes do not give a monotone stopping rule
+
+[Independent attempt 149](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/149) tested two shortcuts for closed stacks. Keep T and use J x y = y (x y) in place of P. The common terminal will now be T. Here are both traces with every operation shown.
+
+Put p = J T, q = T p and r = T q. Then
+
+    p p → p q → q r → r p → p q.
+
+At each stage the two operands are stacks. Only the root can contract, so there is no weak normal form. A repeat of the full active product suffices for rejection.
+
+Now put D = T T, E = T D, U = J D and V = T U. These are stacks too. The three right-argument calculations needed below are
+
+    D V → V T → T U = V,
+    D U → U T → T (D T) → T D = E,
+    D E → E T → T D = E.
+
+Consequently the strict computation succeeds, as witnessed by
+
+    (J T) U → U V → V (D V) →* V V → V U → U U
+            → U (D U) →* U E → E (D E) →* E E → E D → D D → D T → D.
+
+At the calls (U,V), (V,V), (V,U) the earlier products are still waiting for their results. The calculation of D V is already finished when (V,V) is called. Removing the longest initial run of T from each operand leaves U in both slots at all three calls. The run lengths are (0,1), (1,1) and (1,0). The second pair is componentwise larger than the first, and the third smaller than the second. Either comparison used alone to reject a later call at the same suffixes would reject this success. The [open stopping rule](2026-12-13-stack-normal.md#23-the-stopping-test) used a variable head, an essential distinction. This example leaves other possible termination tests open.
+
+## 6. Limits
 
 This is an obstruction to using one finite table on the full input language. Comparing two integers after reading both operands decides the family in Section 3. In [Q003](../research/questions/Q003.md) a new table may be chosen for each failed equality. The argument here does not rule that out. Nor does nonrecognizability by a finite automaton imply undecidability.

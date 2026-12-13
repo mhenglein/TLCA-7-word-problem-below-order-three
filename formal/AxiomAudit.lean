@@ -365,3 +365,4 @@ import FrontierResearch.CounterTables
 #print axioms FrontierResearch.CounterTables.no_trace_table
 #print axioms FrontierResearch.CounterTables.no_two_table
 #print axioms FrontierResearch.CounterTables.witnesses
+#print axioms FrontierResearch.CounterTables.no_three_table
