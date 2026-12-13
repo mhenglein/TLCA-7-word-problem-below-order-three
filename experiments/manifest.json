@@ -45,6 +45,15 @@
         "experiments/repeat/check_repeat.py"
       ],
       "timeout_seconds": 120
+    },
+    {
+      "id": "E006",
+      "mode": "acceptance",
+      "command": [
+        "{python}",
+        "experiments/transform/check_transform.py"
+      ],
+      "timeout_seconds": 120
     }
   ]
 }

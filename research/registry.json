@@ -753,6 +753,27 @@
       "reviews": [
         "reviews/transform.md"
       ]
+    },
+    {
+      "id": "E006",
+      "title": "Two kinds of recurrent call",
+      "status": "completed",
+      "path": "experiments/records/E006.md",
+      "owner": "Codex TLCA-7-transform-check",
+      "next_step": "Test an unrestricted comparison criterion on the mixed examples.",
+      "depends_on": [
+        "C017",
+        "C018",
+        "E005"
+      ],
+      "evidence": [
+        "experiments/transform/compare_transform.py",
+        "experiments/transform/check_transform.py",
+        "experiments/closed_binders/compare_binders.py",
+        "experiments/closed_binders/check_binders.py",
+        "results/transform.json"
+      ],
+      "reviews": []
     }
   ]
 }

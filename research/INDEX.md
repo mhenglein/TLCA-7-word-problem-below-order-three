@@ -186,6 +186,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-repeat-check
   - Next: Test the transformed argument in issue 54 independently of the period table.
 
+- [E006: Two kinds of recurrent call](../experiments/records/E006.md) (completed)
+  - Owner: Codex TLCA-7-transform-check
+  - Next: Test an unrestricted comparison criterion on the mixed examples.
+
 ## Questions
 
 No records yet.
