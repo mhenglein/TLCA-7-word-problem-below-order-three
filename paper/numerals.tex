@@ -78,9 +78,8 @@ A chain starts at a proper unary atom $a_0$ and continues by
 \[
  a_i=\lambda z.b_i[a_{i-1},z]\qquad(1\leq i\leq k),
 \]
-where $b_i$ is a tree on two placeholders and the brackets mean
-simultaneous substitution. A placeholder may be absent. Every
-abstraction subterm of a chain is closed.
+where $b_i$ uses only application and the two placeholders, possibly
+omitting one. Thus every abstraction subterm is itself a closed entry.
 
 \textbf{Lemma.} If $g$ is a closed word and a nonempty application tree
 over copies of $g$ is convertible to $I$, then $g$ is convertible to the
@@ -91,9 +90,9 @@ $B_1(B_2(\ldots(B_m\,s)\ldots))$, with each $B_i$ a bare binary atom.
 Allow $m=0$. Write $S(g)$ for the set of $s$ for which $g\wst$ a
 stack over $s$.
 
-For example, $P\,F$ is a stack over $F$, so $F\in S(P\,F)$.
-A weak step using $(P\,F)\,t$ can now put the formerly internal $F$
-in several different places.
+For example $F\in S(P\,F)$. The chain for one has $a_0=I$,
+$a_1=\lambda z.a_0=F$ up to bound names, and
+$a_2=\lambda z.z\,a_1\,(a_1\,a_1)$.
 
 Application trees over $S(g)$ stay in that class under weak steps.
 A step inside a leaf stays inside the set by definition. For a redex
@@ -102,18 +101,26 @@ with one possible exception. In $(B\,t)\,u$ the left child $B\,t$
 could be a single leaf. Then $t$ also belongs to $S(g)$ by taking
 $B$ as one more prefix. Rebuilding the body uses only the arguments.
 
-The given tree over copies of $g$ has a $\beta$-normal form that
-$\eta$-contracts to $I$ by the normalization facts on page~4.
-Run leftmost outermost $\beta$ normalization up to its first
-unsaturated head. Until then one or two consecutive contractions
-implement a weak head step. This phase terminates and the term is
-closed, so the result is a bare atom or $B\,t$. It is convertible to $I$.
+The given tree over $g$ is $\beta$-normalizable by the facts on page~4.
+Write the current word as $A\,t_1\ldots t_m$ with bare head $A$ of
+arity $r$. While $m\ge r$, take the first $r$ leftmost outermost
+$\beta$ steps. This is one weak step and again gives a word, since
+the body uses only the supplied arguments. Normalization forces a stop
+at $m<r\le 2$, hence a bare atom or $B\,t$, still convertible to $I$.
 
 If the result is a single $S(g)$ leaf in this decomposition, $g$
 reduces to a stack over a term convertible to $I$. Replace the tail
 by $I$ and contract the prefixes once each from the inside out.
 This gives a chain. Otherwise $B\,t$ is split, so $B\in S(g)$.
 Thus $g$ reduces to a stack ending at the bare atom $B$.
+
+This split is required only at the final unsaturated head. For example,
+\[
+ (P\,F)(P\,F)\to_{\rm w} P\,F\,F\,(F\,F)
+ \to_{\rm w} F\,F\,(F\,F)\,(F\,F)
+ \to_{\rm w} (F\,F)(F\,F)\to_{\rm w} F\,F.
+\]
+Here $B=F$. We never infer $P\in S(P\,F)$.
 
 If a prefix ignores its first argument, contract it on its tail to a
 proper unary atom. The remaining outer prefixes give a chain.
@@ -127,64 +134,59 @@ The former gives a chain. In the latter case $B\,t\,z$ reduces to
 $z\,t$, which cannot join $z$ for fresh $z$.
 
 \newpage
-\runhead{THE LAST OPERATOR}
+\runhead{A REDUCTION INVARIANT}
 \parthead{2. Excluding a nonlinear terminal atom}
 
 In the remaining case $B$ uses both arguments and duplicates at least
-one. Every prefix uses its first argument. Replace each copy of $g$
-by its stack and partially contract the prefixes from the inside out.
-The resulting tree is still convertible to $I$. Name the stack entries
-\[
- c_0=B,\qquad c_i=\lambda z.b_i[c_{i-1},z]\quad (i>0).
-\]
-Each $b_i$ uses its first placeholder. The name $c_0$ takes two
-arguments. All other names take one.
+one. Every prefix uses its first argument since page~2 already handled
+an omission. Later steps may erase copies. We need only a property of
+the whole term that survives every contraction.
 
-Follow leftmost outermost $\beta$ normalization with these names.
-Each call works on an application tree over names and variables.
-Follow left children to read the head. Each right child contributes
-one whole argument, ordered from the head outwards.
+Call a term \emph{rich} if it contains a lambda or has two occurrences
+of the same variable in an application tree with no lambda. Call a term
+\emph{safe} if every abstraction in it has a rich body. In other words,
+each innermost lambda must have a repeated variable in its body.
+The variable may be bound farther out, or free.
 
-\textbf{At a variable} retain the head and normalize its arguments
-in order. \textbf{At a name} take the first arguments up to its arity.
-If some are missing, open the corresponding binders with fresh
-variable names, retaining the binders around the answer. Instantiate
-the defining body on the arguments and reattach any extra arguments.
-Continue under any opened binders.
+For example $\lambda x\,y.x\,y\,y$ and $\lambda x\,y.x\,x\,y$
+are safe, with the second example repeating the outer variable.
+$\lambda x\,y.x$ fails the test because the inner body is $x$.
 
-These instructions describe actual $\beta$ normalization. At a name
-they consume the supplied arguments up to the arity by consecutive
-leftmost steps. A missing argument simply means that the original
-binder remains. No $\eta$ expansion takes place. For termination,
-order calls by remaining leftmost $\beta$ normalization length, then
-by the size of the expanded term. Consuming an argument decreases
-the length. Opening an unapplied name passes to a proper subterm.
-At a variable head the lengths for its arguments sum to the remaining
-length, and each argument is smaller in size.
+\textbf{Substitution.} A rich term stays rich under substitution.
+An abstraction already present is retained. In a lambda-free tree
+with a repeated variable, the two positions get the same replacement.
+Either it contains a lambda or it is a nonempty tree of variables.
+In the latter case copying that tree repeats a variable.
+Renaming to avoid capture preserves repetitions.
 
-For example, at the head $B=\lambda x\,y.x\,y\,y$ with just one
-argument $t$, the procedure opens $y$ and continues on $t\,y\,y$.
-If $t$ contains another name, that name might yet erase a copy of $y$.
-This is why we inspect the last instruction.
+Substitution of a safe term into a safe term preserves safety.
+Indeed the preceding argument applies to the body of each surviving
+abstraction. Inserted copies bring only safe abstractions of their own.
 
-Consider the \textbf{last} instruction at a name. A unary instruction
-would leave a copy of the older name in its body, which would still
-need processing. So this instruction uses $B$. Neither of its
-arguments can contain a name. Both are used, and no later instruction
-could remove a name.
+\textbf{One contraction.} Any single forward $\be$ contraction of a safe
+term gives a term both safe and rich. Induct on the position of the step.
 
-Each argument is therefore a nonempty tree of variables. In particular
-it has no binders inside it. The procedure only opens binders around
-whole ongoing calls and never puts a normalized argument back into an
-unevaluated call. This also covers arguments supplied by opening the
-binders of $B$ itself.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item At $(\lambda z.U)\,V$, the body $U$ is rich and both $U,V$
+are safe. Apply the two substitution facts.
+\item At $\lambda z.U\,z$ with $z$ absent from $U$, the last variable
+is unique. Any lambda or repetition in the body is already in $U$,
+which is also safe.
+\item For a step in an application, the changed child becomes safe and
+rich. The other child stays safe. For a step under a lambda, the
+new body is safe and rich. This gives the required conclusion for
+the enclosing term in both cases.
+\end{itemize}
 
-The body of $B$ duplicates one such tree. With distinct bound names,
-some binder now binds at least two occurrences in the final
-$\beta$-normal form. An $\eta$ step removes a binder that binds
-exactly one occurrence. The occurrence counts for all surviving
-binders stay unchanged. The duplicated binder cannot disappear.
-This contradicts reduction to $I$ and proves the lemma. \hfill$\square$
+Now $B$ itself is safe and rich. Partially contract the prefixes
+of the stack, one at a time from the inside out. Each new binder
+has at least one copy of the preceding closed abstraction in its body.
+It therefore retains both properties. Application preserves safety.
+
+Replace every copy of $g$ by this equivalent term. Every forward
+reduct of the resulting tree is safe. It cannot join $I$, which is
+normal and unsafe. Church--Rosser proves the lemma. \hfill$\square$
 
 \newpage
 \normalsize
@@ -192,17 +194,18 @@ This contradicts reduction to $I$ and proves the lemma. \hfill$\square$
 \parthead{3. Why the selector cannot appear alone}
 
 Assume $g\equiv N_n$ for $n\geq 2$. Apply the lemma to $g\,g$.
-Each abstraction in a reduct of a chain is convertible to an original
-chain entry. Indeed, all abstraction subterms are closed. A $\beta$
-step cannot substitute into a nested abstraction. Copied arguments
-bring their own abstractions. An $\eta$ step retains a subterm, and
-enclosing abstractions simply reduce. This proves both closedness
-and the assertion by induction.
+In the expanded chain \emph{each} abstraction is closed in isolation.
+For example $\lambda x\,y.x\,x$ is forbidden since $x$ is free in
+$\lambda y.x\,x$. At $(\lambda x.u)\,v$, no nested abstraction in $u$
+can contain a free $x$. Copies of $v$ bring their own abstractions.
+An $\eta$ step retains a subterm. Enclosing abstractions reduce in
+context and gain no free variables. Thus by induction every abstraction
+in a reduct is closed and convertible to some original entry.
 
-The chain reduces to the normal form $N_n$, containing $I,F,N_1$.
-Choose the largest index whose entry is convertible to one of these
+By Church--Rosser the chain $\be$-reduces to the normal form $N_n$,
+containing $I,F,N_1$. Choose the largest index whose entry is convertible to one of these
 three. Replace that entry by the corresponding normal form and
-rebuild the later entries. Their conversion classes do not change.
+rebuild the later entries. No earlier entry survives except inside the replacement. The later conversion classes do not change.
 Replacing by $I$ or $F$ would leave no abstraction convertible to
 $N_1$, which is impossible. Thus the replacement is $L=N_1$.
 
@@ -213,28 +216,33 @@ convertible to $F$. On expansion each head rule takes one $\beta$ step:
  a_j\,t\to b_j[a_{j-1},t],\qquad F\,t\to I.
 \]
 An ordinary tree uses only ordinary letters and a fresh variable $z$.
-The extra letter $F$ occurs only when a rule introduces it.
+Allow also $F$ during reduction. Keep letters opaque until applied.
+Each rule returns an application tree over these symbols. Fire only
+at the head, retaining the remaining arguments. This follows leftmost
+$\beta$ steps on expansion and stops at a single letter or a variable
+head. In particular a closed tree that stops gives a letter.
 
 \textbf{Head claim.} If head reduction of an ordinary tree finishes,
 it gives an ordinary letter or $z$ followed by blocks. Each block
 is one ordinary tree or the two consecutive arguments $F,I$.
 
-Induct on the run length. A finished tree is immediate. Only $L$
-can introduce $F$. From $L\,t$ with remaining arguments $R$ we get
-$t\,F\,I$ followed by $R$. All rules are unary, so each left subtree
-finishes before consuming an outside argument. Finish $t$. If it
-reaches $z$, append the block $F,I$ and then $R$. Otherwise it gives
-an ordinary letter $c$. Finish $c\,F$, necessarily at some letter
-$d$ by closedness. If $d=F$, then $d\,I\to I$. Otherwise $d\,I$ is
-closed and ordinary, so finishes at an ordinary letter by induction.
+Induct on run length. A finished tree is immediate. For $I$ and the
+later entries one step preserves ordinary trees. Only $L\,t$ can
+introduce $F$, giving $t\,F\,I$ followed by the remaining arguments $R$.
+Since every rule is unary, each left subtree finishes before consuming
+an outside argument. Finish $t$. If it reaches $z$, append the block
+$F,I$ and then $R$. Otherwise it gives an ordinary letter $c$. Finish
+$c\,F$ at some letter $d$, possibly $F$. If $d=F$, then $d\,I\to I$.
+Otherwise $d\,I$ is closed and ordinary, so finishes at an ordinary
+letter by induction.
 Continue with this letter applied to $R$. Every induction uses a
 shorter run since the first $L$ step is past.
 
 No ordinary tree is convertible to $F$. Such a tree would finish by
 normalization. Neither an ordinary letter nor a variable head can join
 $F$. Apply the last entry to $z$. It must finish at $z$ with two
-arguments convertible to $F,N_{n-1}$, since a variable head fixes its
-arguments' positions. Hence the first block must be $F,I$, but
+arguments convertible to $F,N_{n-1}$. A closed letter cannot join
+$z\,F\,N_{n-1}$, and steps at a variable head only reduce its arguments. Hence the first block must be $F,I$, but
 $I\not\equiv N_{n-1}$. This proves the theorem. \hfill$\square$
 
 \small\raggedright
@@ -244,7 +252,8 @@ remains open here. We use Hindley and Seldin, \emph{Lambda-Calculus and Combinat
 7.14 and Cor.~7.16.1 for leftmost normalization, $\beta$ versus $\be$
 normalizability and confluence.
 
-Lean covers
+Lean verifies Section 2 in
+\lm{Nonlinear}{Nonlinear.stack\_excludes\_identity}. See also
 \lm{Lambda}{Lambda.Equal} and
 \lm{ChurchRosser}{ChurchRosser.convert\_iff\_join}.
 The numeral theorem is an ordinary proof candidate.
