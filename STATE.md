@@ -108,6 +108,8 @@ The [independent review of C054](reviews/counter.md) checks the forward head ste
 
 [C055](research/claims/C055.md) formalizes the [fixed pair](formal/FrontierResearch/Counter.lean), [nonseparability and all three consequences](formal/FrontierResearch/CounterTables.lean). [Review 159](reviews/counter-formal.md) distinguishes the ordinary reductions to the column condition from the Lean statements.
 
+[Fresh verification of 1494b99](results/counter-check.json) passed using Python 3.12.5 and Lean 4.33.1. The combined check for C053 and C055 matched 390 tracked file hashes and all ten experiment outputs byte for byte. It passed 35 tooling tests, audited 341 exact axiom sets and replayed all 30 listed modules with the kernel checker.
+
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
 The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) now proves the full unary comparison in Lean using [general βη Church-Rosser](formal/FrontierResearch/ChurchRosser.lean). The mixed specialization is a common-reduct criterion. It gives no termination test for arbitrary pairs. See [review](reviews/church-rosser.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/28).

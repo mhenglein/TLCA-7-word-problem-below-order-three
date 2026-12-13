@@ -2440,7 +2440,8 @@
         "formal/FrontierResearch/Balance.lean",
         "formal/FrontierResearch/FiniteBalance.lean",
         "formal/audit.json",
-        "formal/AxiomAudit.lean"
+        "formal/AxiomAudit.lean",
+        "results/counter-check.json"
       ],
       "reviews": [
         "reviews/balance.md"
@@ -2462,7 +2463,8 @@
         "formal/FrontierResearch/Balance.lean",
         "formal/FrontierResearch/FiniteBalance.lean",
         "formal/audit.json",
-        "formal/AxiomAudit.lean"
+        "formal/AxiomAudit.lean",
+        "results/counter-check.json"
       ],
       "reviews": [
         "reviews/balance.md"
@@ -2531,7 +2533,8 @@
         "formal/FrontierResearch/Counter.lean",
         "formal/FrontierResearch/CounterTables.lean",
         "formal/audit.json",
-        "formal/AxiomAudit.lean"
+        "formal/AxiomAudit.lean",
+        "results/counter-check.json"
       ],
       "reviews": [
         "reviews/counter-formal.md"
@@ -2558,7 +2561,8 @@
         "formal/FrontierResearch/Counter.lean",
         "formal/FrontierResearch/CounterTables.lean",
         "formal/audit.json",
-        "formal/AxiomAudit.lean"
+        "formal/AxiomAudit.lean",
+        "results/counter-check.json"
       ],
       "reviews": [
         "reviews/counter-formal.md"
