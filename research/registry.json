@@ -1,4 +1,18 @@
 {
   "version": 1,
-  "records": []
+  "records": [
+    {
+      "id": "A001",
+      "title": "Scope and prior solutions",
+      "status": "completed",
+      "path": "research/approaches/A001.md",
+      "owner": "Codex TLCA-7-scope",
+      "next_step": "Recheck sources before a priority claim.",
+      "depends_on": [],
+      "evidence": [
+        "sources/bibliography.md"
+      ],
+      "reviews": []
+    }
+  ]
 }

@@ -6,7 +6,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Approaches
 
-No records yet.
+- [A001: Scope and prior solutions](../research/approaches/A001.md) (completed)
+  - Owner: Codex TLCA-7-scope
+  - Next: Recheck sources before a priority claim.
 
 ## Claims
 

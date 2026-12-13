@@ -1,40 +1,17 @@
-# The research problem
+# TLCA 7. Exact question
 
-Replace this placeholder before starting substantive work. Keep definitions and
-scope precise enough that two researchers can test the same statement.
-
-## Exact question
-
-What must be proved, refuted, decided, constructed, or measured?
+Is there a single terminating effective algorithm that returns yes exactly when the lambda translations of two input words are βη-convertible? See [Statman's statement, p. 1](https://tlca.di.unito.it/opltlca/problem7.pdf) and [RTA 96](https://www.cs.tau.ac.il/~nachum/rtaloop/problems/96.html).
 
 ## Input and semantics
 
-Define the input objects, constructors, notation, domains, and boundary cases.
-State the quantifiers. If values can be finite, regular, infinite, partial, or
-unbounded, say which cases are included.
+For n = 1 or 2, a body is a finite nonempty ordered binary tree. Leaves are any of x₁,…,xₙ. An internal node is application. Order is n, even if a variable is absent or repeated. There is no such tree on zero variables. A proper atom is the pair (n, body). Bodies contain no atoms and no abstractions.
 
-## Intended conclusion
+Each input is a finite nonempty ordered application tree over these atoms. There is no fixed bound on the number or size of distinct atoms. Both inputs may use both orders. No free variables, type restrictions or normalization assumptions apply.
 
-State the strongest desired result and the weakest useful result. Explain what a
-restricted theorem, counterexample, lower bound, or negative result would add to
-the general problem.
+Translate each atom to λx₁.…λxₙ.body and application to application. Compare modulo renaming of bound variables by the least equivalence closed under application and abstraction containing capture-avoiding (λx.M) N = M[x := N] and λx.M x = M when x is not free in M. Intermediate terms are arbitrary lambda terms.
 
-## Existing knowledge
+Weak rewriting replaces a saturated atom by its instantiated body in an application context. Each such step translates to β steps. The converse for equality fails already for I = λx.x and A = λx y.x y. They are distinct isolated normal forms for forward weak rewriting and equal by η. The weak system is orthogonal, so distinct weak normal forms cannot be weakly convertible.
 
-Link prior results, exact theorem identifiers, and source files. Map imported
-hypotheses to the objects in this problem. Leave any unproved transfer as an
-explicit obligation.
+## What would settle it
 
-## Candidate routes
-
-For each route, name its approach ID after creation, core construction, main
-assumption, likely failure mode, and the observation that would change the
-route. Keep decidability, hardness, undecidability, and structural routes live
-until evidence narrows them.
-
-## First investigation
-
-Choose the smallest discriminating question. Give the input family or proof
-obligation, bounds, independent checker, acceptable outcomes, and the next move
-for each outcome. A bounded negative result is `UNKNOWN` unless completeness is
-proved.
+Give a total computable test with both implications, or an effective reduction from an undecidable problem with both implications. A classical choice of truth values gives no test. Neither a fixed family nor convergence on bounded inputs suffices. [Scope notes](../sources/bibliography.md) distinguish earlier results. [Plan](PLAN.md) tracks routes and controls.

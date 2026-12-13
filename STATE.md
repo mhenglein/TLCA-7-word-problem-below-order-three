@@ -1,37 +1,5 @@
-# Current research state
+# Research state
 
-This file is intentionally short. It is the first page a new researcher reads.
-Update it when the frontier changes, and keep exact evidence in the linked
-records.
+[TLCA 7](research/problem.md) remains unresolved here. The [source audit](sources/bibliography.md) distinguishes the larger HOT language from proper binary atoms. No general decider or reduction has been verified.
 
-## Problem
-
-Replace this paragraph with the one-sentence problem from `research/problem.md`.
-
-## Established
-
-- None yet. Add links to `Cxxx` records only when the record has the required evidence and independent review.
-
-## Supported but unproved
-
-- None yet.
-
-## Refuted or superseded
-
-- None yet. Preserve the reason and link the replacement or counterexample.
-
-## Open frontier
-
-- Write the current discriminating questions here.
-- Name the route that would most change the project if resolved.
-
-## Active work and ownership
-
-| Record | Owner/session | Scope | Base commit | Next obligation | Status |
-|---|---|---|---|---|---|
-| None | None | None | None | Create the first scoped investigation | READY |
-
-## Last integration
-
-No research result has been integrated yet. Record the main commit, checks,
-reviewed records, and remaining branches after the first integration.
+The [plan](research/PLAN.md) starts with unary comparison and the missing constant in HOT successor. [Issue 1](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/1) tracks the initial source and scope integration from b4b0413. Check issue comments for ownership releases. [Index](research/INDEX.md).

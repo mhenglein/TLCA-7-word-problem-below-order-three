@@ -1,0 +1,17 @@
+# Source audit
+
+Checked 13 December 2026. Page numbers refer to the printed text unless marked PDF. Hashes identify locally inspected downloads. No source PDFs are redistributed.
+
+## Statement and related work
+
+- [Richard Statman, TLCA 7](https://tlca.di.unito.it/opltlca/problem7.pdf), submitted 1993, PDF updated 4 February 2014, p. 1, statement and comments. Also [anthology entry](https://tlca.di.unito.it/opltlca/opltlcasu14.html). The equality is βη, order is arity, and the conjecture concerns the combined alphabet. PDF SHA-256 `eb51f8cf394affc3d3409809d11af1407b0bb3fefff1fe5cb39cc301fca03eda`.
+- [RTA LOOP 96](https://www.cs.tau.ac.il/~nachum/rtaloop/problems/96.html), July 2000, first paragraph. K has order two, so an input may be erased. HTML SHA-256 `9732d667a2aea291268da45657cebdb322c71cdd187bc06d7c6d8a0fb2c8d981`. The [OpenTCS summary](https://opentcs.cc/problems/the-word-problem-below-order-three/) labels itself unverified and uses a type hierarchy. Follow the originals.
+- Statman, CMU 88-32 (1988), *Combinators hereditarily of order one*. The order-one control is credited in TLCA 7. See also the introduction to 88-33. No complexity bound is imported.
+- [Statman, CMU 88-33](https://doi.org/10.1184/R1/6477068.v1), August 1988, section HOT (PDF p. 5) and final theorem (printed p. 12). The second formation rule permits normal combinations with older constants. For example successor uses a fixed false selector in λx y.y F x. The theorem represents every partial recursive function in that larger language. Its definition also warns about the difference between weak and lambda conversion. No translation back to proper bodies follows. SHA-256 `51f5bca54bf1c36f8653a312460650f9bf945c1a422ef8aa7ae16ab6cdfc4063`.
+- [Statman, JSC 7 (1989), 103-112](https://doi.org/10.1016/S0747-7171%2889%2980044-6) and [Sprenger and Wymann-Böni, TCS 110 (1993), 419-432](https://doi.org/10.1016/0304-3975%2893%2990015-L) concern Lark, L x y = x (y y). The original question credits Statman for that family. Treat equality conventions separately when reusing a proof.
+- [Statman, RTA 2000, 203-213](https://doi.org/10.1007/10721975_14), [conference abstract](https://blanqui.gitlabpages.inria.fr/rta.html). The TLCA comments credit co-compositors together with finitely many instances of finitely many compositors. This is an attribution from the problem author. Full chapter text and the 1989 proof were not verified here. No result depends on their technical lemmas.
+- [Giraudo, 2022, pp. 1-2](https://arxiv.org/pdf/2204.02616) studies the rewrite order and intervals for M. Common weak reducts are its comparison point. [Imamura, September 2026, §§1, 3, 5](https://arxiv.org/pdf/2609.21765) separates certain fixed-point equations under weak conversion in BMI, which includes ternary B. Neither supplies a mixed βη decision procedure.
+
+## Search limits
+
+On the audit date OpenAlex returned two citing works for [RTA 2000](https://openalex.org/W1558152362) and 15 indexed results for [Lark](https://openalex.org/W1973651354) in the filtered citation lookup (17 reported on the work). One recent hit studies nontermination of O and S-like combinators, a different predicate. Web and arXiv searches included proper combinators, order two, Statman, word problem, Lark and co-compositors. GitHub code searches for proper combinators in Lean and Smullyan with Lark in Lean found no exact solution. The latter returned three files in two bird libraries. Coverage depends on indexing and access. This search does not prove priority or absence.
