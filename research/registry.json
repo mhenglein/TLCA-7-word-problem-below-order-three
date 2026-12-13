@@ -3835,6 +3835,84 @@
       ],
       "reviews": [],
       "title": "One three-letter sequence with universal equality and three complete tests"
+    },
+    {
+      "id": "A109",
+      "title": "Can a word over T and D equal the recursive letter?",
+      "status": "completed",
+      "path": "research/approaches/A109.md",
+      "owner": "Codex TLCA-7-multiplicity",
+      "next_step": "Apply the open version to a split at P P.",
+      "depends_on": [
+        "C019",
+        "C070"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Multiplicity.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A110",
+      "title": "The closed loop and every call",
+      "status": "completed",
+      "path": "research/approaches/A110.md",
+      "owner": "Codex TLCA-7-spine-barrier",
+      "next_step": "Test a genuinely different representation.",
+      "depends_on": [
+        "A109"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SpineBarrier.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C077",
+      "title": "No word over unrestricted T and D expresses the recursive letter",
+      "status": "supported",
+      "path": "research/claims/C077.md",
+      "owner": "Codex TLCA-7-multiplicity",
+      "next_step": "Use the open obstruction at the head of a call.",
+      "depends_on": [
+        "A109"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Multiplicity.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C078",
+      "title": "Every call of the recursive loop is outside the T,D fragment",
+      "status": "supported",
+      "path": "research/claims/C078.md",
+      "owner": "Codex TLCA-7-spine-barrier",
+      "next_step": "Keep the distinct two-letter question open.",
+      "depends_on": [
+        "C077",
+        "A110"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SpineBarrier.lean"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "Q004",
+      "title": "Do two fixed binary letters suffice?",
+      "status": "open",
+      "path": "research/questions/Q004.md",
+      "owner": "Codex TLCA-7-all-integrate",
+      "next_step": "Test a non-erasing alphabet with a parameter occurring twice.",
+      "depends_on": [
+        "C070",
+        "C078"
+      ],
+      "evidence": [
+        "research/claims/C078.md"
+      ],
+      "reviews": []
     }
   ]
 }

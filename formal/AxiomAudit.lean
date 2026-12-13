@@ -72,6 +72,8 @@ import FrontierResearch.Budget
 import FrontierResearch.CeerCode
 import FrontierResearch.Combined
 import FrontierResearch.CeerUniversal
+import FrontierResearch.Multiplicity
+import FrontierResearch.SpineBarrier
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -1183,3 +1185,31 @@ import FrontierResearch.CeerUniversal
 #print axioms FrontierResearch.CeerUniversal.reduce
 #print axioms FrontierResearch.CeerUniversal.universal
 #print axioms FrontierResearch.CeerUniversal.together
+#print axioms FrontierResearch.Multiplicity.count
+#print axioms FrontierResearch.Multiplicity.plain
+#print axioms FrontierResearch.Multiplicity.weight
+#print axioms FrontierResearch.Multiplicity.allowed
+#print axioms FrontierResearch.Multiplicity.scale
+#print axioms FrontierResearch.Multiplicity.unary
+#print axioms FrontierResearch.Multiplicity.binary
+#print axioms FrontierResearch.Multiplicity.step
+#print axioms FrontierResearch.Multiplicity.still
+#print axioms FrontierResearch.Multiplicity.shift
+#print axioms FrontierResearch.Multiplicity.small
+#print axioms FrontierResearch.Multiplicity.pure
+#print axioms FrontierResearch.Multiplicity.letter
+#print axioms FrontierResearch.Multiplicity.open_obstruction
+#print axioms FrontierResearch.Multiplicity.obstruction
+#print axioms FrontierResearch.Multiplicity.overTD
+#print axioms FrontierResearch.Multiplicity.permitted
+#print axioms FrontierResearch.Multiplicity.no_macro
+#print axioms FrontierResearch.Multiplicity.unrestricted
+#print axioms FrontierResearch.Multiplicity.double
+#print axioms FrontierResearch.Multiplicity.erase
+#print axioms FrontierResearch.SpineBarrier.P
+#print axioms FrontierResearch.SpineBarrier.Call
+#print axioms FrontierResearch.SpineBarrier.Call.fresh
+#print axioms FrontierResearch.SpineBarrier.Call.move
+#print axioms FrontierResearch.SpineBarrier.exclude
+#print axioms FrontierResearch.SpineBarrier.no_loop
+#print axioms FrontierResearch.SpineBarrier.no_word

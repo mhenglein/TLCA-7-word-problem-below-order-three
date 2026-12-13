@@ -434,6 +434,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-all-integrate
   - Next: Audit, replay, review and verify the public release.
 
+- [A109: Can a word over T and D equal the recursive letter?](../research/approaches/A109.md) (completed)
+  - Owner: Codex TLCA-7-multiplicity
+  - Next: Apply the open version to a split at P P.
+
+- [A110: The closed loop and every call](../research/approaches/A110.md) (completed)
+  - Owner: Codex TLCA-7-spine-barrier
+  - Next: Test a genuinely different representation.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -740,6 +748,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-shared
   - Next: Keep the separate two-letter question open.
 
+- [C077: No word over unrestricted T and D expresses the recursive letter](../research/claims/C077.md) (supported)
+  - Owner: Codex TLCA-7-multiplicity
+  - Next: Use the open obstruction at the head of a call.
+
+- [C078: Every call of the recursive loop is outside the T,D fragment](../research/claims/C078.md) (supported)
+  - Owner: Codex TLCA-7-spine-barrier
+  - Next: Keep the distinct two-letter question open.
+
 ## Experiments
 
 - [E001: Independent beta steps for the eraser comparison](../experiments/records/E001.md) (completed)
@@ -795,3 +811,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [Q003: Does every unequal closed pair have a two-name certificate?](../research/questions/Q003.md) (resolved)
   - Owner: Codex TLCA-7-two-tables
   - Next: Test an unbounded integer description of the two orbits.
+
+- [Q004: Do two fixed binary letters suffice?](../research/questions/Q004.md) (open)
+  - Owner: Codex TLCA-7-all-integrate
+  - Next: Test a non-erasing alphabet with a parameter occurring twice.
