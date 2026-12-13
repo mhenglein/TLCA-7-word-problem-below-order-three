@@ -38,6 +38,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-unary-orbits
   - Next: Test arbitrary nesting of Lark in the data.
 
+- [A009: Lark with arbitrary erasing heads](../research/approaches/A009.md) (completed)
+  - Owner: Codex TLCA-7-lark
+  - Next: Test an incoming argument in operator position.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -67,6 +71,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C007: Unary updates on erasing data](../research/claims/C007.md) (supported)
   - Owner: Codex TLCA-7-unary-orbits
   - Next: Test arbitrary nesting of Lark in the data.
+
+- [C008: Arbitrary Lark mixtures with erasing heads](../research/claims/C008.md) (supported)
+  - Owner: Codex TLCA-7-lark
+  - Next: Test an incoming argument in operator position.
 
 ## Experiments
 

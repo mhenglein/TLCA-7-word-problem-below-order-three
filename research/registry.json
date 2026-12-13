@@ -266,6 +266,38 @@
       "reviews": [
         "reviews/unary-orbits.md"
       ]
+    },
+    {
+      "id": "A009",
+      "title": "Lark with arbitrary erasing heads",
+      "status": "completed",
+      "path": "research/approaches/A009.md",
+      "owner": "Codex TLCA-7-lark",
+      "next_step": "Test an incoming argument in operator position.",
+      "depends_on": [
+        "C005"
+      ],
+      "evidence": [
+        "notes/2026-12-13-lark.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C008",
+      "title": "Arbitrary Lark mixtures with erasing heads",
+      "status": "supported",
+      "path": "research/claims/C008.md",
+      "owner": "Codex TLCA-7-lark",
+      "next_step": "Test an incoming argument in operator position.",
+      "depends_on": [
+        "A009"
+      ],
+      "evidence": [
+        "notes/2026-12-13-lark.md"
+      ],
+      "reviews": [
+        "reviews/lark.md"
+      ]
     }
   ]
 }
