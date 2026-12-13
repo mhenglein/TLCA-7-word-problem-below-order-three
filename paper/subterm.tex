@@ -1,0 +1,236 @@
+% From the repository root with an empty output directory OUTPUT
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode -o OUTPUT paper/subterm.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Nested calls in a one-letter word problem},pdfauthor={TLCA 7 project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\lk}[3]{\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/593bad1a0e6fd8d499896a27a67db318bc670403/formal/FrontierResearch/#1.lean\#L#3}{\textnormal{\texttt{#1.#2}}}}
+\newcommand{\eqb}{\mathrel{\equiv}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\title{Nested calls in a one-letter word problem}
+\author{TLCA 7 project}
+\date{13 December 2026\\[2pt]\normalsize\itshape Working paper}
+\begin{document}
+\maketitle
+\section{The decision and an example}
+
+Fix one binary letter $P=\lambda x\,y.\,(x\,x)\,B(x,y)$. A word is a finite
+nonempty application tree of $P$'s. Write $\eqb$ for full untyped $\beta\eta$
+conversion after replacing each leaf by this abstraction. Statman's question
+allows all proper unary and binary letters together~\cite{statman}.
+Here we ask how much a single letter can do.
+
+Write $C(V)=(x\,x)\,V$ and associate application to the left. Use the grammar
+\[
+ \begin{aligned}
+ V&::=y\mid V\,V\mid V\,G, &G&::=C(V)\mid G\,V\mid G\,G,\\
+ B&=y\,G_1\cdots G_\ell, &&\ell\ge1.
+ \end{aligned}
+\]
+The left depth $\delta(V)$ counts edges to the leftmost leaf $y$. Use two tests.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item At each $C(V)$ require $V=y$ or $\delta(V)\ge\ell$.
+\item Replace each $x\,x$ in a $C$ by a symbol $d$. Mark $d$ saturated,
+$y$ bare, and an application partial if its left child is bare, saturated otherwise.
+At each $(y\,p)\,q$, if $d$ occurs in $p$ require both $p,q$ saturated.
+If $d$ occurs in $q$ require $q$ saturated.
+\end{enumerate}
+\begin{theorem}\label{main}
+One algorithm decides $u\eqb v$ for any such $B$ passing both tests and
+any two words over its letter $P$.
+\end{theorem}
+Let $R=P\,P$, $X[s]=X(P,s)$ and $F(s)=B[s]$. A \emph{call} advances by
+$R\,s\longrightarrow R\,F(s)$. Take $U_0=y$, $U_{i+1}=(y\,y)\,C(U_i)$
+and $B=y\,C(U_n)$. Both tests hold for every $n$. At $n=1$ compare
+\[
+    F(s\,s)=(s\,s)\,(R\,U_1[s]),\qquad U_1[s]=(s\,s)\,(R\,s).
+\]
+The operators agree and both final arguments are calls. Yet the words are
+unequal for a left comb $s$ of eight leaves. The reason is that $U_1$ occurs
+strictly inside $B$. In the notation of Section~2,
+$h(B)=5$, $r(s)=7$, and both displayed words have rank nine.
+
+\paragraph{The idea.}
+Compare a context with a proper subterm of itself. If the two calls advance
+unequally, one might lose the path to that subterm. Instead, a positive
+advance puts the whole body back on one side. The smaller context on the
+other side still occurs in it. The proof cost has fallen, so this restart can
+happen only finitely often. This will let us store large call arguments while
+searching for matches only up to a smaller rank.
+
+\newpage
+\section{Following an occurrence}
+Call $P$ bare, $P\,a$ partial and any word with an application as operator
+saturated. Write $h$ for edge height, $b=h(B)$ after expanding $C$, and put
+\[
+  r(P)=0,\qquad r(u\,v)=1+
+  \begin{cases}r(v)&r(u)=0,\\r(u)&r(u)>0.\end{cases}
+\]
+Rank never exceeds height. We use the finite proof criterion of~\cite{head}
+and its consequences in~\cite[Sections 2--4]{sole}. A proof matches a variable
+with itself, splits applications, takes a head step on either side, or compares
+both sides on a fresh variable if one is bare or partial. The cost is the maximum number of splits and
+fresh tests on any branch. Head steps are free. These proofs
+characterize full conversion, including under abstractions.
+A head step contracts the leading $P\,a\,u$ and keeps any extra arguments.
+Fresh variables have rank zero. The two sides of the head rule have equal
+rank $r(a)+2$, and a fresh test adds one on both sides.
+
+Rank and class agree on equal words. Among closed words only $R$ has
+rank one, so a saturated word has rank two exactly when it is a call.
+For saturated $h_1,h_2$, a proof of
+$h_1\,u\eqb h_2\,v$ gives cheaper proofs on both pairs of children. Head steps
+before the first split stay inside the operators and can be restored for free.
+Hence one may cancel a common $F$ on saturated inputs at no extra cost
+by following its left spine. On calls $R\,u\eqb R\,v$ the first split instead
+gives a cheaper proof of $F^i(u)\eqb F^j(v)$ for some $i,j\ge0$.
+
+\begin{lemma}\label{sub}
+Assume test 1. Count $C$ as a unary constructor for subterms. If $X$ is a
+subterm of $B$ and $Y$ a proper subterm of $X$, then $X[t]\not\eqb Y[s]$
+for saturated words over $P$ with $r(t)\ge r(s)>b$.
+\end{lemma}
+\begin{proof}
+Choose a counterexample of least proof cost over all subterms and words.
+All substituted expressions are saturated. This follows by induction,
+since even the base $C(V)[s]=R\,V[s]$ has an application as operator. A $V[t]$ has rank $r(t)+\delta(V)$.
+A $G[t]$ has rank its expanded left depth, at most $b$, and has rank two
+exactly at a $C$. Hence the sorts agree and $Y=y$ is impossible.
+
+For two ordinary applications, fix an occurrence of $Y$ in $X$. If it lies in
+child $i$ of $X$, child $i$ of $Y$ is a proper subterm of that child of $X$.
+Splitting gives a cheaper counterexample.
+
+It remains to compare $C(A)$ and $C(Q)$. Since $A$ contains $C(Q)$,
+$\delta(A)\ge\ell$. Split the calls and cancel common final advances on
+$A[t],Q[s]$. All states are saturated and each step adds $\ell$ to rank.
+If neither side has steps left, $A,Q$ give a cheaper counterexample.
+If only the right advances, the cheaper proof compares $A[t]$ with $B[z]$
+for a saturated $z$ of rank $r(t)+\delta(A)-\ell\ge r(t)$. Reverse it
+and use $B,A$. If only the left advances, $r(Q[s])>r(A[t])$ implies
+$\delta(Q)>\delta(A)$. Use $B,Q$ since the last predecessor on the left
+has rank $r(s)+\delta(Q)-\ell\ge r(s)$. In either restart $z$ is saturated, and the context
+opposite $B$ is a proper subterm of $B$. Both restarts contradict minimality.
+\end{proof}
+
+\newpage
+\section{How far must a call advance?}
+
+For the two input words $w,w'$ set
+\[
+ M=\max\{b+1,h(w),h(w')\},\qquad L=M+b,\qquad H=L+b(L+b).
+\]
+Take all words of height at most $H$ satisfying these conditions at every
+subtree $(P\,a)\,u$, called a site.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item At a call ($a=P$), require $r(u)\le L+b$ and $h(u)\le L+b\,r(u)$.
+If $r(u)>L$ require literal $u=V[s]$ for some $C(V)$ in $B$ with
+$\delta(V)>\ell$ and saturated $s$ of rank $>M$.
+\item Otherwise require $h(a),h(u)\le L$, and $h(a)\le M$ unless
+$a,u$ are both saturated.
+\item In both cases a partial $u$ must have height at most $M$.
+\end{enumerate}
+This finite set contains the inputs and is closed under subtrees. The test
+for $V[s]$ is finite since $s$ occurs in $u$.
+
+\begin{lemma}\label{cut}
+For a proof comparing two calls in the set, one can obtain a strictly cheaper
+state comparison either at both initial times or at equal rank at most $L$.
+\end{lemma}
+\begin{proof}
+Take the cheaper pair supplied by the first split. Ranks increase strictly.
+A non-bare state gains $\ell$, and $F(P)$ has height $b$ and positive rank.
+A partial state is initial or $F(P)$, so has height at most $M$. Thus any
+positive iterate of rank above $L$ has a saturated predecessor.
+
+While the common rank exceeds $L$ and both times are positive, cancel one
+common advance. If just one time remains positive above $L$, we have
+$B[t]\eqb V[s]$ for saturated $t,s$ with
+$r(t)=r(s)+\delta(V)-\ell>r(s)>M$. Lemma~\ref{sub} excludes this.
+\end{proof}
+
+\paragraph{The algorithm.}
+Start with identical pairs. Add pairs of matching rank and class when
+all requests of one choice are present. Iterate until no change occurs. For two partials request their stored
+arguments. For calls try the initial pair at equal rank or any equal-rank
+pair of iterates up to rank $L$. Both indices in the latter test are at most $L$.
+For other saturated words compare corresponding children, allowing an
+independent optional root step on each side if available. Each choice needs
+both pairs. Write $D(a)=a\,a$. A root step replaces the children $P\,a,u$
+by $D(a),B(a,u)$.
+
+All clauses are sound by congruence and finite steps. For completeness use
+the least cost of a proof on a pair or on its doubles~\cite[Section 8]{sole}.
+Either proof certifies the same pair. Here is the induction for distinct words.
+A direct proof on partials gives a cheaper proof on their stored arguments
+or the doubles of those arguments. Both certify the same child pair.
+For calls apply Lemma~\ref{cut}. For any other saturated pair a root step
+can occur at most once per side before splitting, since $D(a)$ is saturated
+for $a\ne P$. Restoring operator steps gives cheaper child proofs.
+
+For a proof on doubles, the paired split of~\cite[Section 3]{sole} gives
+a cheaper direct proof or, for partials, a cheaper proof on the doubles of
+the stored arguments. Apply the preceding cases or certify the child pair.
+Doubles used only as certificates need no vertices. This proves completeness
+by induction once these requests stay in the set.
+
+\newpage
+\section{Why all requests fit}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Only new sites need checking. A non-call step gives two children of height
+at most $L+b$. For saturated $a,u$ all new operators are saturated.
+Otherwise $h(a)\le M$. Each $D(a)$ is saturated since $a\ne P$.
+A new site there requires $a=P\,z$ and has data $z,a$ of height at most $M$.
+
+Substitute $d=D(a)$ and $y=u$ in test 2. For saturated $u$ there are
+no further sites. For partial $u=P\,z$, every new application is saturated.
+A new site must use $u$ as operator. Its stored input $z$ has height below $M$,
+its final argument has height at most $L$, and a partial final argument must be
+$u$ itself. For bare $u=P$ the marks are exact. At each $(y\,p)\,q$
+both data have height at most $L$. A part without $d$ has height at most $b$.
+Test 2 therefore gives the two extra bounds on stored and partial data.
+Every call created here has state of height at most $L$.
+
+Now advance from $s$ to $F(s)$ at rank at most $L$. Height increases
+by at most $b$ and rank by at least one. Hence $h(s)\le L+b\,r(s)$
+propagates, and the whole new word has height at most $L+bL$.
+For bare $s$ it has height $b$. For non-bare $s$ every application in
+the grammar is saturated. Outside $C$ nodes the partial check above applies
+with $d=R$. At each $C(V)$ the state $V[s]$ has rank $r(s)+\delta(V)\le L+b$.
+It is $s$ or is saturated of height at most $h(s)+b\le L+b\,r(V[s])$.
+If its rank exceeds $L$, then $\delta(V)>\ell$ and $r(s)>L-\delta(V)\ge M$.
+Thus $s$ is saturated as required. This includes all nested calls.
+\end{proof}
+
+\paragraph{Limits.}
+For $A=y\,C(y)$ and $B=A\,C(A)$, test 1 fails. Put $t=A[s]$ with
+$s$ saturated of rank above $b$. Then $r(t)=r(s)+1$ and $C(y)$
+occurs properly in $C(A)$. Then $C(A)[t]=R\,F(s)\eqb R\,s=C(y)[s]$,
+refuting unrestricted separation. For $B=y\,C((y\,C(y))\,y)$, taking $u=P$
+and saturated $a$ of height $M$ creates $(P\,(D(a)\,P))\,P$.
+Its stored input exceeds $M$, breaking the site bound without test 2.
+The general single-letter question remains open here.
+
+\section*{Lean verification}
+\lk{SoleSubterm}{separate}{244} proves Lemma~\ref{sub}, also for open words.
+\lk{SoleSubterm}{collision}{265} and \lk{SoleSubterm}{failure}{297} check
+the two rank examples. The key step \lk{SoleSubterm}{cut}{142} uses
+a first split and cancels common updates without imposing a time limit.
+The finite decision in Theorem~\ref{main} is an ordinary proof.
+Run \texttt{python3.12 scripts/check\_formal.py} with Lean 4.33.1.
+
+\begin{thebibliography}{9}\small
+\bibitem{statman} R. Statman. \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Problem 7}. TLCA list of open problems.
+\bibitem{head} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/593bad1a0e6fd8d499896a27a67db318bc670403/output/pdf/head.pdf}{Four proof rules for equality below order three}, 2026.
+\bibitem{sole} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/593bad1a0e6fd8d499896a27a67db318bc670403/output/pdf/sole.pdf}{Comparing one recursive binary combinator}, 2026.
+\end{thebibliography}
+\end{document}
