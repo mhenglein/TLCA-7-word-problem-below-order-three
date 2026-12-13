@@ -7,6 +7,8 @@ import FrontierResearch.Colors
 import FrontierResearch.WeakOpen
 import FrontierResearch.ReadyBound
 import FrontierResearch.CommonName
+import FrontierResearch.Shift
+import FrontierResearch.Disjoin
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -103,3 +105,20 @@ import FrontierResearch.CommonName
 #print axioms FrontierResearch.CommonName.example_reached
 #print axioms FrontierResearch.CommonName.before_choice
 #print axioms FrontierResearch.CommonName.after_choice
+#print axioms FrontierResearch.Shift.tag_iff
+#print axioms FrontierResearch.Shift.not_ident
+#print axioms FrontierResearch.Shift.Tree.move
+#print axioms FrontierResearch.Shift.tag_tree
+#print axioms FrontierResearch.Shift.read_equal
+#print axioms FrontierResearch.Shift.Outer.step
+#print axioms FrontierResearch.Shift.aligned
+#print axioms FrontierResearch.Disjoin.row_tree
+#print axioms FrontierResearch.Disjoin.necessary
+#print axioms FrontierResearch.Disjoin.one_shift
+#print axioms FrontierResearch.Disjoin.sufficient
+#print axioms FrontierResearch.Disjoin.collision
+#print axioms FrontierResearch.Disjoin.gate
+#print axioms FrontierResearch.Disjoin.open_gate
+#print axioms FrontierResearch.Disjoin.mixed_gate
+#print axioms FrontierResearch.Disjoin.eta_control
+#print axioms FrontierResearch.Disjoin.no_control
