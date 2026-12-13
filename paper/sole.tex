@@ -19,6 +19,7 @@
 \newtheorem{example}[theorem]{Example}
 \newcommand{\lean}[3]{\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/formal/FrontierResearch/#1.lean\#L#3}{\textnormal{\ttfamily #1.#2}}}
 \newcommand{\now}[3]{\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/56e669a84b5278c334ebe1dc1a9697d386924ade/formal/FrontierResearch/#1.lean\#L#3}{\textnormal{\ttfamily #1.#2}}}
+\newcommand{\edge}[3]{\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/1ecb2d7f8275602cf07e39666b125e6ae4e034a0/formal/FrontierResearch/#1.lean\#L#3}{\textnormal{\ttfamily #1.#2}}}
 \newcommand{\eqb}{\mathrel{\equiv}}
 
 \title{Comparing one recursive binary combinator}
@@ -28,21 +29,19 @@
 \begin{document}
 \maketitle
 
-\section{A decision theorem for one letter}
+\section{Two decision theorems for one letter}
 
 A word is a nonempty finite application tree over one fixed letter
 \[
                   P=\lambda x\,y.\,(x\,x)\,B(x,y).
 \]
-The update $B$ has only application and the two indicated variables. Translate
-a word by replacing every leaf by $P$. Write $\eqb$ for unrestricted
-$\beta\eta$ conversion of the untyped translations, including under binders.
-Application associates to the left.
+Build $B$ by application from $x,y$ alone. Application associates to the left. Replace each
+leaf of a word by $P$. Write $\eqb$ for unrestricted untyped $\beta\eta$
+conversion of these translations, including under binders.
 
 \begin{theorem}\label{decision}
-One algorithm decides equality of any two words for every update generated
-by the following rules.
-\begin{enumerate}
+One algorithm decides equality for all words and all updates generated as follows.
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}
 \item Any tree of $y$ leaves is allowed, including the single leaf.
 \item $y\,x$ is allowed.
 \item If $L$ is an allowed application, append $x$ or any allowed tree $T$.
@@ -53,8 +52,15 @@ the same throughout both words.
 \end{theorem}
 
 For example, $(y\,x)\,y$ and $(y\,x)((y\,y)\,x)$ are allowed.
-The rules exclude $y\,(y\,x)$ because the outer operator is a leaf.
-This is a partial answer to the one-letter question. For
+They exclude $y\,(y\,x)$ since its outer operator is a leaf.
+
+\begin{theorem}\label{growth}
+The same search, with a different height bound, decides equality for
+$B(x,y)=(y\,(y^m x))\,y$ for every $m\ge0$. Here $y^0x=x$ and
+$y^{m+1}x=y\,(y^m x)$. One value of $m$ is used throughout.
+\end{theorem}
+
+These are partial answers to the one-letter question. For
 \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Statman's original problem},
 which allows mixtures,
 \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/output/pdf/tlca7.pdf}{two letters suffice}
@@ -63,39 +69,36 @@ for undecidability. A separate
 covers erasing letters.
 
 \paragraph{Idea.} Write $S(a)=P\,a$, $D(a)=a\,a$, $R=P\,P$ and $F(u)=B(P,u)$.
-A call $R\,u$ steps to $R\,F(u)$ and may grow forever. A rank measures the
-state $u$ while ignoring it in the rank of the whole call. A root step
-strictly increases the rank of the last argument but preserves the rank of
-the whole word. This lets us cancel many steps. The second idea is to
-bound the height of a partial $P\,a$ \emph{before} a step. This controls the
-extra copies of $a$ introduced by a mixed update.
+A call $R\,u$ steps to $R\,F(u)$ and may grow forever. Each root step
+raises the last argument's rank but preserves the rank of the whole word.
+In Theorem~\ref{decision} we bound the height of $P\,a$ before a step.
+In Theorem~\ref{growth} a necessary expansion must find an argument of
+matching rank on the \emph{other} side. This limits growth.
 
 \begin{example}\label{worked}
 Take $B(x,y)=(y\,x)\,y$. Then $R\,P\eqb R\,(R\,P)$ by one step.
 But $R\,S(R)\not\eqb R\,(R\,P)$. The last two states both have rank two.
 We shall recover them from the calls and distinguish a partial from a
-saturated word. The example uses both inputs in the update.
+saturated word.
 \end{example}
 
-For $B=y$, contract $P$ by $\eta$ at every leaf to $\lambda x.x\,x$. The
+For $B=y$, $\eta$ reduces every leaf to $\lambda x.x\,x$. The
 \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/output/pdf/unary.pdf}{unary procedure}
-following Statman decides full conversion by equality of the resulting unary
-codes (\now{ChurchRosser}{unary\_equal}{244}). Until Section~\ref{finite}
-assume only that $B$ is an application whose leftmost leaf is $y$. Write
-$\ell>0$ for the number of edges from the root to that leaf.
+following Statman compares unary codes for full conversion (\now{ChurchRosser}{unary\_equal}{244}).
 
+\newpage
 \section{First splits and rank}\label{first}
 
-Open words may also have variables as leaves. We use the \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/output/pdf/head.pdf}{four comparison rules} (\lean{Traces}{open\_iff}{177}). Two open words are equal exactly when they have a finite proof using these rules.
+Until Section~\ref{finite} assume only that $B$ has leftmost leaf $y$ at depth $\ell>0$ (edges from the root). Open words also allow variable leaves. The \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/d9eb946de416aca63d4242264573f474400eda22/output/pdf/head.pdf}{four rules} (\lean{Traces}{open\_iff}{177}) give a finite proof exactly for equal open words.
 \begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\topsep}{2pt}
 \item Compare a variable with itself.
 \item Split two applications and compare corresponding children.
 \item Take one head step on either side. This contracts $P\,u\,v$ to $D(u)\,B(u,v)$, leaving any further arguments in place.
 \item If either word is $P$ or $P\,u$, apply both to the same fresh variable and compare the results.
 \end{enumerate}
-A fresh variable occurs in neither word. The cost of a proof is the maximum number of splits and fresh tests on a branch. Head steps cost zero. Finiteness of the proof is still essential.
+Fresh means absent from both words. Cost is the largest number of splits and fresh tests along a branch. Head steps are free, but proofs must be finite.
 
-We import both directions from the companion paper, including completeness under binders. Its proof joins the translations by Church--Rosser. Traces record both reductions with a fresh name for each binder. Pairing traces yields a finite comparison. Induction on the premise justifies an unguarded fresh test. The search below never runs such tests. All vertices are closed trees with no variable names to compare.
+We import both directions, including completeness under binders. The companion proof pairs traces of reductions to a common reduct by Church--Rosser, with a fresh name per binder. Induction on the premise justifies an unguarded fresh test. The search never uses fresh tests. Its vertices are closed trees.
 
 
 Define the rank on all words, with $z$ any variable, by
@@ -105,14 +108,10 @@ Define the rank on all words, with $z$ any variable, by
 \]
 \paragraph{Rank is invariant.} Both $P\,u\,v$ and $D(u)\,B(u,v)$ have rank $r(u)+2$. This calculation does not depend on the final argument of the contractum. The formula respects splitting, and application to a fresh variable always adds one. Induction on proofs gives the assertion, even for an arbitrary last tree. See \lean{SoleRank}{invariant}{60}.
 
-Call a word \emph{saturated} when its left child is itself an application. Every head step yields such a word. Two saturated words admit no fresh test. In any finite proof comparing them a first split must therefore occur.
+Call a word \emph{saturated} when its left child is itself an application. Head steps preserve saturation. A proof between saturated words admits no fresh test before its first split, which must occur.
 
 \begin{lemma}[Splitting]\label{result:61}
-For saturated $h,k$,
-\[
-                    h\,u\eqb k\,v\quad\Longleftrightarrow\quad
-                    h\eqb k\ \text{ and }\ u\eqb v .
-\]
+For saturated $h,k$, $h\,u\eqb k\,v$ exactly when $h\eqb k$ and $u\eqb v$.
 \end{lemma}
 
 \begin{proof}
@@ -137,7 +136,7 @@ At the first split either neither root has stepped or both have.
 \begin{proof}
 An operator is saturated or is $S(a)$ with $a$ non-bare. In the latter case a
 root step changes $S(a)\,u$ to $D(a)\,B(a,u)$ and leaves a saturated operator.
-All later steps before the split affect only that operator. One changed final
+Later head steps before the split affect only that operator. One changed final
 argument and one unchanged argument would have different ranks. Restoring
 steps on the operators in the left premise costs nothing. Thus the two
 recovered premises have strictly lower cost. See
@@ -304,35 +303,169 @@ minimum proof cost strictly decreases, so a vertex cannot repeat on this path.
 The search tries every alternative unless it has already succeeded.
 \end{proof}
 
-\paragraph{Boundary.} If $B(x,y)=(y\,(y\,x))\,y$ and $t(a)=P\,a\,P$, then
-$t(a)$ steps to $D(a)\,t(S(a))$. Trying this step on both sides of a
-comparison of $t(a),t(c)$ can generate a chain of requests at increasing
-ranks. Theorem~\ref{cancelthm} lets us split these pairs directly. There is
-no general termination proof here for this larger grammar. Whether one
-binary letter can have an undecidable word problem remains open here.
+\paragraph{Why the second theorem needs a new proof.}
+Put $t(a)=P\,a\,P$. In Theorem~\ref{growth},
+\[
+                 t(a)\ \longrightarrow\ D(a)\,t(S^m a).
+\]
+With $m=1$, let $a=R\,P$ and $c=R\,F(P)$. They are distinct but equal
+by one step. Expanding both $t(a)$ and $t(c)$ asks next for the same
+comparison with $S(a),S(c)$ in place of $a,c$. The ranks keep growing.
+There are infinitely many such optional requests, even for this true
+comparison. Theorem~\ref{cancelthm} allows a direct split. To justify
+the finite search we need a split of strictly lower cost.
+
+\newpage
+\section{A growing prefix}\label{growing}
+Now take $B(x,y)=(y\,(y^m x))\,y$. For $m=0$ this is $(y\,x)\,y$ from
+Theorem~\ref{decision}. For every $m>0$ the first theorem's grammar omits
+the inner $y\,(y^m x)$. We use the following identities, the last for
+$u\ne P$.
+\[
+ B(a,P)=t(S^m a),\qquad r(t(a))=r(a)+2,\qquad
+ r(B(a,u))=r(u)+2 .
+\]
+Here $S^m$ is iteration. The last argument of $B(a,u)$ is always $u$.
+
+\begin{example}\label{growingexample}
+The words $t(R)$ and $D(R)\,t(S^m R)$ are equal by one step. For $m>0$,
+omitting the new prefixes gives a false comparison with $D(R)\,t(R)$.
+Indeed $D(R)$ is saturated. Splitting the two expanded words would equate
+$t(S^m R)$ and $t(R)$, whose ranks differ by $m$.
+\end{example}
+
+\begin{lemma}[Two bare endings]\label{ending}
+For $a,c\ne P$, a proof of $t(a)\eqb t(c)$ gives proofs of
+$S(a)\eqb S(c)$ and $P\eqb P$ at strictly lower cost.
+\end{lemma}
+\begin{proof}
+First suppose $r(a)=r(c)>1$. From $D(a)\eqb D(c)$ we can recover
+$a\eqb c$ at strictly lower cost. Apply Lemma~\ref{both}. If neither
+root stepped, take the right premise. Otherwise $a=S(w)$, $c=S(z)$.
+The right premise compares $B(w,a)$ with $B(z,c)$. Their operators
+$a\,(a^m w)$ and $c\,(c^m z)$ are saturated, so Lemma~\ref{result:61}
+recovers the last arguments at lower cost. Consequently, at these ranks
+we can strip $S$ from $S(a)\eqb S(c)$ at lower cost too. Apply the two
+alternatives of Lemma~\ref{copies}, using the square argument just given
+for the second.
+
+Now assume only $a,c\ne P$ and induct on the cost of $t(a)\eqb t(c)$.
+The operators have rank above one and the endings both have rank zero.
+By Lemma~\ref{both}, either both roots stay, giving the two required
+premises, or both step. In the latter case the right premise gives
+$t(S^m a)\eqb t(S^m c)$ at lower cost. Induction gives the bare comparison
+and $S^{m+1}a\eqb S^{m+1}c$. Strip $m$ prefixes. Even the last removal
+leaves children of rank at least two.
+\end{proof}
+
+\begin{lemma}[One bare ending]\label{collision}
+For $a,u\ne P$ and any $c$, we have $B(a,P)\not\eqb B(c,u)$.
+\end{lemma}
+\begin{proof}
+The left word is $t(S^m a)$. Take one more step to get
+$D(S^m a)\,t(S^{2m}a)$. Its operator and the operator $u\,(u^m c)$ on
+the right are saturated. A split would give $t(S^{2m}a)\eqb u$.
+But $r(t(S^{2m}a))=r(B(a,P))+m$, while $r(u)=r(B(c,u))-2$.
+This contradicts rank invariance.
+\end{proof}
+
+\paragraph{A limit of Lemma~\ref{collision}.}
+An arbitrary update starting at $y$ can identify a bare state with an
+application. For this example only, take
+$B(x,y)=(y\,(x\,x))\,(y\,y)$ and use its own $P,R$. Set $v=R\,R$.
+Then $B(P,R)=v\,v$ and
+\[
+\begin{aligned}
+B(R,P) &= (P\,v)\,R
+  \longrightarrow (v\,v)\,((R\,(v\,v))\,v),\\
+B(R,v) &= (v\,v)\,(v\,v)
+  \longrightarrow (v\,v)\,((R\,(v\,v))\,v).
+\end{aligned}
+\]
+In the second line contract $R\,R$ inside the right copy of $v\,v$,
+using $R\,R\to R\,B(P,R)$. Thus $P\,R\,P\eqb P\,R\,v$, although
+$r(P)=0$ and $r(v)=2$. This separate example is an ordinary calculation.
+
+\newpage
+\section{Bounding a necessary expansion}
+Let $M$ be the maximum of $m+2$ and the two input heights. Set $K=2M$.
+In addition to the bounds of Section~\ref{finite}, impose the following
+conditions on every subtree $w$ of each requested word.
+\begin{align*}
+ w=P\,a &\quad\Longrightarrow\quad r(w)\le M,\quad h(w)\le M+r(w),\\
+ w=l\,v,\quad r(v)>r(w)&\quad\Longrightarrow\quad r(v)\le M .
+\end{align*}
+The first line already implies $h(w)\le K$ for a partial. The second
+bounds a final argument whose rank exceeds the whole word's rank.
+
+\begin{proof}[Proof of Theorem~\ref{growth}]
+Inputs satisfy the bounds since rank never exceeds height. Subtrees
+inherit them. Doubling $P$ gives $R$ of height and rank one. Any other
+double is saturated, adds one to rank and height and has a final argument
+of lower rank.
+
+\paragraph{Non-bare update.}
+To form $B(a,u)$ we start with $S(a)$ already present, so
+$r(a)<M$ and $h(a)<K$. For $u\ne P$, every new $u\,(u^j a)$,
+$0\le j\le m$, is saturated of rank $r(u)+1$. Its final argument has
+rank $r(a)<M$ for $j=0$ and the same rank as the application otherwise.
+The outermost root has rank $r(u)+2$ and final argument $u$. All new
+heights are at most
+\[
+             \max(h(a),h(u))+m+2\ \le\ K(r(u)+2).
+\]
+In a call update $a=P$, so $S(a)=R$ already satisfies the bounds.
+When $u=P$ too, the whole update has height $m+2\le M$. Thus every
+call iterate is allowed.
+
+\paragraph{Bare update.}
+Consider a true comparison above rank two where a root step on $t(a)$
+would produce the new right child $t(S^m a)$. Here $a\ne P$.
+If both sides end in $P$, use Lemma~\ref{ending} when both operators
+are partial. If the opposite operator is saturated, Lemma~\ref{both}
+already forces an unchanged split. If the opposite side steps on a
+non-bare ending, Lemma~\ref{collision} rules out this alternative.
+
+There remains an unchanged opposite side $l\,v$. At the first split,
+$r(v)=r(t(S^m a))=r(l\,v)+m$. For $m=0$ the requested child is $t(a)$
+itself. Otherwise the second bound on $l\,v$ gives $r(v)\le M$.
+Hence every new $S^j a$ for $1\le j\le m+1$ has rank at most $M$.
+Height and rank increase together starting at the old $S(a)$. The new
+root has final argument $P$ and height at most $M$ plus its rank.
+
+Thus every true comparison has an alternative with cheaper proofs inside
+the bounds. The search of Section~\ref{finite} works with $K=2M$.
+An unsuccessful alternative may leave the bounds. The height and
+repetition checks still terminate, and any success rebuilds a proof.
+\end{proof}
+
+Other updates may lose the final $y$ or create larger jumps in rank.
+Whether a single binary letter can have an undecidable word problem
+remains open here.
 
 \clearpage
 \section*{The finite search}
-Fix $K$ from Section~\ref{finite}. Start with $\operatorname{visit}(s,t,\varnothing)$.
-Here $A$ is the set of ordered pairs on the current path, compared as literal
-closed trees. The names used in the proof play no role.
+For a fork update use $K$ from Section~\ref{finite} for Theorem~\ref{decision}
+or $K=2M$ for Theorem~\ref{growth}. Start with $\operatorname{visit}(s,t,\varnothing)$.
+Here $A$ stores ordered pairs of literal closed trees on the current path.
 \begin{quote}
 \small
 \textbf{visit}$(s,t,A)$\\
 \quad If $r(s)\ne r(t)$, return false.\\
 \quad If $r(s)>K+1$, split both applications and visit both pairs of\\
 \quad children with $A$ unchanged. Return the conjunction.\\
+\quad If $\max(h(s),h(t))>K(K+2)$, return false.\\
 \quad If $(s,t)\in A$, return false. Set $A'=A\cup\{(s,t)\}$.\\
 \quad Write $V(p,q)=\operatorname{visit}(p,q,A')$.\\
 \quad If $s=t$, return true. If the classes differ, return false.\\
 \quad For $S(a),S(c)$ return $V(a,c)\lor V(D(a),D(c))$.\\
 \quad For $R\,u,R\,v$ return $\bigvee_{0\le i,j\le N}V(F^i(u),F^j(v))$.\\
-\quad Otherwise take all pairs $(l,u)$ for $s$ and $(m,v)$ for $t$ from\\
-\quad Section~\ref{clauses}. Return true if any choice gives $V(l,m)\land V(u,v)$.
+\quad Otherwise take all pairs $(l,u)$ for $s$ and $(k,v)$ for $t$ from\\
+\quad Section~\ref{clauses}. Return true if any choice gives $V(l,k)\land V(u,v)$.
 \end{quote}
 The last line ranges over a Cartesian product of at most four choices.
 Rejecting different classes early only discards impossible alternatives.
-Each sibling uses its own copy of the path.
+Each sibling uses its own copy of the path. The height check matters for the second theorem because some alternatives leave the bounds.
 
 \section*{Lean verification}
 \raggedright
@@ -348,6 +481,14 @@ used \lean{SoleBound}{height\_bound}{148} and
 \lean{SoleDecide}{visit}{38}. The unary result now follows from the mixed theorem.
 The \now{SoleDecide}{mixed\_yes}{181} and \now{SoleDecide}{mixed\_no}{187}
 controls give Example~\ref{worked}.
+
+For Theorem~\ref{growth}, \edge{SoleEdgeDecide}{correct}{99} uses
+\edge{SoleTower}{bare\_split}{84}, \edge{SoleTower}{collision}{107}
+and \edge{SoleEdge}{Fits}{9}. The two controls
+\edge{SoleEdgeDecide}{grow\_yes}{110} and
+\edge{SoleEdgeDecide}{grow\_no}{118} give Example~\ref{growingexample}.
+Both proofs share \edge{SoleGraph}{Domain}{121} and
+\edge{SoleDecide}{completeOn}{79}.
 
 Run
 \texttt{python3.12 scripts/check\_formal.py} from the repository root
