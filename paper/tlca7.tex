@@ -408,63 +408,65 @@ This proves the lemma. \hfill$\square$
 \lean{GateChoice}{69}{mask\_ok}, \lean{GateRow}{38}{apply\_ok},
 \lean{GateCompiler}{42}{reserve}.}
 \newpage
-\renewcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/fa1b1bffedd630d7928145f0f50af2b62ced88c7}
+\renewcommand{\src}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/65122bd154136786ae59d7df7f1f6899621092e5}
 \runhead{APPENDIX D \quad / \quad A DIRECT DIAGONAL ARGUMENT}
-\parthead{A fixed interpreter with no oracle}
-A second proof of hardness stays inside the two-counter model of page 3.
-Write $p(x)\downarrow$ if program $p$ halts from $(0,2^x,0)$.
-A recognizer halts precisely on members. A total reduction from $x$ to $y$
-must halt with counters $(2^y,0)$.
+\fontsize{11.5}{14.3}\selectfont
+\parthead{One interpreter for all two-counter programs}
+Write $p(x)\downarrow$ for halting from $(0,2^x,0)$ in the model of page 3.
+A recognizer halts precisely on members. A total reduction to $y$ must
+halt with counters $(2^y,0)$. This appendix works inside this model.
 
-Code an empty list by zero and a cell with opcode $u$ and tail code $v$
-by $2^u(2v+1)$. The opcodes are $0,1$ for the two increments and
-$2(j+1),2(j+1)+1$ for decrements jumping to $j$.
-Every number codes a list since the tail is smaller.
+Code the empty list by zero and a cell by $2^u(2v+1)$ for opcode $u$ and
+tail code $v$. Use $0,1$ for increments and $2(j+1),2(j+1)+1$ for
+decrements jumping to $j$. Every number codes a list since the tail is smaller.
 
-Use ten virtual registers. The first five hold $a,b$, address, program
-code $e$ and a guard initially one. Consume the guard. Copy the address
-into that register and the code into scratch. Skip one cell per address
-unit, leaving an empty list empty. To read a cell, first test for zero.
-Otherwise halve until the first odd remainder, counting the even
-remainders. The count is the opcode and the final quotient is the tail.
-A missing cell leaves the guard zero and stops. A live one updates the
-counter and address, clears scratch and sets the guard to one again.
+Store ten virtual registers as exponents of the first ten primes, following
+Minsky's method on page 4. The second physical counter is zero at each
+boundary. Increment an exponent by multiplication, moving each unit into
+a fixed number of units of scratch and transferring back. To test and
+decrement, divide into scratch by counting whole groups, with remainder
+in finite control. On exact division move the quotient back. Otherwise
+restore the product plus remainder. Pairwise coprimality makes the
+second case equivalent to a zero exponent.
 
-Following Minsky's method on page 4, store the registers as exponents of
-the first ten primes. Multiplication increments an exponent. Divide into
-a zero scratch counter by counting whole groups, keeping the remainder
-in finite control. If it vanishes, move the quotient back. Otherwise
-restore the product and remainder. This tests and decrements the exponent.
-Every simulated step takes a positive finite number of instructions.
-Thus an infinite run cannot fit inside a terminating one.
+The first five registers hold $a,b$, address, program code $e$ and guard.
+The other five start clear and hold a list suffix, opcode count, temporary
+quotient, parity and repeat flag. Consume the guard. Copy the code to the
+suffix and the address to the guard, using the quotient register to restore
+each original. Skip one cell per guard unit, leaving an empty list empty.
+To peel a positive cell, halve repeatedly through the first odd remainder.
+Count all halvings, giving $u+1$. The last quotient is $v$. A zero cell
+gives count zero without halving. Read the next instruction this way.
+A zero count leaves the guard zero and exits. Otherwise decode $u$ by
+parity and halving, execute the instruction, clear scratch and set the
+guard to one. Every live step takes a positive finite time.
 
-\parthead{Putting the program in the input}
-Use this interpreter for page 4, with $B$ computed after cleanup.
-Write $R(n)$ for either boxed test or forward reachability of $W_{h_*}$
-from $W_n$. The initial physical counter is $2^{2^x}7^e11$, so
+\parthead{The height and the diagonal}
+Use this interpreter on page 4. For $e=\mathrm{code}(p)$ start with
+$(2^x,0,0,e,1)$, giving first physical counter $2^{2^x}7^e11$.
+Cleanup ends at $(\ell,0,0)$ on halting. For either boxed test or forward
+reachability of $W_{h_*}$ from $W_n$, write $R(n)$ for its answer. Then
 \[
  R(h(e,x))\ \Longleftrightarrow\ p(x)\downarrow,\qquad
- h(e,x)=1441B\cdot 2^{\,2^{2^x}7^e11},\quad e=\mathrm{code}(p).
+ h(e,x)=1441B\cdot 2^{\,2^{2^x}7^e11}.
 \]
-These maps have two-counter programs. With the same virtual registers,
-form $2^x$ by doubling one $x$ times. Keep a copy of $x$ to
-multiply by seven $x$ times in the diagonal case. A multiplication by a
-constant transfers each unit into that many units of a spare register.
-Clear all other registers to return just the power of two encoding the
-result. To run another program, one may instead load its code and
-initial data into the interpreter.
-If a program recognized the complement of $R$, construct $d$ that on $x$
-computes $h(x,x)$ and runs that recognizer. At $x=\mathrm{code}(d)$ it
-halts exactly when it does not halt.
+On physical input $(2^x,0)$ the first virtual register already contains $x$.
+Write $e$ in the second, or copy $x$ there for the diagonal. Twice replace
+the first value $z$ by $2^z$ by doubling one $z$ times. Multiply by seven
+per unit of the second register, then by eleven. Exponentiate once more
+and multiply by $1441B$. Zeroing the other registers returns the required
+power of two. If $q$ recognizes the complement of $R$, build $d$ with
+the code of $q$ fixed. Compute $y=h(x,x)$, load $(2^y,0,0,\mathrm{code}(q),1)$
+and run the interpreter. At $x=\mathrm{code}(d)$ this halts exactly if it does not halt.
 
-The same diagonal, now computing $2^x(2x+1)-1$, works for the test
-on $m=2^e(2x+1)-1$ that asks
-$R(h(e,x))$. Every $m$ decodes by the cell routine on $m+1$. Loading
-the decoded fields and running the interpreter gives a recognizer.
-Pairing with any fixed $e$ proves completeness. This machine-level upper
-bound concerns the encoded family. Page 4 treats all raw heights.
+\textbf{Selected heights.} Set $S(m)=R(h(e,x))$ for $m+1=2^e(2x+1)$.
+Peel $m+1$ to load $e,x$ and run the interpreter on $p(x)$.
+This recognizes $S$. Pairing a fixed $e$ with $x$ proves hardness.
+For its complement use the same diagonal with $y=2^x(2x+1)-1$.
+Both pairings use doubling. This proves completeness for $S$ inside
+the model. The upper bound for $R$ on page 4 uses enumeration.
 \checks{\lean{Universal}{39}{universal}, \lean{Hardness}{58}{tests},
-\lean{Hardness}{73}{diagonal}, \lean{Packed}{62}{input\_computable},
-\lean{Packed}{121}{fixed\_target}, \lean{Packed}{124}{adjacent\_pair},
-\lean{Packed}{127}{weak\_target}.}
+\lean{Hardness}{73}{diagonal}, \lean{Packed}{60}{input\_computable},
+\lean{Packed}{114}{fixed\_target}, \lean{Packed}{117}{adjacent\_pair},
+\lean{Packed}{120}{weak\_target}.}
 \end{document}
