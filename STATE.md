@@ -22,6 +22,8 @@ The [four-page paper](output/pdf/head.pdf) and [Lean equivalence](formal/Frontie
 
 [C025](research/claims/C025.md) proves the full branch bound in [Lean](formal/FrontierResearch/ReadyBound.lean), including every variable renaming. [Open weak confluence](formal/FrontierResearch/WeakOpen.lean) joins competing reductions. [Independent audit](reviews/ready-formal.md) and [issue 84](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/84) cover the definitions and controls. The extra unsplit conclusion remains an ordinary proof.
 
+[Clean verification of ec5f9d1](results/names-check.json) passed all eight experiments, 35 tooling tests, 84 exact axiom audits and kernel replay of 12 modules. All 228 source hashes and every experiment output matched. The [remaining question](research/questions/Q002.md) includes unready applications that never return to a ready head.
+
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
 The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) now proves the full unary comparison in Lean using [general βη Church-Rosser](formal/FrontierResearch/ChurchRosser.lean). The mixed specialization is a common-reduct criterion. It gives no termination test for arbitrary pairs. See [review](reviews/church-rosser.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/28).

@@ -1080,7 +1080,8 @@
         "experiments/states/blocks.py",
         "experiments/states/check_states.py",
         "experiments/states/examples.py",
-        "results/names.json"
+        "results/names.json",
+        "results/names-check.json"
       ],
       "reviews": []
     },
@@ -1133,7 +1134,8 @@
         "C019"
       ],
       "evidence": [
-        "formal/FrontierResearch/WeakOpen.lean"
+        "formal/FrontierResearch/WeakOpen.lean",
+        "results/names-check.json"
       ],
       "reviews": [
         "reviews/ready-formal.md"
@@ -1152,7 +1154,8 @@
       ],
       "evidence": [
         "formal/FrontierResearch/ReadyBound.lean",
-        "formal/FrontierResearch/WeakOpen.lean"
+        "formal/FrontierResearch/WeakOpen.lean",
+        "results/names-check.json"
       ],
       "reviews": [
         "reviews/ready-formal.md"
@@ -1174,7 +1177,8 @@
         "formal/FrontierResearch/ReadyBound.lean",
         "formal/FrontierResearch/WeakOpen.lean",
         "formal/AxiomAudit.lean",
-        "formal/audit.json"
+        "formal/audit.json",
+        "results/names-check.json"
       ],
       "reviews": [
         "reviews/ready-formal.md"
