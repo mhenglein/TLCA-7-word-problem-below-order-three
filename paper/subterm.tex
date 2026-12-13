@@ -94,7 +94,8 @@ by following its left spine. On calls $R\,u\eqb R\,v$ the first split instead
 gives a cheaper proof of $F^i(u)\eqb F^j(v)$ for some $i,j\ge0$.
 
 \begin{lemma}\label{sub}
-Assume test 1. Count $C$ as a unary constructor for subterms. If $X$ is a
+Assume test 1. A subterm is reached by following child edges,
+at least one for a proper subterm. The only child of $C(V)$ is $V$. If $X$ is a
 subterm of $B$ and $Y$ a proper subterm of $X$, then $X[t]\not\eqb Y[s]$
 for saturated words over $P$ with $r(t)\ge r(s)>b$.
 \end{lemma}
@@ -106,10 +107,10 @@ A $G[t]$ has rank its expanded left depth, at most $b$, and has rank two
 exactly at a $C$. Hence the sorts agree and $Y=y$ is impossible.
 
 For two ordinary applications, fix an occurrence of $Y$ in $X$. If it lies in
-child $i$ of $X$, child $i$ of $Y$ is a proper subterm of that child of $X$.
+child $X_i$ of $X$, then $Y_i$ is a proper subterm of $X_i$, even if $X_i=Y$.
 Splitting gives a cheaper counterexample.
 
-It remains to compare $C(A)$ and $C(Q)$. Since $A$ contains $C(Q)$,
+It remains to compare $C(A)$ and $C(Q)$. Since $C(A)$ occurs in $B$ and $A$ contains $C(Q)$,
 $\delta(A)\ge\ell$. Split the calls and cancel common final advances on
 $A[t],Q[s]$. All states are saturated and each step adds $\ell$ to rank.
 If neither side has steps left, $A,Q$ give a cheaper counterexample.
@@ -161,7 +162,7 @@ $r(t)=r(s)+\delta(V)-\ell>r(s)>M$. Lemma~\ref{sub} excludes this.
 Start with identical pairs. Add pairs of matching rank and class when
 all requests of one choice are present. Iterate until no change occurs. For two partials request their stored
 arguments. For calls try the initial pair at equal rank or any equal-rank
-pair of iterates up to rank $L$. Both indices in the latter test are at most $L$.
+pair of iterates up to rank $L$. Try the latter even for unequal initial state ranks. Both indices are at most $L$ there.
 For other saturated words compare corresponding children, allowing an
 independent optional root step on each side if available. Each choice needs
 both pairs. Write $D(a)=a\,a$. A root step replaces the children $P\,a,u$
@@ -195,7 +196,7 @@ Substitute $d=D(a)$ and $y=u$ in test 2. For saturated $u$ there are
 no further sites. For partial $u=P\,z$, every new application is saturated.
 A new site must use $u$ as operator. Its stored input $z$ has height below $M$,
 its final argument has height at most $L$, and a partial final argument must be
-$u$ itself. For bare $u=P$ the marks are exact. At each $(y\,p)\,q$
+$u$ itself. For bare $u=P$ we have $h(a)\le M$, so $h(B(a,P))\le L$ and the marks are exact. At each $(y\,p)\,q$
 both data have height at most $L$. A part without $d$ has height at most $b$.
 Test 2 therefore gives the two extra bounds on stored and partial data.
 Every call created here has state of height at most $L$.
@@ -203,9 +204,9 @@ Every call created here has state of height at most $L$.
 Now advance from $s$ to $F(s)$ at rank at most $L$. Height increases
 by at most $b$ and rank by at least one. Hence $h(s)\le L+b\,r(s)$
 propagates, and the whole new word has height at most $L+bL$.
-For bare $s$ it has height $b$. For non-bare $s$ every application in
+For bare $s$ it has height $b$. Here $R$ is partial and no marks are needed. For non-bare $s$ every application in
 the grammar is saturated. Outside $C$ nodes the partial check above applies
-with $d=R$. At each $C(V)$ the state $V[s]$ has rank $r(s)+\delta(V)\le L+b$.
+since every $R\,V[s]$ is saturated. At each $C(V)$ we have $\delta(V)\le b$, so the state $V[s]$ has rank $r(s)+\delta(V)\le L+b$.
 It is $s$ or is saturated of height at most $h(s)+b\le L+b\,r(V[s])$.
 If its rank exceeds $L$, then $\delta(V)>\ell$ and $r(s)>L-\delta(V)\ge M$.
 Thus $s$ is saturated as required. This includes all nested calls.
