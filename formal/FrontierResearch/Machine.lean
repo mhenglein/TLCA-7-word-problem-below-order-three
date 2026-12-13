@@ -2,7 +2,7 @@ import FrontierResearch.Heights
 
 namespace FrontierResearch.Machine
 
-open FrontierResearch.Height
+open FrontierResearch.Heights
 
 /-! Encode a two-counter machine by a fixed table. Each ordinary step preserves
 one extra bit. A missing instruction clears it. The partial semantics and the
@@ -133,7 +133,7 @@ def rowFor (p : List Instr) (r : Nat) : Row :=
     add := targetOf p r
     sub := alphaOf p r * (controlOf p r / 6) }
 
-def table (p : List Instr) : Height.Table :=
+def table (p : List Instr) : Heights.Table :=
   { digits := digits p, row := rowFor p }
 
 theorem six_pow_succ_le (n : Nat) : n + 1 ≤ 6 ^ n := by
@@ -429,7 +429,7 @@ theorem orbit_encoded (p : List Instr) (cap : Nat) (x : EConfig)
   induction i with
   | zero => rfl
   | succ i ih =>
-    rw [Height.Table.orbit, ih]
+    rw [Heights.Table.orbit, ih]
     exact step_encoded p cap (eRun p x i) (eRun_pc_le p x hpc i)
 
 theorem orbit_start (p : List Instr) (s : Config) (cap : Nat) (bit : Bool) (i : Nat) :

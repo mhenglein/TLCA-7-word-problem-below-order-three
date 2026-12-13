@@ -5,13 +5,13 @@ import FrontierResearch.ReductionSource
 The target is unrestricted beta-eta conversion of the closed translations.
 The external undecidability theorem is not an axiom in this development. -/
 namespace FrontierResearch.Reduction
-open Lambda Machine
+open Lambda Machine ReductionOrbit
 
 /-- The program determines the tree and hence the threshold. Only the two
 initial heights depend on the starting configuration. -/
 def reduce (p : List Instr) (s : Config) : Mix × Mix :=
   let t := table p
-  let n := start p s (Gate.limit t)
+  let n := start p s (GateCompiler.limit t)
   (word t n, word t (n+1))
 
 theorem letters (p : List Instr) (s : Config) :
@@ -21,7 +21,7 @@ theorem letters (p : List Instr) (s : Config) :
 /-- No input bound, promise on the program or restriction on the conversion. -/
 theorem reduction_iff (p : List Instr) (s : Config) :
     Equal (reduce p s).1 (reduce p s).2 ↔ ReductionSource.Terminates p s := by
-  let cap := Gate.limit (table p)
+  let cap := GateCompiler.limit (table p)
   let n := start p s cap
   have left : ∀ i, cap ≤ (table p).orbit n i := high p s cap false
   have right : ∀ j, cap ≤ (table p).orbit (n+1) j := high p s cap true

@@ -2,6 +2,18 @@
 
 From the repository root run `python3.12 scripts/check_formal.py` with Lean and Lake 4.33.1 on PATH. This uses Lean core and the standard distribution. No external Lean package is needed.
 
+## The reduction
+
+Start with [Reduction.lean](FrontierResearch/Reduction.lean). The theorem `FrontierResearch.Reduction.reduction_iff` quantifies over all lists of instructions p and triples s. Its statement uses the two projections of `reduce p s` and exactly [Lambda.Equal](FrontierResearch/Lambda.lean). The entire pair uses a single common third letter by `letters`. The positive and negative equations `yes` and `no` use the same reduction. `pullback_iff` checks the specification of composing a proposed test with the reduction. All computation is by finite recursion. A choice function on propositions would not be an algorithm.
+
+1. [ReductionSource](FrontierResearch/ReductionSource.lean) defines the original partial instruction semantics and a finite path to a missing instruction. Its equivalence with clipped addresses includes the empty program and arbitrary jumps and starts. The external theorem is [Dudenhefner, FSCD 2022, Theorem 6](https://doi.org/10.4230/LIPIcs.FSCD.2022.16). No axiom asserts its conclusion here.
+2. [Machine](FrontierResearch/Machine.lean) gives a common table and adjacent starts for any supplied threshold. `high` and `meets_iff` apply to all times and both register values. [Heights](FrontierResearch/Heights.lean) defines the common arithmetic interface.
+3. [TowerProducts](FrontierResearch/TowerProducts.lean) gives the two fixed proper bodies and the directed paths. [TowerForms](FrontierResearch/TowerForms.lean) separates the heights under full βη conversion.
+4. [GateBits](FrontierResearch/GateBits.lean), [GateDigit](FrontierResearch/GateDigit.lean), [GateReference](FrontierResearch/GateReference.lean), [GateChoice](FrontierResearch/GateChoice.lean) and [GateRow](FrontierResearch/GateRow.lean) derive the arithmetic from one leaf. [GateCompiler](FrontierResearch/GateCompiler.lean) computes a Shape and limit and proves `compile_ok`. Its finite scan reads only the table entries below the modulus.
+5. [ReductionOrbit](FrontierResearch/ReductionOrbit.lean) proves `orbit_iff` by [Orbit](FrontierResearch/Orbit.lean), [Traces](FrontierResearch/Traces.lean) and [ChurchRosser](FrontierResearch/ChurchRosser.lean). The two iteration counts are independent. No promise on a whole lambda conversion is needed.
+
+## Other results and supporting modules
+
 - [Comparator](FrontierResearch.lean) defines shapes, words, conversion, raw evaluation and canonical folding.
 - [Lambda terms](FrontierResearch/Lambda.lean) defines the full mixed problem as `Lambda.Equal` and proves `Lambda.unary_join` for the unary subset. This criterion concerns a common reduct.
 - [Church-Rosser](FrontierResearch/ChurchRosser.lean) proves `ChurchRosser.convert_iff_join` for arbitrary untyped lambda terms, using [substitution laws](FrontierResearch/Substitution.lean). The theorem `ChurchRosser.unary_equal` proves both directions for the original unary conversion question. For the full mixed system, `mixed_iff_join` reduces conversion to a join but gives no decision procedure.
