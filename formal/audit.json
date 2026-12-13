@@ -12388,6 +12388,181 @@
       "name": "FrontierResearch.CostTransfer.needSplit",
       "module": "FrontierResearch.CostTransfer",
       "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.Part.trans",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.Part.good",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.fork_ht",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.call_ht",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.Part.height",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.ok",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.sat",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.two",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.up",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.away",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.sat_iter",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.advance",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.le_iter",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.higher",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.align",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.cut",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.restart",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.no_leaf",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.no_call",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.descend",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.separate",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.tall_ok",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.collision",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.fails_test",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleSubterm.failure",
+      "module": "FrontierResearch.SoleSubterm",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

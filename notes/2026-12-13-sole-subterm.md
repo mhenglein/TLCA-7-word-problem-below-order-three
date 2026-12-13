@@ -23,12 +23,12 @@ For example set U₀=y, Uₙ₊₁=(y y) C(Uₙ) and B=y C(Uₙ). The first test
 
 ## The subterm lemma
 
-Here we need only test 1. Use [rank r, the three classes and the cost of a proof](2026-12-13-sole-square-call.md#the-clock). Put R=P P. For any subterm X write X[t]=X(P,t), in particular C(V)[t]=R V[t]. Let F(t)=B[t]. Take any saturated t with r(t)>b.
+Here we need only test 1. Use [rank r, the three classes and the cost of a proof](2026-12-13-sole-square-call.md#the-clock). Put R=P P. For any subterm X write X[t]=X(P,t), in particular C(V)[t]=R V[t]. Let F(t)=B[t]. Throughout the argument s and t are closed trees over the one specified letter P. Substitution and iteration preserve that alphabet. Take any saturated t with r(t)>b.
 
 * Each V[t] is saturated of rank r(t)+δ(V). Every application in its left spine has a saturated operator.
 * Each G[t] is saturated of rank at most b. A base C(V)[t] has rank two. Every application in the G grammar increases the left rank by one, so the rank equals the expanded left depth. In particular a non-base G has rank greater than two and saturated operator.
 
-**Lemma.** If X is any subterm of B, including B itself, and Y a proper subterm of X, then X[t] and Y[s] are unequal for all saturated t,s with r(t)≥r(s)>b.
+**Lemma.** If X is any subterm of B, including B itself, and Y a proper subterm of X, then X[t] and Y[s] are unequal for all saturated closed P-trees t,s with r(t)≥r(s)>b.
 
 **Proof.** Choose a counterexample with the least direct proof cost, varying both subterms and both words. Equality preserves rank. Different sorts cannot match. If Y=y, then X must be a non-leaf of sort V, whose rank is strictly greater than r(s). If either side is a C, both must be, by rank two.
 
@@ -90,4 +90,4 @@ Let A=y C(y) and B=(y C(y)) C(A). Now ℓ=2 and δ(A)=1, violating test 1. For a
 
 Here C(y) is a proper subterm of C(A). This refutes the unrestricted subterm lemma. It does not refute decidability for this B.
 
-For test 2 take B=y C((y C(y)) y). With u=P and a saturated of height M, a non-call expansion creates the site (P (D(a) P)) P. The stored input has height M+2 and the other input is bare. The site condition fails. The finite domain proof covers neither this failure nor arbitrary binary letters. The theorem is ordinary mathematics, outside Lean.
+For test 2 take B=y C((y C(y)) y). With u=P and a saturated of height M, for example a left comb of height M, a non-call expansion creates the site (P (D(a) P)) P. The stored input has height M+2 and the other input is bare. The site condition fails. The finite domain proof covers neither this failure nor arbitrary binary letters. The theorem is ordinary mathematics, outside Lean.

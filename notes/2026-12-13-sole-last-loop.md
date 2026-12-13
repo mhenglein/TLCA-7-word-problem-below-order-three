@@ -17,13 +17,15 @@ Their last arguments both have rank two. The separation by [different last ranks
 
 ## Separation by descent
 
-We first allow **any** A(x,y) with leftmost leaf y. Let m be its left depth, including m=0 for the leaf. Put δ=m+1 and
+We first allow **any** A(x,y) with leftmost leaf y. All words compared here and in the consequence below are closed trees over this one P. Thus each satisfies the [alphabet predicate](../formal/FrontierResearch/SoleRank.lean#L10) for B, which is preserved by substitution and iteration. Let m be its left depth, including m=0 for the leaf. Put δ=m+1 and
 
     T(s)=A(P,s) (R s),          F(s)=s (R T(s)).
 
+The whole B has left depth one to y, so it satisfies FromY B 1. The depth δ of V is at most its height, and V is a subtree of B. Hence δ≤h(B).
+
 Use [the earlier definitions](2026-12-13-sole-square-call.md#the-clock). Write r for rank and ≡ for full conversion. A saturated word is an application whose operator is itself an application. For saturated s, A(P,s), T(s) and F(s) are saturated, with ranks r(s)+m, r(s)+δ and r(s)+1 respectively.
 
-**Lemma.** If a and c are saturated and r(a)≤r(c), then R a and R T(c) are unequal.
+**Lemma.** If a and c are saturated closed P-trees and r(a)≤r(c), then R a and R T(c) are unequal.
 
 Suppose otherwise. Choose a direct proof of minimum cost among all such counterexamples. The [first split on calls](../formal/FrontierResearch/SoleProof.lean#L134) gives a strictly cheaper proof of
 
@@ -35,7 +37,7 @@ Since both initial states are saturated, each step increments rank by one and pr
 
 The two operators t and A(P,c) are saturated. [Splitting](../formal/FrontierResearch/SoleProof.lean#L89) the last arguments now gives R T(t) ≡ R c at still smaller cost. [Reverse the proof](../formal/FrontierResearch/SoleProof.lean#L36) at the same cost. Both c,t are saturated and r(t)=r(c)+δ−1≥r(c). Thus c,t are a counterexample of the original kind, contradicting minimality. This includes δ=1, when the rank inequality need not improve.
 
-**Consequence.** For any saturated t,s the words F(t), T(s) are unequal. If their ranks agree then r(t)=r(s)+δ−1≥r(s). Their last arguments would contradict the lemma.
+**Consequence.** For saturated closed P-trees t,s the words F(t), T(s) are unequal. If their ranks agree then r(t)=r(s)+δ−1≥r(s). Their last arguments would contradict the lemma.
 
 ## Finite comparison
 

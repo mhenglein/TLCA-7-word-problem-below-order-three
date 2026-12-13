@@ -104,6 +104,7 @@ import FrontierResearch.SoleSite
 import FrontierResearch.SoleSiteEnds
 import FrontierResearch.SoleSiteDecide
 import FrontierResearch.CostTransfer
+import FrontierResearch.SoleSubterm
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -1854,3 +1855,28 @@ import FrontierResearch.CostTransfer
 #print axioms FrontierResearch.CostTransfer.duplicate
 #print axioms FrontierResearch.CostTransfer.fresh
 #print axioms FrontierResearch.CostTransfer.needSplit
+#print axioms FrontierResearch.SoleSubterm.Part.trans
+#print axioms FrontierResearch.SoleSubterm.Part.good
+#print axioms FrontierResearch.SoleSubterm.fork_ht
+#print axioms FrontierResearch.SoleSubterm.call_ht
+#print axioms FrontierResearch.SoleSubterm.Part.height
+#print axioms FrontierResearch.SoleSubterm.ok
+#print axioms FrontierResearch.SoleSubterm.sat
+#print axioms FrontierResearch.SoleSubterm.two
+#print axioms FrontierResearch.SoleSubterm.up
+#print axioms FrontierResearch.SoleSubterm.away
+#print axioms FrontierResearch.SoleSubterm.sat_iter
+#print axioms FrontierResearch.SoleSubterm.advance
+#print axioms FrontierResearch.SoleSubterm.le_iter
+#print axioms FrontierResearch.SoleSubterm.higher
+#print axioms FrontierResearch.SoleSubterm.align
+#print axioms FrontierResearch.SoleSubterm.cut
+#print axioms FrontierResearch.SoleSubterm.restart
+#print axioms FrontierResearch.SoleSubterm.no_leaf
+#print axioms FrontierResearch.SoleSubterm.no_call
+#print axioms FrontierResearch.SoleSubterm.descend
+#print axioms FrontierResearch.SoleSubterm.separate
+#print axioms FrontierResearch.SoleSubterm.tall_ok
+#print axioms FrontierResearch.SoleSubterm.collision
+#print axioms FrontierResearch.SoleSubterm.fails_test
+#print axioms FrontierResearch.SoleSubterm.failure
