@@ -3017,10 +3017,10 @@
     {
       "id": "A075",
       "title": "Drain both counters to one comparison word",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A075.md",
       "owner": "Codex TLCA-7-fixed",
-      "next_step": "Check the formal reading and fixed-program inference.",
+      "next_step": "See C065 and the separate universal source argument.",
       "depends_on": [
         "C063"
       ],
@@ -3034,10 +3034,10 @@
     {
       "id": "C065",
       "title": "One target and adjacent starts for the same program",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C065.md",
       "owner": "Codex TLCA-7-fixed",
-      "next_step": "Review the reduction independently and replay the combined source.",
+      "next_step": "Use C066 for one fixed program.",
       "depends_on": [
         "A075",
         "C063"
@@ -3047,7 +3047,222 @@
         "formal/FrontierResearch/Fixed.lean",
         "formal/audit.json"
       ],
+      "reviews": [
+        "reviews/fixed-formal.md"
+      ]
+    },
+    {
+      "id": "A076",
+      "title": "A compact base-six machine encoding",
+      "status": "completed",
+      "path": "research/approaches/A076.md",
+      "owner": "Codex TLCA-7-compact",
+      "next_step": "Measure expanded tree size separately.",
+      "depends_on": [
+        "C063"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Compact.lean",
+        "formal/FrontierResearch/Machine.lean",
+        "results/fixed-check.json"
+      ],
       "reviews": []
+    },
+    {
+      "id": "A077",
+      "title": "A fixed sequence universal for c.e. equivalence relations",
+      "status": "completed",
+      "path": "research/approaches/A077.md",
+      "owner": "Codex TLCA-7-universality",
+      "next_step": "See A080 for the formal return contract.",
+      "depends_on": [
+        "C063"
+      ],
+      "evidence": [
+        "notes/2026-12-13-universal.md",
+        "sources/bibliography.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A078",
+      "title": "A standalone arithmetic representation theorem",
+      "status": "completed",
+      "path": "research/approaches/A078.md",
+      "owner": "Codex TLCA-7-representation",
+      "next_step": "Use C067 for both orbit directions.",
+      "depends_on": [
+        "C063"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Representation.lean",
+        "formal/FrontierResearch/ReductionOrbit.lean",
+        "results/fixed-check.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A079",
+      "title": "One fixed sequence with two complete tests",
+      "status": "completed",
+      "path": "research/approaches/A079.md",
+      "owner": "Codex TLCA-7-fixed-paper",
+      "next_step": "See C066 for the external source argument and both complete sets.",
+      "depends_on": [
+        "C065",
+        "A076",
+        "A078",
+        "A082"
+      ],
+      "evidence": [
+        "paper/tlca7.tex",
+        "output/pdf/tlca7.pdf",
+        "notes/2026-12-13-fixed-sources.md"
+      ],
+      "reviews": [
+        "reviews/fixed-paper.md"
+      ]
+    },
+    {
+      "id": "A080",
+      "title": "Conversion as a meeting of machine runs",
+      "status": "completed",
+      "path": "research/approaches/A080.md",
+      "owner": "Codex TLCA-7-checkpoint",
+      "next_step": "Implement canonical returns for the universal stage routine.",
+      "depends_on": [
+        "A077",
+        "C063"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Meeting.lean",
+        "formal/FrontierResearch/Checkpoint.lean",
+        "results/fixed-check.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A081",
+      "title": "Review, integration and replay of the stronger results",
+      "status": "completed",
+      "path": "research/approaches/A081.md",
+      "owner": "Codex TLCA-7-strengthen",
+      "next_step": "See issue 185 for the remote readback and next source work.",
+      "depends_on": [
+        "A079",
+        "A080"
+      ],
+      "evidence": [
+        "results/fixed-check.json",
+        "formal/audit.json",
+        "paper/tlca7.tex"
+      ],
+      "reviews": [
+        "reviews/fixed-paper.md",
+        "reviews/fixed-formal.md"
+      ]
+    },
+    {
+      "id": "A082",
+      "title": "Enumerate positive βη instances",
+      "status": "completed",
+      "path": "research/approaches/A082.md",
+      "owner": "Codex TLCA-7-enumerate",
+      "next_step": "Use the executable depth witness for the upper bound.",
+      "depends_on": [
+        "C019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Enumerate.lean",
+        "results/fixed-check.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C066",
+      "title": "Two complete tests for one fixed sequence",
+      "status": "established",
+      "path": "research/claims/C066.md",
+      "owner": "Codex TLCA-7-fixed-paper",
+      "next_step": "Internalize the computability argument separately.",
+      "depends_on": [
+        "A079",
+        "C065",
+        "C067",
+        "C069"
+      ],
+      "evidence": [
+        "paper/tlca7.tex",
+        "output/pdf/tlca7.pdf",
+        "notes/2026-12-13-fixed-sources.md",
+        "formal/FrontierResearch/Compact.lean",
+        "results/fixed-check.json"
+      ],
+      "reviews": [
+        "reviews/fixed-paper.md",
+        "reviews/fixed-formal.md"
+      ]
+    },
+    {
+      "id": "C067",
+      "title": "Pure arithmetic and orbit representation",
+      "status": "established",
+      "path": "research/claims/C067.md",
+      "owner": "Codex TLCA-7-representation",
+      "next_step": "Keep the two all-time bounds and independent meeting times explicit.",
+      "depends_on": [
+        "A078"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Representation.lean",
+        "formal/FrontierResearch/GateCompiler.lean",
+        "results/fixed-check.json"
+      ],
+      "reviews": [
+        "reviews/fixed-paper.md",
+        "reviews/fixed-formal.md"
+      ]
+    },
+    {
+      "id": "C068",
+      "title": "A fixed sequence for all enumerable equivalence relations",
+      "status": "supported",
+      "path": "research/claims/C068.md",
+      "owner": "Codex TLCA-7-universality",
+      "next_step": "Verify the universal first-return implementation independently of the transfer.",
+      "depends_on": [
+        "A077",
+        "A080",
+        "C067",
+        "C069"
+      ],
+      "evidence": [
+        "notes/2026-12-13-universal.md",
+        "formal/FrontierResearch/Meeting.lean",
+        "formal/FrontierResearch/Checkpoint.lean",
+        "results/fixed-check.json"
+      ],
+      "reviews": [
+        "reviews/fixed-formal.md"
+      ]
+    },
+    {
+      "id": "C069",
+      "title": "A uniform positive test without a height promise",
+      "status": "established",
+      "path": "research/claims/C069.md",
+      "owner": "Codex TLCA-7-enumerate",
+      "next_step": "Translate the witness predicate into a formal computability model.",
+      "depends_on": [
+        "A082"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Enumerate.lean",
+        "results/fixed-check.json"
+      ],
+      "reviews": [
+        "reviews/fixed-formal.md"
+      ]
     }
   ]
 }

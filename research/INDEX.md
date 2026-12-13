@@ -302,9 +302,37 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-replay
   - Next: See A073 and issue 173 for the combined paper and final checks.
 
-- [A075: Drain both counters to one comparison word](../research/approaches/A075.md) (active)
+- [A075: Drain both counters to one comparison word](../research/approaches/A075.md) (completed)
   - Owner: Codex TLCA-7-fixed
-  - Next: Check the formal reading and fixed-program inference.
+  - Next: See C065 and the separate universal source argument.
+
+- [A076: A compact base-six machine encoding](../research/approaches/A076.md) (completed)
+  - Owner: Codex TLCA-7-compact
+  - Next: Measure expanded tree size separately.
+
+- [A077: A fixed sequence universal for c.e. equivalence relations](../research/approaches/A077.md) (completed)
+  - Owner: Codex TLCA-7-universality
+  - Next: See A080 for the formal return contract.
+
+- [A078: A standalone arithmetic representation theorem](../research/approaches/A078.md) (completed)
+  - Owner: Codex TLCA-7-representation
+  - Next: Use C067 for both orbit directions.
+
+- [A079: One fixed sequence with two complete tests](../research/approaches/A079.md) (completed)
+  - Owner: Codex TLCA-7-fixed-paper
+  - Next: See C066 for the external source argument and both complete sets.
+
+- [A080: Conversion as a meeting of machine runs](../research/approaches/A080.md) (completed)
+  - Owner: Codex TLCA-7-checkpoint
+  - Next: Implement canonical returns for the universal stage routine.
+
+- [A081: Review, integration and replay of the stronger results](../research/approaches/A081.md) (completed)
+  - Owner: Codex TLCA-7-strengthen
+  - Next: See issue 185 for the remote readback and next source work.
+
+- [A082: Enumerate positive βη instances](../research/approaches/A082.md) (completed)
+  - Owner: Codex TLCA-7-enumerate
+  - Next: Use the executable depth witness for the upper bound.
 
 ## Claims
 
@@ -564,9 +592,25 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-paper
   - Next: No remaining proof obligation for the combined question. Keep the source theorem attribution explicit.
 
-- [C065: One target and adjacent starts for the same program](../research/claims/C065.md) (supported)
+- [C065: One target and adjacent starts for the same program](../research/claims/C065.md) (established)
   - Owner: Codex TLCA-7-fixed
-  - Next: Review the reduction independently and replay the combined source.
+  - Next: Use C066 for one fixed program.
+
+- [C066: Two complete tests for one fixed sequence](../research/claims/C066.md) (established)
+  - Owner: Codex TLCA-7-fixed-paper
+  - Next: Internalize the computability argument separately.
+
+- [C067: Pure arithmetic and orbit representation](../research/claims/C067.md) (established)
+  - Owner: Codex TLCA-7-representation
+  - Next: Keep the two all-time bounds and independent meeting times explicit.
+
+- [C068: A fixed sequence for all enumerable equivalence relations](../research/claims/C068.md) (supported)
+  - Owner: Codex TLCA-7-universality
+  - Next: Verify the universal first-return implementation independently of the transfer.
+
+- [C069: A uniform positive test without a height promise](../research/claims/C069.md) (established)
+  - Owner: Codex TLCA-7-enumerate
+  - Next: Translate the witness predicate into a formal computability model.
 
 ## Experiments
 

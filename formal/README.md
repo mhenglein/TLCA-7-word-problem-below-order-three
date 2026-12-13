@@ -2,6 +2,13 @@
 
 From the repository root run `python3.12 scripts/check_formal.py` with Lean and Lake 4.33.1 on PATH. This uses Lean core and the standard distribution. No external Lean package is needed.
 
+## Stronger results
+
+* [Representation.represent](FrontierResearch/Representation.lean) packages the arithmetic tree, positive exact updates, the three permitted letters, orbit intersection and common weak reducts. Both trajectories must stay high.
+* [Compact.fixed](FrontierResearch/Compact.lean) specializes the comparisons in the paper to fixed multiplier 1441. The starting configuration is unrestricted. [Compact.reduction_iff](FrontierResearch/Compact.lean) also gives the adjacent control without cleanup. The original executable reduction remains available with its larger padding choice.
+* [Enumerate.equal_iff](FrontierResearch/Enumerate.lean) relates arbitrary mixed equations to a total Boolean test with an existential depth. It covers small heights. No depth is asserted sufficient for a negative answer.
+* [Meeting.meet_iff](FrontierResearch/Meeting.lean) reflects arbitrary clipped machine meetings. [Checkpoint.transfer](FrontierResearch/Checkpoint.lean) verifies the implication from the explicit local first-return specification. The construction of a universal simulator and its computability are external. See [the formal boundary](../notes/2026-12-13-fixed-sources.md).
+
 ## A fixed comparison word
 
 [Fixed.reduction](FrontierResearch/Fixed.lean) takes one program and an arbitrary configuration. It checks the literal target, forward weak reachability and the adjacent comparison on the same three letters. [Drain](FrontierResearch/Drain.lean) handles jumps to arbitrary missing addresses before clearing both counters. The program fixes the target before the configuration is supplied. No assertion of source universality is an axiom.

@@ -1,36 +1,48 @@
 # TLCA 7. The word problem below order three
 
-**The word problem is undecidable.** No algorithm can decide βη equality for all applicative combinations of proper unary and binary combinators taken together. For each two-counter program and starting state, the [reduction](formal/FrontierResearch/Reduction.lean) computes two closed words. Their lambda translations are βη-equal exactly when the machine halts.
+**Three fixed binary combinators suffice for an undecidable word problem.** Even the word on the right can be fixed. On the left only the number of T prefixes changes. Each combinator uses both arguments.
 
-The pair uses just three binary letters. Two are fixed, and the program determines the third. Each letter uses both arguments. The [full input type](formal/FrontierResearch/Lambda.lean) also permits erasure, duplication and mixtures of both arities.
+[Read the four-page argument and three appendices](output/pdf/tlca7.pdf) · [Statman's question](https://tlca.di.unito.it/opltlca/problem7.pdf) · [Definitions](research/problem.md) · [Fixed theorem](research/claims/C066.md) · [Sources](sources/bibliography.md)
 
-[Read the six-page proof](output/pdf/tlca7.pdf) · [Statman's question](https://tlca.di.unito.it/opltlca/problem7.pdf) · [Definitions](research/problem.md) · [Conclusion](research/claims/C064.md) · [Sources](sources/bibliography.md)
+## What one prefix can do
 
-## How one extra T carries a bit
+Let T x y = y x and G = D T. Write G₀ = G and Gₙ₊₁ = T Gₙ. With P x y = (x x) A(y), set
 
-Write T x y = y x. Start with G = D T for a [second fixed letter D](notes/2026-12-13-thrush.md). Let G₀ = G and Gₙ₊₁ = T Gₙ. The two words differ by just one T.
+    W(n) = (P P) Gₙ.
 
-    (P P) Gₙ               (P P) Gₙ₊₁
+The tree A contains only copies of y. The [representation theorem](research/claims/C067.md) makes A compute one arithmetic step from the number of prefixes. Writing W again after that step permits repetition. Full βη equality of two such words holds exactly when their two numerical trajectories meet, provided both stay above the computed threshold. The two times can differ.
 
-The third letter is P x y = (x x) A(y). In two β steps, (P P) u becomes (P P) A(u). The [construction](notes/2026-12-13-six.md) makes A execute one machine step on the number of prefixes. The only leaves in A are copies of y.
+Choose the arithmetic for one universal machine. On input n, each of these tests is as hard as halting and has an enumerable set of positive cases.
 
-For example, a machine with one instruction decrements the first counter and jumps back to the same instruction on success. Starting at one, it reaches zero, then falls through and halts. In the [worked example](research/approaches/A074.md), the heights start at 806,216,112 and 806,216,113. One step after the halt both become 403,108,058.
+* Is W(n) βη-equal to a single fixed word W(H)?
+* Is W(n) βη-equal to W(n+1)?
+* Can W(n) reach W(H) using only forward weak steps?
 
-If the machine runs forever, one height stays even and the other odd, even at different times. Why does this rule out *all* βη conversions? The [orbit lemma](notes/2026-12-13-orbits.md) forces two iterates to agree. [Tests with two variables](formal/FrontierResearch/TowerForms.lean) distinguish different heights. Weak rewriting alone would not justify that implication.
+The conclusion for the [original mixed question](research/claims/C064.md) follows by inclusion. No general equivalence between weak rewriting and full conversion is assumed.
+
+## A small example
+
+The machine with one instruction decrements its first counter and jumps to zero on success. Starting with one unit, the two initial heights differ by one prefix. Our [verified example](formal/FrontierResearch/Compact.lean) uses 36 table rows.
+
+    (17292, 17293) → (8646, 8647) → (8648, 8649) → (8648, 8648)
+
+A step consumes the unit. The next reaches the missing address. The final step clears the bit. An infinite run keeps opposite parities at all pairs of times. This example illustrates the adjacent test on a small machine. The complete problems use the fixed universal program.
 
 ## What is verified
 
-[The Lean theorem](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/8f0b9c19a80f7cec73da151b92ff6b466bbd69b0/formal/FrontierResearch/Reduction.lean#L22) proves both directions for every finite instruction list and initial triple. The transformation is executable, though expanded trees can be very large. The final impossibility conclusion uses [Dudenhefner, Definition 2, Problem 5 and Theorem 6](https://drops.dagstuhl.de/storage/00lipics/lipics-vol228-fscd2022/LIPIcs.FSCD.2022.16/LIPIcs.FSCD.2022.16.pdf#page=3). The published undecidability theorem is external to Lean.
+* [Lean](formal/README.md) checks the reduction for every finite program and initial configuration. The input type allows erasure and duplication. All three constructed letters use both arguments. [Compact.fixed](formal/FrontierResearch/Compact.lean) proves the three equivalences on the same inputs. [Enumerate.equal_iff](formal/FrontierResearch/Enumerate.lean) gives a total test of finite witnesses for every pair of mixed words.
+* The [fixed-program argument](notes/2026-12-13-fixed-sources.md) uses Minsky's two-register simulation and Dudenhefner's branch translation in ordinary mathematics. The Lean code does not postulate or formalize that universal simulation.
+* [Representing every enumerable equivalence relation](notes/2026-12-13-universal.md) uses a second entry into the same machine. Lean verifies the [transfer from a return-state condition](formal/FrontierResearch/Checkpoint.lean). The program implementing the universal stage routine is described mathematically.
 
-With Python 3.12, Lean and Lake 4.33.1 available, run this command from the repository root. No external Lean package is required.
+With Python 3.12, Lean and Lake 4.33.1 installed, run the following from the repository root. No external Lean package is required.
 
 ```sh
 python3.12 scripts/check_formal.py
 ```
 
-For a fresh checkout including tooling tests and all ten experiments, run `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)` with a new output path. See the [check instructions](formal/README.md), [clean replay](results/resolution-check.json) and [exact axiom inventory](formal/audit.json).
+For fresh sources, all experiments and the formal checks, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)` with a new output directory. See the [clean receipt](results/fixed-check.json), [check scope](research/approaches/A081.md) and [exact axiom inventory](formal/audit.json). The expanded words can be enormous.
 
-Codex developed the reduction, Lean proof and paper. Separate Codex readers checked [the sources](reviews/resolution-sources.md), [the formal definitions](reviews/resolution-formal.md) and [the paper without Lean](reviews/tlca7-paper.md). These were internal reviews. No external review or priority is claimed.
+Codex developed the construction, Lean proof and paper. The [blind mathematical reading](reviews/fixed-paper.md) and [formal review](reviews/fixed-formal.md) are internal. We make no priority or external peer-review claim.
 
 ## Research history
 

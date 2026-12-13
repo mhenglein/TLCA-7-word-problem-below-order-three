@@ -1,0 +1,33 @@
+# From a universal machine to the fixed comparisons
+
+13 December 2026 · [A079](../research/approaches/A079.md)
+
+## What the source must supply
+
+[Statman, TLCA 7, p. 1](https://tlca.di.unito.it/opltlca/problem7.pdf) and [RTA 96](https://www.cs.tau.ac.il/~nachum/rtaloop/problems/96.html) ask for equality of the lambda translations with order counted by arguments. Arbitrarily large finite bodies are allowed. Both inputs may be built using a common fixed subset. The implication from a hard subset to a negative answer uses only inclusion.
+
+[The earlier answer](../research/claims/C064.md) used [Dudenhefner, FSCD 2022, Definition 2 and Theorem 6](https://drops.dagstuhl.de/storage/00lipics/lipics-vol228-fscd2022/LIPIcs.FSCD.2022.16/LIPIcs.FSCD.2022.16.pdf#page=3). That theorem concerns a pair consisting of a machine and a starting configuration. A jointly undecidable relation need not have an undecidable fixed slice. For example the relation “e halts and n is zero” has only empty or singleton slices when e is fixed.
+
+## One fixed source
+
+Let K consist of the codes of pairs (machine, input) that halt. Simulation enumerates positive answers. Each computably enumerable set has a recognizer, so pairing that recognizer with an input reduces membership to K. If there were a decider for K, run it on a program and its own code and halt precisely when the answer is negative. Applying this new program to its own code contradicts the answer in either case.
+
+Fix a machine recognizing K. [Minsky, 1967, Theorem 14.1-1, p. 257](https://www.scss.tcd.ie/Martin.Emms/2062/PossReading/finite_and_infinite_machines_minsky.pdf#page=138) simulates a given Turing machine with one program on two registers. See the [book record](https://books.google.com/books/about/Computation_Finite_and_Infinite_Machines.html?id=M_I90AEACAAJ), §§11.1–11.2 and 14.1. The tape data determine the prime exponents of one input register and the other starts at zero. The initial address and program are independent of the tape. The input encoding may be very expensive but is effective. The universal machine is fixed **before** invoking this construction.
+
+The branch translation immediately before [Dudenhefner's Theorem 6, p. 16:4](https://drops.dagstuhl.de/storage/00lipics/lipics-vol228-fscd2022/LIPIcs.FSCD.2022.16/LIPIcs.FSCD.2022.16.pdf#page=4) uses the following block starting at address p. Addresses refer to the expanded blocks.
+
+    dec c (p+3)
+    inc c
+    dec c q
+
+On success the first instruction decrements c and jumps to the next block. On zero it falls through, increments to one and then decrements to zero while jumping to q. A bare jump uses just the last two instructions. Any explicit halt goes to the old first missing address. This is effective and keeps the program finite. It neither uses reversibility nor changes either counter on the zero branch.
+
+Use the final program as input to [Compact.fixed](../formal/FrontierResearch/Compact.lean). The clipping and cleanup construction is verified by [Drain](../formal/FrontierResearch/Drain.lean). Only the input height depends on the encoded tape. This gives the same computable map reducing K to the fixed-target and adjacent equality sets. No assertion that arbitrary words admit this representation is needed.
+
+[Enumerate.equal_iff](../formal/FrontierResearch/Enumerate.lean) checks a total positive-witness predicate for all words, including unpromised low indices. It need not stop searching on negative instances. The proof of completeness in the computability sense uses the mathematical interpretation of these finite constructions as algorithms. The Lean declarations do not import a theorem stating the undecidability of K or compile a universal Turing machine.
+
+## Provenance and limits
+
+Rechecked TLCA 7, RTA 96, the FSCD paper and the indexed Minsky scan on 13 December 2026. The scan is a third-party teaching copy. The web index returned the theorem text on printed p. 257. A subsequent direct download attempt did not resolve the host. The links include the book metadata and page number so the argument does not depend on that one URL. No copy of the book is redistributed.
+
+Searches combined Statman, TLCA 7, RTA 96, proper binary combinators, order two, fixed alphabet, lambda word problem, universal ceers, two-counter machine and Lean. [OpenTCS](https://opentcs.cc/problems/the-word-problem-below-order-three/) explicitly relies on a historical TLCA snapshot and is unreliable on the meaning of order. The original controls the interpretation. The [CM2 Coq library](../sources/bibliography.md#the-source-problem-and-arithmetic-precedents) concerns the source problem. The [two-counter pipeline in the Lean matrix mortality project](https://github.com/j49liu/matrix_mortality_lean/blob/aada88d44685f75d360fd2ca273563d97ab354d2/Mortality/SourceMachine/UniversalPipeline.lean) at the checked revision uses another simulation interface. It was inspected as related work, neither replayed nor imported. These checks did not identify a previous fixed-alphabet proof for the exact TLCA restriction. The search is incomplete and establishes no priority.
