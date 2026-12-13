@@ -1581,6 +1581,55 @@
       "reviews": [
         "reviews/two.md"
       ]
+    },
+    {
+      "id": "A041",
+      "title": "Formal erasure and two names",
+      "status": "completed",
+      "path": "research/approaches/A041.md",
+      "owner": "Codex TLCA-7-two-formal",
+      "next_step": "Test how the erasure operation composes with application.",
+      "depends_on": [
+        "C019",
+        "C025",
+        "C033",
+        "C034"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Erasure.lean",
+        "formal/FrontierResearch/Two.lean",
+        "formal/FrontierResearch/Separate.lean",
+        "formal/FrontierResearch/ReadyBound.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/two-formal.md"
+      ]
+    },
+    {
+      "id": "C035",
+      "title": "Exact mixed comparison with two names and an erasure proof in Lean",
+      "status": "established",
+      "path": "research/claims/C035.md",
+      "owner": "Codex TLCA-7-two-formal",
+      "next_step": "Characterize the one-word and two-word failure predicates for unrestricted word sizes.",
+      "depends_on": [
+        "A041",
+        "C019",
+        "C025"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Erasure.lean",
+        "formal/FrontierResearch/Two.lean",
+        "formal/FrontierResearch/Separate.lean",
+        "formal/FrontierResearch/ReadyBound.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/two-formal.md"
+      ]
     }
   ]
 }

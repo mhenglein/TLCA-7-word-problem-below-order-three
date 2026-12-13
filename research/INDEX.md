@@ -166,6 +166,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-two
   - Next: Check the erasure proof and two-name comparison in Lean.
 
+- [A041: Formal erasure and two names](../research/approaches/A041.md) (completed)
+  - Owner: Codex TLCA-7-two-formal
+  - Next: Test how the erasure operation composes with application.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -303,6 +307,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C034: Two names with a one-word test](../research/claims/C034.md) (supported)
   - Owner: Codex TLCA-7-two
   - Next: Determine what protects a variable from erasure under an arbitrary application.
+
+- [C035: Exact mixed comparison with two names and an erasure proof in Lean](../research/claims/C035.md) (established)
+  - Owner: Codex TLCA-7-two-formal
+  - Next: Characterize the one-word and two-word failure predicates for unrestricted word sizes.
 
 ## Experiments
 

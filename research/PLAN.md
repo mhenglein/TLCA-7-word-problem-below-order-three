@@ -90,3 +90,5 @@ Return to the unrestricted problem. Can full βη comparison be recast exactly a
 [A039](approaches/A039.md) checks the guard and every permitted variable label. A further approach separates the task of proving an old variable irrelevant from the task of comparing the words after that variable has been merged. See [issue 104](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/104).
 
 [A040](approaches/A040.md) reduces the alphabet to two variable names at the cost of a separate erasure judgment. Determine whether it suffices to track the arguments that can erase a variable. An exact rule for a divergent self-application would test how much this simplifies failure search.
+
+[A041](approaches/A041.md) verifies the two-name criterion including the extra negative predicate. A general positive solution still needs to show how to represent failures for arbitrary trees. Analyze the roles of erasing heads, repeated variables and distinct surviving sources before proposing a finite bound.
