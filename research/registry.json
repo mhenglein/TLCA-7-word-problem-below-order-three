@@ -4401,7 +4401,8 @@
         "research/claims/C090.md",
         "research/claims/C091.md",
         "research/approaches/A155.md",
-        "research/approaches/A158.md"
+        "research/approaches/A158.md",
+        "research/claims/C092.md"
       ],
       "reviews": []
     },
@@ -5183,10 +5184,10 @@
     {
       "id": "A156",
       "title": "Check closure at a bare ending",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A156.md",
       "owner": "Codex TLCA-7-guard-reader",
-      "next_step": "Record the independent verdict and any remaining objections.",
+      "next_step": "Separate ordinary verification from the Lean theorem.",
       "depends_on": [
         "A155"
       ],
@@ -5285,6 +5286,27 @@
         "reviews/edge-weight.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "C092",
+      "title": "A smaller bound only at bare endings",
+      "status": "established",
+      "path": "research/claims/C092.md",
+      "owner": "Codex TLCA-7-sole-guard",
+      "next_step": "Test a condition allowing y x with a modified invariant.",
+      "depends_on": [
+        "C088",
+        "C089",
+        "A155",
+        "A156"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-guard.md",
+        "research/approaches/A155.md"
+      ],
+      "reviews": [
+        "reviews/edge-guard.md"
+      ]
     }
   ]
 }

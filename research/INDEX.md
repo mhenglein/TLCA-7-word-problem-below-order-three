@@ -626,9 +626,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-sole-guard
   - Next: Test the hypotheses for enlargements of the grammar.
 
-- [A156: Check closure at a bare ending](../research/approaches/A156.md) (active)
+- [A156: Check closure at a bare ending](../research/approaches/A156.md) (completed)
   - Owner: Codex TLCA-7-guard-reader
-  - Next: Record the independent verdict and any remaining objections.
+  - Next: Separate ordinary verification from the Lean theorem.
 
 - [A157: Count the identical letter at cost zero](../research/approaches/A157.md) (completed)
   - Owner: Codex TLCA-7-sole-cost
@@ -1007,6 +1007,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C091: A mixed update can identify a bare state with an application](../research/claims/C091.md) (established)
   - Owner: Codex TLCA-7-bare
   - Next: Do not generalize the bare-state exclusion without further assumptions.
+
+- [C092: A smaller bound only at bare endings](../research/claims/C092.md) (established)
+  - Owner: Codex TLCA-7-sole-guard
+  - Next: Test a condition allowing y x with a modified invariant.
 
 ## Experiments
 
