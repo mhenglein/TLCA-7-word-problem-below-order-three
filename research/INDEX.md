@@ -42,6 +42,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-lark
   - Next: Test an incoming argument in operator position.
 
+- [A010: The incoming argument as operator](../research/approaches/A010.md) (completed)
+  - Owner: Codex TLCA-7-flip
+  - Next: Test general two-variable bodies beyond a single incoming application.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -75,6 +79,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C008: Arbitrary Lark mixtures with erasing heads](../research/claims/C008.md) (supported)
   - Owner: Codex TLCA-7-lark
   - Next: Test an incoming argument in operator position.
+
+- [C009: Application reversal alongside Lark and erasers](../research/claims/C009.md) (supported)
+  - Owner: Codex TLCA-7-flip
+  - Next: Test general two-variable bodies beyond a single incoming application.
 
 ## Experiments
 
