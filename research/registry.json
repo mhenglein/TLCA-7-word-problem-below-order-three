@@ -2209,7 +2209,8 @@
         "experiments/shapes/README.md",
         "experiments/shapes/compare.py",
         "experiments/shapes/check_shapes.py",
-        "results/shapes.json"
+        "results/shapes.json",
+        "results/shapes-check.json"
       ],
       "reviews": []
     }
