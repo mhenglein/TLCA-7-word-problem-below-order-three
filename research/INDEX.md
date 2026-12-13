@@ -24,7 +24,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-unary
   - Next: Test the partial binary head obstruction.
 
-- [C002: Terminal atoms under mixed weak reduction](../research/claims/C002.md) (supported)
+- [C002: Terminal atoms under mixed weak reduction](../research/claims/C002.md) (established)
   - Owner: Codex TLCA-7-origins
   - Next: Test fresh variables in place of terminal labels.
 
