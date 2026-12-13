@@ -107,6 +107,12 @@ Use Section 2 on the body. Failure supplies an infinite path, since otherwise a 
 
 Consequently the new weak normal form is made of variable-headed applications and pieces Pʲ z with smaller j. An applied piece with j > 0 would be a redex, so such pieces appear only as whole arguments or a whole result. Use B(j) for these pieces and descend through the arguments at variable heads. This terminates by induction on i and finite tree traversal. Finite β reductions to a weak normal form do not affect the answer, by confluence or the nonerasing property.
 
+### 3.1. In fact all B(i) succeed here
+
+This shortcut uses the standing exclusion of x x. First Oₘ · O₀ always has a finite derivation with result O₀. Induct on m. The case m = 0 is immediate. At m > 0 use b[Oₘ₋₁,O₀]. Every fork in this body evaluates to O₀ by structural induction. If its left child is a fork or a y leaf the operator is O₀. If it is x the other child must be y or a fork, so the needed result follows from the induction hypothesis on m. This also shows that opening Pⁱ z always succeeds weakly. Section 3 then gives B(i) by induction on i, since all the remaining pieces have shorter prefixes.
+
+For b = xᵏ y the product Cₘ · Oⱼ(V) returns Oⱼ₊ₖᵐ(V), keeping the same V. Indeed a bare P adds one prefix. Each successive m gives k iterations of the preceding operation, which proves the formula. Thus opening Sᵢ for i > 0 gives a body reducing to P raised to kⁱ prefixes on z, with no other arguments. All these stacks normalize. The formulas allow a decision without expanding even this intermediate word.
+
 ## 4. Testing closed stacks
 
 First weakly normalize the given closed input by the closed table. If that fails reject by Section 1. For a resulting Sᵢ, P itself at i = 0 is β normal. For i > 0 start with
@@ -115,7 +121,9 @@ First weakly normalize the given closed input by the closed table. If that fails
 
 Use Section 2 on the body. Failure rejects. On success take a weak normal form and decompose it by the grammar of Section 2. At each open component use Section 3 and continue through the actual arguments of its variable head. At each closed component Sⱼ stop the traversal there. If j < i, test the closed stack recursively. If j ≥ i, reject. In fact Sⱼ contains a literal Sᵢ, so the displayed nonempty β reduction sequence has returned an occurrence of its own starting term. Repeating at that occurrence gives an infinite β path. The component is closed even beneath the new binder.
 
-Traversal is finite, all calls of B terminate and the only other recursive calls reduce i. This proves the theorem.
+More explicitly the closed test and the traversal call one another. A closed test at i > 0 starts a traversal with bound i at the resulting weak normal form. At an open record Oⱼ(V) take the conjunction of B(j) with the traversals at the actual arguments of V, all with the same bound. At Cⱼ return false if j ≥ i, otherwise return the closed test at j. These are finite tree traversals, all calls of B terminate and the other recursive closed tests reduce i. This proves the theorem.
+
+For the decision alone one can compress this traversal. Store the root record of a weak normal form and the set of all records visited **after** that root by the traversal, stopping at closed components. A closed stack has empty extra set. Prefixing or removing a prefix changes only the root index. When an O₀ operator receives an argument its extra set gains the argument's root and the entire extra set of the argument. These rules are exact by the grammar in Section 2. They commute with each product calculation by induction on its derivation. The stopping comparison still uses only the root records. At a fixed bound all obligations combine by conjunction, so duplicate records need only be tested once. This is a projection for deciding normalization. To reconstruct a normal form one may instead run any β normalization strategy on the original term after a positive decision, then normalize by η.
 
 ### 4.1. A right comb where the second prefix fails
 
