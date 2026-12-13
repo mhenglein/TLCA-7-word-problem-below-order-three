@@ -90,6 +90,15 @@
         "experiments/stack_normal/check_stack.py"
       ],
       "timeout_seconds": 120
+    },
+    {
+      "id": "E011",
+      "mode": "acceptance",
+      "command": [
+        "{python}",
+        "experiments/dual-head/direct.py"
+      ],
+      "timeout_seconds": 90
     }
   ]
 }

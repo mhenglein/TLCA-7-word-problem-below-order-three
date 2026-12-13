@@ -4006,6 +4006,52 @@
         "reviews/all-paper.md",
         "reviews/latex.md"
       ]
+    },
+    {
+      "id": "A111",
+      "status": "completed",
+      "title": "One letter for both data and recursion",
+      "path": "research/approaches/A111.md",
+      "owner": "Codex TLCA-7-dual-head",
+      "next_step": "Check each use of the switch separately.",
+      "depends_on": [
+        "C078"
+      ],
+      "evidence": [
+        "notes/2026-12-13-dual-head.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "E011",
+      "status": "completed",
+      "title": "Direct evaluation of the two-letter switch",
+      "path": "experiments/records/E011.md",
+      "owner": "Codex TLCA-7-dual-head",
+      "next_step": "Use unbounded proofs for the two-letter theorem.",
+      "depends_on": [
+        "A111"
+      ],
+      "evidence": [
+        "experiments/dual-head/direct.py"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A123",
+      "status": "active",
+      "title": "Verify and publish the pair",
+      "path": "research/approaches/A123.md",
+      "owner": "Codex TLCA-7-pair-integrate",
+      "next_step": "Complete fresh replay, review, PDF and remote readback.",
+      "depends_on": [
+        "A111",
+        "E011"
+      ],
+      "evidence": [
+        "formal/audit.json"
+      ],
+      "reviews": []
     }
   ]
 }

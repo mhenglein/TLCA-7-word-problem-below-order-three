@@ -4,6 +4,7 @@ Run with Python 3.12. No table of tower products is used to evaluate the words.
 The test circuit implements the increment table and a conditional quotient.
 Interning avoids printing or expanding the very large syntax tree.
 """
+import json
 from functools import cache
 
 
@@ -142,6 +143,8 @@ def update(x, y):
 
 
 if __name__ == '__main__':
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled")
     for i in range(200):
         j = height(app(G, repeat(T, i, G)))
         if i <= 6:
@@ -150,7 +153,6 @@ if __name__ == '__main__':
             k = height(app(G, repeat(T, i-6, G)))
             assert j == k + (7 if k > 0 else -7), (i, j, k)
         assert height(app(G, repeat(T, i, T))) == -(max(1, i)+7)
-    print("PASS both stack products at 0..199")
     # Visit smaller products first so Python's recursion limit is irrelevant.
     word = G
     for _ in range(3900):
@@ -158,4 +160,5 @@ if __name__ == '__main__':
         word = app(T, word)
     for n in range(340, 346):
         assert height(update(X, repeat(T, n, G))) == n+1
-    print("PASS increment and both switch channels at 340..345")
+    print(json.dumps(dict(status="PASS", stack_heights=200, update_heights=6,
+                          summary="Both bases at 0..199 and both rows for increment at 340..345")))

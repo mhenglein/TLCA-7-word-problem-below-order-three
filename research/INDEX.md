@@ -446,6 +446,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-spine-barrier
   - Next: Test a genuinely different representation.
 
+- [A111: One letter for both data and recursion](../research/approaches/A111.md) (completed)
+  - Owner: Codex TLCA-7-dual-head
+  - Next: Check each use of the switch separately.
+
+- [A123: Verify and publish the pair](../research/approaches/A123.md) (active)
+  - Owner: Codex TLCA-7-pair-integrate
+  - Next: Complete fresh replay, review, PDF and remote readback.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -801,6 +809,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E010: Testing the single-atom normalization algorithm](../experiments/records/E010.md) (completed)
   - Owner: Codex TLCA-7-stack-check
   - Next: Classify the first failing prefix index for each body.
+
+- [E011: Direct evaluation of the two-letter switch](../experiments/records/E011.md) (completed)
+  - Owner: Codex TLCA-7-dual-head
+  - Next: Use unbounded proofs for the two-letter theorem.
 
 ## Questions
 
