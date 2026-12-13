@@ -204,15 +204,15 @@ compare((a,u),(b,v))
   while list lengths differ, advance the shorter call by (1)
   return true iff compare succeeds on each corresponding pair
 \end{verbatim}}
-Subtraction uses Section 5 once, with no recursive call. Each advance
+Subtracting $d$ uses Section 5 $d$ times, with no recursive call. Each advance
 adds $m$ to the state exponent and inserts $(0,P_m)$ just after the
 state, reducing the length difference by one. It preserves equivalence.
 Cancellation justifies the last line. See \lean{DecideTagged}{36}{lists\_iff}.
 
 \textbf{Termination.} Count the nodes of $u$ and $v$ together, ignoring
-the exponents. On each side every new base is a subtree. A positive
-exponent may retain the whole base, as in $D^2(P_r)$ above. On at least one side the exponent
-after subtraction is zero. On that side a bare atom ends the test,
+the exponents. With positive exponent a new base is no larger than
+the old one, and may be the whole base as in $D^2(P_r)$. On at least
+one side the exponent after subtraction is zero. On that side a bare atom ends the test,
 a partial passes only a strict subtree, and a call passes only strict
 subtrees by Section 3. Even an inserted atom comes from a leaf of
 that application. Hence the sum decreases on every recursive call.

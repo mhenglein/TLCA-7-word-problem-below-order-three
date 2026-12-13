@@ -2053,6 +2053,28 @@
       "reviews": [
         "reviews/tagged-formal.md"
       ]
+    },
+    {
+      "id": "A052",
+      "title": "Four pages on the counted binary family",
+      "status": "completed",
+      "path": "research/approaches/A052.md",
+      "owner": "Codex TLCA-7-tagged-paper",
+      "next_step": "Test arbitrary unary updates and identify which cancellation arguments survive.",
+      "depends_on": [
+        "C019",
+        "C043",
+        "C044"
+      ],
+      "evidence": [
+        "paper/tagged.tex",
+        "output/pdf/tagged.pdf",
+        "results/tagged-check.json"
+      ],
+      "reviews": [
+        "reviews/tagged-paper.md",
+        "reviews/tagged-formal.md"
+      ]
     }
   ]
 }

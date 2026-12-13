@@ -210,6 +210,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-tagged-formal
   - Next: Test larger families that retain the final argument but use other updates.
 
+- [A052: Four pages on the counted binary family](../research/approaches/A052.md) (completed)
+  - Owner: Codex TLCA-7-tagged-paper
+  - Next: Test arbitrary unary updates and identify which cancellation arguments survive.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
