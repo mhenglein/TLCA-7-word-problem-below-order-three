@@ -2248,6 +2248,41 @@
       "reviews": [
         "reviews/stack-domain.md"
       ]
+    },
+    {
+      "id": "A057",
+      "title": "Normal forms below binders for one binary atom",
+      "status": "completed",
+      "path": "research/approaches/A057.md",
+      "owner": "Codex TLCA-7-stack-normal",
+      "next_step": "Test mixed inputs with several different binary prefixes.",
+      "depends_on": [
+        "C048"
+      ],
+      "evidence": [
+        "notes/2026-12-13-stack-normal.md"
+      ],
+      "reviews": [
+        "reviews/stack-normal.md"
+      ]
+    },
+    {
+      "id": "C049",
+      "title": "Existence of a βη normal form for one nonerasing binary atom",
+      "status": "supported",
+      "path": "research/claims/C049.md",
+      "owner": "Codex TLCA-7-stack-normal",
+      "next_step": "Classify which closed weak products a mixed normalization test needs.",
+      "depends_on": [
+        "A057",
+        "C048"
+      ],
+      "evidence": [
+        "notes/2026-12-13-stack-normal.md"
+      ],
+      "reviews": [
+        "reviews/stack-normal.md"
+      ]
     }
   ]
 }

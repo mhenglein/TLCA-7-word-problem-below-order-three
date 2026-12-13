@@ -230,6 +230,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-stack-domain
   - Next: Inspect normalization of a stack below its outer lambda.
 
+- [A057: Normal forms below binders for one binary atom](../research/approaches/A057.md) (completed)
+  - Owner: Codex TLCA-7-stack-normal
+  - Next: Test mixed inputs with several different binary prefixes.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -423,6 +427,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C048: Exact domain of weak normalization for one nonerasing binary atom](../research/claims/C048.md) (supported)
   - Owner: Codex TLCA-7-stack-domain
   - Next: Use stack heights in open weak products and track where a binder can reappear.
+
+- [C049: Existence of a βη normal form for one nonerasing binary atom](../research/claims/C049.md) (supported)
+  - Owner: Codex TLCA-7-stack-normal
+  - Next: Classify which closed weak products a mixed normalization test needs.
 
 ## Experiments
 

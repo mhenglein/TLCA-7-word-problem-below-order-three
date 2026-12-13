@@ -88,6 +88,8 @@ The [four-page paper on the mixed binary family](output/pdf/tagged.pdf) proves C
 
 [C048](research/claims/C048.md) gives a [complete weak normalization table](notes/2026-12-13-stack-domain.md) for one binary atom using both variables. Failure implies no βη normal form. The converse fails even at P P for P x y = (x x) y. The [reader](reviews/stack-domain.md) requested a strict substitution proof, now included.
 
+[C049](research/claims/C049.md) decides βη normalizability for a word over any one binary atom using both arguments. A [right comb](notes/2026-12-13-stack-normal.md#41-a-right-comb-where-the-second-prefix-fails) works at its first prefix and fails at the second. The [independent reading](reviews/stack-normal.md) checked the proof and the compressed tests. If both inputs diverge, this does not compare them.
+
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
 The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) now proves the full unary comparison in Lean using [general βη Church-Rosser](formal/FrontierResearch/ChurchRosser.lean). The mixed specialization is a common-reduct criterion. It gives no termination test for arbitrary pairs. See [review](reviews/church-rosser.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/28).
