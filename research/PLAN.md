@@ -92,3 +92,7 @@ Return to the unrestricted problem. Can full βη comparison be recast exactly a
 [A040](approaches/A040.md) reduces the alphabet to two variable names at the cost of a separate erasure judgment. Determine whether it suffices to track the arguments that can erase a variable. An exact rule for a divergent self-application would test how much this simplifies failure search.
 
 [A041](approaches/A041.md) verifies the two-name criterion including the extra negative predicate. A general positive solution still needs to show how to represent failures for arbitrary trees. Analyze the roles of erasing heads, repeated variables and distinct surviving sources before proposing a finite bound.
+
+[A042](approaches/A042.md) excludes the actual collision family by tracking a single source for both children at a time. Test how that restriction affects repeated erasure and unequal comparisons at a recursive head. A new collision example would need to avoid the incompatible tails.
+
+[A043](approaches/A043.md) separates erasure at a recursive head from equality of two calls. A failure certificate for the two-name system may still depend on both input trees. Check whether a single closed inequality can require infinitely many different states.

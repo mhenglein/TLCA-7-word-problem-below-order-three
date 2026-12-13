@@ -30,13 +30,13 @@ The [four-page paper](output/pdf/head.pdf) and [Lean equivalence](formal/Frontie
 
 [Fresh replay of e91914b](results/common-name-check.json) passed 35 tooling tests, all eight experiments, 95 exact axiom checks and kernel replay of 13 modules. The integrator matched all 237 source hashes and all eight experiment outputs byte for byte.
 
-[C028](research/claims/C028.md) gives two unequal open words that agree whenever any of their three names are identified. No free name occurs in a ready subword of any weak reduct. This answers [issue 88](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/88) for the larger class in the decomposition. Reachability of such pairs from closed inputs has not been shown.
+[C028](research/claims/C028.md) gives two unequal open words that agree whenever any of their three names are identified. No free name occurs in a ready subword of any weak reduct. This answers [issue 88](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/88) for the larger class in the decomposition. The specific example cannot be reached from closed inputs by [C036](research/claims/C036.md).
 
 [C029](research/claims/C029.md) combines two arbitrary βη comparisons into one disjunction. Closed inputs give a closed pair. Iteration defeats every fixed bound on the number of replacement names in the larger open class. See [the proof](notes/2026-12-13-collision.md), [the review](reviews/collision.md) and [issue 92](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/92).
 
 [C030](research/claims/C030.md) proves disjunction for every pair of mixed equalities in [Lean](formal/FrontierResearch/Disjoin.lean). The [review](reviews/disjoin.md) checks the exact βη semantics and both shifts. The output is a pair of original closed inputs whenever all four given words are closed.
 
-[C031](research/claims/C031.md) proves in [Lean](formal/FrontierResearch/Collisions.lean) that no fixed finite set of replacement names detects every inequality even when every ready occurrence stays closed. The [audit](reviews/collisions-formal.md) covers the quantifier order. Each bound gets its own pair of open words. It remains unknown if closed comparisons require such pairs.
+[C031](research/claims/C031.md) proves in [Lean](formal/FrontierResearch/Collisions.lean) that no fixed finite set of replacement names detects every inequality even when every ready occurrence stays closed. The [audit](reviews/collisions-formal.md) covers the quantifier order. Each bound gets its own pair of open words. For positive bounds [C036](research/claims/C036.md) rules out reaching these particular words.
 
 [Clean verification of 5214f84](results/collisions-check.json) passed all eight experiments, 35 tooling tests, 121 exact axiom checks and kernel replay for 16 modules. All 255 tracked source hashes and the eight saved experiment outputs matched. See [issue 95](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/95) for integration.
 
@@ -51,6 +51,10 @@ The [disjunction paper](output/pdf/disjoin.pdf) gives the closed theorem, the tw
 [C035](research/claims/C035.md) proves the two-name comparison in [Lean](formal/FrontierResearch/Two.lean). [Erasure](formal/FrontierResearch/Erasure.lean) separately verifies the one-word test. The [audit](reviews/two-formal.md) distinguishes agreement on allowed names from injectivity. The negative criterion still allows unrestricted relations.
 
 [Clean verification of 9b7a6cb](results/two-check.json) passed 170 exact axiom checks, fresh kernel replay of 20 modules, 35 tooling tests and eight experiments. All 278 tracked source hashes and all eight saved experiment outputs matched. The [two-name theorem](formal/FrontierResearch/Two.lean) gives no bound on the sizes of the words in the search.
+
+[C036](research/claims/C036.md) rules out the specific collision examples of C028 and C031 for positive bounds. No single side reached from closed inputs even shares a weak reduct with them. The [ordinary proof](notes/2026-12-13-source.md) uses one common source for the pieces at an application. The [two readings](reviews/source.md) record the repairs and the distinction from arbitrary βη representatives.
+
+[C037](research/claims/C037.md) proves persistence of failure in trees over failed pieces and nonerasing atoms. The [ordinary proof](notes/2026-12-13-marked-orbit.md) eliminates an unbounded search for erasure at the recursive head of C006. As the [review](reviews/marked-orbit.md) notes, an automaton working uniformly on every marked input is impossible even over K and I. Certificates chosen after the input remain possible.
 
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
