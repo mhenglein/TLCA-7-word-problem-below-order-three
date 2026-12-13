@@ -85,7 +85,8 @@ Fresh variables have rank zero. The two sides of the head rule have equal
 rank $r(a)+2$, and a fresh test adds one on both sides.
 
 Rank and class agree on equal words. Among closed words only $R$ has
-rank one, so a saturated word has rank two exactly when it is a call.
+rank one. The word $R=P\,P$ is partial, and $R\,u$ is saturated.
+These calls are exactly the saturated words of rank two.
 For saturated $h_1,h_2$, a proof of
 $h_1\,u\eqb h_2\,v$ gives cheaper proofs on both pairs of children. Head steps
 before the first split stay inside the operators and can be restored for free.
@@ -102,15 +103,16 @@ for saturated words over $P$ with $r(t)\ge r(s)>b$.
 \begin{proof}
 Choose a counterexample of least proof cost over all subterms and words.
 All substituted expressions are saturated. This follows by induction,
-since even the base $C(V)[s]=R\,V[s]$ has an application as operator. A $V[t]$ has rank $r(t)+\delta(V)$.
+since $C(V)[s]=R\,V[s]$ has the partial word $R$ as operator. A $V[t]$ has rank $r(t)+\delta(V)$.
 A $G[t]$ has rank its expanded left depth, at most $b$, and has rank two
 exactly at a $C$. Hence the sorts agree and $Y=y$ is impossible.
 
-For two ordinary applications, fix an occurrence of $Y$ in $X$. If it lies in
-child $X_i$ of $X$, then $Y_i$ is a proper subterm of $X_i$, even if $X_i=Y$.
-Splitting gives a cheaper counterexample.
+For ordinary applications write $X=X_1\,X_2$, $Y=Y_1\,Y_2$.
+Fix the occurrence of $Y$ in child $X_i$. From there one more edge
+inside $Y$ reaches $Y_i$, even if $X_i=Y$. The operators are saturated,
+so the split on corresponding children $X_i,Y_i$ is a cheaper counterexample.
 
-It remains to compare $C(A)$ and $C(Q)$. Since $C(A)$ occurs in $B$ and $A$ contains $C(Q)$,
+If $Y=C(Q)$, rank two forces $X=C(A)$, and conversely. Since $C(A)$ occurs in $B$ and $A$ contains $C(Q)$,
 $\delta(A)\ge\ell$. Split the calls and cancel common final advances on
 $A[t],Q[s]$. All states are saturated and each step adds $\ell$ to rank.
 If neither side has steps left, $A,Q$ give a cheaper counterexample.
@@ -159,8 +161,10 @@ $r(t)=r(s)+\delta(V)-\ell>r(s)>M$. Lemma~\ref{sub} excludes this.
 \end{proof}
 
 \paragraph{The algorithm.}
-Start with identical pairs. Add pairs of matching rank and class when
-all requests of one choice are present. Iterate until no change occurs. For two partials request their stored
+On the finite square of this set start with identical pairs.
+Add a pair of matching rank and class if some choice below has all its
+requests present. Ignore choices with a request outside the set. Iterate to a
+fixed point and accept exactly the pairs present. For two partials request their stored
 arguments. For calls try the initial pair at equal rank or any equal-rank
 pair of iterates up to rank $L$. Try the latter even for unequal initial state ranks. Both indices are at most $L$ there.
 For other saturated words compare corresponding children, allowing an
@@ -180,8 +184,9 @@ for $a\ne P$. Restoring operator steps gives cheaper child proofs.
 For a proof on doubles, the paired split of~\cite[Section 3]{sole} gives
 a cheaper direct proof or, for partials, a cheaper proof on the doubles of
 the stored arguments. Apply the preceding cases or certify the child pair.
-Doubles used only as certificates need no vertices. This proves completeness
-by induction once these requests stay in the set.
+Doubles used only as certificates need no vertices. Thus we need only
+show that the choices just proved sufficient stay inside the set. Then induction
+on cost proves completeness despite rejecting outside choices.
 
 \newpage
 \section{Why all requests fit}
@@ -192,11 +197,14 @@ at most $L+b$. For saturated $a,u$ all new operators are saturated.
 Otherwise $h(a)\le M$. Each $D(a)$ is saturated since $a\ne P$.
 A new site there requires $a=P\,z$ and has data $z,a$ of height at most $M$.
 
-Substitute $d=D(a)$ and $y=u$ in test 2. For saturated $u$ there are
-no further sites. For partial $u=P\,z$, every new application is saturated.
-A new site must use $u$ as operator. Its stored input $z$ has height below $M$,
-its final argument has height at most $L$, and a partial final argument must be
-$u$ itself. For bare $u=P$ we have $h(a)\le M$, so $h(B(a,P))\le L$ and the marks are exact. At each $(y\,p)\,q$
+Substitute $d=D(a)$ and $y=u$ in test 2. For saturated $u$ every
+new operator is saturated by induction from these two values. For partial
+$u=P\,z$, both substituted values are applications, so each new join is
+saturated. Only $u$ itself can be partial, as operator or final argument.
+Its height is at most $M$. A new site has stored input $z$ and final argument
+of height at most $M+b=L$. For bare $u=P$ we have $h(a)\le M$, so
+$h(B(a,P))\le L$. The marks give exactly the classes by induction, since
+$P$ is bare and $D(a)$ saturated. At each $(y\,p)\,q$
 both data have height at most $L$. A part without $d$ has height at most $b$.
 Test 2 therefore gives the two extra bounds on stored and partial data.
 Every call created here has state of height at most $L$.
@@ -204,12 +212,17 @@ Every call created here has state of height at most $L$.
 Now advance from $s$ to $F(s)$ at rank at most $L$. Height increases
 by at most $b$ and rank by at least one. Hence $h(s)\le L+b\,r(s)$
 propagates, and the whole new word has height at most $L+bL$.
-For bare $s$ it has height $b$. Here $R$ is partial and no marks are needed. For non-bare $s$ every application in
-the grammar is saturated. Outside $C$ nodes the partial check above applies
-since every $R\,V[s]$ is saturated. At each $C(V)$ we have $\delta(V)\le b$, so the state $V[s]$ has rank $r(s)+\delta(V)\le L+b$.
+For $s=P$ the whole result has height $b$, so no marks are needed.
+For non-bare $s$ each $C(V)$ gives a saturated $R\,V[s]$ with partial
+operator $R$. At other joins only a partial $s$ in operator position can
+give a new site, already covered by the partial check above. At each $C(V)$ we have $\delta(V)\le b$, so the state $V[s]$ has rank $r(s)+\delta(V)\le L+b$.
 It is $s$ or is saturated of height at most $h(s)+b\le L+b\,r(V[s])$.
-If its rank exceeds $L$, then $\delta(V)>\ell$ and $r(s)>L-\delta(V)\ge M$.
-Thus $s$ is saturated as required. This includes all nested calls.
+If $V[s]$ is high, the requested advance satisfies
+\[
+        r(s)+\ell = r(F(s))\le L < r(V[s])=r(s)+\delta(V).
+\]
+Thus $\delta(V)>\ell$ and $r(s)>L-\delta(V)\ge M$.
+Hence $s$ is saturated as required. This includes all nested calls.
 \end{proof}
 
 \paragraph{Limits.}
