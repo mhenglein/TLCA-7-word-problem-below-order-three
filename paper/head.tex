@@ -32,7 +32,7 @@ fresh variable $v$. The comparisons are
 \]
 Now the matching variables finish the proof.
 
-\textbf{Theorem.} For any two words $M,N$ over all proper unary and
+\textbf{Theorem.} For any two open or closed words $M,N$ over all proper unary and
 binary combinators, their lambda translations are $\be$-convertible
 if and only if $\J MN$ has a finite proof by the four rules below.
 The search branches finitely but may run forever on unequal inputs.
@@ -42,32 +42,34 @@ remains open here.
 
 \parthead{Words and head steps}
 An atom of order $r\in\{1,2\}$ has a nonempty application tree on
-$x_1,\dots,x_r$ as its body. Repetition and omission are allowed.
+$x_1,\dots,x_r$ alone as its body. Their order is arbitrary. Repetition and omission are allowed.
 The atom translates to that body under $\lambda x_1\ldots x_r$.
-Words are finite application trees on arbitrary such atoms. We allow
-variables as additional leaves in the stronger theorem. Translation preserves
+Words are finite application trees on arbitrary such atoms. Open words
+also allow variables as leaves. Translation preserves
 variables and application. Equality uses unrestricted untyped $\be$
 conversion, including under binders. We work up to bound names and
 avoid capture.
 
-Write a word as $h\,U_1\ldots U_k$, following the left children to the
-first leaf. If $h$ is an atom and $k\geq r$, its unique \emph{head step}
+From the root follow left children to write the word as
+$h\,U_1\ldots U_k$ with leaf $h$. If $h$ is an atom and $k\geq r$, its unique \emph{head step}
 $\hd$ substitutes $U_1,\ldots,U_r$ in its body and reapplies the remaining
 arguments in order. Call the word \emph{ready} if $h$ is an atom and
-$k<r$. A variable head allows neither case.
+$k<r$. A variable head allows neither case. There is no step inside an argument.
 
 \parthead{How to prove $\J MN$}
 \textbf{Variable.} Finish if $M$ and $N$ are the same variable.
 
-\textbf{Split.} For $F\,U$ against $G\,V$, prove $\J FG$ and $\J UV$.
+\textbf{Split.} If both roots are applications $F\,U$ and $G\,V$, prove
+$\J FG$ and $\J UV$.
 
 \textbf{Step.} Take one head step on either side and prove the new pair.
 
 \textbf{Open.} If at least one side is ready, prove $\J{M\,z}{N\,z}$ on
-one fresh variable $z$. The same choice is used on both sides.
+one variable $z$ fresh for both words.
 
-These are the only options. No proof needs an atom outside its input.
-See \lean{Head}{104}{Head.J} and \lean{Traces}{181}{Traces.mixed\_iff}.
+Take the least relation so generated, using finite proof trees. Along
+each branch no new atom appears. This follows by induction since each
+step uses only its arguments and Open adds just a variable. See \lean{Head}{104}{Head.J} and \lean{Traces}{181}{Traces.mixed\_iff}.
 
 \textbf{Proof idea.} Equal translations reduce to a common lambda term.
 Follow each reduction with a record of head steps and fresh variables.
@@ -110,9 +112,11 @@ appears and disappears. Here is the entire definition.
  M\rr T & M\,z\rr T\,z & z\text{ fresh for }M,T
 \end{array}
 \]
-Every rule is preserved by a bijective renaming of variables.
-In the last two rules choose the temporary variable outside any further
-finite set of names, renaming the displayed binder when necessary.
+A bijection on variables preserves both kinds of proof and their sizes
+by induction. Renaming bound variables first, we may choose each temporary
+name fresh for the surrounding words, terms and any further finite set,
+including other proof branches. Thus one fixed fresh choice per opening
+suffices.
 
 \textbf{Initial trace.} Every word traces to its translation. Use induction
 on the word. Variables and applications use their own rules. For an atom,
@@ -120,10 +124,11 @@ open its one or two binders. The word applied to these fresh variables
 takes one head step to the body. This tree of variables traces to itself.
 
 \textbf{Substitution.} If $M\rr T$ and $N\rr U$, then
-$M[x:=N]\rr T[x:=U]$. Induct on the first trace. At $x$ use the second
+$M[x:=N]\rr T[x:=U]$. Substitute at variable leaves in the word and
+avoid capture in the term. Induct on the first trace. At $x$ use the second
 trace. Keep other variables and combine the two children of an application.
-A head step survives because the contracted atom is unchanged and the
-substitution acts on its arguments. In the two binder rules take $z$
+A head step survives. The atom stays fixed, so substituting after the
+step replaces each copied argument exactly as substituting before it. In the two binder rules take $z$
 fresh also for $x,N,U$. Substitute in the premise and reapply the rule.
 
 The formal versions are \lean{Head}{213}{J.unprobe},
@@ -146,7 +151,9 @@ by induction. For statement 2 use $M\,x\hd N\,x$.
 
 \textbf{Application.} Suppose $F\,G\rr S\,U$ comes from $F\rr S$ and
 $G\rr U$. Steps in the two children use statement 1 on the corresponding
-trace. At a root $\beta$ step we have $S=\lambda x.V$. Statement 2 on
+trace. At a root $\beta$ step rename the binder in $S=\lambda x.V$
+fresh for $F$, the argument trace and all other free names.
+Statement 2 on
 the first trace gives $F\,x\rr V$. Substitute $G\rr U$ for $x$ to obtain
 $F\,G\rr V[x:=U]$. An application cannot be an abstraction.
 
@@ -171,8 +178,9 @@ Suppose $M\rr T$ and $N\rr T$. Give a variable trace weight zero.
 All other rules add one to the sum of their premise weights, except
 the last rule, which adds two. Induct on the sum for both traces.
 
-Remove any leading head step, use induction and reapply Step.
-If a trace drops $z$, take $z$ fresh for both traces. Its premise is
+Inspect the outermost rules. Remove a head step if present, use
+induction and reapply Step. If a trace drops $z$, choose $z$ fresh
+for both traces. Its premise is
 $M\,z\rr T\,z$, say. Pair it with $N\,z\rr T\,z$ obtained by application
 to $z\rr z$. The first weight falls by two. The second grows by one.
 Induction gives $\J{M\,z}{N\,z}$, so the opening lemma gives $\J MN$.
@@ -187,7 +195,8 @@ of the body, then apply the opening lemma. See \lean{Traces}{149}{merge}.
 \parthead{5. The exact scope}
 By \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/ba78cb1eb283d5ba6b1d802df7147f1ce2f5b549/formal/FrontierResearch/ChurchRosser.lean\#L228}{Church--Rosser for untyped $\be$},
 convertible translations have a common forward reduct, even when
-intermediate terms in the conversion were arbitrary. Section 3 supplies
+intermediate terms in the conversion were arbitrary. The two paths
+use only forward contractions in arbitrary contexts. Section 3 supplies
 traces to that reduct from the two words. Section 4 gives $\J MN$.
 Together with soundness this proves the theorem.\hfill$\square$
 
@@ -225,9 +234,10 @@ fixed fresh choice.
 Induction on a proposed finite proof excludes all pairs in such a
 relation. Conversely the set of all failed comparisons satisfies these
 conditions by the rules themselves. See \lean{Traces}{202}{blocked\_iff}.
-This set need not come with an effective description. To decide equality
-it would suffice to enumerate sound certificates covering every unequal
-closed pair, alongside the finite proofs. We have no such enumeration.
+The set alone gives no effective test. A decision procedure would
+follow from enumerating finite descriptions with an effective soundness
+check covering every unequal closed pair, in parallel with the proofs.
+We have no such enumeration.
 
 \parthead{Background}
 Hindley and Seldin, \emph{Lambda-Calculus and Combinators, an Introduction}
