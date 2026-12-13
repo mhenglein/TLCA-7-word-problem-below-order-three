@@ -2782,6 +2782,47 @@
       "reviews": [
         "reviews/towers.md"
       ]
+    },
+    {
+      "id": "A070",
+      "title": "Compile the machine transition into one arithmetic table",
+      "status": "completed",
+      "path": "research/approaches/A070.md",
+      "owner": "Codex TLCA-7-machine",
+      "next_step": "Check the literal partial source semantics and compose.",
+      "depends_on": [
+        "C059",
+        "C060"
+      ],
+      "evidence": [
+        "notes/2026-12-13-cm2.md",
+        "formal/FrontierResearch/Machine.lean",
+        "formal/FrontierResearch/Heights.lean"
+      ],
+      "reviews": [
+        "reviews/machine.md"
+      ]
+    },
+    {
+      "id": "C061",
+      "title": "Adjacent height orbits meet exactly for a halting run with clipped addresses",
+      "status": "established",
+      "path": "research/claims/C061.md",
+      "owner": "Codex TLCA-7-machine",
+      "next_step": "Instantiate the cap with the table compiler limit.",
+      "depends_on": [
+        "A070",
+        "C059",
+        "C060"
+      ],
+      "evidence": [
+        "notes/2026-12-13-cm2.md",
+        "formal/FrontierResearch/Machine.lean",
+        "formal/FrontierResearch/Heights.lean"
+      ],
+      "reviews": [
+        "reviews/machine.md"
+      ]
     }
   ]
 }

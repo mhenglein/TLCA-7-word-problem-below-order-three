@@ -282,6 +282,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-towers
   - Next: Combine with the compiler and simulation.
 
+- [A070: Compile the machine transition into one arithmetic table](../research/approaches/A070.md) (completed)
+  - Owner: Codex TLCA-7-machine
+  - Next: Check the literal partial source semantics and compose.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -523,6 +527,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C060: A verified residue test and injectivity of every stack under full conversion](../research/claims/C060.md) (established)
   - Owner: Codex TLCA-7-towers
   - Next: Use the separation result for unequal machine states.
+
+- [C061: Adjacent height orbits meet exactly for a halting run with clipped addresses](../research/claims/C061.md) (established)
+  - Owner: Codex TLCA-7-machine
+  - Next: Instantiate the cap with the table compiler limit.
 
 ## Experiments
 
