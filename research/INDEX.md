@@ -14,11 +14,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-unary
   - Next: Test the partial binary head obstruction.
 
+- [A003: Recovering a bare atom from a mixture](../research/approaches/A003.md) (completed)
+  - Owner: Codex TLCA-7-origins
+  - Next: Test fresh variables in place of terminal labels.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
   - Owner: Codex TLCA-7-unary
   - Next: Test the partial binary head obstruction.
+
+- [C002: Terminal atoms under mixed weak reduction](../research/claims/C002.md) (supported)
+  - Owner: Codex TLCA-7-origins
+  - Next: Test fresh variables in place of terminal labels.
 
 ## Experiments
 

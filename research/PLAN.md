@@ -8,3 +8,7 @@
 4. Check definitions independently against the original. Before claiming completeness, ask a fresh reader to reconstruct the argument from the statement and paper. Replay audited Lean in a clean checkout. Separate external results, conjectures and proved restrictions.
 
 No finite cutoff proves a negative answer. Test weak comparison against A and I in [the question](problem.md) before treating it as a decision method.
+
+## 13 December 2026
+
+[A002](approaches/A002.md) completes the unary control. The test fails to generalize by simply freezing partial heads. [A003](approaches/A003.md) rules out recovering distinct bare atoms by weak steps from one generator. Literal atom labels are lost under η. Next test whether one generator can give both projections under βη by applying open inputs. Even a negative result leaves other encodings and the decision route open.

@@ -51,6 +51,38 @@
       "reviews": [
         "reviews/unary.md"
       ]
+    },
+    {
+      "id": "A003",
+      "title": "Recovering a bare atom from a mixture",
+      "status": "completed",
+      "path": "research/approaches/A003.md",
+      "owner": "Codex TLCA-7-origins",
+      "next_step": "Test fresh variables in place of terminal labels.",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [
+        "notes/2026-12-13-origins.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C002",
+      "title": "Terminal atoms under mixed weak reduction",
+      "status": "supported",
+      "path": "research/claims/C002.md",
+      "owner": "Codex TLCA-7-origins",
+      "next_step": "Test fresh variables in place of terminal labels.",
+      "depends_on": [
+        "A003"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Origins.lean",
+        "notes/2026-12-13-origins.md",
+        "results/origins-check.json"
+      ],
+      "reviews": []
     }
   ]
 }

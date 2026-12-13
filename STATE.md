@@ -8,3 +8,7 @@
 - [Plan](research/PLAN.md) and [index](research/INDEX.md). The next structural question concerns the source of a partially applied binary head and which constants can be recovered from one input.
 
 [Issue 2](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/2) tracks integration from 3c16b2f. See its latest comment for the integrated SHA and release of shared paths.
+
+## Mixed weak reductions
+
+[C002](research/claims/C002.md) proves a terminal atom restriction for arbitrary mixtures, including erasure and duplication. [Clean replay](results/origins-check.json) of fe02425 passed all 22 named audits. This restricts weak extraction of constants. The full βη problem remains open. [Issue 5](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/5) records integration and ownership. [Issue 7](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/7) tests a βη version for projections.
