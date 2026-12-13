@@ -970,6 +970,60 @@
         "reviews/colors.md",
         "reviews/states.md"
       ]
+    },
+    {
+      "id": "A026",
+      "title": "Carrying names through applications",
+      "status": "completed",
+      "path": "research/approaches/A026.md",
+      "owner": "Codex TLCA-7-names",
+      "next_step": "Test whether repeated returns to a ready word can accumulate arbitrarily many essential names.",
+      "depends_on": [
+        "C019",
+        "C020",
+        "C021"
+      ],
+      "evidence": [
+        "notes/2026-12-13-names.md"
+      ],
+      "reviews": [
+        "reviews/names.md"
+      ]
+    },
+    {
+      "id": "C022",
+      "title": "Exact verification when states carry names",
+      "status": "supported",
+      "path": "research/claims/C022.md",
+      "owner": "Codex TLCA-7-names",
+      "next_step": "Test whether repeated returns to a ready word can accumulate arbitrarily many essential names.",
+      "depends_on": [
+        "A026"
+      ],
+      "evidence": [
+        "notes/2026-12-13-names.md"
+      ],
+      "reviews": [
+        "reviews/names.md"
+      ]
+    },
+    {
+      "id": "Q002",
+      "title": "Can every inequality be certified by a table with shared names?",
+      "status": "open",
+      "path": "research/questions/Q002.md",
+      "owner": "Codex TLCA-7-names",
+      "next_step": "Test whether repeated returns to a ready word can accumulate arbitrarily many essential names.",
+      "depends_on": [
+        "A026",
+        "C022"
+      ],
+      "evidence": [
+        "notes/2026-12-13-names.md"
+      ],
+      "reviews": [
+        "reviews/names.md"
+      ]
     }
   ]
 }

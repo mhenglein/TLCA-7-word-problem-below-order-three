@@ -106,6 +106,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-colors
   - Next: Test certificates that compare names across both words and preserve them through applications.
 
+- [A026: Carrying names through applications](../research/approaches/A026.md) (completed)
+  - Owner: Codex TLCA-7-names
+  - Next: Test whether repeated returns to a ready word can accumulate arbitrarily many essential names.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -192,6 +196,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-colors
   - Next: Test certificates that compare names across both words and preserve them through applications.
 
+- [C022: Exact verification when states carry names](../research/claims/C022.md) (supported)
+  - Owner: Codex TLCA-7-names
+  - Next: Test whether repeated returns to a ready word can accumulate arbitrarily many essential names.
+
 ## Experiments
 
 - [E001: Independent beta steps for the eraser comparison](../experiments/records/E001.md) (completed)
@@ -227,3 +235,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [Q001: Does each unequal pair admit a finite table?](../research/questions/Q001.md) (resolved)
   - Owner: Codex TLCA-7-states
   - Next: Test states carrying variable names through applications, with the same names shared by both words.
+
+- [Q002: Can every inequality be certified by a table with shared names?](../research/questions/Q002.md) (open)
+  - Owner: Codex TLCA-7-names
+  - Next: Test whether repeated returns to a ready word can accumulate arbitrarily many essential names.
