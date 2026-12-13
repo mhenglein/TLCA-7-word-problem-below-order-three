@@ -2925,6 +2925,32 @@
       "reviews": [
         "reviews/reduction.md"
       ]
+    },
+    {
+      "id": "A074",
+      "title": "Audit the reduction and replay the kernel checks in a fresh checkout",
+      "status": "completed",
+      "path": "research/approaches/A074.md",
+      "owner": "Codex TLCA-7-replay",
+      "next_step": "Compare the combined tree with the audited sources before integration.",
+      "depends_on": [
+        "C059",
+        "C060",
+        "C061",
+        "C062",
+        "C063"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Reduction.lean",
+        "formal/audit.json",
+        "formal/AxiomAudit.lean",
+        "results/resolution-check.json",
+        "sources/bibliography.md"
+      ],
+      "reviews": [
+        "reviews/resolution-formal.md",
+        "reviews/resolution-sources.md"
+      ]
     }
   ]
 }

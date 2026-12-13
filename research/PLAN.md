@@ -122,3 +122,5 @@ The one-count grammar in [C056](claims/C056.md) is decidable. Test whether arbit
 [C059](claims/C059.md) supplies a negative route. Check the computation, machine model, unrestricted conversion, proof presentation and kernel replay in separate records.
 
 [C063](claims/C063.md) discharges the source and target implications. Check the exact proof revision, source fidelity and paper before integrating.
+
+[A074](approaches/A074.md) records the successful replay, source inspection and review of C063. Compare its proof hash with the final branch.

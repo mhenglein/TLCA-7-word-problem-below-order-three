@@ -294,6 +294,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-reduction
   - Next: Recheck the complete proof independently.
 
+- [A074: Audit the reduction and replay the kernel checks in a fresh checkout](../research/approaches/A074.md) (completed)
+  - Owner: Codex TLCA-7-replay
+  - Next: Compare the combined tree with the audited sources before integration.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)

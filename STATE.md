@@ -130,6 +130,8 @@ The [four-page argument](output/pdf/counter.pdf) uses a direct closure proof und
 
 [C063](research/claims/C063.md) proves the unrestricted equivalence for every machine and starting triple. The [actual statement](reviews/reduction.md) has no side condition. The final undecidability conclusion invokes [Dudenhefner, Theorem 6](https://doi.org/10.4230/LIPIcs.FSCD.2022.16).
 
+[A074](research/approaches/A074.md) verifies all 575 axiom reports, kernel replay of 43 modules, 35 tooling tests and ten experiments. See the [receipt](results/resolution-check.json), [formal reading](reviews/resolution-formal.md) and [source review](reviews/resolution-sources.md).
+
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
 The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) now proves the full unary comparison in Lean using [general βη Church-Rosser](formal/FrontierResearch/ChurchRosser.lean). The mixed specialization is a common-reduct criterion. It gives no termination test for arbitrary pairs. See [review](reviews/church-rosser.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/28).
