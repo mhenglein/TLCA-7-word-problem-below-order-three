@@ -1071,7 +1071,7 @@ import FrontierResearch.CeerUniversal
 #print axioms FrontierResearch.FirstReturn.alternate_zero_step
 #print axioms FrontierResearch.FirstReturn.alternate_one_step
 #print axioms FrontierResearch.FirstReturn.alternate_cycle_cases
-#print axioms FrontierResearch.FirstReturn.alternate_cycle_cases'
+#print axioms FrontierResearch.FirstReturn.alternate_cycle_at_zero
 #print axioms FrontierResearch.FirstReturn.first_hit
 #print axioms FrontierResearch.FirstReturn.alternate_first_eq
 #print axioms FrontierResearch.FirstReturn.same_step

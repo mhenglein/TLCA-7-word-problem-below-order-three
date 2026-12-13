@@ -53,7 +53,7 @@ theorem alternate_cycle_cases (c : Cmd) {a b : Nat} (n : Nat) :
       rw [Machine.run, h]
       exact alternate_one_step c a b
 
-theorem alternate_cycle_cases' (c : Cmd) {x : Config} (hx : x.pc = 0) (n : Nat) :
+theorem alternate_cycle_at_zero (c : Cmd) {x : Config} (hx : x.pc = 0) (n : Nat) :
     Machine.run (alternate c) x n = x ∨
       Machine.run (alternate c) x n = ⟨1, x.a, x.b + 1⟩ := by
   cases x with
@@ -91,7 +91,7 @@ theorem alternate_first_eq (c : Cmd) {x y : Config} {m : Nat}
   have hqbound : q.pc ≤ (alternate c).length := by simp [hqpc]
   have hlater := run_later hq hqbound (m - k)
   rw [Nat.add_sub_of_le hkm] at hlater
-  have hcycle := alternate_cycle_cases' c hqpc (m - k)
+  have hcycle := alternate_cycle_at_zero c hqpc (m - k)
   have hqend : q = y := by
     rcases hcycle with hsame | hnext
     · exact ((hend.symm.trans hlater).trans hsame).symm

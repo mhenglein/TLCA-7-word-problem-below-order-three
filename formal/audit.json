@@ -7020,7 +7020,7 @@
       ]
     },
     {
-      "name": "FrontierResearch.FirstReturn.alternate_cycle_cases'",
+      "name": "FrontierResearch.FirstReturn.alternate_cycle_at_zero",
       "module": "FrontierResearch.FirstReturn",
       "allowed_axioms": [
         "propext",
