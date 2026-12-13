@@ -69,3 +69,7 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 [C012](research/claims/C012.md) gives a comparison for G ::= U | G G | B G. All proper unary and binary bodies are allowed. For example W Ω with W x y = x y y and Ω = M M is included, while W W is outside. The [argument](notes/2026-12-13-closed-binders.md) allows redexes in unary definitions and tests for an outer η contraction, including a collapse to a divergent term. See the [two readings](reviews/closed-binders.md), [source audit](sources/bibliography.md) and [issue 35](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/35). This remains outside Lean.
 
 [E004](experiments/records/E004.md) checks the [Python comparison](experiments/closed_binders/README.md) on 612 first arguments, 5,441 β steps, 872 η steps and 2,209 normal pairs. It also checks rejection of a bare K. These are finite tests. [Issue 38](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/38) records the clean run.
+
+## Passing K as data
+
+[C013](research/claims/C013.md) extends C012 to application trees on K and G. For instance (W I) K reduces to K K, while Ω K never uses its K. The [proof](notes/2026-12-13-bare-k.md) distinguishes these cases and counts only binders that use their variable. It is conditional on C012. See [review](reviews/bare-k.md) and [issue 39](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/39). This leaves W K and arbitrary binary arguments outside the grammar.

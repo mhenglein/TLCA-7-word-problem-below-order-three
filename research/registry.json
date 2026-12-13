@@ -506,6 +506,38 @@
         "results/closed-binders.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A015",
+      "title": "Passing K to arbitrary closed abstractions",
+      "status": "completed",
+      "path": "research/approaches/A015.md",
+      "owner": "Codex TLCA-7-bare-k",
+      "next_step": "Control a newly introduced binder that uses its argument.",
+      "depends_on": [
+        "C012"
+      ],
+      "evidence": [
+        "notes/2026-12-13-bare-k.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C013",
+      "title": "Passing K to arbitrary closed abstractions",
+      "status": "supported",
+      "path": "research/claims/C013.md",
+      "owner": "Codex TLCA-7-bare-k",
+      "next_step": "Control a newly introduced binder that uses its argument.",
+      "depends_on": [
+        "A015"
+      ],
+      "evidence": [
+        "notes/2026-12-13-bare-k.md"
+      ],
+      "reviews": [
+        "reviews/bare-k.md"
+      ]
     }
   ]
 }

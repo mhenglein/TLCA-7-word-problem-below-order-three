@@ -62,6 +62,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-closed-binders
   - Next: Test passing bare K as an argument to the compiled terms.
 
+- [A015: Passing K to arbitrary closed abstractions](../research/approaches/A015.md) (completed)
+  - Owner: Codex TLCA-7-bare-k
+  - Next: Control a newly introduced binder that uses its argument.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -111,6 +115,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C012: Binary atoms with a first argument](../research/claims/C012.md) (supported)
   - Owner: Codex TLCA-7-closed-binders
   - Next: Test passing bare K as an argument to the compiled terms.
+
+- [C013: Passing K to arbitrary closed abstractions](../research/claims/C013.md) (supported)
+  - Owner: Codex TLCA-7-bare-k
+  - Next: Control a newly introduced binder that uses its argument.
 
 ## Experiments
 
