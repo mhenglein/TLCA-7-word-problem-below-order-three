@@ -134,6 +134,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-common-formal
   - Next: Use the stable decomposition when separating variable occurrences.
 
+- [A033: Identifying passive names](../research/approaches/A033.md) (completed)
+  - Owner: Codex TLCA-7-passive
+  - Next: Iterate the three-label test using ordered tags.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -243,6 +247,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C027: One choice before all paths and subwords in Lean](../research/claims/C027.md) (established)
   - Owner: Codex TLCA-7-common-formal
   - Next: Test what full conversion can do to the names outside ready occurrences.
+
+- [C028: Three passive names can hide an inequality](../research/claims/C028.md) (supported)
+  - Owner: Codex TLCA-7-passive
+  - Next: Test all finite bounds by combining equalities.
 
 ## Experiments
 

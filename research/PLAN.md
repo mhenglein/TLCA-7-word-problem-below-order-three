@@ -74,3 +74,5 @@ Return to the unrestricted problem. Can full βη comparison be recast exactly a
 [A031](approaches/A031.md) allows one active name per side after suitable reductions. Keep those names separate. Test whether the remaining variables can be mapped to two fresh names in all possible ways without hiding an inequality. This projection question in [issue 88](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/88) concerns full conversion. Even a positive answer would still leave the problem of unbounded closed trees.
 
 [A032](approaches/A032.md) checks that one choice works at every later weak reduct. To transfer information about the other names to full equality, first decide whether a common surrounding term can be cancelled when it never loses its argument entirely. A negative test should include a recursive duplicator as the surrounding term and arguments equal to their own self-applications.
+
+[A033](approaches/A033.md) refutes two-color reflection using two different shifts in a depth-three tree. Test the resulting three-label operation on closed ordered pairs. This would let one comparison stand for a disjunction without free variables.
