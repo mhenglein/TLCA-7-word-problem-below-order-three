@@ -72,7 +72,7 @@ theorem proj_body (k : Nat) (s t : W) (b : Body) :
     proj k (body s t b) = bodyProj k s t b := by
   induction b with
   | x | y => rfl
-  | fork _ _ l r => simp only [body, proj, bodyProj, l, r, *]
+  | fork _ _ l r => simp only [body, proj, bodyProj, l, r]
 
 def hits (i : Nat) : List Nat → Nat
   | [] => 0
@@ -82,7 +82,7 @@ theorem hits_append (i : Nat) (xs ys : List Nat) :
     hits i (xs ++ ys) = hits i xs + hits i ys := by
   induction xs with
   | nil => simp [hits]
-  | cons x xs ih => simp [hits, ih, Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]
+  | cons x xs ih => simp [hits, ih, Nat.add_left_comm, Nat.add_comm]
 
 theorem hits_bodyProj (k i : Nat) (s t : W) (b : Body) :
     hits i (bodyProj k s t b) =
@@ -186,10 +186,7 @@ theorem nodup_probe {k : Nat} {s : W} (h : (proj k s).Nodup) :
     rw [List.pairwise_map]
     exact h.imp (fun hab e => hab (Nat.succ.inj e))
   · intro a ha b hb
-    have hb' : b = 0 := by simpa using hb
-    rw [hb']
-    obtain ⟨a, ha, rfl⟩ := List.mem_map.mp ha
-    omega
+    simp at hb
 
 theorem bodyProj_zero_x {k : Nat} {s t : W} {b : Body}
     (ht : proj k t = [])
@@ -350,14 +347,14 @@ theorem move_proj {b : Body}
         simp only [List.nil_append]
       · have ey : proj k y = [] := empty_y large_y'
         rw [ex, bodyProj_empty ex ey]
-        simp only [List.nil_append, List.append_nil, ey]
+        simp only [List.append_nil, ey]
     · have ey : proj k y = [] := empty_y large_y
       rcases (nonerasing_counts hx hy).1 with linear_x | large_x'
       · rw [ey, bodyProj_one_x ey linear_x]
         simp only [List.nil_append, List.append_nil]
       · have ex : proj k x = [] := empty_x large_x'
         rw [ey, bodyProj_empty ex ey]
-        simp only [List.nil_append, List.append_nil, ex]
+        simp only [List.append_nil, ex]
   | left m ih =>
     have e := ih hs.1 (List.nodup_append.mp nd).1
     simp only [proj, e]
@@ -409,7 +406,7 @@ theorem no_nonlinear_reversal {b : Body} {w : Mix}
     (by simp [proj])
   simp only [proj] at e
   rw [proj_closed] at e
-  simp [proj] at e
+  simp at e
 
 theorem count_body (i : Nat) (s t : W) (b : Body) :
     count i (body s t b) =
@@ -418,7 +415,7 @@ theorem count_body (i : Nat) (s t : W) (b : Body) :
   | x => rfl
   | y => rfl
   | fork l r il ir =>
-    simp only [body, count, Multiplicity.weight, il, ir, Nat.add_mul]
+    simp only [body, count, Multiplicity.weight, il, ir]
 
 theorem weight_expand (a c : Nat) (b : Body) :
     Multiplicity.weight a c b =
