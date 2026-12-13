@@ -32,7 +32,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-origins
   - Next: Test fresh variables in place of terminal labels.
 
-- [C003: Projection obstruction for one generator](../research/claims/C003.md) (supported)
+- [C003: Projection obstruction for one generator](../research/claims/C003.md) (established)
   - Owner: Codex TLCA-7-projection
   - Next: Test encodings with separate data and control.
 

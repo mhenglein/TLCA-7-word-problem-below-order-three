@@ -104,7 +104,7 @@
     {
       "id": "C003",
       "title": "Projection obstruction for one generator",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C003.md",
       "owner": "Codex TLCA-7-projection",
       "next_step": "Test encodings with separate data and control.",
