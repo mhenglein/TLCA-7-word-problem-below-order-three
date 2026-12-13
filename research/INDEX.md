@@ -568,7 +568,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A141: Permit a large partial only at the root of a request](../research/approaches/A141.md) (active)
   - Owner: Codex TLCA-7-mixed-release
-  - Next: Test nested calls where the inserted argument also contains x.
+  - Next: Test the cost of an expansion with a bare second argument and a growing stored input.
 
 - [A142: Inverse shrinking and a check on η](../research/approaches/A142.md) (completed)
   - Owner: Codex TLCA-7-sole-inverse
@@ -736,7 +736,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A183: Allow high states that cannot be matched by advancing](../research/approaches/A183.md) (completed)
   - Owner: Codex TLCA-7-high-state
-  - Next: Compare high stored states that also include occurrences of x.
+  - Next: The mixed case in A186 uses comparison of the last calls.
 
 - [A184: Check the separation of high initial states and high advances](../research/approaches/A184.md) (completed)
   - Owner: Codex TLCA-7-high-state-reader
@@ -745,6 +745,42 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A185: Separate the stored rank from the comparison rank](../research/approaches/A185.md) (completed)
   - Owner: Codex TLCA-7-high-release
   - Next: Record the final verified SHA and status in issue 297.
+
+- [A186: Follow the last calls when their ranks coincide](../research/approaches/A186.md) (completed)
+  - Owner: Codex TLCA-7-last-loop
+  - Next: Generalize by following an occurrence as in A188.
+
+- [A187: Audit the rank collision and the leaf prefix](../research/approaches/A187.md) (completed)
+  - Owner: Codex TLCA-7-last-loop-reader
+  - Next: Preserve the fixed alphabet and depth estimates.
+
+- [A188: Compare a context with its own proper subterm](../research/approaches/A188.md) (completed)
+  - Owner: Codex TLCA-7-subterm
+  - Next: Test whether a forced comparison can control a bare second input.
+
+- [A189: Check each restart and each bare-input estimate](../research/approaches/A189.md) (completed)
+  - Owner: Codex TLCA-7-subterm-reader
+  - Next: Keep the bare and non-call estimates separate.
+
+- [A190: Check subterm separation without bounding the two times](../research/approaches/A190.md) (completed)
+  - Owner: Codex TLCA-7-subterm-lean
+  - Next: Verify the domain if a general marking criterion emerges.
+
+- [A191: Audit the syntax, proofs and controls of subterm separation](../research/approaches/A191.md) (completed)
+  - Owner: Codex TLCA-7-subterm-formal-reader
+  - Next: Retain the distinction between the Lean lemma and the decision theorem.
+
+- [A192: Integrate nested calls and replay the separation lemma](../research/approaches/A192.md) (completed)
+  - Owner: Codex TLCA-7-subterm-release
+  - Next: See issue 304 for the final public SHA and CI.
+
+- [A193: Present the descent and the finite comparison in four pages](../research/approaches/A193.md) (completed)
+  - Owner: Codex TLCA-7-subterm-paper
+  - Next: Preserve the standalone source and working paper scope.
+
+- [A194: Reconstruct the paper from its stated problem](../research/approaches/A194.md) (completed)
+  - Owner: Codex TLCA-7-subterm-paper-reader
+  - Next: Check the counterexamples again if either test changes.
 
 ## Claims
 
@@ -1154,7 +1190,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C102: Allow arbitrary trees in the argument of a nested call](../research/claims/C102.md) (established)
   - Owner: Codex TLCA-7-high-state
-  - Next: Test V=(y y) ((x x) y) against the separation of high states.
+  - Next: C103 resolves the initial example of a collision of last ranks.
+
+- [C103: Separate two calls of equal final rank by descent](../research/claims/C103.md) (established)
+  - Owner: Codex TLCA-7-last-loop
+  - Next: Compare the larger high-rank lemma in C104.
+
+- [C104: Separate a context from a proper subterm at high rank](../research/claims/C104.md) (established)
+  - Owner: Codex TLCA-7-subterm-lean
+  - Next: Ask which weaker depth tests preserve the restart.
+
+- [C105: Decide a class with arbitrarily nested calls](../research/claims/C105.md) (established)
+  - Owner: Codex TLCA-7-subterm
+  - Next: Control a growing stored input at a bare second argument.
 
 ## Experiments
 
@@ -1222,4 +1270,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q005: Does one fixed binary letter suffice?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-7-sole
-  - Next: Examine the case of equal last ranks when the inserted call depends on x, or find a single-letter reduction.
+  - Next: Control the bare second input when the stored term grows, or find a one-letter reduction.

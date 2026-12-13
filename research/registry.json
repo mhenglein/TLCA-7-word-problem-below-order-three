@@ -4381,7 +4381,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-7-sole",
-      "next_step": "Examine the case of equal last ranks when the inserted call depends on x, or find a single-letter reduction.",
+      "next_step": "Control the bare second input when the stored term grows, or find a one-letter reduction.",
       "depends_on": [
         "C005",
         "C019",
@@ -4412,7 +4412,10 @@
         "research/claims/C099.md",
         "research/claims/C100.md",
         "research/claims/C101.md",
-        "research/claims/C102.md"
+        "research/claims/C102.md",
+        "research/claims/C103.md",
+        "research/claims/C104.md",
+        "research/claims/C105.md"
       ],
       "reviews": []
     },
@@ -4855,7 +4858,7 @@
       "status": "active",
       "path": "research/approaches/A141.md",
       "owner": "Codex TLCA-7-mixed-release",
-      "next_step": "Test nested calls where the inserted argument also contains x.",
+      "next_step": "Test the cost of an expansion with a bare second argument and a growing stored input.",
       "depends_on": [
         "A137",
         "A140",
@@ -5936,7 +5939,7 @@
       "status": "completed",
       "path": "research/approaches/A183.md",
       "owner": "Codex TLCA-7-high-state",
-      "next_step": "Compare high stored states that also include occurrences of x.",
+      "next_step": "The mixed case in A186 uses comparison of the last calls.",
       "depends_on": [
         "A181",
         "C086",
@@ -6015,7 +6018,7 @@
       "status": "established",
       "path": "research/claims/C102.md",
       "owner": "Codex TLCA-7-high-state",
-      "next_step": "Test V=(y y) ((x x) y) against the separation of high states.",
+      "next_step": "C103 resolves the initial example of a collision of last ranks.",
       "depends_on": [
         "A183",
         "A184",
@@ -6027,6 +6030,247 @@
       ],
       "reviews": [
         "reviews/high-state.md"
+      ]
+    },
+    {
+      "id": "A186",
+      "title": "Follow the last calls when their ranks coincide",
+      "status": "completed",
+      "path": "research/approaches/A186.md",
+      "owner": "Codex TLCA-7-last-loop",
+      "next_step": "Generalize by following an occurrence as in A188.",
+      "depends_on": [
+        "C086",
+        "C088",
+        "C102"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-last-loop.md"
+      ],
+      "reviews": [
+        "reviews/subterm-loop.md"
+      ]
+    },
+    {
+      "id": "A187",
+      "title": "Audit the rank collision and the leaf prefix",
+      "status": "completed",
+      "path": "research/approaches/A187.md",
+      "owner": "Codex TLCA-7-last-loop-reader",
+      "next_step": "Preserve the fixed alphabet and depth estimates.",
+      "depends_on": [
+        "A186"
+      ],
+      "evidence": [
+        "reviews/subterm-loop.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A188",
+      "title": "Compare a context with its own proper subterm",
+      "status": "completed",
+      "path": "research/approaches/A188.md",
+      "owner": "Codex TLCA-7-subterm",
+      "next_step": "Test whether a forced comparison can control a bare second input.",
+      "depends_on": [
+        "A186",
+        "C102"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-subterm.md"
+      ],
+      "reviews": [
+        "reviews/subterm-ordinary.md"
+      ]
+    },
+    {
+      "id": "A189",
+      "title": "Check each restart and each bare-input estimate",
+      "status": "completed",
+      "path": "research/approaches/A189.md",
+      "owner": "Codex TLCA-7-subterm-reader",
+      "next_step": "Keep the bare and non-call estimates separate.",
+      "depends_on": [
+        "A188"
+      ],
+      "evidence": [
+        "reviews/subterm-ordinary.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A190",
+      "title": "Check subterm separation without bounding the two times",
+      "status": "completed",
+      "path": "research/approaches/A190.md",
+      "owner": "Codex TLCA-7-subterm-lean",
+      "next_step": "Verify the domain if a general marking criterion emerges.",
+      "depends_on": [
+        "A188",
+        "C019",
+        "C086"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SoleSubterm.lean",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "results/subterm-check.json"
+      ],
+      "reviews": [
+        "reviews/subterm-formal.md"
+      ]
+    },
+    {
+      "id": "A191",
+      "title": "Audit the syntax, proofs and controls of subterm separation",
+      "status": "completed",
+      "path": "research/approaches/A191.md",
+      "owner": "Codex TLCA-7-subterm-formal-reader",
+      "next_step": "Retain the distinction between the Lean lemma and the decision theorem.",
+      "depends_on": [
+        "A190"
+      ],
+      "evidence": [
+        "reviews/subterm-formal.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A192",
+      "title": "Integrate nested calls and replay the separation lemma",
+      "status": "completed",
+      "path": "research/approaches/A192.md",
+      "owner": "Codex TLCA-7-subterm-release",
+      "next_step": "See issue 304 for the final public SHA and CI.",
+      "depends_on": [
+        "A185",
+        "A186",
+        "A187",
+        "A188",
+        "A189",
+        "A190",
+        "A191",
+        "A193",
+        "A194"
+      ],
+      "evidence": [
+        "results/subterm-check.json",
+        "formal/FrontierResearch/SoleSubterm.lean",
+        "paper/subterm.tex",
+        "output/pdf/subterm.pdf"
+      ],
+      "reviews": [
+        "reviews/subterm-loop.md",
+        "reviews/subterm-ordinary.md",
+        "reviews/subterm-formal.md",
+        "reviews/subterm-paper.md",
+        "reviews/subterm-publication.md"
+      ]
+    },
+    {
+      "id": "A193",
+      "title": "Present the descent and the finite comparison in four pages",
+      "status": "completed",
+      "path": "research/approaches/A193.md",
+      "owner": "Codex TLCA-7-subterm-paper",
+      "next_step": "Preserve the standalone source and working paper scope.",
+      "depends_on": [
+        "A188",
+        "A190"
+      ],
+      "evidence": [
+        "paper/subterm.tex",
+        "output/pdf/subterm.pdf"
+      ],
+      "reviews": [
+        "reviews/subterm-paper.md",
+        "reviews/subterm-publication.md"
+      ]
+    },
+    {
+      "id": "A194",
+      "title": "Reconstruct the paper from its stated problem",
+      "status": "completed",
+      "path": "research/approaches/A194.md",
+      "owner": "Codex TLCA-7-subterm-paper-reader",
+      "next_step": "Check the counterexamples again if either test changes.",
+      "depends_on": [
+        "A193"
+      ],
+      "evidence": [
+        "reviews/subterm-paper.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C103",
+      "title": "Separate two calls of equal final rank by descent",
+      "status": "established",
+      "path": "research/claims/C103.md",
+      "owner": "Codex TLCA-7-last-loop",
+      "next_step": "Compare the larger high-rank lemma in C104.",
+      "depends_on": [
+        "A186",
+        "A187",
+        "C102"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-last-loop.md",
+        "research/approaches/A186.md"
+      ],
+      "reviews": [
+        "reviews/subterm-loop.md"
+      ]
+    },
+    {
+      "id": "C104",
+      "title": "Separate a context from a proper subterm at high rank",
+      "status": "established",
+      "path": "research/claims/C104.md",
+      "owner": "Codex TLCA-7-subterm-lean",
+      "next_step": "Ask which weaker depth tests preserve the restart.",
+      "depends_on": [
+        "A188",
+        "A189",
+        "A190",
+        "A191",
+        "C019",
+        "C086"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SoleSubterm.lean",
+        "results/subterm-check.json",
+        "research/approaches/A190.md"
+      ],
+      "reviews": [
+        "reviews/subterm-formal.md",
+        "reviews/subterm-ordinary.md"
+      ]
+    },
+    {
+      "id": "C105",
+      "title": "Decide a class with arbitrarily nested calls",
+      "status": "established",
+      "path": "research/claims/C105.md",
+      "owner": "Codex TLCA-7-subterm",
+      "next_step": "Control a growing stored input at a bare second argument.",
+      "depends_on": [
+        "A188",
+        "A189",
+        "A193",
+        "A194",
+        "C102",
+        "C104"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-subterm.md",
+        "paper/subterm.tex",
+        "output/pdf/subterm.pdf"
+      ],
+      "reviews": [
+        "reviews/subterm-ordinary.md",
+        "reviews/subterm-paper.md"
       ]
     }
   ]

@@ -1,6 +1,6 @@
 # Follow the two calls when their ranks coincide
 
-13 December 2026 · [A186](../research/approaches/A186.md) · ordinary argument for review
+13 December 2026 · [A186](../research/approaches/A186.md) · ordinary proof · [reading](../reviews/subterm-loop.md)
 
 **Theorem.** Take any nonempty application tree A of y leaves. Define a single letter P by
 
@@ -31,7 +31,7 @@ Suppose otherwise. Choose a direct proof of minimum cost among all such countere
 
     Fⁱ(a) ≡ Fʲ(T(c)).
 
-Since both initial states are saturated, each step increments rank by one and preserves saturation. Rank invariance gives i−j = d = r(c)+δ−r(a) ≥ 1. Remove j common final steps by [costed cancellation](../formal/FrontierResearch/SoleProof.lean#L106). This gives a proof, still strictly cheaper than the one chosen, of
+Since both initial states are saturated, each step increments rank by one and preserves saturation. Rank invariance gives i−j = d = r(c)+δ−r(a) ≥ 1. Along the FromY B 1 path, remove j common final steps by [costed cancellation](../formal/FrontierResearch/SoleProof.lean#L106). This gives a proof, still strictly cheaper than the one chosen, of
 
     F(t) ≡ T(c),           t=F^(d−1)(a).
 

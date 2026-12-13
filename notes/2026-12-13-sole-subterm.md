@@ -1,6 +1,6 @@
 # Compare a context with a proper subterm
 
-13 December 2026 · [A188](../research/approaches/A188.md) · ordinary argument for review
+13 December 2026 · [A188](../research/approaches/A188.md) · ordinary proof · [reading](../reviews/subterm-ordinary.md)
 
 A comparison of two calls can force an update on just one side. It may seem that this loses all information about where to compare next. When the expression on one side occurs inside the other, the update can restore that relation. A strictly cheaper proof then pays for restarting the argument.
 
@@ -12,7 +12,7 @@ Write C(V) for the literal tree (x x) V. Use the following two sorts of expressi
     G ::= C(V) | G V | G G
     B = y G₁ … Gℓ,      ℓ≥1.
 
-Thus B has sort V. Treat C as a unary constructor when taking **subterms** in this grammar. For a V expression write δ(V) for its left depth down to y. Let b=h(B) be the usual edge height **after** expanding every C. Use two finite tests.
+Thus B has sort V. A **subterm** is the expression at the end of a path of zero or more child edges. A proper subterm uses at least one edge. The children of an application are its two operands. C(V) has only the child V, so the internal (x x) is excluded. The leaf y has no children. For a V expression write δ(V) for its left depth down to y. Let b=h(B) be the usual edge height **after** expanding every C. In particular δ(V)≤h(V)≤b for every V in B. Use two finite tests.
 
 1. At every C(V), either V=y or δ(V)≥ℓ. For ℓ=1 this test is automatic.
 2. In B replace each (x x) at a C by a symbol d. Color d saturated. Color y bare, each application with bare left child partial, and every other application saturated. At every literal (y p) q require the following. If p contains d then p and q must both be saturated. If q contains d then q must be saturated.
@@ -34,7 +34,7 @@ Here we need only test 1. Use [rank r, the three classes and the cost of a proof
 
 In the remaining application case write X=X₁ X₂ and Y=Y₁ Y₂. Fix one occurrence of Y in X. It lies in Xᵢ for some i. Both operators are saturated. The [split on children](../formal/FrontierResearch/SoleProof.lean#L89) gives a cheaper proof on Xᵢ[t], Yᵢ[s]. Now Yᵢ is a proper subterm of Xᵢ, even if Xᵢ is Y itself. This contradicts minimality.
 
-In the call case write X=C(A), Y=C(Q). Then A contains C(Q), so A is a non-leaf of sort V with δ(A)≥ℓ. The [split on calls](../formal/FrontierResearch/SoleProof.lean#L134) gives a strictly cheaper proof comparing
+In the call case write X=C(A), Y=C(Q). Then A contains C(Q), so A is a non-leaf of sort V. The occurrence C(A) itself lies in B, hence test 1 gives δ(A)≥ℓ. The [split on calls](../formal/FrontierResearch/SoleProof.lean#L134) gives a strictly cheaper proof comparing
 
     Fⁱ(A[t])  and  Fʲ(Q[s]).
 
@@ -60,7 +60,7 @@ Use only words of height at most H. At every site (P a) u impose the following c
 
 The extra test is finite since s must be a subtree of u. The domain is hereditary and contains the inputs.
 
-On calls use the initial pair of states if ranks agree and every pair of iterates with equal ranks at most L. The latter have indices at most L. In any comparison of calls the first split gives a cheaper proof on states of equal rank. Above L every positive iterate has a saturated predecessor. Indeed the only possible partial states are initial partials and F(P), of heights at most M. One step from a partial or bare state has height at most L. Cancel common final steps at high rank. A remaining single positive time would give
+On calls use the initial pair of states if ranks agree and every pair of iterates with equal ranks at most L. Try the latter even if the two initial state ranks differ. Their indices are at most L. In any comparison of calls the first split gives a cheaper proof on states of equal rank. Above L every positive iterate has a saturated predecessor. Indeed the only possible partial states are initial partials and F(P), of heights at most M. One step from a partial or bare state has height at most L. Cancel common final steps at high rank. A remaining single positive time would give
 
     B[t] ≡ V[s],         r(t)=r(s)+δ(V)−ℓ>r(s)>M,
 
@@ -72,9 +72,9 @@ Check only new sites. Write D(a)=a a. A non-call expansion has children D(a) and
 
 For saturated u there are no further sites. If u is partial, h(u)≤M. In the expression on y and d from test 2 we substitute u and D(a). Each newly joined application has saturated value. Its operator is partial only at a literal u=P z, with h(z)<M. The last argument has height at most L and if partial must be u. Hence all sites meet their bounds, including calls when z=P.
 
-For bare u=P the colors are the actual classes. Apart from sites inside D(a), a new site must come from (y p) q. The substituted p,q have heights at most L and any part without d has height at most b. Test 2 gives precisely the required exceptions. A stored input exceeding M occurs only with two saturated data. A partial last argument is small. If the stored input is P, the new call has state of height at most L. This proves non-call closure.
+For bare u=P in this non-call, a≠P and h(a)≤M. The whole B(a,P) has height at most M+b=L. The colors are the actual classes. Apart from sites inside D(a), a new site must come from (y p) q. The substituted p,q have heights at most L and any part without d has height at most b. Test 2 gives precisely the required exceptions. A stored input exceeding M occurs only with two saturated data. A partial last argument is small. If the stored input is P, the new call has state of height at most L. This proves non-call closure.
 
-In a requested step s to F(s) with r(F(s))≤L, height grows by at most b while rank increases by at least one. Thus h(s)≤L+b r(s) propagates and the entire new word has height at most L+bL≤H. At bare s all new parts have height at most b. A partial s has height at most M. For non-bare s every application of the grammar is saturated, including every C base. Outside the bases a new site needs a partial s in operator position and is bounded as above, now with d=R. At every new C(V) the argument V[s] has rank r(s)+δ(V)≤L+b. For V=y it is s itself. Otherwise V[s] is saturated with
+In a requested step s to F(s) with r(F(s))≤L, height grows by at most b while rank increases by at least one. Thus h(s)≤L+b r(s) propagates and the entire new word has height at most L+bL≤H. At bare s=P, the entire F(P)=B(P,P) has height b, so every new part is small. Here R=D(P) is partial. We do not use test 2 in this case. A partial s has height at most M. For non-bare s, each C(V) gives the saturated word R V[s]. Its internal operator R is partial. We check these calls separately below. All other joins of the grammar have saturated value. A new site at such a join needs a partial s in operator position and is bounded as above. At every new C(V) the argument V[s] has rank r(s)+δ(V)≤L+b. For V=y it is s itself. Otherwise V[s] is saturated with
 
     h(V[s])≤h(s)+b≤L+b r(V[s]).
 
@@ -90,4 +90,4 @@ Let A=y C(y) and B=(y C(y)) C(A). Now ℓ=2 and δ(A)=1, violating test 1. For a
 
 Here C(y) is a proper subterm of C(A). This refutes the unrestricted subterm lemma. It does not refute decidability for this B.
 
-For test 2 take B=y C((y C(y)) y). With u=P and a saturated of height M, for example a left comb of height M, a non-call expansion creates the site (P (D(a) P)) P. The stored input has height M+2 and the other input is bare. The site condition fails. The finite domain proof covers neither this failure nor arbitrary binary letters. The theorem is ordinary mathematics, outside Lean.
+For test 2 take B=y C((y C(y)) y). With u=P and a saturated of height M, for example a left comb of height M, a non-call expansion creates the site (P (D(a) P)) P. The stored input has height M+2 and the other input is bare. The site condition fails. The finite domain proof covers neither this failure nor arbitrary binary letters. The decision theorem is ordinary mathematics. The [subterm lemma](../formal/FrontierResearch/SoleSubterm.lean#L244) and the [first counterexample](../formal/FrontierResearch/SoleSubterm.lean#L297) are now in Lean.

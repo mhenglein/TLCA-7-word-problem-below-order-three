@@ -8,7 +8,7 @@
 
 **What changed.** [Lean now checks the simulation](formal/FrontierResearch/PairTape.lean) from any supplied binary Turing table to both two-letter comparisons. The same letter X does two jobs. With T it computes the next state. With itself it repeats the computation. Even [comparing consecutive inputs](research/claims/C082.md) is as hard as the halting problem.
 
-**One fixed binary letter remains open.** The gap is comparing two divergent inputs for [the remaining non-erasing letters](research/questions/Q005.md). The [one-letter paper](output/pdf/sole.pdf) gives three Lean-checked decisions for P x y = (x x) B(x,y). The [latest](formal/FrontierResearch/SoleSiteDecide.lean#L73) bounds height only where an argument can change. Separate ordinary proofs cover [all left-associated bodies](research/claims/C096.md), [some nested arguments](research/claims/C097.md) and [nested calls on trees of the current state](research/claims/C102.md).
+**One fixed binary letter remains open.** The gap is comparing two divergent inputs for [the remaining non-erasing letters](research/questions/Q005.md). The [one-letter paper](output/pdf/sole.pdf) gives three Lean-checked decisions for P x y = (x x) B(x,y). The [latest](formal/FrontierResearch/SoleSiteDecide.lean#L73) bounds height only where an argument can change. The [new four-page paper](output/pdf/subterm.pdf) handles [nested calls under two syntax tests](research/claims/C105.md). Lean checks [the key inequality](formal/FrontierResearch/SoleSubterm.lean#L244). The finite search for this class has an ordinary proof.
 
 ## Why two letters work
 
@@ -34,7 +34,7 @@ Use Python 3.12 and Lean with Lake 4.33.1. No external Lean packages are needed.
 python3.12 scripts/check_formal.py
 ```
 
-For a clean run with experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See the [combined receipt](results/transfer-check.json), [replay record](research/approaches/A169.md) and [exact axiom sets](formal/audit.json).
+For a clean run with experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See the [combined receipt](results/subterm-check.json), [replay record](research/approaches/A192.md) and [exact axiom sets](formal/audit.json).
 
 ## Papers and build instructions
 
@@ -45,6 +45,7 @@ The main paper gives the result and the two uses of X on page 1. Pages 2–3 pro
 | **Two fixed binary combinators suffice for an undecidable word problem** | [LaTeX](paper/tlca7.tex) | [PDF](output/pdf/tlca7.pdf) |
 | A Turing table on two counters | [LaTeX](paper/minsky-1967.tex) | [PDF](output/pdf/minsky-1967.pdf) |
 | Comparing one recursive binary combinator · working paper | [LaTeX](paper/sole.tex) | [PDF](output/pdf/sole.pdf) |
+| Nested calls in a one-letter word problem · working paper | [LaTeX](paper/subterm.tex) | [PDF](output/pdf/subterm.pdf) |
 | Three fixed binary combinators suffice for an undecidable word problem | [LaTeX](paper/three.tex) | [PDF](output/pdf/three.pdf) |
 | Four proof rules for equality below order three | [LaTeX](paper/head.tex) | [PDF](output/pdf/head.pdf) |
 | Two names for equality below order three | [LaTeX](paper/two.tex) | [PDF](output/pdf/two.pdf) |
@@ -63,7 +64,7 @@ export SOURCE_DATE_EPOCH=1797120000
 tectonic -Z deterministic-mode -o "$out" paper/tlca7.tex
 ```
 
-To build all twelve, replace the last command with `for f in paper/*.tex; do tectonic -Z deterministic-mode -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. The [publication check](reviews/edge-publication.md) compares the rendered pages, text and links with the tracked PDFs.
+For the new working paper, use `paper/subterm.tex` in the same command. To build all thirteen, replace the last command with `for f in paper/*.tex; do tectonic -Z deterministic-mode -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. See the [earlier publication check](reviews/edge-publication.md) and [nested-call readback](reviews/subterm-publication.md).
 
 ## Research history
 

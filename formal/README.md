@@ -2,13 +2,15 @@
 
 From the repository root run `python3.12 scripts/check_formal.py` with Lean and Lake 4.33.1 on PATH. This uses Lean core and the standard distribution. No external Lean package is needed.
 
-The [formal check](../research/approaches/A169.md) covers 1,749 named declarations and 119 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
+The [formal check](../research/approaches/A192.md) covers 1,774 named declarations and 120 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
 
 ## A proof rule on the full alphabet
 
 [CostTransfer.backwards](FrontierResearch/CostTransfer.lean#L129) keeps the index of a counted comparison when pulling it back along [weak reductions](FrontierResearch/WeakOpen.lean#L14) of either or both words. Both paths may contract inside arguments. The result holds for open words, including duplication and erasure. The [nested-call decision](../research/claims/C100.md) uses this lemma and an ordinary argument for a finite set of comparisons.
 
 ## One fixed letter
+
+[SoleSubterm.separate](FrontierResearch/SoleSubterm.lean#L244) proves the obstruction for a context and one of its proper subterms. The letter, grammar, strict rank threshold and saturation assumptions are given in [C104](../research/claims/C104.md). This includes open words using only that atom and variables. See the [equal-rank example](FrontierResearch/SoleSubterm.lean#L265) and [conversion that breaks the weakened lemma](FrontierResearch/SoleSubterm.lean#L297). The [four-page article](../output/pdf/subterm.pdf) also proves a decision under two tests. The second test and the finite search for this grammar are outside Lean.
 
 [SoleSiteDecide.correct](FrontierResearch/SoleSiteDecide.lean#L73) compares arbitrary closed trees for P x y = (x x) B(x,y) under the three [literal subtree tests](FrontierResearch/SoleSite.lean#L24). First check `Clean B` using its decidable instance. Follow left children from the root to verify that B is an application with leftmost leaf y. Let d be [levels B](FrontierResearch/SoleMixedBound.lean#L24) minus one. Call `SoleSiteDecide.compare B d s t`. The theorem requires `FromY B (d+1)`. It gives no guarantee for a mismatched d or failed syntax test.
 
