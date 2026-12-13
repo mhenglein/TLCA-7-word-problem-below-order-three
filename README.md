@@ -8,7 +8,7 @@ Can one algorithm decide βη equality of **all mixtures** of proper unary and b
 
 The [four-page paper and proof appendix](output/pdf/erasing.pdf) give a mathematical decision procedure for all unary atoms together with all binary atoms that ignore one argument. The procedure handles divergent inputs. See the [independent reading](reviews/eraser-paper.md) and [Python comparator](experiments/erasing/README.md). The finite tests cover examples. This extension has no Lean proof yet.
 
-The [Lark argument](notes/2026-12-13-lark.md) proposes a comparison when L x y = x (y y) is also allowed anywhere. It tracks how often the next argument is applied to itself. Other two-variable patterns remain open here. For example F x y = y x makes the new argument the operator. The [orbit lemma](notes/2026-12-13-orbits.md) gives a separate test for an undecidability approach.
+The [Lark argument](notes/2026-12-13-lark.md) proposes a comparison when L x y = x (y y) is also allowed anywhere. It tracks how often the next argument is applied to itself. The [reversal extension](notes/2026-12-13-flip.md) adds F x y = y x. The next argument can then become the operator. Both are ordinary proof candidates. Even this larger algorithm leaves out x y ↦ x y y. The [orbit lemma](notes/2026-12-13-orbits.md) gives a separate test for an undecidability approach.
 
 ## A checked control
 
