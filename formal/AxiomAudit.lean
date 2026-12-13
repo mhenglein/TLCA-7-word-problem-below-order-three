@@ -99,6 +99,10 @@ import FrontierResearch.SoleDecide
 import FrontierResearch.SoleTower
 import FrontierResearch.SoleEdge
 import FrontierResearch.SoleEdgeDecide
+import FrontierResearch.SoleSiteGraph
+import FrontierResearch.SoleSite
+import FrontierResearch.SoleSiteEnds
+import FrontierResearch.SoleSiteDecide
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -1795,3 +1799,41 @@ import FrontierResearch.SoleEdgeDecide
 #print axioms FrontierResearch.SoleEdgeDecide.correct
 #print axioms FrontierResearch.SoleEdgeDecide.grow_yes
 #print axioms FrontierResearch.SoleEdgeDecide.grow_no
+#print axioms FrontierResearch.SoleSiteGraph.cert_rank
+#print axioms FrontierResearch.SoleSiteGraph.above
+#print axioms FrontierResearch.SoleSiteGraph.expose
+#print axioms FrontierResearch.SoleSiteGraph.direct
+#print axioms FrontierResearch.SoleSiteGraph.certified
+#print axioms FrontierResearch.SoleSiteGraph.complete
+#print axioms FrontierResearch.SoleSite.Site.short
+#print axioms FrontierResearch.SoleSite.Good.small
+#print axioms FrontierResearch.SoleSite.Good.parts
+#print axioms FrontierResearch.SoleSite.Good.site
+#print axioms FrontierResearch.SoleSite.applyBody
+#print axioms FrontierResearch.SoleSite.nonleaf
+#print axioms FrontierResearch.SoleSite.leaf
+#print axioms FrontierResearch.SoleSite.equal_tips
+#print axioms FrontierResearch.SoleSite.nonbare
+#print axioms FrontierResearch.SoleSite.dupGood
+#print axioms FrontierResearch.SoleSiteEnds.onlyY
+#print axioms FrontierResearch.SoleSiteEnds.pure_height
+#print axioms FrontierResearch.SoleSiteEnds.bare_child
+#print axioms FrontierResearch.SoleSiteEnds.bare_call
+#print axioms FrontierResearch.SoleSiteEnds.bare
+#print axioms FrontierResearch.SoleSiteEnds.onlyX
+#print axioms FrontierResearch.SoleSiteEnds.call_op
+#print axioms FrontierResearch.SoleSiteEnds.advance
+#print axioms FrontierResearch.SoleSiteEnds.iterates
+#print axioms FrontierResearch.SoleSiteDecide.space
+#print axioms FrontierResearch.SoleSiteDecide.Fits.small
+#print axioms FrontierResearch.SoleSiteDecide.Fits.call
+#print axioms FrontierResearch.SoleSiteDecide.next_rank
+#print axioms FrontierResearch.SoleSiteDecide.domain
+#print axioms FrontierResearch.SoleSiteDecide.correct
+#print axioms FrontierResearch.SoleSiteDecide.unary
+#print axioms FrontierResearch.SoleSiteDecide.chain_clean
+#print axioms FrontierResearch.SoleSiteDecide.uniform
+#print axioms FrontierResearch.SoleSiteDecide.mixed
+#print axioms FrontierResearch.SoleSiteDecide.forbidden
+#print axioms FrontierResearch.SoleSiteDecide.yes
+#print axioms FrontierResearch.SoleSiteDecide.no
