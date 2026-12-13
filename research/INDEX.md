@@ -198,6 +198,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-history
   - Next: Formalize the open and mixed statements with the same output order.
 
+- [A049: Formal comparison of recursive calls with outputs](../research/approaches/A049.md) (completed)
+  - Owner: Codex TLCA-7-history-formal
+  - Next: Use the theorem to verify a mixed family decision algorithm.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -363,6 +367,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C041: Agreement of every earlier output for recursive calls](../research/claims/C041.md) (supported)
   - Owner: Codex TLCA-7-history
   - Next: Test when the witness can be eliminated by injectivity of an update.
+
+- [C042: A Lean criterion for recursive updates and their output lists](../research/claims/C042.md) (established)
+  - Owner: Codex TLCA-7-history-formal
+  - Next: Keep all counts and output comparisons explicit in later applications.
 
 ## Experiments
 
