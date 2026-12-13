@@ -194,6 +194,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-stride
   - Next: Look for an unbounded sequence of periods forced by one input.
 
+- [A048: A recursive step with any list of outputs](../research/approaches/A048.md) (completed)
+  - Owner: Codex TLCA-7-history
+  - Next: Formalize the open and mixed statements with the same output order.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -355,6 +359,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C040: Skipping updates detects synchronized failure](../research/claims/C040.md) (supported)
   - Owner: Codex TLCA-7-stride
   - Next: Extend the reduction if the original head occurs in the update.
+
+- [C041: Agreement of every earlier output for recursive calls](../research/claims/C041.md) (supported)
+  - Owner: Codex TLCA-7-history
+  - Next: Test when the witness can be eliminated by injectivity of an update.
 
 ## Experiments
 

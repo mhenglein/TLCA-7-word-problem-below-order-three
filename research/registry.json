@@ -1875,6 +1875,45 @@
       "reviews": [
         "reviews/stride.md"
       ]
+    },
+    {
+      "id": "A048",
+      "title": "A recursive step with any list of outputs",
+      "status": "completed",
+      "path": "research/approaches/A048.md",
+      "owner": "Codex TLCA-7-history",
+      "next_step": "Formalize the open and mixed statements with the same output order.",
+      "depends_on": [
+        "C019",
+        "C006",
+        "C011"
+      ],
+      "evidence": [
+        "notes/2026-12-13-history.md"
+      ],
+      "reviews": [
+        "reviews/history.md"
+      ]
+    },
+    {
+      "id": "C041",
+      "title": "Agreement of every earlier output for recursive calls",
+      "status": "supported",
+      "path": "research/claims/C041.md",
+      "owner": "Codex TLCA-7-history",
+      "next_step": "Test when the witness can be eliminated by injectivity of an update.",
+      "depends_on": [
+        "A048",
+        "C019",
+        "C006",
+        "C011"
+      ],
+      "evidence": [
+        "notes/2026-12-13-history.md"
+      ],
+      "reviews": [
+        "reviews/history.md"
+      ]
     }
   ]
 }
