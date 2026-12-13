@@ -76,4 +76,8 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 
 ## A limit on transferring Statman's larger language
 
-[C014](research/claims/C014.md) excludes the operation λx y.y H x on an arbitrary input for every fixed closed H, including Statman's false selector. The [proof](notes/2026-12-13-live-input.md) allows H to diverge. It also gives a comparison for two inputs with witnesses that a test can recover their fresh argument exactly. See [review](reviews/live-input.md) and [issue 41](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/41). This does not exclude a successor that works only on closed encodings.
+[C014](research/claims/C014.md) excludes the operation λx y.y H x on an arbitrary input for every fixed closed H, including Statman's false selector. The [proof](notes/2026-12-13-live-input.md) allows H to diverge. It also gives a comparison for two inputs with witnesses that a test can recover their fresh argument exactly. See [review](reviews/live-input.md) and [issue 41](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/41). This does not by itself exclude a successor on closed encodings. See C015 below for the specific numerals in CMU 88-33.
+
+## Which closed numerals can be represented?
+
+[C015](research/claims/C015.md) proposes that the [Barendregt numerals in CMU 88-33](sources/bibliography.md) admit a proper mixed representation exactly at zero and one. This would rule out the particular closed successor route in [issue 43](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/43). The argument covers every allowed word as a candidate representation. It does not exclude other encodings or settle the word problem.

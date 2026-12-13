@@ -70,6 +70,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-live-input
   - Next: Test the successor only on closed numeral encodings.
 
+- [A017: Testing the closed Barendregt numerals](../research/approaches/A017.md) (completed)
+  - Owner: Codex TLCA-7-numeral
+  - Next: Test other representations against the identity condition.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -127,6 +131,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C014: Exclusion of the literal HOT successor](../research/claims/C014.md) (supported)
   - Owner: Codex TLCA-7-live-input
   - Next: Test the successor only on closed numeral encodings.
+
+- [C015: Closed Barendregt numerals in the full alphabet](../research/claims/C015.md) (supported)
+  - Owner: Codex TLCA-7-numeral
+  - Next: Test other representations against the identity condition.
 
 ## Experiments
 
