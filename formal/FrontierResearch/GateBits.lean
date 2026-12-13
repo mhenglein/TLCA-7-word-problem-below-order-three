@@ -2,8 +2,8 @@ import FrontierResearch.TowerProducts
 
 /-! A gate is just a Shape. At a fork we apply the left result to the right
 result. Every closed word used as a constant must be made from the input. -/
-namespace FrontierResearch.Gate
-open Head WeakOpen Tower
+namespace FrontierResearch.GateBits
+open Head WeakOpen TowerProducts
 
 def Gives (z : W) (u : Shape) (a : W) := Path (u.fill W.ap z) a
 
@@ -100,4 +100,4 @@ theorem lower_ok (q : Gives z u (bit b)) (p : Gives z v (g i)) (k)
     · rw [show i-(k+1) = i-k-1 by omega]
       exact down q (ih (by omega)) (by simp; omega)
 
-end FrontierResearch.Gate
+end FrontierResearch.GateBits

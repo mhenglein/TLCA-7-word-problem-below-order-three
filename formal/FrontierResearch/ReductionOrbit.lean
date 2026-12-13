@@ -4,11 +4,11 @@ import FrontierResearch.Orbit
 
 /-! From two high table orbits to one equation. The necessary direction
 uses the full lambda criterion, including arbitrary eta steps. -/
-namespace FrontierResearch.Reduction
-open Lambda Head WeakOpen Height Tower
+namespace FrontierResearch.ReductionOrbit
+open Lambda Head WeakOpen Heights TowerProducts TowerForms
 
 def program (t : Table) : Orbit.Program :=
-  ⟨(Gate.compile t).fill Body.fork .y, []⟩
+  ⟨(GateCompiler.compile t).fill Body.fork .y, []⟩
 
 def word (t : Table) (n : Nat) := (program t).input (seed n)
 
@@ -24,7 +24,7 @@ theorem last (p : Orbit.Program) (s : W) (i : Nat) :
   | zero => rfl
   | succ i ih => exact ih (p.next s)
 
-theorem simulate {t : Table} {n : Nat} (h : ∀ i, Gate.limit t ≤ t.orbit n i) (i : Nat) :
+theorem simulate {t : Table} {n : Nat} (h : ∀ i, GateCompiler.limit t ≤ t.orbit n i) (i : Nat) :
     Path ((program t).state i (closed (seed n))) (g (t.orbit n i)) := by
   induction i with
   | zero =>
@@ -33,12 +33,12 @@ theorem simulate {t : Table} {n : Nat} (h : ∀ i, Gate.limit t ≤ t.orbit n i)
   | succ i ih =>
     rw [last, Table.orbit]
     unfold Orbit.Program.next
-    rw [show (program t).update = (Gate.compile t).fill Body.fork .y from rfl, substitute]
-    exact (ih.fill _).trans (Gate.compile_ok _ _ (h i))
+    rw [show (program t).update = (GateCompiler.compile t).fill Body.fork .y from rfl, substitute]
+    exact (ih.fill _).trans (GateCompiler.compile_ok _ _ (h i))
 
 /-- Arbitrary intermediate lambda terms, and two independent iteration counts. -/
 theorem orbit_iff {t : Table} {a b : Nat}
-    (ha : ∀ i, Gate.limit t ≤ t.orbit a i) (hb : ∀ j, Gate.limit t ≤ t.orbit b j) :
+    (ha : ∀ i, GateCompiler.limit t ≤ t.orbit a i) (hb : ∀ j, GateCompiler.limit t ≤ t.orbit b j) :
     Equal (word t a) (word t b) ↔ ∃ i j, t.orbit a i = t.orbit b j := by
   unfold word
   rw [(program t).independent_mixed rfl]
@@ -77,7 +77,7 @@ theorem word_letters (t : Table) (n : Nat) : alphabet t (word t n) := by
     | x => rfl
     | fork _ _ l _ => simp only [Shape.fill, occurs, l, Bool.true_or]
   have p : alphabet t (.binary (program t).code) :=
-    ⟨.inr (.inr rfl), rfl, uses (Gate.compile t)⟩
+    ⟨.inr (.inr rfl), rfl, uses (GateCompiler.compile t)⟩
   exact ⟨⟨p,p⟩, data_letters t n⟩
 
-end FrontierResearch.Reduction
+end FrontierResearch.ReductionOrbit
