@@ -1024,6 +1024,65 @@
       "reviews": [
         "reviews/names.md"
       ]
+    },
+    {
+      "id": "A027",
+      "title": "When does the whole comparison graph close?",
+      "status": "completed",
+      "path": "research/approaches/A027.md",
+      "owner": "Codex TLCA-7-bounded-reducts",
+      "next_step": "Test which previously supplied variables can survive at a return to a ready word.",
+      "depends_on": [
+        "C019",
+        "C022"
+      ],
+      "evidence": [
+        "notes/2026-12-13-bounded-reducts.md"
+      ],
+      "reviews": [
+        "reviews/bounded-reducts.md"
+      ]
+    },
+    {
+      "id": "C023",
+      "title": "A finite comparison when beta reduct sizes are bounded",
+      "status": "supported",
+      "path": "research/claims/C023.md",
+      "owner": "Codex TLCA-7-bounded-reducts",
+      "next_step": "Test which previously supplied variables can survive at a return to a ready word.",
+      "depends_on": [
+        "A027"
+      ],
+      "evidence": [
+        "notes/2026-12-13-bounded-reducts.md"
+      ],
+      "reviews": [
+        "reviews/bounded-reducts.md"
+      ]
+    },
+    {
+      "id": "E008",
+      "title": "Concrete checks for name comparisons",
+      "status": "completed",
+      "path": "experiments/records/E008.md",
+      "owner": "Codex TLCA-7-names-check",
+      "next_step": "Test new examples that require information at unready applications.",
+      "depends_on": [
+        "C022",
+        "C021",
+        "E007"
+      ],
+      "evidence": [
+        "experiments/names/README.md",
+        "experiments/names/names.py",
+        "experiments/names/controls.py",
+        "experiments/names/check_names.py",
+        "experiments/states/blocks.py",
+        "experiments/states/check_states.py",
+        "experiments/states/examples.py",
+        "results/names.json"
+      ],
+      "reviews": []
     }
   ]
 }
