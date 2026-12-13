@@ -42,11 +42,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-lark
   - Next: Test an incoming argument in operator position.
 
+- [A010: The incoming argument as operator](../research/approaches/A010.md) (completed)
+  - Owner: Codex TLCA-7-flip
+  - Next: Test general two-variable bodies beyond a single incoming application.
+
+- [A011: Church-Rosser for unrestricted beta-eta conversion](../research/approaches/A011.md) (completed)
+  - Owner: Codex TLCA-7-church-rosser
+  - Next: Use the mixed join criterion to check any general decision argument.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
   - Owner: Codex TLCA-7-unary
-  - Next: Test the partial binary head obstruction.
+  - Next: Use the mixed join criterion to check any general decision argument.
 
 - [C002: Terminal atoms under mixed weak reduction](../research/claims/C002.md) (established)
   - Owner: Codex TLCA-7-origins
@@ -76,6 +84,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-lark
   - Next: Test an incoming argument in operator position.
 
+- [C009: Application reversal alongside Lark and erasers](../research/claims/C009.md) (supported)
+  - Owner: Codex TLCA-7-flip
+  - Next: Test general two-variable bodies beyond a single incoming application.
+
 ## Experiments
 
 - [E001: Independent beta steps for the eraser comparison](../experiments/records/E001.md) (completed)
@@ -85,6 +97,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E002: Independent beta steps for mixed Lark comparison](../experiments/records/E002.md) (completed)
   - Owner: Codex TLCA-7-lark-check
   - Next: Check an extension with the new argument in operator position.
+
+- [E003: Independent beta steps with application reversal](../experiments/records/E003.md) (completed)
+  - Owner: Codex TLCA-7-flip-check
+  - Next: Check two live occurrences on the left spine.
 
 ## Questions
 

@@ -151,7 +151,7 @@ up to bound names by inspection of the outer constructor and the shape.
 
 By the Church-Rosser theorem for untyped $\beta\eta$ reduction
 (Hindley and Seldin, \emph{Lambda-Calculus and Combinators}, 2008,
-Theorem 7.13 and its conversion consequence), convertible lambda terms
+Theorem 7.13 and Corollary 7.16.1), convertible lambda terms
 have a common forward reduct. Apply the one-step argument at every step on
 both paths. Injectivity gives one word $z$ at their common endpoint up to renaming bound variables,
 so both original codes equal $C(R(z))$.
@@ -159,23 +159,24 @@ Together with readback this proves the theorem.
 
 \parthead{What the kernel checks}
 
-\lean{FrontierResearch/Lambda}{unary\_join} proves that the test accepts
-exactly when the translations have a common $\beta\eta$ reduct.
-\lean{FrontierResearch/Lambda}{unary\_sound} proves acceptance implies
-unrestricted conversion. The general Church-Rosser implication from
-conversion to a common reduct is used in this paper, outside that check.
+\lean{FrontierResearch/ChurchRosser}{unary\_equal} proves that the test
+accepts exactly when the translations are convertible. It combines
+\lean{FrontierResearch/Lambda}{unary\_join}, the common-reduct criterion,
+with \lean{FrontierResearch/ChurchRosser}{convert\_iff\_join} for all
+untyped lambda terms, including open terms.
 
-For the forward half of the common-reduct statement the formal proof
-also constructs a join without calling general confluence. A parallel
-step keeps an atom, steps both children, or contracts $a\,u$ to $a[v]$
-after stepping $u$ to $v$ in parallel. Develop a word recursively by
-contracting every original redex in this way. Each parallel reduct steps
-in parallel to that development. At a root redex the reduct either
-kept the root and can now contract it, or contracted it and can step
-each copy of the argument. Otherwise step the children. This triangle
-gives diamonds. Pasting diamonds along finite paths gives confluence,
-so unary conversion gives a common reduct. Parallel steps serialize by
-first stepping the children and then contracting the selected root.
+The latter proof uses parallel contraction. Reduce both children together,
+or contract a root $\beta$ redex after reducing its body and argument in
+parallel. A root $\eta$ contraction can reduce the retained function in
+parallel. Any two such steps from one term can be joined in one parallel
+step per side. Induct on the number of constructors. For the overlap in
+$(\lambda x.f\,x)\,u$ with $x$ fresh for $f$, both routes are parallel
+steps from the smaller $f\,u$. This includes a contraction inside
+$f\,x$ when $f$ is a lambda. For the corresponding overlap below the
+binder alone, the inner contraction gives a parallel reduct of $f$
+after renaming the binder. The other cases use the inductions on the
+children and compatibility with substitution. Since parallel steps
+serialize, pasting these diamonds along paths gives confluence.
 
 \parthead{The missing mixed case}
 

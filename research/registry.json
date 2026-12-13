@@ -36,9 +36,10 @@
       "status": "established",
       "path": "research/claims/C001.md",
       "owner": "Codex TLCA-7-unary",
-      "next_step": "Test the partial binary head obstruction.",
+      "next_step": "Use the mixed join criterion to check any general decision argument.",
       "depends_on": [
-        "A002"
+        "A002",
+        "A011"
       ],
       "evidence": [
         "formal/FrontierResearch.lean",
@@ -46,10 +47,14 @@
         "formal/FrontierResearch/Controls.lean",
         "output/pdf/unary.pdf",
         "formal/audit.json",
-        "results/unary-check.json"
+        "results/unary-check.json",
+        "formal/FrontierResearch/Substitution.lean",
+        "formal/FrontierResearch/ChurchRosser.lean",
+        "results/church-rosser-check.json"
       ],
       "reviews": [
-        "reviews/unary.md"
+        "reviews/unary.md",
+        "reviews/church-rosser.md"
       ]
     },
     {
@@ -315,6 +320,74 @@
         "results/lark.json"
       ],
       "reviews": []
+    },
+    {
+      "id": "A010",
+      "title": "The incoming argument as operator",
+      "status": "completed",
+      "path": "research/approaches/A010.md",
+      "owner": "Codex TLCA-7-flip",
+      "next_step": "Test general two-variable bodies beyond a single incoming application.",
+      "depends_on": [
+        "C008"
+      ],
+      "evidence": [
+        "notes/2026-12-13-flip.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C009",
+      "title": "Application reversal alongside Lark and erasers",
+      "status": "supported",
+      "path": "research/claims/C009.md",
+      "owner": "Codex TLCA-7-flip",
+      "next_step": "Test general two-variable bodies beyond a single incoming application.",
+      "depends_on": [
+        "A010"
+      ],
+      "evidence": [
+        "notes/2026-12-13-flip.md"
+      ],
+      "reviews": [
+        "reviews/flip.md"
+      ]
+    },
+    {
+      "id": "E003",
+      "title": "Independent beta steps with application reversal",
+      "status": "completed",
+      "path": "experiments/records/E003.md",
+      "owner": "Codex TLCA-7-flip-check",
+      "next_step": "Check two live occurrences on the left spine.",
+      "depends_on": [
+        "C009"
+      ],
+      "evidence": [
+        "experiments/flip/compare_flip.py",
+        "experiments/flip/check_flip.py",
+        "results/flip.json"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A011",
+      "title": "Church-Rosser for unrestricted beta-eta conversion",
+      "status": "completed",
+      "path": "research/approaches/A011.md",
+      "owner": "Codex TLCA-7-church-rosser",
+      "next_step": "Use the mixed join criterion to check any general decision argument.",
+      "depends_on": [
+        "A002"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Substitution.lean",
+        "formal/FrontierResearch/ChurchRosser.lean",
+        "results/church-rosser-check.json"
+      ],
+      "reviews": [
+        "reviews/church-rosser.md"
+      ]
     }
   ]
 }

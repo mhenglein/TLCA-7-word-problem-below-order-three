@@ -2,11 +2,12 @@
 
 **The mixed βη problem remains open here.** The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
-The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) separates the formal common-reduct theorem from the general Church-Rosser result used in the paper.
+The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) now proves the full unary comparison in Lean using [general βη Church-Rosser](formal/FrontierResearch/ChurchRosser.lean). The mixed specialization is a common-reduct criterion. It gives no termination test for arbitrary pairs. See [review](reviews/church-rosser.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/28).
 
 - [Exact question](research/problem.md) and [source audit](sources/bibliography.md). The larger HOT language permits constants in bodies.
 - [Lean definitions](formal/FrontierResearch/Lambda.lean) include all mixed inputs. K I is a weak normal form that still consumes an argument. The unary procedure cannot simply freeze such expressions.
-- [Clean proof run](results/unary-check.json) at [2243878](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/224387892de893f0c1d108e8d7ad947c313a50e5) passed 35 tests, 16 exact axiom checks and kernel replay. No registered experiments ran.
+- [Clean run of 59c1f99](results/church-rosser-check.json) passed all 33 named axiom audits, kernel replay and all three finite experiments. The Lean result concerns the unary comparison and the general conversion criterion. The Python fragments have no Lean verification.
+- [First clean proof run](results/unary-check.json) at [2243878](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/224387892de893f0c1d108e8d7ad947c313a50e5) passed 35 tests, 16 exact axiom checks and kernel replay. No registered experiments ran.
 - [Plan](research/PLAN.md) and [index](research/INDEX.md). The next structural question concerns the source of a partially applied binary head and which constants can be recovered from one input.
 
 [Issue 2](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/2) tracks integration from 3c16b2f. See its latest comment for the integrated SHA and release of shared paths.
@@ -48,3 +49,9 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 [C008](research/claims/C008.md) proposes a decision procedure when L x y = x (y y) can occur anywhere together with all unary and erasing binary atoms. The [argument](notes/2026-12-13-lark.md) extends the eraser tables. [Issue 16](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/16) and [issue 21](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/21) track the proof and its reading. This is outside Lean. The earlier G G test is now a special case for a = y y. General two-variable heads remain open here, even the extension of this method by F x y = y x.
 
 [The executable Lark comparison](experiments/lark/README.md) passed [E002](experiments/records/E002.md) on 10,711 one-step contractions and 484 normal pairs. This is finite evidence for C008. [Issue 22](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/22) records the clean run. The [next test](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/23) places the new argument in operator position.
+
+## Application reversal
+
+[C009](research/claims/C009.md) proposes a comparison for arbitrary mixtures with F x y = y x and Lark. It replaces the previous lookup with an induction on the number of V wrappers and the leading constant depth. For b x = x x x and w = λy.y (λz.b), w w reduces to b. Thus b w may call itself. The [argument](notes/2026-12-13-flip.md) handles this cycle by an inert equation. See [review](reviews/flip.md) and [issue 23](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/23). This is a mathematical proof candidate. It leaves arbitrary two-variable bodies open.
+
+[E003](experiments/records/E003.md) exercises the [stack comparator](experiments/flip/README.md). The direct lambda check covers 16,352 contractions and 961 normal pairs. The table check covers 5,120 stack entries and shares operations with the implementation. These are finite tests. [Issue 27](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/27) records clean verification.

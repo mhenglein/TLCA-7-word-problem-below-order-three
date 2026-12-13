@@ -163,6 +163,95 @@
       "name": "FrontierResearch.Origins.Stack.normal",
       "module": "FrontierResearch.Origins",
       "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Substitution.lift_lift",
+      "module": "FrontierResearch.Substitution",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Substitution.cancel",
+      "module": "FrontierResearch.Substitution",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Substitution.subst_subst",
+      "module": "FrontierResearch.Substitution",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ChurchRosser.Red.substituting",
+      "module": "FrontierResearch.ChurchRosser",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ChurchRosser.lower",
+      "module": "FrontierResearch.ChurchRosser",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ChurchRosser.eta_body",
+      "module": "FrontierResearch.ChurchRosser",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ChurchRosser.diamond",
+      "module": "FrontierResearch.ChurchRosser",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ChurchRosser.confluence",
+      "module": "FrontierResearch.ChurchRosser",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ChurchRosser.convert_iff_join",
+      "module": "FrontierResearch.ChurchRosser",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ChurchRosser.mixed_iff_join",
+      "module": "FrontierResearch.ChurchRosser",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.ChurchRosser.unary_equal",
+      "module": "FrontierResearch.ChurchRosser",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

@@ -1,5 +1,6 @@
 import FrontierResearch.Origins
 import FrontierResearch.Controls
+import FrontierResearch.ChurchRosser
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -23,3 +24,14 @@ import FrontierResearch.Controls
 #print axioms FrontierResearch.Origins.classify
 #print axioms FrontierResearch.Origins.unique_nf
 #print axioms FrontierResearch.Origins.Stack.normal
+#print axioms FrontierResearch.Substitution.lift_lift
+#print axioms FrontierResearch.Substitution.cancel
+#print axioms FrontierResearch.Substitution.subst_subst
+#print axioms FrontierResearch.ChurchRosser.Red.substituting
+#print axioms FrontierResearch.ChurchRosser.lower
+#print axioms FrontierResearch.ChurchRosser.eta_body
+#print axioms FrontierResearch.ChurchRosser.diamond
+#print axioms FrontierResearch.ChurchRosser.confluence
+#print axioms FrontierResearch.ChurchRosser.convert_iff_join
+#print axioms FrontierResearch.ChurchRosser.mixed_iff_join
+#print axioms FrontierResearch.ChurchRosser.unary_equal
