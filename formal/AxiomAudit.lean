@@ -10,6 +10,10 @@ import FrontierResearch.CommonName
 import FrontierResearch.Shift
 import FrontierResearch.Disjoin
 import FrontierResearch.Collisions
+import FrontierResearch.Separate
+import FrontierResearch.Three
+import FrontierResearch.Erasure
+import FrontierResearch.Two
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -132,3 +136,52 @@ import FrontierResearch.Collisions
 #print axioms FrontierResearch.Collisions.Plain.passive
 #print axioms FrontierResearch.Collisions.bounded
 #print axioms FrontierResearch.Collisions.no_fixed_range
+#print axioms FrontierResearch.Separate.rename_probe
+#print axioms FrontierResearch.Separate.safe_probe
+#print axioms FrontierResearch.Separate.ready
+#print axioms FrontierResearch.Separate.move
+#print axioms FrontierResearch.Separate.lift
+#print axioms FrontierResearch.Separate.weak
+#print axioms FrontierResearch.Separate.after
+#print axioms FrontierResearch.Three.mapped
+#print axioms FrontierResearch.Three.of_J
+#print axioms FrontierResearch.Three.Domain.initial
+#print axioms FrontierResearch.Three.Domain.parts
+#print axioms FrontierResearch.Three.Domain.step
+#print axioms FrontierResearch.Three.ask_bounded
+#print axioms FrontierResearch.Three.Domain.ask
+#print axioms FrontierResearch.Three.choice
+#print axioms FrontierResearch.Three.H.sound
+#print axioms FrontierResearch.Three.reached_iff
+#print axioms FrontierResearch.Three.mixed_iff
+#print axioms FrontierResearch.Three.Blocks.excludes
+#print axioms FrontierResearch.Three.blocked_iff
+#print axioms FrontierResearch.Three.eta_control
+#print axioms FrontierResearch.Three.negative_control
+#print axioms FrontierResearch.Three.open_counterexample
+#print axioms FrontierResearch.Erasure.remove
+#print axioms FrontierResearch.Erasure.paint_probe
+#print axioms FrontierResearch.Erasure.restore
+#print axioms FrontierResearch.Erasure.extract
+#print axioms FrontierResearch.Erasure.renamed
+#print axioms FrontierResearch.Erasure.keep
+#print axioms FrontierResearch.Erasure.mark_iff
+#print axioms FrontierResearch.Two.bounded_closed
+#print axioms FrontierResearch.Two.bounded_step
+#print axioms FrontierResearch.Two.bounded_parts
+#print axioms FrontierResearch.Two.bounded_check
+#print axioms FrontierResearch.Two.bounded_extra
+#print axioms FrontierResearch.Two.bounded_ask
+#print axioms FrontierResearch.Two.D.sound
+#print axioms FrontierResearch.Two.marks
+#print axioms FrontierResearch.Two.collapse
+#print axioms FrontierResearch.Two.mapped
+#print axioms FrontierResearch.Two.reached_iff
+#print axioms FrontierResearch.Two.mixed_iff
+#print axioms FrontierResearch.Two.Blocks.excludesE
+#print axioms FrontierResearch.Two.Blocks.excludes
+#print axioms FrontierResearch.Two.blocked_iff
+#print axioms FrontierResearch.Two.eta_control
+#print axioms FrontierResearch.Two.illegal_merge
+#print axioms FrontierResearch.Two.bad_marks
+#print axioms FrontierResearch.Two.open_counterexample
