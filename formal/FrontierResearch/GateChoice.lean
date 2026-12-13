@@ -2,8 +2,8 @@ import FrontierResearch.GateReference
 
 /-! Division, residue tests with arbitrarily many digits, and a conditional
 copy of the quotient. No branch inspects a run-time result in Lean. -/
-namespace FrontierResearch.Gate
-open Head WeakOpen Tower
+namespace FrontierResearch.GateChoice
+open Head WeakOpen TowerProducts GateBits GateDigit GateReference
 variable {z : W} {src u : Shape} {n L : Nat} {r : Ref}
 
 def quotient (src : Shape) :=
@@ -89,4 +89,4 @@ theorem mask_ok (p : Gives z src (g n)) (h : 240 ≤ n) (e : At z r L)
     simp only [↓reduceIte] at ans
     rwa [show 7*(n/6)+1-(6*(n/6)-7)+1-8 = n/6+1 by omega] at ans
 
-end FrontierResearch.Gate
+end FrontierResearch.GateChoice

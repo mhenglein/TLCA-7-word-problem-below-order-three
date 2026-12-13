@@ -2,7 +2,7 @@ import FrontierResearch.WeakOpen
 
 /-! Computation by two binary letters. The paths here are directed, and each
 step is a contraction of a saturated letter in an application context. -/
-namespace FrontierResearch.Tower
+namespace FrontierResearch.TowerProducts
 open Lambda Head WeakOpen
 
 def reverseBody := Body.fork .y .x
@@ -221,4 +221,4 @@ theorem testPair {n} (h : 2 ≤ n) :
   · exact six
   · exact .refl _
 
-end FrontierResearch.Tower
+end FrontierResearch.TowerProducts

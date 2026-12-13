@@ -1,8 +1,8 @@
 import FrontierResearch.GateBits
 
 /-! Two overlapping pairs of residues select one base-six digit. -/
-namespace FrontierResearch.Gate
-open Head WeakOpen Tower
+namespace FrontierResearch.GateDigit
+open Head WeakOpen TowerProducts GateBits
 variable {z : W} {src : Shape} {n i : Nat}
 
 def probeAt (src i) := Shape.fork (constG src i) src
@@ -74,4 +74,4 @@ theorem rounded_ok (p : Gives z src (g n)) (h : 240 ≤ n) :
   have a := trim_ok p h 5 (by decide)
   rwa [if_pos (by omega : n%6 ≤ 5), show n-n%6 = 6*(n/6) by omega] at a
 
-end FrontierResearch.Gate
+end FrontierResearch.GateDigit

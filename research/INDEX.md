@@ -262,6 +262,34 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-counter-paper
   - Next: Use the example as a test of an arithmetic comparison.
 
+- [A065: Decide recursive calls by tracking one unbounded length](../research/approaches/A065.md) (completed)
+  - Owner: Codex TLCA-7-drift
+  - Next: Check what changes when an additional fixed binary letter is partly applied.
+
+- [A066: Test an arbitrary binary context applied to reversal](../research/approaches/A066.md) (completed)
+  - Owner: Codex TLCA-7-thrush
+  - Next: Use the recurrence as arithmetic.
+
+- [A067: Synthesize arithmetic from copies of one stack](../research/approaches/A067.md) (completed)
+  - Owner: Codex TLCA-7-six
+  - Next: Apply the table to a machine program.
+
+- [A068: Encode two counters and an extra bit in the stack height](../research/approaches/A068.md) (completed)
+  - Owner: Codex TLCA-7-cm2
+  - Next: Verify the machine and full composition in Lean.
+
+- [A069: Verify directed stack products and conversion in Lean](../research/approaches/A069.md) (completed)
+  - Owner: Codex TLCA-7-towers
+  - Next: Combine with the compiler and simulation.
+
+- [A070: Compile the machine transition into one arithmetic table](../research/approaches/A070.md) (completed)
+  - Owner: Codex TLCA-7-machine
+  - Next: Check the literal partial source semantics and compose.
+
+- [A071: Verify a one-leaf finite table compiler](../research/approaches/A071.md) (completed)
+  - Owner: Codex TLCA-7-gates
+  - Next: Connect to the machine and equation.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -483,6 +511,34 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C055: The fixed closed obstruction for all finite tables in Lean](../research/claims/C055.md) (established)
   - Owner: Codex TLCA-7-counter-formal
   - Next: Test an unbounded representation of prefix length.
+
+- [C056: Eventually periodic or steadily growing argument values on a restricted grammar](../research/claims/C056.md) (supported)
+  - Owner: Codex TLCA-7-drift
+  - Next: Test a new base whose height changes by a nonconstant amount.
+
+- [C057: A definite change of six prefixes into seven and two output bases](../research/claims/C057.md) (supported)
+  - Owner: Codex TLCA-7-thrush
+  - Next: Construct arbitrary residue tests and conditional arithmetic from a single placeholder.
+
+- [C058: Every finite base-six quotient table with positive coefficients is realizable above a bound](../research/claims/C058.md) (supported)
+  - Owner: Codex TLCA-7-six
+  - Next: Check the threshold on the two whole machine runs.
+
+- [C059: A reduction from the CM2 halting problem to unrestricted mixed equality](../research/claims/C059.md) (supported)
+  - Owner: Codex TLCA-7-cm2
+  - Next: Check source equivalence, independent reconstruction and replay.
+
+- [C060: A verified residue test and injectivity of every stack under full conversion](../research/claims/C060.md) (established)
+  - Owner: Codex TLCA-7-towers
+  - Next: Use the separation result for unequal machine states.
+
+- [C061: Adjacent height orbits meet exactly for a halting run with clipped addresses](../research/claims/C061.md) (established)
+  - Owner: Codex TLCA-7-machine
+  - Next: Instantiate the cap with the table compiler limit.
+
+- [C062: Verified construction of circuits computing all high table transitions](../research/claims/C062.md) (established)
+  - Owner: Codex TLCA-7-gates
+  - Next: Check bound preservation under iteration.
 
 ## Experiments
 

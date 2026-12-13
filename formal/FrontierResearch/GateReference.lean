@@ -2,8 +2,8 @@ import FrontierResearch.GateDigit
 
 /-! Growth needs only the low digit, constants and downward shifts.
 It precedes every use of addition. -/
-namespace FrontierResearch.Gate
-open Head WeakOpen Tower
+namespace FrontierResearch.GateReference
+open Head WeakOpen TowerProducts GateBits GateDigit
 variable {z : W} {src u v : Shape} {n L a b : Nat}
 
 structure Ref where
@@ -92,4 +92,4 @@ theorem add_ok (p : Gives z src (g n)) (e : At z r L)
   have ans := s.use (one_ok p) (gtPast (by omega))
   rwa [show L-(L-a-b+6-6)+1-1 = a+b by omega] at ans
 
-end FrontierResearch.Gate
+end FrontierResearch.GateReference

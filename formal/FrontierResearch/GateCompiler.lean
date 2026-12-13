@@ -2,8 +2,8 @@ import FrontierResearch.GateRow
 
 /-! Build a finite Shape by a bounded scan of the table. All choices
 depending on the unknown input are gates in that Shape. -/
-namespace FrontierResearch.Gate
-open Head WeakOpen Tower Height
+namespace FrontierResearch.GateCompiler
+open Head WeakOpen TowerProducts Heights GateBits GateReference GateChoice GateRow
 
 def weight (row : Row) := row.extra + row.add + row.sub
 
@@ -102,4 +102,4 @@ theorem compile_ok (t : Table) (n : Nat) (h : limit t ≤ n) :
   rw [soFar, if_pos (Nat.mod_lt _ (Nat.pow_pos (by decide)))] at result
   exact result
 
-end FrontierResearch.Gate
+end FrontierResearch.GateCompiler

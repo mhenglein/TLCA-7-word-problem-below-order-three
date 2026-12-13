@@ -3,8 +3,8 @@ import FrontierResearch.Separate
 
 /-! Distinguish stack heights against *all* lambda conversions. A test
 variable makes the argument visible even if it has no normal form. -/
-namespace FrontierResearch.Tower
-open Lambda Head Traces Shift
+namespace FrontierResearch.TowerForms
+open Lambda Head Traces Shift TowerProducts
 
 private theorem cancelT {a b} (h : J (.ap T a) (.ap T b)) : J a b := by
   have p := J.split h (.var 0)
@@ -52,4 +52,4 @@ theorem heights (i j) : J (g i) (g j) ↔ i = j := by
 theorem seed_iff (i j) : Equal (seed i) (seed j) ↔ i = j := by
   rw [mixed_iff, closed_seed, closed_seed, heights]
 
-end FrontierResearch.Tower
+end FrontierResearch.TowerForms

@@ -3,8 +3,8 @@ import FrontierResearch.Heights
 
 /-! A mask supplies one plus a selected value. Subtract the extra one
 immediately after adding each copy. This keeps every height positive. -/
-namespace FrontierResearch.Gate
-open Head WeakOpen Tower Height
+namespace FrontierResearch.GateRow
+open Head WeakOpen TowerProducts Heights GateBits GateReference GateChoice
 variable {z : W} {src u v flag : Shape} {n L a w : Nat} {r : Ref} {b : Bool}
 
 def accumulate (src : Shape) (r : Ref) (u v : Shape) : Nat → Shape
@@ -51,4 +51,4 @@ theorem apply_ok (p : Gives z src (g n)) (h : 240 ≤ n) (e : At z r L) (le : 4*
   cases b <;> simp only [Bool.false_eq_true, ↓reduceIte, Bool.toNat_false,
     Bool.toNat_true, Nat.mul_zero, Nat.mul_one, Nat.add_zero, Nat.sub_zero] at ans ⊢ <;> exact ans
 
-end FrontierResearch.Gate
+end FrontierResearch.GateRow
