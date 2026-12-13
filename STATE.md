@@ -59,3 +59,7 @@ The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all u
 ## A limit on decoding
 
 [C010](research/claims/C010.md) bounds the number of different free variables that can appear at the head of an output. Even arbitrary lambda tests of one stored word cannot expose both a and b if only that word mentions them. For example, a uniform pair with both projections would violate this bound. See the [proof](notes/2026-12-13-routing.md), [review](reviews/routing.md) and [issue 30](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/30). This is an ordinary argument for all mixed atoms. A machine simulation on a restricted set of closed configurations remains possible.
+
+## Equality at a common step
+
+[C011](research/claims/C011.md) counts recursive updates by leaving one extra argument after each step. The [proof](notes/2026-12-13-sync.md) works for any body B over x,y. For example, the sequences K, K K, K, ... and K K, K, K K, ... meet at different times but never at the same time. The new comparison separates them. See [review](reviews/sync.md) and [issue 32](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/32). Whether these updates can simulate an undecidable computation is open here.

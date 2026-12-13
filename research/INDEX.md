@@ -54,6 +54,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-routing
   - Next: Test a machine encoding restricted to closed data.
 
+- [A013: Synchronized iteration inside one equality](../research/approaches/A013.md) (completed)
+  - Owner: Codex TLCA-7-sync
+  - Next: Find a simulation or a decision test for closed updates.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -95,6 +99,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C010: Bound on separately observable variable heads](../research/claims/C010.md) (supported)
   - Owner: Codex TLCA-7-routing
   - Next: Test a machine encoding restricted to closed data.
+
+- [C011: Equality at a common update count](../research/claims/C011.md) (supported)
+  - Owner: Codex TLCA-7-sync
+  - Next: Find a simulation or a decision test for closed updates.
 
 ## Experiments
 

@@ -422,6 +422,39 @@
       "reviews": [
         "reviews/routing.md"
       ]
+    },
+    {
+      "id": "A013",
+      "title": "Synchronized iteration inside one equality",
+      "status": "completed",
+      "path": "research/approaches/A013.md",
+      "owner": "Codex TLCA-7-sync",
+      "next_step": "Find a simulation or a decision test for closed updates.",
+      "depends_on": [
+        "A007",
+        "A011"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sync.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C011",
+      "title": "Equality at a common update count",
+      "status": "supported",
+      "path": "research/claims/C011.md",
+      "owner": "Codex TLCA-7-sync",
+      "next_step": "Find a simulation or a decision test for closed updates.",
+      "depends_on": [
+        "A013"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sync.md"
+      ],
+      "reviews": [
+        "reviews/sync.md"
+      ]
     }
   ]
 }
