@@ -2000,6 +2000,57 @@
       "reviews": [
         "reviews/tagged.md"
       ]
+    },
+    {
+      "id": "A051",
+      "title": "Verify the comparator for mixtures of counted binary atoms",
+      "status": "completed",
+      "path": "research/approaches/A051.md",
+      "owner": "Codex TLCA-7-tagged-formal",
+      "next_step": "Test larger families that retain the final argument but use other updates.",
+      "depends_on": [
+        "C019",
+        "C042",
+        "C043"
+      ],
+      "evidence": [
+        "notes/2026-12-13-tagged.md",
+        "formal/FrontierResearch/Tagged.lean",
+        "formal/FrontierResearch/Diagonal.lean",
+        "formal/FrontierResearch/Describe.lean",
+        "formal/FrontierResearch/DecideTagged.lean",
+        "formal/audit.json",
+        "formal/AxiomAudit.lean"
+      ],
+      "reviews": [
+        "reviews/tagged-formal.md"
+      ]
+    },
+    {
+      "id": "C044",
+      "title": "A verified decision procedure for mixed counted binary heads",
+      "status": "established",
+      "path": "research/claims/C044.md",
+      "owner": "Codex TLCA-7-tagged-formal",
+      "next_step": "Distinguish injectivity from an effective comparison of different updates.",
+      "depends_on": [
+        "A051",
+        "C019",
+        "C042",
+        "C043"
+      ],
+      "evidence": [
+        "notes/2026-12-13-tagged.md",
+        "formal/FrontierResearch/Tagged.lean",
+        "formal/FrontierResearch/Diagonal.lean",
+        "formal/FrontierResearch/Describe.lean",
+        "formal/FrontierResearch/DecideTagged.lean",
+        "formal/audit.json",
+        "formal/AxiomAudit.lean"
+      ],
+      "reviews": [
+        "reviews/tagged-formal.md"
+      ]
     }
   ]
 }
