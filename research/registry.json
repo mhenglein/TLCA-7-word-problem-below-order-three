@@ -2114,6 +2114,45 @@
       "reviews": [
         "reviews/shape-recovery.md"
       ]
+    },
+    {
+      "id": "A054",
+      "title": "From arbitrary mixtures to a uniform single-atom question",
+      "status": "completed",
+      "path": "research/approaches/A054.md",
+      "owner": "Codex TLCA-7-shape-reduction",
+      "next_step": "Check a direct algorithm that avoids the pure subroutine.",
+      "depends_on": [
+        "C019",
+        "C041",
+        "C045"
+      ],
+      "evidence": [
+        "notes/2026-12-13-shape-reduction.md"
+      ],
+      "reviews": [
+        "reviews/shape-reduction.md"
+      ]
+    },
+    {
+      "id": "C046",
+      "title": "Comparing mixtures reduces to the uniform single-atom question",
+      "status": "supported",
+      "path": "research/claims/C046.md",
+      "owner": "Codex TLCA-7-shape-reduction",
+      "next_step": "Use the factor result to bound the comparisons between two transformed bases.",
+      "depends_on": [
+        "A054",
+        "C019",
+        "C041",
+        "C045"
+      ],
+      "evidence": [
+        "notes/2026-12-13-shape-reduction.md"
+      ],
+      "reviews": [
+        "reviews/shape-reduction.md"
+      ]
     }
   ]
 }
