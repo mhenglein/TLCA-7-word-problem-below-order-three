@@ -85,7 +85,7 @@ Return to the unrestricted problem. Can full βη comparison be recast exactly a
 
 [A037](approaches/A037.md) explains the collision construction. [Issue 100](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/100) tests a different use of renaming, restricted to times when one side is ready. This avoids assuming that arbitrary open terms can always be tested with a fixed set of names.
 
-[A038](approaches/A038.md) removes unbounded variable names from the proof search by requiring three premises only at a ready side. The covering question is now whether a finite table can express a suitable negative relation on that fixed alphabet. This changes the opening rule, so it leaves Q002 open.
+[A038](approaches/A038.md) removes unbounded variable names from the proof search by requiring three premises only at a ready side. The corresponding finite-table question differs from Q002. [C054](claims/C054.md) answers both negatively.
 
 [A039](approaches/A039.md) checks the guard and every permitted variable label. A further approach separates the task of proving an old variable irrelevant from the task of comparing the words after that variable has been merged. See [issue 104](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/104).
 
@@ -99,7 +99,7 @@ Return to the unrestricted problem. Can full βη comparison be recast exactly a
 
 [A044](approaches/A044.md) explains why two names suffice. Test a fixed finite table against the exact one-word and comparison rules, including a readiness test on either side. Then ask if such tables cover every unequal closed pair.
 
-[Q003](questions/Q003.md) asks for finite certificates for the rules of C035. Use [C038](claims/C038.md) to distinguish failure of a particular table from a counterexample to all finite tables. Test families of pairs forced by a single comparison.
+[Q003](questions/Q003.md) asked for finite certificates for the rules of C035. [C054](claims/C054.md) gives a counterexample to all finite tables. [C038](claims/C038.md) still verifies any given table.
 
 [C041](claims/C041.md) and [C042](claims/C042.md) isolate a synchronized collision with an entire history of output tests. For a final copy of the head and a diagonal update, test whether diagonal cancellation holds throughout the resulting mixed grammar. If so, compare states directly, tracking the size of the input subtree beneath each power.
 
@@ -112,3 +112,7 @@ Return to the unrestricted problem. Can full βη comparison be recast exactly a
 ## Closed products and prefixes
 
 [C051](claims/C051.md) and [C052](claims/C052.md) settle the finite-state question for one nonerasing binary atom. For two letters, unequal lengths can be essential even at equal terminal letters. Do not reject a closed product solely on componentwise comparison of the two lengths along an active path. Test procedures that retain their difference and both suffixes.
+
+## Beyond finite failure tables
+
+[C054](claims/C054.md) closes [Q002](questions/Q002.md) and [Q003](questions/Q003.md). The three-name table has the same obstruction. The earlier successful tests for particular inputs and the positive derivation criteria still hold. Try arbitrary one-variable updates on T, K T and B (K T). Retain an unbounded index for the number of T prefixes. Test whether the index eventually changes by a constant amount or resets, and whether that suffices to compare two orbits.

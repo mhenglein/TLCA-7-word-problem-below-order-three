@@ -250,6 +250,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-balance
   - Next: Generalize the length calculation to nontrivial updates.
 
+- [A062: Two closed conversion classes no finite table separates](../research/approaches/A062.md) (completed)
+  - Owner: Codex TLCA-7-counter
+  - Next: Verify both paths and the table-independent contradiction in Lean.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -338,7 +342,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C022: Exact verification when states carry names](../research/claims/C022.md) (supported)
   - Owner: Codex TLCA-7-names
-  - Next: Test whether repeated returns to a ready word can accumulate arbitrarily many essential names.
+  - Next: Investigate richer representations of failure after C054.
 
 - [C023: A finite comparison when beta reduct sizes are bounded](../research/claims/C023.md) (supported)
   - Owner: Codex TLCA-7-bounded-reducts
@@ -378,7 +382,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C032: Three names suffice at every comparison from closed inputs](../research/claims/C032.md) (supported)
   - Owner: Codex TLCA-7-three
-  - Next: Test coverage for fixed finite states under the modified probe rule.
+  - Next: Investigate richer representations of failure after C054.
 
 - [C033: A finite set of variable names in the Lean comparison](../research/claims/C033.md) (established)
   - Owner: Codex TLCA-7-three-formal
@@ -402,7 +406,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C038: Finite verification of both failures and a necessary infinite path](../research/claims/C038.md) (supported)
   - Owner: Codex TLCA-7-two-tables
-  - Next: Test whether the path obstruction can occur on closed words.
+  - Next: Investigate richer representations of failure after C054.
 
 - [C039: Finite certificates lift through two recursive heads](../research/claims/C039.md) (supported)
   - Owner: Codex TLCA-7-lift-tables
@@ -464,6 +468,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-balance
   - Next: Find a positive comparison for a pair-specific finite obstruction.
 
+- [C054: Two fixed closed conversion classes have no regular separator](../research/claims/C054.md) (supported)
+  - Owner: Codex TLCA-7-counter
+  - Next: Investigate orbit intersection with unbounded integer data.
+
 ## Experiments
 
 - [E001: Independent beta steps for the eraser comparison](../experiments/records/E001.md) (completed)
@@ -512,10 +520,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-states
   - Next: Test states carrying variable names through applications, with the same names shared by both words.
 
-- [Q002: Can every inequality be certified by a table with shared names?](../research/questions/Q002.md) (open)
+- [Q002: Can every inequality be certified by a table with shared names?](../research/questions/Q002.md) (resolved)
   - Owner: Codex TLCA-7-names
-  - Next: Test whether two colors suffice for comparing unready words despite unbounded numbers of variables.
+  - Next: Test an unbounded integer description of the two orbits.
 
-- [Q003: Does every unequal closed pair have a two-name certificate?](../research/questions/Q003.md) (open)
+- [Q003: Does every unequal closed pair have a two-name certificate?](../research/questions/Q003.md) (resolved)
   - Owner: Codex TLCA-7-two-tables
-  - Next: Force a family of comparisons needing infinitely many states, or prove coverage.
+  - Next: Test an unbounded integer description of the two orbits.
