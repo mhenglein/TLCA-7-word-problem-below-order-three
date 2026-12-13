@@ -1961,6 +1961,45 @@
       "reviews": [
         "reviews/history-formal.md"
       ]
+    },
+    {
+      "id": "A050",
+      "title": "Arbitrary mixtures of heads with a final copy of x",
+      "status": "completed",
+      "path": "research/approaches/A050.md",
+      "owner": "Codex TLCA-7-tagged",
+      "next_step": "Verify the exact comparator and diagonal cancellation in Lean.",
+      "depends_on": [
+        "C019",
+        "C041",
+        "C042"
+      ],
+      "evidence": [
+        "notes/2026-12-13-tagged.md"
+      ],
+      "reviews": [
+        "reviews/tagged.md"
+      ]
+    },
+    {
+      "id": "C043",
+      "title": "Deciding arbitrary mixtures of the atoms Pₘ",
+      "status": "supported",
+      "path": "research/claims/C043.md",
+      "owner": "Codex TLCA-7-tagged",
+      "next_step": "Test updates given by arbitrary trees instead of diagonal powers.",
+      "depends_on": [
+        "A050",
+        "C019",
+        "C041",
+        "C042"
+      ],
+      "evidence": [
+        "notes/2026-12-13-tagged.md"
+      ],
+      "reviews": [
+        "reviews/tagged.md"
+      ]
     }
   ]
 }
