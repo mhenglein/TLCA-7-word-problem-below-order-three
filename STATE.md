@@ -26,6 +26,8 @@ The [four-page paper](output/pdf/head.pdf) and [Lean equivalence](formal/Frontie
 
 [C026](research/claims/C026.md) strengthens the bound. After one weak reduction sequence, one name suffices simultaneously for all ready subwords in every later weak reduct. [The counterexample](notes/2026-12-13-common-name.md) shows why the initial reduction matters. See [the ordinary review](reviews/common-name.md) and [issue 86](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/86).
 
+[C027](research/claims/C027.md) verifies the simultaneous statement and its counterexample in [Lean](formal/FrontierResearch/CommonName.lean). The name and initial reduct are chosen before all later weak paths. See [the review](reviews/common-formal.md) and [issue 89](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/89).
+
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
 The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) now proves the full unary comparison in Lean using [general βη Church-Rosser](formal/FrontierResearch/ChurchRosser.lean). The mixed specialization is a common-reduct criterion. It gives no termination test for arbitrary pairs. See [review](reviews/church-rosser.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/28).

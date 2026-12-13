@@ -130,6 +130,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-common-name
   - Next: Analyze variable information outside ready subwords.
 
+- [A032: One reduct before every future branch](../research/approaches/A032.md) (completed)
+  - Owner: Codex TLCA-7-common-formal
+  - Next: Use the stable decomposition when separating variable occurrences.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -235,6 +239,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C026: A single name for every future ready occurrence](../research/claims/C026.md) (supported)
   - Owner: Codex TLCA-7-common-name
   - Next: Check if merging the remaining variables can hide inequality.
+
+- [C027: One choice before all paths and subwords in Lean](../research/claims/C027.md) (established)
+  - Owner: Codex TLCA-7-common-formal
+  - Next: Test what full conversion can do to the names outside ready occurrences.
 
 ## Experiments
 

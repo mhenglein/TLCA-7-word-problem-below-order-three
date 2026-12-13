@@ -1218,6 +1218,48 @@
       "reviews": [
         "reviews/common-name.md"
       ]
+    },
+    {
+      "id": "A032",
+      "title": "One reduct before every future branch",
+      "status": "completed",
+      "path": "research/approaches/A032.md",
+      "owner": "Codex TLCA-7-common-formal",
+      "next_step": "Use the stable decomposition when separating variable occurrences.",
+      "depends_on": [
+        "C025",
+        "C026"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CommonName.lean",
+        "formal/FrontierResearch/ReadyBound.lean",
+        "formal/FrontierResearch/WeakOpen.lean"
+      ],
+      "reviews": [
+        "reviews/common-formal.md"
+      ]
+    },
+    {
+      "id": "C027",
+      "title": "One choice before all paths and subwords in Lean",
+      "status": "established",
+      "path": "research/claims/C027.md",
+      "owner": "Codex TLCA-7-common-formal",
+      "next_step": "Test what full conversion can do to the names outside ready occurrences.",
+      "depends_on": [
+        "A032",
+        "C025"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/CommonName.lean",
+        "formal/FrontierResearch/ReadyBound.lean",
+        "formal/FrontierResearch/WeakOpen.lean",
+        "formal/audit.json",
+        "formal/AxiomAudit.lean"
+      ],
+      "reviews": [
+        "reviews/common-formal.md"
+      ]
     }
   ]
 }
