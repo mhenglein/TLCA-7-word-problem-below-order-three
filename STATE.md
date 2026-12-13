@@ -50,6 +50,8 @@ The [disjunction paper](output/pdf/disjoin.pdf) gives the closed theorem, the tw
 
 [C035](research/claims/C035.md) proves the two-name comparison in [Lean](formal/FrontierResearch/Two.lean). [Erasure](formal/FrontierResearch/Erasure.lean) separately verifies the one-word test. The [audit](reviews/two-formal.md) distinguishes agreement on allowed names from injectivity. The negative criterion still allows unrestricted relations.
 
+[Clean verification of 9b7a6cb](results/two-check.json) passed 170 exact axiom checks, fresh kernel replay of 20 modules, 35 tooling tests and eight experiments. All 278 tracked source hashes and all eight saved experiment outputs matched. The [two-name theorem](formal/FrontierResearch/Two.lean) gives no bound on the sizes of the words in the search.
+
 The [paper on erasing binary atoms](output/pdf/erasing.pdf) gives an ordinary proof for mixtures of unary atoms and binary atoms omitting one argument. [Independent reading](reviews/eraser-paper.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/14) record review and revisions.
 
 The [three-page note](output/pdf/unary.pdf) gives a decision procedure for all unary words, a known control. [C001](research/claims/C001.md) now proves the full unary comparison in Lean using [general βη Church-Rosser](formal/FrontierResearch/ChurchRosser.lean). The mixed specialization is a common-reduct criterion. It gives no termination test for arbitrary pairs. See [review](reviews/church-rosser.md) and [integration](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/28).

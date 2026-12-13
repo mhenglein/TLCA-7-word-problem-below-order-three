@@ -1513,7 +1513,8 @@
         "formal/FrontierResearch/Three.lean",
         "formal/FrontierResearch/ReadyBound.lean",
         "formal/AxiomAudit.lean",
-        "formal/audit.json"
+        "formal/audit.json",
+        "results/two-check.json"
       ],
       "reviews": [
         "reviews/three-formal.md"
@@ -1537,7 +1538,8 @@
         "formal/FrontierResearch/Three.lean",
         "formal/FrontierResearch/ReadyBound.lean",
         "formal/AxiomAudit.lean",
-        "formal/audit.json"
+        "formal/audit.json",
+        "results/two-check.json"
       ],
       "reviews": [
         "reviews/three-formal.md"
@@ -1601,7 +1603,8 @@
         "formal/FrontierResearch/Separate.lean",
         "formal/FrontierResearch/ReadyBound.lean",
         "formal/AxiomAudit.lean",
-        "formal/audit.json"
+        "formal/audit.json",
+        "results/two-check.json"
       ],
       "reviews": [
         "reviews/two-formal.md"
@@ -1625,7 +1628,8 @@
         "formal/FrontierResearch/Separate.lean",
         "formal/FrontierResearch/ReadyBound.lean",
         "formal/AxiomAudit.lean",
-        "formal/audit.json"
+        "formal/audit.json",
+        "results/two-check.json"
       ],
       "reviews": [
         "reviews/two-formal.md"
