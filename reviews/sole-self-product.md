@@ -1,0 +1,13 @@
+# Independent reconstruction of the circular product
+
+14 December 2026 · [A238](../research/approaches/A238.md) · [issue 350](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/350) · internal Codex review
+
+The reader examined [1538cad](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/commit/1538cada30c54057b0cc51c11b75923f9f80f078) independently before Lean or other reviews and checked the [repaired text](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/commit/5b38e645da22c1dfde670e792218d1f566606ed6) in the combined checkout. Final verdict was PASS for [the exact single letter](../research/claims/C122.md). No builds were run by the reader.
+
+* In the fresh test a root step adds two arguments to the spine on the variable. This is [C121](../research/claims/C121.md) at D=2. The cited fresh-variable note was absent from the isolated branch. The combined checkout has the [companion](../notes/2026-12-14-sole-fresh-count.md) and the verified dependency.
+* In the three rigid tests, following the constructed right children ends respectively at Y, a positive B, or a prefix on K. B(0,r) is simply Y(r,1). The reader asked for the reason a positive prefix excludes the C test. The repair uses its outer shape. With no prefix, the test would require a finite tree containing itself properly. The explicit H cannot shrink the relevant input in this case.
+* At ω the special cases agree with T T ≡ T ((T T) T) and T P ≡ T (T P). The latter uses P T ≡ T. Removal of X(t,ω) preserves conversion. In D the sum of prefix counts decreases, with left ω last on ties.
+* At mixed inputs, Fⱼ(a) is rigid but gⱼ(a) need only belong to D. For j positive it has a single prefix over a rigid value. The explicit constructor calculation of Hⱼ agrees with the mixed recurrence, so Fⱼ uses only the established Hⱼ.
+* At zero the seed starts with B(m−2,Kₘ) applied to σKₘ. It reaches the specified Dₘ at the last step and then the rule returns Kₘ. For two positive indices the sum decreases. All representatives, including Kₘ, are actual finite words. The proof checks literal invariance and conversion back to representatives.
+
+The integrator separately tested 67 raw rigid values. Start with K₂,K₃,K₅,E,G,J(E,ω),J(G,n₀),Y(E,1),Y(E,2),B(1,E). Add the seeds and every successive stage of Dₘ for 2≤m≤7. For r=Kₘ and 1≤k≤4 add each X stage in C(r,k). Check all six final D contractions, the X(t,ω) rule, the Xᵢ and B rules at indices 0–6 and Y at counts 1–5. This includes unreduced raw trees and their subcases. All controls passed. The unbounded statement rests on the proof.

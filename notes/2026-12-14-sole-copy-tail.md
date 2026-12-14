@@ -62,3 +62,5 @@ Try P x y=x (y x y) instead. At any rigid value r which admits a prefix σr, the
     (σr) · n₀ = r · ((n₀ · r) · n₀) = r · ((σr) · n₀).
 
 The exact starting request occurs as a subcalculation. This prevents the termination proof above. It does not refute a decision by different values or an additional equation. Neither does the theorem handle arbitrary application trees in the tail.
+
+**Follow-up.** [A separate operation](2026-12-14-sole-self-product.md) resolves exactly x (y x y) by naming a recursive request. The obstruction to the evaluation order above still applies.

@@ -932,7 +932,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A232: Keep the first two arguments and vary the rest independently](../research/approaches/A232.md) (completed)
   - Owner: Codex TLCA-7-copy-tail
-  - Next: Check x (y x y).
+  - Next: C122 treats the first circular product.
 
 - [A233: Check the role of the second copy in mixed tails](../research/approaches/A233.md) (completed)
   - Owner: Codex TLCA-7-tail-reader
@@ -949,6 +949,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A236: Replay the open prefix test with the full audit](../research/approaches/A236.md) (completed)
   - Owner: Codex TLCA-7-prefix-release
   - Next: Issue 348 records the exact release, CI and readback.
+
+- [A237: Name a family of recurring applications to stacks](../research/approaches/A237.md) (completed)
+  - Owner: Codex TLCA-7-self-product
+  - Next: Seek a general method for recurring products under deeper tails.
+
+- [A238: Check the recursive symbols and finite representatives](../research/approaches/A238.md) (completed)
+  - Owner: Codex TLCA-7-self-reader
+  - Next: Preserve the raw prefix check and the finite representatives.
+
+- [A239: Integrate the decision at the first circular product](../research/approaches/A239.md) (completed)
+  - Owner: Codex TLCA-7-self-release
+  - Next: Issue 351 records the release checks and readback.
 
 ## Claims
 
@@ -1430,11 +1442,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C120: Every argument after two copies may be either variable](../research/claims/C120.md) (established)
   - Owner: Codex TLCA-7-copy-tail
-  - Next: Solve the circular product for x (y x y).
+  - Next: C122 resolves x (y x y) with new constructors. Try nested tail arguments.
 
 - [C121: A formal test by weak joinability for an arbitrary list of right subtrees](../research/claims/C121.md) (established)
   - Owner: Codex TLCA-7-prefix-lean
   - Next: Construct terminating comparison for arbitrary right subtrees or encode an undecidable problem.
+
+- [C122: A decision for the circular case x (y x y)](../research/claims/C122.md) (established)
+  - Owner: Codex TLCA-7-self-product
+  - Next: Decide more lists containing nontrivial application trees.
 
 ## Experiments
 

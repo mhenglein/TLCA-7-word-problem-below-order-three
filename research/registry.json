@@ -4431,7 +4431,8 @@
         "research/claims/C118.md",
         "research/claims/C119.md",
         "research/claims/C120.md",
-        "research/claims/C121.md"
+        "research/claims/C121.md",
+        "research/claims/C122.md"
       ],
       "reviews": []
     },
@@ -7142,7 +7143,7 @@
       "status": "completed",
       "path": "research/approaches/A232.md",
       "owner": "Codex TLCA-7-copy-tail",
-      "next_step": "Check x (y x y).",
+      "next_step": "C122 treats the first circular product.",
       "depends_on": [
         "A228",
         "C117"
@@ -7175,7 +7176,7 @@
       "status": "established",
       "path": "research/claims/C120.md",
       "owner": "Codex TLCA-7-copy-tail",
-      "next_step": "Solve the circular product for x (y x y).",
+      "next_step": "C122 resolves x (y x y) with new constructors. Try nested tail arguments.",
       "depends_on": [
         "A232",
         "A233",
@@ -7434,6 +7435,80 @@
       ],
       "reviews": [
         "reviews/sole-prefix.md"
+      ]
+    },
+    {
+      "id": "A237",
+      "title": "Name a family of recurring applications to stacks",
+      "status": "completed",
+      "path": "research/approaches/A237.md",
+      "owner": "Codex TLCA-7-self-product",
+      "next_step": "Seek a general method for recurring products under deeper tails.",
+      "depends_on": [
+        "C117",
+        "C120",
+        "C121"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-self-product.md"
+      ],
+      "reviews": [
+        "reviews/sole-self-product.md"
+      ]
+    },
+    {
+      "id": "A238",
+      "title": "Check the recursive symbols and finite representatives",
+      "status": "completed",
+      "path": "research/approaches/A238.md",
+      "owner": "Codex TLCA-7-self-reader",
+      "next_step": "Preserve the raw prefix check and the finite representatives.",
+      "depends_on": [
+        "A237"
+      ],
+      "evidence": [
+        "reviews/sole-self-product.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A239",
+      "title": "Integrate the decision at the first circular product",
+      "status": "completed",
+      "path": "research/approaches/A239.md",
+      "owner": "Codex TLCA-7-self-release",
+      "next_step": "Issue 351 records the release checks and readback.",
+      "depends_on": [
+        "A236",
+        "A237",
+        "A238"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-self-product.md",
+        "results/prefix-check.json"
+      ],
+      "reviews": [
+        "reviews/sole-self-product.md"
+      ]
+    },
+    {
+      "id": "C122",
+      "title": "A decision for the circular case x (y x y)",
+      "status": "established",
+      "path": "research/claims/C122.md",
+      "owner": "Codex TLCA-7-self-product",
+      "next_step": "Decide more lists containing nontrivial application trees.",
+      "depends_on": [
+        "A237",
+        "A238",
+        "C121"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-self-product.md",
+        "research/approaches/A237.md"
+      ],
+      "reviews": [
+        "reviews/sole-self-product.md"
       ]
     }
   ]
