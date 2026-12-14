@@ -4,7 +4,7 @@
 
 [Read the paper (PDF)](output/pdf/tlca7.pdf) · [Editable LaTeX](paper/tlca7.tex) · [Lean proof](formal/FrontierResearch/PairResult.lean) · [Reproduce the checks](#what-is-verified)
 
-**Interim results · 14 December 2026.** The [single-letter guide](notes/2026-12-14-sole-uniform-guide.md) gives a decision procedure when every bottom pair is mixed. [Experiments and follow-up tests](experiments/sole_uniform/README.md) explore a broader class. The unrestricted single-letter problem is open.
+**Interim results · 14 December 2026.** The [single-letter guide](notes/2026-12-14-sole-uniform-guide.md) gives a decision procedure when every bottom pair is mixed. For a [class of fixed letters](notes/2026-12-14-sole-uniform-retain.md), finitely many ground equations suffice, but the unary equations remain unbounded. [Experiments and follow-up tests](experiments/sole_uniform/README.md) explore a broader class. The unrestricted single-letter problem is open.
 
 [Richard Statman asked](https://tlca.di.unito.it/opltlca/problem7.pdf) whether one algorithm can decide βη equality for all application trees of proper unary and binary combinators. Order counts arguments. The [question](research/problem.md) permits erasure and duplication. Statman established the unary case. We use Minsky’s register simulation and Dudenhefner’s instruction convention. [Sources and prior work](sources/bibliography.md).
 
