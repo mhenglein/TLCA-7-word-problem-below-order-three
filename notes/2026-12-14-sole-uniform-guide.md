@@ -96,6 +96,15 @@ where an inner application really
 changes the predecessor calculation.
 See [review](../reviews/sole-uniform-double.md).
 
+**A mixture with unbounded equal jumps.**
+[The one-slot grammar](2026-12-14-sole-uniform-jumps.md)
+allows arbitrary applications among
+copies of (x x) (x^s y), and any
+numbers of x or y operators above
+them. The proof uses the largest
+jump in either branch. See
+[review](../reviews/sole-uniform-jumps.md).
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)

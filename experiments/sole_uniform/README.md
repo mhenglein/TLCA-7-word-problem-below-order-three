@@ -1411,3 +1411,31 @@ stack operands, so only E and S
 need openings here. They are not a
 general equality algorithm.
 See [output](../../results/sole-uniform-double.json).
+
+## One-slot jumps with the same maximum
+
+Run `python3 experiments/sole_uniform/jumps.py` for
+[the mixed grammar](../../notes/2026-12-14-sole-uniform-jumps.md).
+Take every grammar tree with zero
+through three steps above cores,
+counted over the whole tree. Give
+each core any exponent from 1,2,4.
+At 2h+11 and 2h+16 in the notation
+of the proof, trace both assignments.
+In this path calculation a nonempty
+D on a nonstack retains only its
+left path to the stripped input.
+A U call on the route charges its
+specified number of left choices.
+Hence no claim is made to check
+the discarded branches of D and U
+or actual shortest distances.
+
+Require exactly the multiset of
+jumps read off the original grammar
+in each path tree. Count all maximal
+occurrences and record the longest
+such path used. Check stack sorts
+and counts in the contraction through
+i=3, j=3 with i positive. See
+[output](../../results/sole-uniform-jumps.json).
