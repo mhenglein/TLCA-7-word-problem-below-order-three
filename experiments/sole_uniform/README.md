@@ -1539,3 +1539,55 @@ do not compute a stabilized cutoff
 or test conversion of words. A
 residual means the comparison of
 the two sets is inconclusive.
+
+## Using both columns
+
+Run `python3 experiments/sole_uniform/pair.py`.
+See [output](../../results/sole-uniform-pair.json),
+[the procedure](../../notes/2026-12-14-sole-uniform-pair.md)
+and [the four blocks](../../notes/2026-12-14-sole-uniform-pair-blocks.md).
+
+* Use the 672 arrangements above at
+  f=4B+7. Check both columns in both
+  passes. Count trials surviving the
+  right-count test plus four final
+  choices and repeat at five choices.
+  The calculation with arbitrary
+  exponents uses a separate proof.
+* In variants use seven possible
+  first-column origins per orientation
+  and two placements. These include
+  jumps via a high diagonal, via
+  positive U,C, and via a positive
+  pair with one small index.
+  At f=B+7 for each tied pass compare
+  the two first-column address sets
+  with a shortest-path search in
+  [pair_graph.py](pair_graph.py).
+  It retains each call on a product
+  tree, with the same reduction to
+  left spines in two-nonstack delays
+  and the same short count and
+  boundary conventions. It uses
+  elementary weight pruning and
+  omits all other marked vertices.
+  It does not use the score table,
+  forced chain or selected calls of
+  the two calculations. The cap
+  of 20,000 names per search would
+  give no answer if reached.
+* For each ground source also try
+  stopping the forced chain at
+  t−h−3. Count the availability of
+  routes terminating earlier (short),
+  using the stop (long), or both
+  (mixed). When both sources always
+  use that stop, check that dropping
+  the common remainder gives the
+  same outcome.
+* Check both matches in the last
+  example of the procedure at 4B+7.
+
+These computations concern projection
+addresses. They do not compute final
+cutoffs for words.

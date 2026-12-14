@@ -127,6 +127,17 @@ Lean checks the comparison of shortest
 paths given the last-visit properties.
 See [review](../reviews/sole-uniform-address.md).
 
+**Using both missing symbols.**
+[The joint test](2026-12-14-sole-uniform-pair.md)
+compares the same prefix set in both
+columns. It decides any bracketing
+and ordering of the four blocks at
+all positive exponents. A common
+quadratic part can cancel in the
+ground calculation. Lean checks
+the finite block cases. See
+[review](../reviews/sole-uniform-pair.md).
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)
