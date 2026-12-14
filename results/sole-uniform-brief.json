@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "C_paths": 6030,
+    "U_paths": 9045,
+    "comb": 29,
+    "comb_pass": 29,
+    "equal_bottoms": 367,
+    "high_trials": 8040,
+    "one": 432,
+    "one_fail": 144,
+    "one_pass": 288,
+    "square_checks": 6030,
+    "stack_equations": 20100,
+    "two": 544,
+    "two_fail": 212,
+    "two_pass": 332
+  },
+  "python": "3.12.4",
+  "sha256": {
+    "brief.py": "43ecaa44d375f729c577f4243df502f629f6aa081fc4e4444c241f0983418458",
+    "layer.py": "fd2d5356083f637de88bf5105be9cbb9680e78dc47215a081a7c31d27e70b9c9"
+  }
+}

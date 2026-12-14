@@ -76,6 +76,16 @@ lengths from three on. A separate
 periodic value handles the two short
 cases starting with y. See [review](../reviews/sole-uniform-leaves.md).
 
+**All right combs V at x (y V).**
+[The short table](2026-12-14-sole-uniform-brief.md)
+and a separate periodic calculation
+complete this case. At V=x x
+[Lean checks the full decision](SoleUniformCycle.lean)
+including open words. For other one-
+and two-slot bodies there is a further
+sufficient test using four evaluations.
+See [review](../reviews/sole-uniform-brief.md).
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)

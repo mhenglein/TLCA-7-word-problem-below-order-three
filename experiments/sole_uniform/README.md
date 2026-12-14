@@ -1345,3 +1345,33 @@ give another 2,240 comparisons.
 The observations are literal.
 Neither computation decides equality
 of arbitrary words.
+
+## Short bodies and equal final leaves
+
+Run `python3 experiments/sole_uniform/brief.py`
+for [the short table](../../notes/2026-12-14-sole-uniform-brief-counts.md).
+Enumerate one slot or two with two
+through five slot leaves in total,
+all binary shapes and all x,y labels.
+Keep the 1,005 cases in the table.
+Compare the numerical test at J₀
+and J₀+7 on both assignments and
+both sorts of high argument. Check
+its success separately on every
+tree without a mixed bottom.
+
+For each retained letter construct
+actual named products and check
+the sort and count in equation (1)
+for 1≤i≤4, 0≤j≤4. Follow U paths
+to the parameter for 0≤i,p≤2
+including C and S calls. Construct
+C and the square right sides at
+1≤p≤2, 0≤j≤2, checking weights
+and literal square agreement. The
+square check repeats for each j.
+This is a control on the equations,
+without any equality oracle or
+assumption that the bounded test
+passes. See [output](../../results/sole-uniform-brief.json)
+and the [separate Lean check](../../reviews/sole-uniform-brief.md#lean).
