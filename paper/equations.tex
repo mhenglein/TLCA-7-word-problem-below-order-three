@@ -26,7 +26,7 @@
 \begin{document}
 \maketitle
 
-\section{A one-letter decision theorem}
+\section{A decision for a restricted binary letter}
 Fix $d\ge3$. Choose finite application trees $V_3,\ldots,V_d$ over
 $x,y$, allowing single leaves. Use only the binary letter
 \[
@@ -62,9 +62,10 @@ One equation generates infinitely many others through a single exit.
 An occurrence beyond a finite proof distinguishes it by depth. The
 general proof uses the whole path to such an occurrence.
 
-Statman's question~\cite{statman} permits mixtures. Two fixed binary
-letters already suffice for undecidability~\cite{pair}. Whether one can
-suffice remains open here. All leaves and all application trees of copies of $(x\,y)(y\,x)$ pass (a).
+Two fixed proper binary letters already give undecidable $\beta\eta$
+equality~\cite{pair}, settling Statman's combined problem~\cite{statman}.
+Whether a single letter suffices remains open. Leaves and all application
+trees of copies of $(x\,y)(y\,x)$ pass (a).
 
 \paragraph{Transfer to words.}
 On this alphabet $\eqb$ is exactly joinability by $(P\,a)\,b\to a\,A(a,b)$
@@ -266,7 +267,7 @@ gives a second high pair $(3,0)$, outside this test.
 
 
 \appendix
-\section{Removing all restrictions on the records}
+\section{Removing all restrictions on the records}\label{unrestricted}
 \begin{theorem}\label{general}
 For every list satisfying condition 1, full $\beta\eta$ conversion
 of two closed words on $P$ is decidable, uniformly in the list.
@@ -285,7 +286,7 @@ before $(1,3)$. Thus $\Delta=2$. We must handle a large jump
 even when a smaller marker appears first.
 
 \newpage
-\section{Successors and addresses}
+\section{Successors and jumps}\label{successors}
 Let $L$ be the maximum tail height. Write $E_b=\K1b$ for $b>0$,
 $F_k=\K{k+1}0$ for $k\ge0$. Call a marker positive when its second
 index is positive. Its successors are the markers in its definition.
@@ -326,43 +327,91 @@ $b+\Delta$ in one or two transitions. Use a maximizing positive
 record in $X$ if $a=\Delta$. Otherwise take $F_{b+c}$ and its
 largest positive successor.
 
-For instance, with the tail at the end of Appendix A the jump is
+For the tail $(y\,x)(y(x(x\,y)))$ of Appendix~\ref{unrestricted} the jump is
 $E_b\to\K b{b+2}$. Each use of $x\,y$ can then lower the first
 index by one while keeping the second fixed, until we reach $E_{b+2}$.
 More generally a positive $\K ij$ of weight $h$ reaches $E_h$.
 If $j<h$, first go to $\K jh$ using $i-1=h$. If $j=h$, start
 the decreases immediately.
 
-\paragraph{Addresses.}
-A walk opens a definition or chooses one child. Only a child choice
-adds to the address, a string of child numbers. Equal trees can match
-any finite address with equal subtrees. Open definitions at the root
-as needed. Equal constructor trees have matching roots and equal
-corresponding children by projection of common reducts.
-Moreover a finite proof preserves the \emph{set} of addresses reaching
-a marker $z$ whose equation it omits. Opening any other marker
-preserves the set, and a constructor takes the union of the child sets
-with their respective child numbers prepended.
-
 \paragraph{Strategy.}
-A jump is cheap in child choices. Before the next increase there
+Charge one unit for each child choice. A jump is cheap. Before the next increase there
 must be many transitions, each expensive. To use this fact we need
 to separate a large marker from every finite tree built using certain
 smaller ones. A cheap path to an \emph{equal} tree would otherwise
 defeat the cost argument.
 
 \newpage
+\section{Following a finite address}\label{addresses}
+An opening replaces a marker by its definition. It always gives a
+$J$ root. A \emph{walk} opens the current root or chooses one child of
+the current constructor. Its \emph{address} lists just the child
+numbers. The cost is the length of that list. A transition to a
+successor opens one definition and follows children to a literal
+marker in it, without opening that occurrence.
+
+Put $o(t)=t$ except at a marker, where $o$ gives its definition.
+For a finite address $p$ define the partial operation
+\[
+ t|_{\epsilon}=t,\qquad
+ t|_{ip}=(\text{child }i\text{ of }o(t))|_p .
+\]
+A missing child means undefined. The possible ends at $p$ are
+$t|_p$ and $o(t|_p)$ when defined. This follows by induction on the
+address since a marker has to open before a child choice.
+Put $D_z(t)=\{p:t|_p=z\}$ for a marker $z$. This uses all finite
+walks, including through other markers. For example, if $a$ opens to
+$J(z,n_0)$, the first-child address already belongs to $D_z(a)$.
+
+\begin{lemma}[Projection and preservation]\label{address}
+If $s\approx t$, the operations at each address are defined together
+and give equal terms modulo $\approx$. If a proof of $s\approx t$
+omits the equation for $z$, then $D_z(s)=D_z(t)$.
+\end{lemma}
+\begin{proof}
+The constructor trees $o(s),o(t)$ have a common forward reduct by
+confluence. Expansions below a constructor keep its root. Thus their
+roots agree and each pair of corresponding children has a common
+reduct. Induct on address length, starting with the given equality
+at length zero. Opening an endpoint preserves its class too.
+
+For the second assertion, at a marker $a\ne z$ the empty address
+does not reach $z$ on either side of $a=o(a)$. Nonempty addresses
+are computed identically there. At a constructor take the union of
+the child sets with their respective child numbers prefixed. Thus
+replacing $a$ by $o(a)$ in any context preserves $D_z$, in either
+direction. Induct over the finite proof.
+\end{proof}
+
+\begin{lemma}[Several exits]\label{several}
+Let $S$ and $B$ be disjoint sets of markers. Definitions in $S$ use
+only $S\cup B$. Suppose each $e\in B$ is equal to no other term
+over $S\cup B$. On such terms the definitions in $S$ suffice.
+\end{lemma}
+\begin{proof}
+Take two expansions to a common reduct. Induct on their total
+length and then its height. A bare exit forces identical inputs.
+An opening at an input root therefore uses a rule in $S$. Remove
+it and invoke induction. Otherwise the roots coincide. At constructors
+apply induction to the corresponding children. Identical constants
+need no equation. The reverse inclusion holds by definition.
+\end{proof}
+
+\newpage
 \section{Recognizing large markers}
-For a rigid tree follow its left spine. At $J(r,v)$ write $l$ if $v=n_l$
-and a star otherwise, then continue at $r$. Open each marker encountered.
-Equal trees have identical observations by projection. We only use
-this direction. The first marker on this spine is the head marker.
+From a rigid tree open a marker \emph{only at the current root}.
+At $J(r,v)$ record $l$ if $v=n_l$ and a star otherwise, then pass to
+$r$. Never enter $v$. Call the first marker encountered the head.
+By Lemma~\ref{address} and invariance of stacks, equal trees agree
+on every finite prefix of these observations.
 
 Count entries from one. At $\K ij$ the complete blocks are $U_0,\ldots,U_{i-2}$, then one
 short block. Each $U_t$ has length $d$, uses only $t$ and stars and
 ends in $t,t$. Indeed each outer $A(n_t,v)$ for rigid $v$ adds $d$
-nodes with exactly these right-child observations. The application
-trees among the tails all contain both variables. In the innermost
+nodes. Read the tails in reverse. An $x$ gives $t$, a $y$ gives a star.
+Every nonleaf contains both variables by condition 1. Induction from
+the leaves using Lemma~\ref{product} makes each such value a nonstack.
+The first two arguments both give $t$. In the innermost
 $A$, the first two or three applications described on page 3 give
 the short block.
 \begin{itemize}
@@ -372,9 +421,12 @@ $\K j{i-1}$. The last observed right child is $A(\K j{i-1},n_{i-1})$.
 $\K i{i-1}$. Here that child is $A(\K i{i-1},v)$ for the first tail value $v$.
 \end{itemize}
 
-\paragraph{Alignment.}
-For $v\ge L+6$, every occurrence of $U_0\cdots U_{v-2}$ in a marker
-sequence starts at a marker of first index at least $v$. Its $d$th entry
+\begin{lemma}[Alignment]\label{alignment}
+For $v\ge L+6$, every occurrence of $U_0\cdots U_{v-2}$ in the
+observations from a marker starts at a marker of first index at least $v$.
+\end{lemma}
+\begin{proof}
+Its $d$th entry
 is zero followed by $d(v-2)$ entries without a zero. Thus it ends an
 actual $U_0$. A zero earlier in that block would repeat. A zero in
 a short block must be followed within $3d$ places by the end of
@@ -382,24 +434,34 @@ the next $U_0$, unless the sequence enters $E_1$ or the repeating
 $F_0$. Indeed a marker of first index one otherwise goes directly to
 one with first index at least two. This leaves at most two short
 blocks and one $U_0$ before another zero. The final cycle and $E_1$ have
-only numbers $\le L+1$ so cannot end the run at $v-2$.
+only numbers $\le L+1$ by the height bound on page 4. Thus
+entering them within $3d$ places precludes ending at $v-2$.
+Since $d(v-2)>3d$, the zero ends $U_0$ as claimed. This fixes
+the start of our string at a marker with first index $i\ge2$.
 At an aligned start with $2\le i<v$ the entry in position $di-1$
 would have to be $i-1$. Instead it is the last star for $j>0$,
-or the start of $U_0$ at $\K i{i-1}$ for $j=0$.
+or the start of $U_0$ at $\K i{i-1}$ for $j=0$. Neither can
+give $i-1$. This excludes every shorter run.
+\end{proof}
 
 \paragraph{Low markers.}
 For $h\ge L+8$ call a marker low if on its entire left spine
 all first indices are at most $h$, only the initial one can equal $h$,
 and $F_{h-1}$ never occurs. When $c=-1$ also forbid $F_{h-2}$.
-Alignment gives three ways a rigid tree cannot equal a low marker.
+Here are three ways to exclude equality to a low marker by
+Lemma~\ref{alignment} at the same offsets in its observations.
 \begin{enumerate}
 \item Its head $\K ij$ has $i>h$ or $j\ge h$. A run through $U_{h-1}$
-occurs, or one through $U_{h-2}$ starts at a positive offset.
+occurs, or one through $U_{h-2}$ starts at positive offset
+at the next marker $\K j{i-1}$. The former requires index $>h$,
+the latter a later index at least $h$.
 \item The tree is a nonmarker with head of first index $h$.
 The run through $U_{h-2}$ starts at a positive offset again.
 \item The head is a forbidden $F_{i-1}$. Two runs through $U_{i-2}$
 start $di-2$ places apart, the second at $\K i{i-1}$. Each start needs
-first index at least $i$. Only $F_{i-1}$ can use as few as $di-2$ places.
+first index at least $i$. The entire first marker takes at least $di-2$ places.
+Equality requires first index $i$ and the shorter final block,
+forcing the forbidden $F_{i-1}$.
 \end{enumerate}
 
 \newpage
@@ -412,20 +474,22 @@ in which every literal marker is low at $h$.
 Construct an infinite walk avoiding equality to every low marker.
 If a finite tree of the indicated kind equals our starting marker,
 choose a later marker outside the tree whose rule the proof omits.
-Weights on the walk will be unbounded. By Appendix B the same
+Weights on the walk will be unbounded. By Lemma~\ref{address} the same
 address in the tree reaches that marker. Project equality to the
 first literal marker of the tree on this path, before opening it.
 A visited tree would equal a low marker.
 
 Start from $\K ij$ of weight $h$ with $j>0$. If $j<h$ then $i=h+1$.
 Follow the left spine to $\K jh$. From $\K ah$ with $a\ge2$
-walk to any occurrence of $\K{a-1}h$ in its definition. Every
-intervening rigid nonmarker has head $\K h{a-1}$ or $\K{a-1}h$.
+walk to any occurrence of $\K{a-1}h$ in its definition. Up to this occurrence all nodes are literal subtrees of
+the definition. A rigid nonmarker among them has a literal head in the
+same definition, necessarily $\K h{a-1}$ or $\K{a-1}h$.
 Both pass the preceding tests. In the first case the second index is $h$.
 In the second case a run for first index $h$ occurs at positive offset.
 The selected successor has second index $h$ even if the two possible
 successors coincide. A prefix on a nonstack is
-distinguishable from a rigid root. Thus we can reach $E_h$.
+distinguishable from a rigid root. These cases exhaust the path since a stack has no
+child. Thus we can reach $E_h$.
 
 From $E_u$ with $u\ge h$ take a jump. Every head in $\W1u$
 has first index at least $u$. At $u=h$ the initial head $F_{h-1}$
@@ -435,7 +499,7 @@ In $\W{k+1}0$ each head has first index at least $k$.
 Only $k=h-1$ needs further inspection. Then $c=-1$ and a first
 index $k$ requires $p=1$ in $Y$. If $q>0$ then $q\ge2$, since
 $(1,1)$ would require $x\,x$. Thus the second index is at least
-$h$. At $q=0$ the only $Y$ record is $(1,0)$ by Appendix B, giving
+$h$. At $q=0$ the only $Y$ record is $(1,0)$ by Appendix~\ref{successors}, giving
 the forbidden $F_{h-2}$.
 Only the chosen successor itself is visited as a literal marker in
 each transition. We reach a positive weight $u+\Delta$ and can
@@ -531,23 +595,28 @@ Thus $r=b-1$, $c=\Delta$ and $0\le g\le\Delta-c=0$.
 Expand every such occurrence once. Its positive
 successors still have weight at most $h-1$, with both indices at least $h-1$,
 and any zero-column successor is $F_{h-2}$, allowed here.
-The resulting equal tree has only low markers.
-Lemma~\ref{low} proves the claim.
+Thus the actual endpoint, after these possible openings, uses
+only low markers. No target of weight $h$ can occur literally,
+by the weight bounds. Nor can the endpoint be \emph{equal} to
+such a positive marker by Lemma~\ref{low}. No cost bound on a proof
+of equality was assumed.
 \end{proof}
-
-\paragraph{Consequence.}
-On the short jump from $E_b$ no tree can equal a different $E_r$
-in the same band $(N,N+2\Delta]$. If $r<b$, project the remaining
-suffix of the jump from $E_r$, contradicting Lemma~\ref{delay}.
-If $r>b$, follow the prefix to the supposed occurrence and project
-the short jump from $E_r$ there. This contradicts the lemma with
-the indices exchanged. In particular these markers are pairwise
-inequivalent.
 
 \newpage
 \section{Completing the finite comparison}
+\paragraph{Separating the exits.}
+Suppose a tree $v$ on the jump from $E_b$ equals another $E_r$
+in $(N,N+2\Delta]$. Write $p,q$ for the addresses before and after
+$v$. If $r<b$, Lemma~\ref{address} applied to $E_r\approx v$ at $q$
+gives a walk of cost at most $TN$ from $E_r$ to a tree equal to
+the target of weight $b+\Delta$. If $r>b$, let $q'$ be the short
+jump address from $E_r$. Apply that lemma to $v\approx E_r$ at $q'$.
+The walk from $E_b$ at $pq'$ has cost at most $2TN$ and ends at a
+tree equal to the target of weight $r+\Delta$. Both contradict
+Lemma~\ref{delay}. This also separates the exits pairwise.
+
 \begin{proof}[Proof of Theorem~\ref{general}]
-The bounded cases were settled in Appendix B. In the remaining case
+The bounded cases were settled in Appendix~\ref{successors}. In the remaining case
 choose $N$ also at least four above every input marker weight and put
 $M=N+\Delta$. Retain positive markers of weight at most $M$ except
 \[
@@ -559,10 +628,15 @@ outside in the retained definitions, since $N+a,N+c+g\le M$.
 
 From any exit $E_b$ take the short jump and descend as in
 Lemma~\ref{low} to $E_{b+\Delta}$. Every head during this descent
-has an index at least $b+\Delta>M$. Each exit has all first
-indices on its left spine at most $M$, so alignment separates them.
+has an index at least $b+\Delta>M$. The left spine of $E_s$ goes to $F_{s-1}$ and
+then $\K s{s-1}$, decreasing both indices every two positive
+steps. Its first indices are therefore at most $s\le M$.
+Lemma~\ref{alignment} separates the descent from every exit.
+This bound concerns just the left spine. For example, with
+$V_3=(x(x\,y))y$ the record $(3,1)$ gives $\K{s+2}s$ in the
+definition of $E_s$. It occurs off that spine.
 Take a second short jump, still starting in the band, and repeat
-the descent. By the consequence above, the only possible visit
+the descent. By the preceding paragraph, the only possible visit
 to an exit up to equality is to $E_b$ itself during the first jump.
 
 Continue with arbitrary jumps and descents. Now the starting index
@@ -574,8 +648,7 @@ jump on. It visits infinitely many distinct external markers.
 Take the \emph{last} visited tree $v$ equal to $E_b$. It need not be a root opening of $E_b$.
 For any $t$ equal to $v$, fix a finite proof, even one using all
 exit equations. The walk from $v$ reaches arbitrarily large external
-markers whose definitions the proof omits. By address preservation
-the same addresses reach these markers from $t$. Projection gives
+markers whose definitions the proof omits. By Lemma~\ref{address} the same addresses reach these markers from $t$. Projection gives
 equal subtrees at each corresponding child choice. Thus avoidance
 at positive address length transfers, in particular to $t=E_b$.
 
@@ -585,22 +658,51 @@ exit up to equality on the walk from $v$ after the last such visit.
 At length zero $t$ itself is an exit, necessarily $E_b$.
 
 Thus each exit is equal to no other tree over the retained markers
-and exits. The common-reduct induction in Lemma~\ref{exit} applies
-unchanged. Use just the finite retained equations and the congruence
+and exits. Lemma~\ref{several} therefore applies. Use just the finite retained equations and the congruence
 calculation on page 4. Lemma~\ref{values} transfers the answer.
 \end{proof}
 
+\newpage
+\section{Two exits in a worked example}
+Take $V_3=(y\,x)(y(x(x\,y)))$ as in Appendix~\ref{unrestricted}.
+The left child records $(1,0)$ at $(0,1)$. On the right,
+$x\,y$ gives 2 and $x(x\,y)$ gives 3, so the root of the right
+child records $(1,3)$. Both children give stars. At $(1,0)$
+the inner $x\,y$ records $(1,0)$, while $y\,x$ gives 2. Thus
+$a=2$, $c=-1$, $g=0$. The largest increase is two.
+
+Take $N$ as in the proof. Keep $F_0,\ldots,F_{N-1}$ and all
+positive markers of weight at most $N+2$ except $E_{N+1},E_{N+2}$.
+For example the last retained $E_N$ points to $F_{N-1}$ and
+$\K N{N+2}$. The latter still lies inside the bound. Now compare
+the first jumps at the two exits.
+\[
+ E_{N+1}\longrightarrow\K{N+1}{N+3},\qquad
+ E_{N+2}\longrightarrow\K{N+2}{N+4}.
+\]
+Both are available at linear cost. From the smaller exit no walk
+of cost at most $2TN$ reaches even an equal expression for the
+second target, by Lemma~\ref{delay}. This excludes equality of
+the exits without assuming that a walk must always take the
+first marker to appear. After its first jump either exit can keep
+decreasing the first index with the second fixed, reaching an $E$
+beyond both exits. The proof in the previous section is what
+allows us to leave both definitions unused when comparing
+the original inputs. The bound is effective but large.
+
 \section*{Lean verification}
-\small
 \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/b6d3194a6d8cc9e68b9e64e5e5f9c586395c6bda/formal/FrontierResearch/SolePrefix.lean\#L148}{\texttt{SolePrefix.criterion}}
-checks the conversion step.
+checks the conversion step for arbitrary lists of positive length.
+
 \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/cd53b857f71d592c3c005443f1ac8a8c6fd86b5d/formal/FrontierResearch/SingleExit.lean\#L192}{\texttt{SingleExit.criterion}}
 checks Lemma~\ref{exit} for binary trees with numbered markers and atoms.
+
 \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/128ac71e360235c9a37addb30da46d9afac0ecdc/formal/FrontierResearch/ManyExits.lean\#L107}{\texttt{ManyExits.criterion}}
 checks restriction assuming distinct exits with avoiding finite routes
 to unbounded external markers. Such routes transfer from $v$ to $E_b$
 by address preservation and projection. Prefixes can use tagged pairs.
-The encoding, product, route construction and algorithm are ordinary proofs.
+\par The encoding, product, successor list, alignment, path estimates,
+route construction and decision theorem are ordinary proofs outside Lean.
 
 \begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
 \bibitem{statman} R. Statman. \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Problem 7}, TLCA list.
