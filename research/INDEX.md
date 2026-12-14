@@ -1274,6 +1274,42 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-column-reader
   - Next: Preserve the two independent applications of descent and their limits.
 
+- [A318: Alternate the cutoffs for two kinds of constant](../research/approaches/A318.md) (completed)
+  - Owner: Codex TLCA-7-column-order
+  - Next: Test a positive tie where both openings cross both bounds.
+
+- [A319: Challenge separation with two alternating kinds of constant](../research/approaches/A319.md) (completed)
+  - Owner: Codex TLCA-7-order-reader
+  - Next: Check the intermediate paths again for any tied assignment.
+
+- [A320: A common endpoint does not distinguish two simultaneous exits](../research/approaches/A320.md) (completed)
+  - Owner: Codex TLCA-7-tied-order
+  - Next: Distinguish an actual match from the failure of both intermediate sets.
+
+- [A321: The endpoint only has to be missing](../research/approaches/A321.md) (completed)
+  - Owner: Codex TLCA-7-missing-index
+  - Next: Use the weaker endpoint test in mixed orders of growth.
+
+- [A322: Review endpoint absence in the Lean source](../research/approaches/A322.md) (completed)
+  - Owner: Codex TLCA-7-index-reader
+  - Next: Concrete stages and legal walks remain separate obligations.
+
+- [A323: Replay the general endpoint rule and both new controls](../research/approaches/A323.md) (completed)
+  - Owner: Codex TLCA-7-index-gate
+  - Next: Keep the original axiom sets and proof inputs unchanged at release.
+
+- [A324: Present the two orders in the same working paper](../research/approaches/A324.md) (completed)
+  - Owner: Codex TLCA-7-order-paper
+  - Next: Examine a possible match between two simultaneous exits.
+
+- [A325: Reconstruct the proof of Theorem 13 from the article](../research/approaches/A325.md) (completed)
+  - Owner: Codex TLCA-7-order-paper-reader
+  - Next: Check all inequalities at equal positive growth before extending the theorem.
+
+- [A326: Integrate the two orders with the weaker endpoint condition](../research/approaches/A326.md) (completed)
+  - Owner: Codex TLCA-7-order-release
+  - Next: Issue 438 records the main revision, checks and outstanding work.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -1830,15 +1866,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C139: Recognize a maximal unary rise below other applications](../research/claims/C139.md) (established)
   - Owner: Codex TLCA-7-proof-ceiling
-  - Next: Handle other records when both kinds of constant can grow.
+  - Next: Use C142 when the maximal internal occurrence has other records and its numerical comparison succeeds.
 
 - [C140: Separation by downward induction with a return to the starting class](../research/claims/C140.md) (established)
   - Owner: Codex TLCA-7-proof-descent
-  - Next: The two concrete instantiations remain ordinary arguments.
+  - Next: C143 allows an absent endpoint with larger indices in the small set.
 
 - [C141: When M is zero the largest rise may occur alongside other records](../research/claims/C141.md) (established)
   - Owner: Codex TLCA-7-column-descent
-  - Next: Handle two distinct roots of the same index with simultaneous access to the same higher root.
+  - Next: C142 includes this case and both original tests from issue 430.
+
+- [C142: Use separate bounds when both kinds of constants grow](../research/claims/C142.md) (established)
+  - Owner: Codex TLCA-7-column-order
+  - Next: Test a positive tie and separate this problem from the unrestricted one-letter question.
+
+- [C143: A missing endpoint suffices for descent](../research/claims/C143.md) (established)
+  - Owner: Codex TLCA-7-missing-index
+  - Next: Supply the concrete path and bounds independently.
 
 ## Experiments
 

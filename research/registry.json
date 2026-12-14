@@ -4451,7 +4451,9 @@
         "research/claims/C138.md",
         "research/claims/C139.md",
         "research/claims/C140.md",
-        "research/claims/C141.md"
+        "research/claims/C141.md",
+        "research/claims/C142.md",
+        "research/claims/C143.md"
       ],
       "reviews": []
     },
@@ -9402,7 +9404,7 @@
       "status": "established",
       "path": "research/claims/C139.md",
       "owner": "Codex TLCA-7-proof-ceiling",
-      "next_step": "Handle other records when both kinds of constant can grow.",
+      "next_step": "Use C142 when the maximal internal occurrence has other records and its numerical comparison succeeds.",
       "depends_on": [
         "C121",
         "C136",
@@ -9432,7 +9434,7 @@
       "status": "established",
       "path": "research/claims/C140.md",
       "owner": "Codex TLCA-7-proof-descent",
-      "next_step": "The two concrete instantiations remain ordinary arguments.",
+      "next_step": "C143 allows an absent endpoint with larger indices in the small set.",
       "depends_on": [
         "A310",
         "A311",
@@ -9454,7 +9456,7 @@
       "status": "established",
       "path": "research/claims/C141.md",
       "owner": "Codex TLCA-7-column-descent",
-      "next_step": "Handle two distinct roots of the same index with simultaneous access to the same higher root.",
+      "next_step": "C142 includes this case and both original tests from issue 430.",
       "depends_on": [
         "C139",
         "C140",
@@ -9470,6 +9472,230 @@
       "reviews": [
         "reviews/sole-ceiling-paper.md",
         "reviews/sole-column.md"
+      ]
+    },
+    {
+      "id": "A318",
+      "title": "Alternate the cutoffs for two kinds of constant",
+      "status": "completed",
+      "path": "research/approaches/A318.md",
+      "owner": "Codex TLCA-7-column-order",
+      "next_step": "Test a positive tie where both openings cross both bounds.",
+      "depends_on": [
+        "C129",
+        "C139",
+        "C140",
+        "C141"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-column-order.md"
+      ],
+      "reviews": [
+        "reviews/sole-column-order.md"
+      ]
+    },
+    {
+      "id": "A319",
+      "title": "Challenge separation with two alternating kinds of constant",
+      "status": "completed",
+      "path": "research/approaches/A319.md",
+      "owner": "Codex TLCA-7-order-reader",
+      "next_step": "Check the intermediate paths again for any tied assignment.",
+      "depends_on": [
+        "A318"
+      ],
+      "evidence": [
+        "reviews/sole-column-order.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A320",
+      "title": "A common endpoint does not distinguish two simultaneous exits",
+      "status": "completed",
+      "path": "research/approaches/A320.md",
+      "owner": "Codex TLCA-7-tied-order",
+      "next_step": "Distinguish an actual match from the failure of both intermediate sets.",
+      "depends_on": [
+        "A318"
+      ],
+      "evidence": [
+        "research/approaches/A318.md",
+        "notes/2026-12-14-sole-column-order.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A321",
+      "title": "The endpoint only has to be missing",
+      "status": "completed",
+      "path": "research/approaches/A321.md",
+      "owner": "Codex TLCA-7-missing-index",
+      "next_step": "Use the weaker endpoint test in mixed orders of growth.",
+      "depends_on": [
+        "A310",
+        "A318"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ProofDescent.lean"
+      ],
+      "reviews": [
+        "reviews/sole-missing-index.md"
+      ]
+    },
+    {
+      "id": "A322",
+      "title": "Review endpoint absence in the Lean source",
+      "status": "completed",
+      "path": "research/approaches/A322.md",
+      "owner": "Codex TLCA-7-index-reader",
+      "next_step": "Concrete stages and legal walks remain separate obligations.",
+      "depends_on": [
+        "A321"
+      ],
+      "evidence": [
+        "reviews/sole-missing-index.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A323",
+      "title": "Replay the general endpoint rule and both new controls",
+      "status": "completed",
+      "path": "research/approaches/A323.md",
+      "owner": "Codex TLCA-7-index-gate",
+      "next_step": "Keep the original axiom sets and proof inputs unchanged at release.",
+      "depends_on": [
+        "A312",
+        "A321"
+      ],
+      "evidence": [
+        "results/gap-check.json",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/sole-missing-index.md"
+      ]
+    },
+    {
+      "id": "A324",
+      "title": "Present the two orders in the same working paper",
+      "status": "completed",
+      "path": "research/approaches/A324.md",
+      "owner": "Codex TLCA-7-order-paper",
+      "next_step": "Examine a possible match between two simultaneous exits.",
+      "depends_on": [
+        "A316",
+        "A318",
+        "A321"
+      ],
+      "evidence": [
+        "paper/length.tex",
+        "output/pdf/length.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-order-paper.md"
+      ]
+    },
+    {
+      "id": "A325",
+      "title": "Reconstruct the proof of Theorem 13 from the article",
+      "status": "completed",
+      "path": "research/approaches/A325.md",
+      "owner": "Codex TLCA-7-order-paper-reader",
+      "next_step": "Check all inequalities at equal positive growth before extending the theorem.",
+      "depends_on": [
+        "A324"
+      ],
+      "evidence": [
+        "reviews/sole-order-paper.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A326",
+      "title": "Integrate the two orders with the weaker endpoint condition",
+      "status": "completed",
+      "path": "research/approaches/A326.md",
+      "owner": "Codex TLCA-7-order-release",
+      "next_step": "Issue 438 records the main revision, checks and outstanding work.",
+      "depends_on": [
+        "A315",
+        "A318",
+        "A319",
+        "A320",
+        "A321",
+        "A322",
+        "A323",
+        "A324",
+        "A325"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-column-order.md",
+        "results/gap-check.json",
+        "formal/FrontierResearch/ProofDescent.lean",
+        "paper/length.tex",
+        "output/pdf/length.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-column-order.md",
+        "reviews/sole-missing-index.md",
+        "reviews/sole-order-paper.md"
+      ]
+    },
+    {
+      "id": "C142",
+      "title": "Use separate bounds when both kinds of constants grow",
+      "status": "established",
+      "path": "research/claims/C142.md",
+      "owner": "Codex TLCA-7-column-order",
+      "next_step": "Test a positive tie and separate this problem from the unrestricted one-letter question.",
+      "depends_on": [
+        "C121",
+        "C136",
+        "C138",
+        "C139",
+        "C141",
+        "C143",
+        "A318",
+        "A319",
+        "A324",
+        "A325",
+        "A326"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-column-order.md",
+        "research/approaches/A318.md",
+        "paper/length.tex",
+        "output/pdf/length.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-column-order.md",
+        "reviews/sole-order-paper.md"
+      ]
+    },
+    {
+      "id": "C143",
+      "title": "A missing endpoint suffices for descent",
+      "status": "established",
+      "path": "research/claims/C143.md",
+      "owner": "Codex TLCA-7-missing-index",
+      "next_step": "Supply the concrete path and bounds independently.",
+      "depends_on": [
+        "C140",
+        "A321",
+        "A322",
+        "A323",
+        "A326"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ProofDescent.lean",
+        "results/gap-check.json",
+        "research/approaches/A321.md"
+      ],
+      "reviews": [
+        "reviews/sole-missing-index.md"
       ]
     }
   ]

@@ -2,7 +2,7 @@
 
 From the repository root run `python3.12 scripts/check_formal.py` with Lean and Lake 4.33.1 on PATH. This uses Lean core and the standard distribution. No external Lean package is needed.
 
-The [formal check](../research/approaches/A312.md) covers 1,882 named declarations and 128 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
+The [formal check](../research/approaches/A323.md) covers 1,884 named declarations and 128 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
 
 ## A proof rule on the full alphabet
 
@@ -10,7 +10,7 @@ The [formal check](../research/approaches/A312.md) covers 1,882 named declaratio
 
 ## One fixed letter
 
-[ProofDescent.descent](FrontierResearch/ProofDescent.lean#L69) separates marked indices by descending from a bound on one proof. [Impossible](FrontierResearch/ProofDescent.lean#L45) reuses the lower representative at any return. The [two-step path](FrontierResearch/ProofDescent.lean#L99) changes a bit and jumps over one index. The [negative control](FrontierResearch/ProofDescent.lean#L128) merges two indices. All seven results are axiom-free. [The formal statement](../research/claims/C140.md) assumes local properties of walks. [Theorem 9](../output/pdf/length.pdf#page=14) supplies them by ordinary arguments.
+[ProofDescent.descent](FrontierResearch/ProofDescent.lean#L69) separates marked indices by descending from a bound on one proof. [Impossible](FrontierResearch/ProofDescent.lean#L45) reuses the lower representative at any return. The [two-step path](FrontierResearch/ProofDescent.lean#L99) changes a bit and jumps over one index. The [negative control](FrontierResearch/ProofDescent.lean#L128) merges two indices. [The original sufficient condition](../research/claims/C140.md) puts the endpoint above all small labels. [The generalization](../research/claims/C143.md) needs only its absence. The [new walk](FrontierResearch/ProofDescent.lean#L146) stops at 3 when 4 is allowed. The [second control](FrontierResearch/ProofDescent.lean#L158) checks the failure of absence at 4. All nine results are axiom-free. [Theorem 9](../output/pdf/length.pdf#page=14) and [Theorem 13](../output/pdf/length.pdf#page=20) supply the required walks by ordinary arguments.
 
 [RelativeLength.offset](FrontierResearch/RelativeLength.lean#L45) compares paths to two parameters. At every earlier position the weight must exceed that of the endpoint. [Different indices](FrontierResearch/RelativeLength.lean#L60) and [a short branch](FrontierResearch/RelativeLength.lean#L71) then exclude matches. A [fixed point](FrontierResearch/RelativeLength.lean#L119) tests the strict inequality. All ten results are axiom-free. [The application](../output/pdf/length.pdf#page=13) supplies the concrete weight and projections by ordinary arguments.
 
