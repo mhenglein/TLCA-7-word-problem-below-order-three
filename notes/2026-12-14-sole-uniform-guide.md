@@ -33,6 +33,12 @@ requires V₁ to have a nonleaf operator.
 One computable bound works for both
 stacks and prefixes. See the
 [review](../reviews/sole-uniform-layer.md).
+The [extension to repetitions](2026-12-14-sole-uniform-repeat.md)
+also allows any positive number of
+copies of that final leaf, so a
+mixed list of leaves after three
+arbitrary arguments suffices. See
+[review](../reviews/sole-uniform-repeat.md).
 
 **Every list of leaves.**
 [All orders and multiplicities](2026-12-14-sole-uniform-leaves.md)

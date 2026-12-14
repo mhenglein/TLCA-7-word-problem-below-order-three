@@ -1186,3 +1186,25 @@ uses no decision oracle for arbitrary
 parameters and does not implement
 the full trimming operation.
 [Output](../../results/sole-uniform-leaves.json).
+
+## Repetitions at the end
+
+Run `python3 experiments/sole_uniform/repeat.py`.
+Use both slot orders with 1 through 10
+copies of the final argument. For each
+specialization at floor 48 compare
+actual openings of two spines at all
+49 pairs of seven values. Check all
+slot depths on the original B, its
+opening and its specialization. Then
+put R under 1 through s applications.
+In U use a parameter with copies of n₇
+on its left path. At each of 90 proper
+depths an unguarded P_s returns n₇.
+P_t at the first R gives the start
+of a list instead. Check it against
+47 required earlier observations per
+case. There are 55 G cases returning
+zero and 75 list recoveries. These
+are checks of literal paths only.
+[Output](../../results/sole-uniform-repeat.json).
