@@ -76,6 +76,8 @@ A side of the comparison starts in S. Represent a rigid value by a base from S a
 * With a top J frame, replace it by the frames for the chosen child, retaining the rest of the list. If that child is a stack, the side becomes the stack itself.
 * With a top Qⱼ frame, taking the parameter or the left child pops the frame. The right child replaces it by the frames of Gⱼ(z). No operation on a nonempty list of rigid frames needs to read the next frame.
 
+**Nonrigid values.** Represent every nonrigid value by itself with an empty list. These values always belong to S. Initially this holds by construction. From a base, stripping a prefix, taking a subterm or opening K or positive Z stays in S. The two children of an exposed Q are rigid. In a nonempty list each frame is rigid. Its children are rigid too except when a J frame supplies one of the finitely many literal stacks already added to S. In particular no positive prefix can be introduced by such a frame. This induction covers every nonrigid visit and bounds both prefix counts and stack indices there.
+
 Every transition decodes to exactly the indicated subterm or child. Do not simplify a nonempty list to a base even if they happen to represent the same tree. The distance of a rigid side is its base distance plus the sum of the frame weights. There are only finitely many descriptions of bounded distance.
 
 A tempting simplification is to store just the number of consecutive Cⱼ. This overlooks a return through the parameter. At a pending Cⱼ(v)=Qⱼ(Hⱼ(v)), taking the path to a T_p produces Cⱼᵖ(Hⱼ(v)). This can put Hⱼ between two runs of Cⱼ. The ordered list retains the intervening context.
