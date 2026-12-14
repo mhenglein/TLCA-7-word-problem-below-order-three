@@ -86,6 +86,16 @@ and two-slot bodies there is a further
 sufficient test using four evaluations.
 See [review](../reviews/sole-uniform-brief.md).
 
+**All equal pairs or all unlike pairs.**
+[The combined theorem](2026-12-14-sole-uniform-double.md)
+covers either condition on the bottom
+pairs of A, in any number of slots.
+The missing short periodic cases
+use m+2 phases, including one case
+where an inner application really
+changes the predecessor calculation.
+See [review](../reviews/sole-uniform-double.md).
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)

@@ -1375,3 +1375,39 @@ without any equality oracle or
 assumption that the bounded test
 passes. See [output](../../results/sole-uniform-brief.json)
 and the [separate Lean check](../../reviews/sole-uniform-brief.md#lean).
+
+## Periodic cores with equal leaves
+
+Run `python3 experiments/sole_uniform/double.py`
+for the [stream argument](../../notes/2026-12-14-sole-uniform-double.md).
+Take all 60 combinations of binary
+chains of length zero through three
+and choices of α,w. At every phase
+use nine rigid bases, including an
+inert parameter, E and its opening,
+combinations by J and two designated
+squares. Use counts k=0,1,2. For
+α=x,w=y ending in a chain x, add
+three arguments made to force the
+inner deletion with h=0,1,2.
+Check that the uncorrected expression
+differs in all 93 such constructions.
+
+Compare the proposed template against
+applying each operator in order,
+with the ordinary stream test at
+**every** stream application. Check
+the stream law, two successive
+deletions at zero, E paths, marked
+lengths and the all-y formula for
+the right path to a positive prefix.
+The latter has a cap of 500 steps.
+The comparisons project exposed
+children until literal agreement or
+an exposed disagreement. Nontermination
+or exhaustion of the cap would give
+no verdict. These checks use no
+stack operands, so only E and S
+need openings here. They are not a
+general equality algorithm.
+See [output](../../results/sole-uniform-double.json).
