@@ -64,15 +64,15 @@ $(P\,a)\,b\rt a\,(b[a]^d)$ in application contexts.
 \begin{proof}
 Each step gives two $\beta$ contractions. Conversely use the
 four proof rules for open words~\cite{head}. Variable matches, application
-splits and prepending a head step preserve existence of a common reduct.
-For the fresh test take $z$ absent from $s,t$. Every reduct of $s\,z$ is
+splits and head steps preserve existence of a common weak reduct.
+For the fresh test take $z$ absent from $s,t$. Every weak reduct of $s\,z$ is
 \[
  c\,(z\,u_1\cdots u_{kd})\quad\text{with }s\many P^k c,
  \qquad P^0c=c,\quad P^{k+1}c=P(P^kc).
 \]
 Internal steps preserve this property. A root step replaces
 $c=P\,a$ by $a$ and appends $d$ arguments to the spine headed by $z$.
-At a common reduct with $t\,z$ the counts give the same $k$.
+At a common weak reduct with $t\,z$ the counts give the same $k$.
 Thus $P^kc$ is a common reduct of $s,t$. Induct on the finite
 four-rule proof.
 \end{proof}
@@ -109,7 +109,12 @@ and a conversion
  \rep{a\app b}\eqb\rep a\,\rep b.
 \end{equation}
 Use the first equation as written. For positive $k$ use the second
-from left to right except at one stack entry specified below.
+from left to right except at the entry shown for the chosen $d$.
+\[
+ d=1:\ \stk2\app\stk0=\om,\qquad
+ d=2:\ \stk1\app\stk0=\om,\qquad
+ d\ge3:\ \stk1\app\stk0=\sigma K.
+\]
 Given its inner products, this second rule respects \eqref{real}
 by one contraction. We will have $\rep{\sigma a}\eqb P\rep a$.
 
@@ -122,14 +127,16 @@ with trailing arguments give
        \eqb \bigl(Q\,(P[Q]^d)\bigr)[P]^{d-3},\\
  P[Q]^d&\eqb \bigl(Q\,(Q[Q]^d)\bigr)[Q]^{d-2}.
 \end{align*}
-Read the two right sides as a single constructor tree $C$ by substituting
-the second into the first, replacing $Q,P$ by $K,\stk0$ and every
-application by $J$. Thus $\rep C\eqb\rep K$.
+Write $r*b=J(r,b)$ and $r*b^j$ for $j$ successive arguments $b$,
+all left associated. The two equations give $\rep C\eqb\rep K$ for
+\[
+ C=\bigl(K*((K*(K*K^d))*K^{d-2})\bigr)*\stk0^{d-3}.
+\]
 For rigid $r$, return $J(r,b)$ at $r\app b$, except that the exact
 tree $C$ returns $K$. This preserves \eqref{real}.
 
 \paragraph{Example at $d=3$.}
-Write $r*b=J(r,b)$, with $*$ associating to the left. Then
+The test simplifies to
 \[
  C=K*\bigl((K*(K*K*K*K))*K\bigr).
 \]
@@ -168,15 +175,16 @@ With at least one input in $D$, the product terminates in $D$.
 If the left input belongs to $D$, the result is rigid.
 \end{lemma}
 \begin{proof}
-First let both inputs belong to $D$. Induct on the sum of their counts
-$k$, processing a left $\om$ last at each sum. With left input
+Order pairs lexicographically by number of stack inputs, sum of counts
+$k$, then whether the left input is $\om$ (last). At left $\om$ use
+steps 1 and 2 as base cases. First take two inputs in $D$. With left input
 $\sigma c$ of positive count, $b\app c$ has smaller sum and is rigid.
 The other $d-1$ applications on that spine just use the rigid rule.
 The final product with $c$ on the left has smaller sum too. At a left
 $\om$ in step 3, $b\app\om$ is available at the same sum by the
 ordering and is rigid. The rest uses only the rigid rule and step 2.
 
-Now suppose exactly one input is a stack and use the same induction.
+Now suppose exactly one input is a stack.
 For $\sigma c$ a positive stack, $b\app c$ is rigid by induction.
 The spine stays rigid, so the final product is mixed at smaller sum.
 For $\sigma c$ in $D$ of positive count and $b$ a stack, $b\app c$
