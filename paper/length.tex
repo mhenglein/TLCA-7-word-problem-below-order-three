@@ -58,7 +58,7 @@ One algorithm takes the list and two finite nonempty closed
 application trees over $P$ and decides full untyped $\beta\eta$
 conversion of their lambda translations.
 \end{theorem}
-Appendix~A also permits the largest increase inside a tail.
+Appendices A and D also allow the increase inside a tail.
 
 \paragraph{The difficulty.}
 Take $d=3$ and $V_3=(y\,(y\,x))\,y$. The records are $(1,0)$
@@ -982,4 +982,103 @@ relation and use of a finite proof remain ordinary arguments.
 The condition on the other records of the selected tail is
 still needed here. This extension leaves the general one-letter
 problem open.
+\newpage
+\section{The same induction for constants}
+
+There is a second use of the induction in Appendix C. When
+$M=0$ it removes the test on the other records of the selected
+tail. Here we need neither the alignment argument nor an
+estimate of path lengths to separate the constants.
+
+\begin{theorem}\label{column}
+Use the syntax and numerical tests on page 1. Suppose $M=0$,
+$D\ge1$ and some tail contains $(y^{D+1}x)\,y$ as a subtree.
+Full untyped $\beta\eta$ conversion on closed application trees
+over the resulting $P$ is uniformly decidable.
+\end{theorem}
+
+\paragraph{Example.}
+For $d=3$ and $B=(y\,(y\,x))\,y$, choose $V_3=(x\,y)\,B$.
+The $X$ test records only $(1,0)$. The $Y$ test records both
+$(1,0)$ and $(3,0)$. Thus $M=0$, $D=1$. At $F_i$ with $i>1$
+the tail contains both $F_{i-1}$ and $F_{i+1}$. Its operator
+is $\sigma F_{i-1}$, so the stripped left path reaches the
+lower one. We will follow a copy of the higher one instead.
+
+\begin{proof}[Proof of Theorem~\ref{column}]
+The products, root shapes and correspondence of Sections 2--3
+apply. As in Appendix A, the displayed occurrence makes the
+selected tail a nonstack on every pair of stacks. On $F_i$ it
+gives $\sigma F_{i+D}$, even when $i=1$. All enclosing products
+retain at least one copy of this constant.
+
+For $k>h+2$ let $T_k$ contain terms in which every $K(i,j)$
+has $\max(i,j)\le k+D-1$. All unary indices are permitted.
+By page 4 the only rules able to leave $T_k$ are those for
+$F_l$ with $k\le l\le k+D-1$. Indeed at positive assignments
+both coordinates are bounded by the larger input. At $E_s$
+the bound is $s+M=s$. At $F_1$ the height bound and the spine
+suffice. At $F_i$ with $1<i<k$ the bound $i+D$ suffices.
+Unary rules retain just the constants in their parameters.
+
+Fix any $c$. This time omit only the rules for $F_l$ with $l>c$.
+For the resulting congruence we prove, by descending on $k$,
+that $F_k$ equals only itself among terms of $T_k$. Above $c$
+this follows by inertness. Otherwise open $F_k$ and follow a
+literal occurrence of $F_{k+D}$ in its right side. The root
+is $J$. Select children of $J$, remove prefixes and take the
+left child of each unary name to enter its stored parameter.
+Each of these moves descends through the syntax of the right
+side. In particular there is no intermediate constant root.
+\newpage
+Every term visited belongs to $T_{k+1}$, by the bound $k+D$
+on the opening. At a position before the endpoint, a match
+with $F_l$ for $l>k$ in $T_k$ is impossible. Both terms
+belong to $T_l$, so the higher induction hypothesis would
+force that literal root. At the endpoint the hypothesis for
+$k+D$ excludes every match in $T_k$.
+
+Suppose a term in $T_k$ different from $F_k$ equals $F_k$.
+Carry a matching term in $T_k$ along the path. Whenever that
+term is $F_k$, reuse the proposed different term by transitivity.
+By the preceding paragraph no higher $F_l$ can match.
+Projection therefore keeps a match in $T_k$ at the next step.
+This contradicts the endpoint and proves the induction. Each
+finite equality proof survives for some $c$, so the assertion
+also holds for full congruence.
+
+Choose $k$ above all input indices and $h+2$. Allow constants
+through $b=k+D-1$ and mark $F_k,\ldots,F_b$. For $k\le l\le b$
+we have $T_k\subseteq T_l$, giving exactly the exceptional
+constant property. Every nonstack reaches an exception. As
+on page 7 follow left to $F_1$, stopping at any earlier
+exception. Follow retained occurrences from $F_i$ to $F_{i+D}$
+until the first index at least $k$, which is at most $b$.
+No other constant need be opened on these individual paths.
+
+This supplies the entire constant hypothesis for the distance
+calculation. The path in Appendix B uses only the presence of
+the displayed occurrence and the numerical bound on all rises.
+Apply Lemma~\ref{descent} with the newly chosen constants and
+the original unary rules. Its ceiling is independent of the
+one just used. Section 7 gives the decision.
+\end{proof}
+
+\paragraph{Verification and limit.}
+This is another ordinary use of
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/20ff05229ccc33672d0edafc8f2a74eda2cc7815/formal/FrontierResearch/ProofDescent.lean\#L69}{\texttt{ProofDescent.descent}}.
+Take index $l$ at $F_l$, zero elsewhere, and small sets $T_k$.
+For either application, a child map opens a non-inert name once
+or reads $J$, then selects the indicated child. At other roots
+it is the identity. The prefix map strips one nonstack prefix
+and fixes all other values. Related terms agree on these cases
+by the common reduct property, including agreement at inert
+roots. Section 3 gives the required projection globally.
+The concrete walk and its bounds are outside Lean.
+
+If $M>0$ the same argument can fail already at $E_s$.
+Adding the tail $(x\,y)\,x$ to the example gives $M=1$,
+$D=1$ and produces $F_{s+1}$ from $E_s$. This is a second
+way out at the same boundary. The unrestricted single-letter
+question remains open.
 \end{document}
