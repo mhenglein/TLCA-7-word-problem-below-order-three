@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "delay_comparisons": 9072,
+    "direct": 8,
+    "ground_distance": 3,
+    "ground_residual": 5,
+    "ground_shape": 72,
+    "letters": 84,
+    "previous_unary": 4,
+    "unary_distance": 3,
+    "unary_residual": 17,
+    "unary_shape": 60
+  },
+  "python": "3.12.4",
+  "sha256": {
+    "address.py": "36734854ece4919781002954f3bfd891d55f2143857506ce5295e7f4b2e1c73c",
+    "brief.py": "43ecaa44d375f729c577f4243df502f629f6aa081fc4e4444c241f0983418458",
+    "exits.py": "679bc646ed96fda79db127b076593356d830149e7efbf8238c3b29adc191fed4",
+    "first_returns.py": "4ebd6799d80950e278a45bdb62283125be24d30f8f9c0ca39e602636f73140c8",
+    "layer.py": "fd2d5356083f637de88bf5105be9cbb9680e78dc47215a081a7c31d27e70b9c9",
+    "pair.py": "924a9e35fc26458c78f50922f0d4700134c77d1c4b742b839d877d4a8c25ad65",
+    "sibling.py": "3172668736bf436ed2aa5ff62c1caca4728976542c8f36288b6bebfbb8f3513d"
+  }
+}

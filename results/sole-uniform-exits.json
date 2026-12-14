@@ -1,0 +1,104 @@
+{
+  "counts": {
+    "blocks": 81,
+    "both": 18,
+    "bottoms_0011": 115,
+    "bottoms_0101": 115,
+    "bottoms_0111": 4,
+    "bottoms_1010": 56,
+    "bottoms_1011": 22,
+    "bottoms_1100": 56,
+    "bottoms_1101": 22,
+    "bottoms_1111": 99,
+    "largest_graph": 1092,
+    "letters": 489,
+    "rows": 1956,
+    "small": 354,
+    "spine": 36,
+    "ties_00": 470,
+    "ties_11": 19,
+    "visits": 301504
+  },
+  "examples": {
+    "(True, True)": {
+      "A": [
+        "y",
+        [
+          [
+            [
+              [
+                "x",
+                "x"
+              ],
+              [
+                "x",
+                "y"
+              ]
+            ],
+            [
+              [
+                "x",
+                [
+                  "x",
+                  "y"
+                ]
+              ],
+              "x"
+            ]
+          ],
+          [
+            [
+              [
+                "y",
+                "y"
+              ],
+              [
+                "y",
+                "x"
+              ]
+            ],
+            [
+              [
+                "y",
+                [
+                  "y",
+                  "x"
+                ]
+              ],
+              "y"
+            ]
+          ]
+        ]
+      ],
+      "tables": [
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ]
+    }
+  },
+  "python": "3.12.4",
+  "sha256": {
+    "brief.py": "43ecaa44d375f729c577f4243df502f629f6aa081fc4e4444c241f0983418458",
+    "exits.py": "679bc646ed96fda79db127b076593356d830149e7efbf8238c3b29adc191fed4",
+    "first_returns.py": "4ebd6799d80950e278a45bdb62283125be24d30f8f9c0ca39e602636f73140c8",
+    "layer.py": "fd2d5356083f637de88bf5105be9cbb9680e78dc47215a081a7c31d27e70b9c9"
+  }
+}

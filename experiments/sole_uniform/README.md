@@ -1439,3 +1439,191 @@ such path used. Check stack sorts
 and counts in the contraction through
 i=3, j=3 with i positive. See
 [output](../../results/sole-uniform-jumps.json).
+
+## First returns for arbitrary slots
+
+The [two tables](../../notes/2026-12-14-sole-uniform-exits.md)
+are implemented in `exits.py`. In
+Python with that directory on the
+import path, use
+
+```python
+from exits import Body, tie
+v = (("x", "x"), ("x", "y"))
+ground, unary = Body((v,)).tables()
+passed = not tie(ground) and not tie(unary)
+```
+
+Supply a tuple of slots, each a
+leaf "x" or "y" or a pair of
+subtrees. Body requires both types
+of bottom and first slot different
+from x. Other letters in the family
+have separate decisions. The code
+computes the test, leaving the actual
+word procedure to the proof.
+
+Run `python3 experiments/sole_uniform/first_returns.py`
+and `python3 experiments/sole_uniform/return_tails.py`
+from the repository root. The first
+uses all applicable A through six
+leaves, plus 81 combinations of four
+exponents (1 through 3) on the two
+orientations of the two basic forms,
+18 two-core applications and 36
+four-slot cases. It compares the
+prescribed tables to those at J₀+17
+and to a separate first-return search.
+The second tests ordered pairs
+from a fixed set of cores, powers
+and bottom pairs. See the generators
+for the exact bounds. Counts are
+per trial, including possible
+repetitions between generators.
+
+The separate search collects calls
+during shape evaluation, including
+every individual layer of a U.
+Two nonstacks emit at most S names,
+which cannot return, so those interior
+trees are omitted. Start at 3h+15
+and follow the graph to first marked
+vertices. Inactive search branches
+below 2h+9 are discarded using only
+the elementary bounds outside the
+two marked families. In the unary
+search a ground name is also low.
+The formal tables and the search
+share the short count table, shape
+conventions and boundary indexing.
+The search does not use the formulas
+for maximum returns. Its largest
+permitted graph has 20,000 names.
+Exhaustion would give no answer.
+See [first output](../../results/sole-uniform-exits.json)
+and [second output](../../results/sole-uniform-return-tails.json).
+The second covers all nine mixed
+bottom patterns, with bits in
+xx, xy, yx, yy order.
+
+## Addresses of the shared target
+
+Run `python3 experiments/sole_uniform/address.py`.
+The [output](../../results/sole-uniform-address.json)
+records counts on the simultaneous
+ties of the first sample above, then
+two sets of 336 trials. Those permute
+the four E,T terms and use every
+bracketing and partition into slots,
+with exponents (1,1,1,1) and (2,3,1,2)
+in the notation of [the test](../../notes/2026-12-14-sole-uniform-address.md).
+Trials in separate sets may overlap.
+
+At f=4B and 4B+13 the test builds
+words by marking the two syntactic
+patterns. Compare these sets against
+a traversal of reduced product trees.
+The traversal identifies the target
+by its name, keeps the full left
+spine needed at each delay and
+drops alternative copies. This
+checks the address arithmetic,
+assuming the proof that the dropped
+copies cannot improve a minimum.
+It shares the short counts and the
+earlier test of which tables tie.
+Four small assertions include
+partial covers and different sets
+with the same cost. These checks
+do not compute a stabilized cutoff
+or test conversion of words. A
+residual means the comparison of
+the two sets is inconclusive.
+
+## Using both columns
+
+Run `python3 experiments/sole_uniform/pair.py`.
+See [output](../../results/sole-uniform-pair.json),
+[the procedure](../../notes/2026-12-14-sole-uniform-pair.md)
+and [the four blocks](../../notes/2026-12-14-sole-uniform-pair-blocks.md).
+
+* Use the 672 arrangements above at
+  f=4B+7. Check both columns in both
+  passes. Count trials surviving the
+  right-count test plus four final
+  choices and repeat at five choices.
+  The calculation with arbitrary
+  exponents uses a separate proof.
+* In variants use seven possible
+  first-column origins per orientation
+  and two placements. These include
+  jumps via a high diagonal, via
+  positive U,C, and via a positive
+  pair with one small index.
+  At f=B+7 for each tied pass compare
+  the two first-column address sets
+  with a shortest-path search in
+  [pair_graph.py](pair_graph.py).
+  It retains each call on a product
+  tree, with the same reduction to
+  left spines in two-nonstack delays
+  and the same short count and
+  boundary conventions. It uses
+  elementary weight pruning and
+  omits all other marked vertices.
+  It does not use the score table,
+  forced chain or selected calls of
+  the two calculations. The cap
+  of 20,000 names per search would
+  give no answer if reached.
+* For each ground source also try
+  stopping the forced chain at
+  t−h−3. Count the availability of
+  routes terminating earlier (short),
+  using the stop (long), or both
+  (mixed). When both sources always
+  use that stop, check that dropping
+  the common remainder gives the
+  same outcome.
+* Check both matches in the last
+  example of the procedure at 4B+7.
+
+These computations concern projection
+addresses. They do not compute final
+cutoffs for words.
+
+## Siblings on a minimum word
+
+Run `python3 experiments/sole_uniform/sibling.py`.
+See [output](../../results/sole-uniform-sibling.json)
+and [the extra tests](../../notes/2026-12-14-sole-uniform-sibling.md).
+The script tries the four remaining
+unary matches from the variants
+above at f=23. It also uses 84
+arrangements with two L blocks
+at f=18, varying the first two
+slots and the intervening slots
+over the finite lists in main.
+
+Compare the minimum addresses
+with the earlier position code.
+If the words alone still match,
+try right shapes and then the
+truncated distances of both
+children. This uses the sufficient
+test of a missing suffix. The
+whole translate test and the
+separate period argument are
+not used. Compare the fast rule
+for the right child with evaluation
+of every layer, including when
+computing the remaining cost along
+the long spine. Also vary counts,
+stack inputs and finite or infinite
+input costs separately. The two
+methods share the single product
+cost table. INF uses a first count
+of a billion, above every path
+considered here. The tests use
+fixed indices. They do not run
+the eventual residue calculation.
