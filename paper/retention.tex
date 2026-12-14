@@ -1,0 +1,254 @@
+% Standalone build from repository root. Use an empty directory for OUTPUT.
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode -o OUTPUT paper/retention.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={A fixed number of questions at the boundary},pdfauthor={TLCA 7 project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eqb}{\mathrel{\equiv}}
+\newcommand{\app}{\mathbin{\cdot}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\title{A fixed number of questions at the boundary}
+\author{TLCA 7 project}
+\date{14 December 2026\\[2pt]\normalsize\itshape Working paper}
+\newcommand{\source}[2]{\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/fe1539aa4405fe7c7e1d8f8b31512c0a38d83f8c/output/pdf/length.pdf\#page=#1}{#2}}
+\newcommand{\lean}[2]{\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/7285306a59d9fb1d57a2f79a280825af47c7a3bb/formal/FrontierResearch/Retention.lean\#L#1}{\texttt{#2}}}
+\begin{document}
+\maketitle
+
+\section{One letter at a time}
+
+Statman's problem~\cite{statman} allows mixtures. Two fixed
+binary letters suffice for undecidability~\cite{pair}. Can one
+suffice? We exclude a family that includes the tied growth rates
+left over in \source{23}{Appendix E} of~\cite{length}.
+
+\begin{theorem}\label{main}
+Fix one letter $P=\lambda x\,y.\,x\,A(x,y)$ where
+\[
+ A(x,y)=y\,x\,x\,V_3\cdots V_d,\qquad d\ge3.
+\]
+Each $V_i$ is a finite application tree over $x,y$ containing
+neither $x\,x$ nor $y\,y$ as a subtree. Put $y^0x=x$ and
+$y^{u+1}x=y\,(y^ux)$. Suppose some $V_i$ contains
+$(y^ux)\,y$ with $u\ge2$. Then full untyped $\beta\eta$
+conversion of the lambda translations of two nonempty closed
+application trees over $P$ is decidable.
+\end{theorem}
+
+\paragraph{The idea.}
+The inputs use finitely many constants. The equations for them
+can introduce arbitrarily many more. At each sufficiently large
+square of indices, only a fixed number of constants can take us
+outside. We can preserve all equalities inside by saving finite
+proofs of just two kinds of fact about these constants. To know
+when we have enough proofs, we use two integers that exist for
+each fixed $P$. We do not compute them from $P$.
+
+\paragraph{Counting the exits.}
+Use the two tests of~\cite[p.~1]{length}. Evaluate each tail with
+$(x,y)=(0,1)$ and $(1,0)$ in turn. Compute both children.
+A star on either side gives a star. On numbers $(0,q)$ gives
+$q+1$, while $(p,q)$ with $p>0$ records that pair and gives
+a star. Let $M$ be the maximum of $\max(p,q)-1$ for the first
+test and $D$ the maximum of $\max(p,q)-2$ for the second,
+including zero in each maximum. Put $R=\max(u-1)$ over
+the displayed occurrences. Thus $1\le R\le D$.
+
+\paragraph{A tie.}
+Take $V_3=(x\,y)\,((y^2x)\,y)$, $V_4=(x\,y)\,x$,
+$V_5=(x\,y)\,(x\,y)$ and $V_6=x\,(y^2x)$. The first test
+records $(2,0),(2,2)$ and $(1,0)$, the second $(1,0),(3,0)$
+and $(1,3)$. Both kinds of exit can cross both bounds
+in~\cite[p.~23]{length}. Here $M=D=R=1$. Two constants
+and six questions per square will suffice.
+\newpage
+\section{The questions and a stopping rule}
+
+Use the values and product of \source{2}{Sections 2--3 of~\cite{length}}.
+Stacks are $n_i$, starting with $n_0$ for $P$. Nonstacks are
+$\sigma^k r$ with $r$ rigid. Rigid terms are
+\[
+ J(r,v),\qquad K(i,j)\ (i>0),\qquad Q_j(r),\qquad Z_k(r)\ (k>0)
+\]
+with $v$ any value. All indices are natural. Read $Z_0=Q_0$.
+The last three kinds of root are names. Each has an equation
+opening it to a $J$. A unary opening has its parameter on the
+left and introduces no literal $K$.
+
+\paragraph{Why the calculus applies.}
+Every nonleaf of $A$ contains both variables, as required for
+the product proof. On stacks the chosen occurrence is a nonstack.
+At $y=n_0$ a positive stack is applied to $n_0$. At positive
+$y$ the first $y\,x$ is already a nonstack. Products preserve
+this property. In particular if $d=3$ the third argument cannot
+be a stack. This supplies the tail condition for the constant
+openings on \source{3}{page 3}. The transfer there
+uses head $y$ with at least one argument. Thus full conversion
+is exactly finite congruence $\approx$ on the computed values.
+
+\paragraph{A square.}
+Let $h$ be the greatest tail height, with leaves of height zero.
+For $b>h+M+D+2$ let $S_b$ contain all values whose literal
+$K(i,j)$ have $i,j\le b$. Leave all other indices unrestricted.
+By \source{4}{page 4}, only the following $m=D+M$ marks
+can open outside $S_b$:
+\[
+ F_i=K(i,0)\quad(b-D<i\le b),\qquad
+ E_j=K(1,j)\quad(b-M<j\le b).
+\]
+Indeed a positive leaf assignment increased from one to $s$
+shifts positive numerical outputs by $s-1$ when the other
+assignment is zero. With both positive only bottom pairs record.
+
+Ask for each mark $a$ whether $a\approx J(r,v)$ for some
+$J(r,v)\in S_b$. Also ask $a\approx a'$ for every ordered pair
+of marks. Enumerate values and finite proofs, counting each
+question at most once. Write $n(b)$ for the true number of
+positive answers, at most $m+m^2$.
+
+\begin{lemma}\label{choose}
+For fixed $P$ we can find arbitrarily large squares with
+certificates for \emph{all} their positive answers.
+\end{lemma}
+\begin{proof}
+Let $N$ be the largest count attained infinitely often. Choose
+$B$ so that $n(b)\le N$ for $b\ge B$. Build $B,N$ into the
+program. Above any requested bound, dovetail the searches at
+all eligible $b\ge B$. Return the first square with $N$ distinct
+successes, immediately if $N=0$. Some such search succeeds
+and the upper bound guarantees completeness.
+\end{proof}
+\newpage
+\section{Why keeping those proofs is enough}
+
+Use Lemma~\ref{choose} above the input indices. Take $c\ge b$
+large enough to include all constant indices in the certificates.
+Write $\sim$ for the congruence keeping all unary rules and
+just the constant rules through square $c$. A larger constant
+is inert. Clearly $\sim$ implies $\approx$.
+
+Both relations have the finite common reduct property.
+The parallel argument of \source{3}{page 3} works for any subset
+of constant rules. At a name join the parameter steps, opening
+if either side opens and repeating the join in each copy. At
+a constructor join its children. In particular an inert constant
+can only match itself under $\sim$. Define two projections.
+Fix stacks and inert constants, remove one prefix on nonstacks
+and otherwise take the respective child of $J$ after opening
+the root once if needed. They preserve $\sim$, since a common
+reduct retaining an active name can itself be opened.
+
+\begin{lemma}[Retention]\label{retain}
+Suppose $U\approx V$ and $U\sim u$, $V\sim v$ with $u,v\in S_b$.
+Then $U\sim V$.
+\end{lemma}
+\begin{proof}
+Induct on the size of a full common reduct $W$ of $U,V$,
+allowing arbitrary terms and representatives at each stage.
+For a stack or literal constant $W$ both terms already equal
+it literally. A nonstack prefix on $W$ forces matching prefixes.
+Project the representatives, which then stay in $S_b$, apply
+induction and restore the prefix.
+
+In the rigid cases $u\approx v$. If both are marks, their
+pair proof gives $u\sim v$ and we are done. Otherwise an
+unmarked representative has a presentation as a $J$ in $S_b$,
+literally or by its opening. Any marked partner is fully equal
+to that $J$, so its first question was positive. Its certificate
+gives it a presentation under $\sim$ as well, possibly a
+different $J$. Thus neither actual root is inert. Project each
+actual term against its own presentation. Both projected pairs
+now have representatives in $S_b$. The actual children need
+not belong to $S_b$.
+
+If $W$ has root $J$, the two projections reduce in the full
+system to its respective children. Indeed any steps on a
+parameter before opening can be repeated afterwards in each
+copy. Apply induction twice, restore $J$ and undo the retained
+root openings. If $W$ retains a unary name, both terms have
+that name. Their actual parameters are the left projections
+and reduce to its parameter in $W$. Apply induction there and
+restore the name. In both cases we used proper subterms of $W$.
+\end{proof}
+
+In particular the two congruences agree on $S_b$. We never
+used a presentation as a new rule or required that the chosen
+representatives reduce to $W$.
+
+\paragraph{The finite tree used in Lean.}
+Build a comparison for arbitrary $U,V$ reducing to $W$.
+Stop if either lacks a representative or if the terms are
+literally equal. With both representatives present an inert
+root is impossible, since it would have to be its own
+representative. Use one child for a prefix or a retained unary
+name and two for a $J$ reduct, as above. Each step has a
+congruence argument restoring the parent and recurses on
+smaller reducts. This builds the tree independently of the
+positive answers. Those answers then suffice to rule out a
+missing representative on every branch still needed.
+\newpage
+\section{Deciding the retained equations}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use $\sim$ throughout. Keep the finite set of constants through
+$c$ and the inert literals in their definitions. Every nonstack
+over this set has a path by projections to an inert constant.
+Strip prefixes and follow left children to a literal constant.
+By \source{7}{page 7}, at positive second index the next constant
+has smaller index sum. From $F_i$ with $i>1$ three transitions
+reach $K(i-1,i-2)$. Unless already stopped we thus reach $F_1$.
+In the opening at $F_i$, even for $i=1$, the chosen occurrence
+with $u=R+1$ gives $\sigma F_{i+R}$. Follow a retained copy
+as on \source{18}{page 18}. Repeat to cross $c$.
+
+Breadth-first search therefore computes shortest distance to an
+inert constant. Projection makes it invariant. Unary openings
+introduce no constants and lead left to their parameter. Thus
+the weight and length proofs of \source{7}{Sections 5--6} apply.
+For the unary bound in \source{9}{Lemma 7}, at
+$x=\sigma^k z$, $y=n_0$ an index above $h$ can only come from
+$(y^u x)\,y$, giving $k+u-1\le k+R$. This uses $R$ only
+for unary growth. For instance $V_3=(y^2x)\,y$ and
+$V_4=x\,(y^5x)$ give $R=1$ but $D=4$.
+
+Choose $k_0>h+4$ above all positive $Z$ indices in the inputs
+and active constant definitions, with $dk_0+d-1>(d+1)h$.
+Use \source{15}{Appendices B--C} with $R$ in place of $D$.
+The path there follows the displayed copy to $Z_{k+R}$.
+Its length estimates use only the tail height and the chosen
+exponent. The descent uses the unary bound just proved and a
+separate ceiling on the $Z$ rules used in a finite proof.
+Inert constants stay inert. Thus among terms allowing $Z$
+through $k_0+R-1$, each of the last $R$ indices can match
+only its own symbol with equal parameters.
+
+Bound $Q$ as on \source{8}{page 8}. Apply the finite comparison
+of \source{11}{Section 7} with inert constants for exceptions.
+The cost on true comparisons is minimum common reduct size
+in the retained system. This decides $\sim$ on the inputs.
+Lemma~\ref{retain} and Section 2 give both directions.
+\end{proof}
+
+\section*{Lean verification}
+\lean{9}{recurrent} proves existence of the two integers
+classically. \lean{28}{enough} checks the count.
+\lean{72}{transport} and \lean{110}{restrict} prove the abstract
+restriction given projections, positive answers and a finite
+\lean{93}{Trace}. Its construction from $W$ and the concrete
+decision procedure are ordinary proofs. The general one-letter
+question and uniformity at ties remain open here.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{statman} R. Statman. \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Problem 7}, TLCA list.
+\bibitem{pair} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/c18738ee58f59597c0e8f6398464064198ef74ce/output/pdf/tlca7.pdf}{Two fixed binary combinators suffice}, 2026.
+\bibitem{length} TLCA 7 project. \source{1}{Counting back to a shared argument}, 23 pages, 2026.
+\end{thebibliography}
+\end{document}
