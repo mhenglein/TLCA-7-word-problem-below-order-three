@@ -202,5 +202,13 @@ test [can grow without bound](2026-12-14-sole-uniform-depth.md).
 The constructed family nevertheless has a
 uniform decision. See the [review and Lean
 scope](../reviews/sole-uniform-window.md).
+A [single tied letter](2026-12-14-sole-uniform-mirror.md)
+even defeats every choice of depth depending
+on the full letter. Both [shortest-distance
+differences](2026-12-14-sole-uniform-metric.md)
+are equal and positive in each application.
+A projection whose length grows with the
+stage settles this tie. See the [review
+and Lean rank bound](../reviews/sole-uniform-mirror.md).
 Other first arguments with repeated variables and
 bodies outside this y-headed family remain to be treated.
