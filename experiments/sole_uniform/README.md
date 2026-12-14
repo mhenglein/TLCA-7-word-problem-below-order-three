@@ -705,3 +705,115 @@ two tails. This case also exceeded the cap
 at i=6. Those full-support tests remain UNKNOWN.
 The delayed route checks do not require complete
 support enumeration.
+
+## Exceptional parameters in a single opening
+
+Run `python3 experiments/sole_uniform/cancel.py`.
+For the [fixed example](../../notes/2026-12-14-sole-uniform-cancel.md)
+build each Z opening for p=2,…,5 eagerly.
+The fresh marker K(403,409) is never exposed.
+Scan all literal subterms before opening any
+further name. For each k=0,…,p−2 check the
+predicted pair for every bit string of length
+through p−2−k. Independently search for
+inequivalence of each two seed descendants
+in a group by projecting to a different prefix
+count. Stop at ten steps and report UNKNOWN
+on failure. The seed descendants are ground
+and do not use the marker.
+
+All 42 predicted pairs in ten groups occurred.
+All 156 comparisons gave unequal prefixes
+by depth five. Counts include repeats across
+different groups. Peak DAG size 102,302.
+[Output](../../results/sole-uniform-cancel.json).
+The unbounded result is a separate proof.
+
+## The required slot
+
+Run `python3 experiments/sole_uniform/slot.py`.
+See the [last-visit proof](../../notes/2026-12-14-sole-uniform-slot.md)
+and [output](../../results/sole-uniform-slot.json).
+Extend the separate-sets sample with the
+lists in `tails`, including the cancellation
+example, shared slots in either order, an
+extra low record and candidates for aligned
+runs. Remove exact duplicates. Evaluate the
+syntax test at i=17 and 29 and compare
+outcomes. Of the original 380 ties the new
+test adds the last one. The distinct extra
+sample has 18 outside the tie, 315 previous
+successes, 30 new successes and 28 unresolved
+by these tests.
+
+For all new ties and the earlier missing tie
+use the delayed evaluator at i=17. Check
+every allowed selection of the new test,
+with one fixed positive decrement choice,
+in both applications. Use K(53,59) as
+the unary parameter. Inspect the actual
+positions strictly between the source and
+the record. Where the direct observations
+of the earlier turn calculation permit a
+competing root, replay the entire remaining
+list of directions from that root. Compare
+right observations, exclude further current
+or later symbols before the end and require
+the target literal. This replay does not call
+the slot or mark tests. A surviving position
+is inconclusive for equality.
+
+There were 1,730 paths per application
+and 180,457 inspected positions in total.
+214 suffixes were replayed. Of these 167
+differed at a right observation, 17 had
+a different final root, six hit a forbidden
+label and nine entered the marker. All 15
+survivors came from rejected choices.
+Peak DAG size 17,973. The calculation
+does not check unbounded equivalence.
+
+## Both children of a possible switch
+
+Run `python3 experiments/sole_uniform/window.py` for
+the [symbolic test](../../notes/2026-12-14-sole-uniform-window.md).
+On the 392 deduplicated lists of `slot.tails`,
+333 are outside the tie or pass the tests
+preceding the slot test. The slot test adds
+31, including the former missing letter.
+Use depth six for the remaining 28. All pass
+the symbolic comparison. A search with no
+distinguishing path at that depth would be
+UNKNOWN. The 20 choices with no candidate
+are counted separately. Of the 54 compared
+pairs, four are at E and 50 at F.
+
+* On 30 pairs the immediate right observation
+  differs. RLR works once and RLLR 19 times.
+  There are four later-tag differences at L.
+* The symbolic evaluator uses pairs of integers
+  for indices and delays repeated layers. It
+  tracks the permission for a comparison of
+  later labels. The additional threshold for
+  affine comparisons was at most 17. This
+  supplements the earlier, larger thresholds.
+* Replay every witness in the other evaluator
+  at i=31 using actual projected moves and
+  K(53,59) as the marker. This checks the
+  observations on the paths. Peak DAG sizes
+  were 269 symbolic and 19,498 concrete.
+  [Output](../../results/sole-uniform-window.json).
+
+Run `python3 experiments/sole_uniform/depth.py` for
+the [depth family](../../notes/2026-12-14-sole-uniform-depth.md).
+Use n=5,…,9 and both applications. Check the
+unchanged offsets and the sole candidate.
+No mismatch up to depth n−1 was found.
+On each pair the specified longer path gave
+a positive prefix against zero. The longest
+path used 16 moves. Check the symbolic counts
+and replay at i=100. The extra affine threshold
+was at most 61. Peak DAG sizes were 335 and
+29,844. [Output](../../results/sole-uniform-depth.json).
+The proof of agreement for all shorter paths
+is separate from the finite search.

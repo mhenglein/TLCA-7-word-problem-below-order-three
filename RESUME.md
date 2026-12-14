@@ -1,23 +1,28 @@
 # TLCA 7 · Research checkpoint
 
-14 December 2026 · [Verified baseline](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/f53b5c1a8c40c4c991e4fee0807a8b02cf837a35) · [Coordination issue](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/236) · [Previous draft](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/c7d39a8d551279319d96510369b799f65e78a849)
+14 December 2026 · [Main baseline](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/7ca62979cbc3148d136d7b61d4de1cafc788c9d0) · [Coordination issue](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/236) · [Previous snapshot](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/d66e0ed242576d4136b41a017fa05c7ffe1e40b8)
 
-Main is at `f53b5c1a8c40c4c991e4fee0807a8b02cf837a35`. The research checkout was at `6959c3de861656cba09a5025f2739fd5bacc92ee` when these files were selected. Use main for citations. Treat any additions below as provisional.
+Main now includes work through `61c4dc580ce5ea2bb8b6a59eae730e3dbcfe0a5a` and supersedes the earlier snapshot for that work. This draft uses source revision `61c4dc580ce5ea2bb8b6a59eae730e3dbcfe0a5a` and selected files listed below. Cite the published results on main. Treat later additions as provisional.
 
 ## Where to resume
 
-The fixed-letter ground reduction is on main. Follow the cancellation plan in notes/2026-12-14-sole-uniform-cancel-route.md. Test whether a rigid argument can be replaced by a variable outside finitely many exceptional classes. The unary indices remain unbounded.
+The four offsets and slot count cannot bound observation depth. Use the mirror and metric notes to test a bound depending on the whole letter. Compare with the symbolic inspection controls before claiming a decision.
 
 ## Verification
 
-Read the issue for current ownership and later checks before resuming. Run the following from a clean checkout with the pinned tools.
+Check the latest issue, ownership and main before editing. Start with the pinned tools in a clean checkout.
 
 ```sh
 python3 -B scripts/check.py && python3 -B scripts/check_formal.py
 ```
 
-The published baseline has its own checks. This snapshot has been checked for file integrity only. New files may lack imports, registration, tests or review. Confirm the relevant results independently and carry only verified changes to a fresh branch from main. Keep this file off main.
+The baseline was checked separately. This draft was checked for file integrity only. Check for missing imports, ledger entries and tests. Verify the exact hypotheses and complete the relevant replay or proof review before integration. Carry only reviewed changes to a fresh branch from main and keep RESUME.md off main.
 
 ## Differences from main
 
-- `notes/2026-12-14-sole-uniform-cancel-route.md`
+- `experiments/sole_uniform/mirror.py`
+- `notes/2026-12-14-sole-uniform-metric.md`
+- `notes/2026-12-14-sole-uniform-mirror-route.md`
+- `notes/2026-12-14-sole-uniform-mirror.md`
+- `notes/SoleUniformMetric.lean`
+- `results/sole-uniform-mirror.json`
