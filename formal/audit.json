@@ -13183,6 +13183,64 @@
       "name": "FrontierResearch.ProofDescent.Example.present",
       "module": "FrontierResearch.ProofDescent",
       "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Retention.recurrent",
+      "module": "FrontierResearch.Retention",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Retention.enough",
+      "module": "FrontierResearch.Retention",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Retention.follow",
+      "module": "FrontierResearch.Retention",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Retention.transport",
+      "module": "FrontierResearch.Retention",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Retention.retain",
+      "module": "FrontierResearch.Retention",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Retention.restrict",
+      "module": "FrontierResearch.Retention",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Retention.Example.transient",
+      "module": "FrontierResearch.Retention",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.Retention.Example.saved",
+      "module": "FrontierResearch.Retention",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Retention.Example.outsideChild",
+      "module": "FrontierResearch.Retention",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.Retention.Example.missed",
+      "module": "FrontierResearch.Retention",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }
