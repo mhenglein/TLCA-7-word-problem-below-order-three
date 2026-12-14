@@ -2003,3 +2003,5 @@ import FrontierResearch.ProofDescent
 #print axioms FrontierResearch.ProofDescent.Example.twoSteps
 #print axioms FrontierResearch.ProofDescent.Example.useDescent
 #print axioms FrontierResearch.ProofDescent.Example.alias
+#print axioms FrontierResearch.ProofDescent.Example.skip
+#print axioms FrontierResearch.ProofDescent.Example.present
