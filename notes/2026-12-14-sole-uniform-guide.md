@@ -44,6 +44,12 @@ the class](2026-12-14-sole-uniform-prefixed.md)
 just **two** arbitrary arguments
 before that mixed list suffice.
 See [review](../reviews/sole-uniform-prefixed.md).
+The [remaining short prefix](2026-12-14-sole-uniform-leading.md)
+is now covered too. **Any suffix of
+leaves containing both variables**
+suffices, with no minimum on the
+number of preceding arguments.
+See [review](../reviews/sole-uniform-leading.md).
 
 **Every list of leaves.**
 [All orders and multiplicities](2026-12-14-sole-uniform-leaves.md)

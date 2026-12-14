@@ -1237,3 +1237,33 @@ seen pairs per test. The remaining
 The checks do not compute the
 predicate on classes.
 [Output](../../results/sole-uniform-prefixed.json).
+
+## Just one earlier slot
+
+Run `python3 experiments/sole_uniform/leading.py`.
+Use all 72 trees of three and four
+leaves with a nonleaf operator and
+eight larger examples. Take both
+orders with s=1,2,3. Test openings
+at all pairs of eight inputs in
+both specializations, floor 16 for
+the product identity. For final y
+check right counts from 0 to 6. At
+each possible shorter count use the
+forced alternative first input and
+compare the necessary stripped terms
+when that count applies. For final x
+compare the required heads against
+the forced nonstack operand at zero
+and positive stacks. In all 14,124
+tests a differing observation was
+found by depth four. The limits were
+depth 24 and 256 seen pairs. On
+9,600 positive stacks check four
+more successive openings to recover
+the same stack repeatedly. These
+checks exercise local consequences
+of [the decision](../../notes/2026-12-14-sole-uniform-leading.md).
+They do not test arbitrary equality
+or global proof bounds.
+[Output](../../results/sole-uniform-leading.json).
