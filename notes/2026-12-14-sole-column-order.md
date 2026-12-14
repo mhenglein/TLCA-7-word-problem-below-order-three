@@ -50,7 +50,7 @@ The second is empty for L=0. It suffices to prove each marked constant equals on
 2. If A>C+G−D, let L=A. Assign F_k to T_k and E_s to U_k. From F_k select F_{k+D}. The whole opening lies in U_k since k+G≤s+L−1. From E_s select a positive literal of weight s+L and follow it to E_{s+L}. Every term on this path lies in T_{k+1}.
 3. If A<C+G−D, let L=C+G−D. Assign E_s to T_k and F_k to U_k. From E_s select F_{s+C}=F_{k+D}. The whole opening lies in U_k since s+A≤s+L−1. From F_k select a positive literal of weight k+G=s+L and follow it to E_{s+L}. Every term on this path lies in T_{k+1}.
 
-In cases 2 and 3 the first root in each row of the order opens entirely inside U_k. Thus it is safe to open while separating the second root in U_k. The proofs run in reverse order. In every case the chosen endpoint is assigned a later stage and is absent from the current set. It can have a smaller stage number than some other allowed root. Only absence of its own label matters.
+In cases 2 and 3 use ranks 2k at T_k and 2k+1 at U_k. In case 1 use rank k at T_k, omitting the U stages throughout. Assign zero to every root without a stage. If needed to obtain a sequence on all natural numbers, take empty sets below the first stage. When both stages are used, the first root in each pair opens entirely inside U_k. Thus it is safe to open while separating the second root in U_k. The proofs run in reverse order. In every case the chosen endpoint is assigned a later stage and is absent from the current set. It can have a smaller stage number than some other allowed root. Only absence of its own label matters.
 
 ## Proof of separation
 
