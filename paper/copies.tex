@@ -254,8 +254,14 @@ value's representative. Thus identical values suffice.
 \section*{Lean verification}
 \small
 \tl{formal/FrontierResearch/Traces.lean\#L177}{\texttt{Traces.open\_iff}}
-checks the four rules. The fresh-variable argument and decision
-procedure here are ordinary proofs outside Lean.
+checks the four rules.
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/b6d3194a6d8cc9e68b9e64e5e5f9c586395c6bda/formal/FrontierResearch/SolePrefix.lean\#L148}{\texttt{SolePrefix.criterion}}
+proves Lemma~\ref{probe} even for arbitrary subtrees after $y$.
+For $d=1$ it also supports checks of
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/b6d3194a6d8cc9e68b9e64e5e5f9c586395c6bda/formal/FrontierResearch/SolePrefix.lean\#L169}{$T\eqb P\,T$}
+and
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/b6d3194a6d8cc9e68b9e64e5e5f9c586395c6bda/formal/FrontierResearch/SolePrefix.lean\#L233}{$T\not\eqb T\,T$}.
+The value algorithm and its correctness proof are ordinary mathematics.
 
 \begin{thebibliography}{9}\small
 \bibitem{statman} R. Statman. \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Problem 7}, TLCA list.
