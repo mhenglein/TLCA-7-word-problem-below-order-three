@@ -1,0 +1,737 @@
+% Standalone build from repository root. Use an empty directory for OUTPUT.
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode -o OUTPUT paper/length.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Counting back to a shared argument},pdfauthor={TLCA 7 project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eqb}{\mathrel{\equiv}}
+\newcommand{\app}{\mathbin{\cdot}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\title{Counting back to a shared argument}
+\author{TLCA 7 project}
+\date{14 December 2026\\[2pt]\normalsize\itshape Working paper}
+\newcommand{\dist}{\delta}
+\newcommand{\key}[1]{\mathcal L^{#1}}
+\begin{document}
+\maketitle
+
+\section{The result}
+
+Consider a single binary combinator
+\[
+ P=\lambda x\,y.\,x\,A(x,y),\qquad A(x,y)=y\,x\,x\,V_3\cdots V_d,
+ \qquad d\ge3 .
+\]
+Application associates to the left. Each tail $V_t$ is a finite
+application tree over $x,y$ without either $x\,x$ or $y\,y$ as a
+subtree. Put $x^0y=y$, $x^{m+1}y=x\,(x^my)$ and similarly for
+$y^mx$. Write $\mathcal L(U)=(y\,U)\,y$.
+
+\paragraph{Two tests.}
+Evaluate each tail twice, with $(x,y)$ assigned $X=(0,1)$ and
+$Y=(1,0)$. Compute both children. A star on either side gives a
+star. On numbers, $(0,q)$ gives $q+1$. For $p>0$ record $(p,q)$
+and return a star. Take the maxima over all recorded pairs in
+the respective tests, including zero as a candidate in each
+maximum,
+\[
+ M=\max_X\{0,\max(p,q)-1\},\qquad
+ D=\max_Y\{0,\max(p,q)-2\}.
+\]
+
+\begin{theorem}\label{main}
+Suppose $D\ge1$ and some tail is $\key p(y^D x)$ with $p\ge1$.
+If $M>0$, require also a tail of one of the forms
+\[
+ (x^M y)\,x,\qquad (x^a y)\,(x^M y)\ (0\le a\le M),\qquad
+ \key r(x^M y)\ (r\ge1).
+\]
+One algorithm takes the list and two finite nonempty closed
+application trees over $P$ and decides full untyped $\beta\eta$
+conversion of their lambda translations.
+\end{theorem}
+
+\paragraph{The difficulty.}
+Take $d=3$ and $V_3=(y\,(y\,x))\,y$. The records are $(1,0)$
+under $X$ and $(3,0)$ under $Y$, so $M=0$ and $D=1$.
+In the comparison a rule with index $k$ can call the rule with index $k+1$.
+Collecting all rules as in~\cite{distance} fails. We recover $k$
+from a path of length $3k+2$ back to the rule's argument.
+A second distance shows that no shorter path of left choices can
+reach an equal copy, even when the argument itself can expand
+for ever. This lets us stop opening rules above a computable
+threshold.
+
+Statman's problem~\cite{statman} allows mixtures and already has
+a negative answer with two letters~\cite{pair}. The unrestricted
+single-letter question remains open here.
+\newpage
+\section{A finite value for each input}
+
+We use the values of~\cite[pp.~3--4]{distance}. The new tails
+require checking that the products and their equations still work.
+A value is a stack $n_i$ or a nonstack $\sigma^k r$ with $r$
+rigid. Here and below indices are natural and $\sigma n_i=n_{i+1}$.
+Rigid terms are
+\[
+ J(r,b),\quad K(i,j)\ (i>0),\quad Q_j(r),\quad Z_k(r)\ (k>0)
+\]
+for any value $b$ and rigid $r$. Write $Z_0=Q_0$. A name means a
+constant $K$ or a unary symbol $Q,Z$. Use $n_0$ for $P$. Evaluate
+applications, also inside $A$, by the first matching clause in
+row order
+\begin{align*}
+ n_0\app b&=\sigma b,& r\app b&=J(r,b),\\
+ n_i\app n_j&=\sigma K(i,j)\quad(i>0),&
+ (\sigma^{k+1}r)\app n_0&=Z_k(r),\\
+ (\sigma r)\app n_j&=Q_j(r),&
+ (\sigma a)\app b&=a\app A(a,b).
+\end{align*}
+For rigid $v$, let $H_j(v)$ apply $A(n_t,-)$ for $t=j-1,\ldots,0$
+in that order. Thus $H_0(v)=v$.
+
+\begin{lemma}\label{product}
+The product is total. Two nonstacks give a $J$ with the stripped
+operator on the left and no new names. Mixed products retain
+exactly the literal constants of the nonstack input, ignoring
+multiplicity. A nonstack applied to a stack is rigid, and
+$n_j\app v=\sigma H_j(v)$ for rigid $v$.
+\end{lemma}
+\begin{proof}
+Every nonleaf of $A$ contains both variables since every bottom
+pair is mixed. On two nonstacks induct on total prefix count.
+The last clause removes a prefix. In the body, two leaf operands
+are distinct variables, and an evaluated nonleaf is rigid.
+Thus all further calls have smaller count. The last clause
+strips all operator prefixes in turn.
+
+Induct on $j$ for both mixed orders. First compute $n_j\app b$
+with $b$ a nonstack. At zero add a prefix. Otherwise use
+$A(n_{j-1},b)$. Every nonleaf is a nonstack by the preceding
+stage or the first case. The spine begins with rigid
+$b\app n_{j-1}$. Applying $n_{j-1}$ to the rigid body gives one
+prefix on a rigid value. This proves the $H_j$ formula.
+
+In the other order the direct clauses leave $(\sigma a)\app n_j$
+with $j>0$ and $a$ a nonstack. Induct on operator prefix count.
+In $A(a,n_j)$ each nonleaf is rigid or has one prefix by the
+first order, the two-nonstack case, or a call with right stack.
+In that call the operator is $a$ of lower count or a computed
+nonleaf covered by a direct clause. The second spine product
+is rigid. Finish with two nonstacks. No step opens a rigid name
+or loses a constant since the body uses both arguments.
+\end{proof}
+\newpage
+\section{Which equations decide conversion?}
+
+Open names by the rules
+\begin{align*}
+ K(i,j)&\longrightarrow H_{i-1}(A(n_{i-1},n_j)),\\
+ Q_j(r)&\longrightarrow J(r,A(r,n_j)),\\
+ Z_k(r)&\longrightarrow a\app A(a,n_0)\qquad(k>0,\ a=\sigma^k r).
+\end{align*}
+Each right side has root $J$. For $K$ with $j>0$ the second
+spine product is $Q_{i-1}(K(j,i-1))$. At zero it is
+$\sigma K(i,i-1)$. The third product is then rigid. If the
+third argument is a stack there is a fourth argument, since
+the required $D$ tail gives a nonstack on every stack pair.
+Indeed at $y=n_0$ its first wrap applies a positive stack to
+$n_0$, and at positive $y$ the inner power is already a
+nonstack. For $Z_k$ the first two spine products are
+$\sigma a$ and $a\app A(a,a)$. Lemma~\ref{product} gives left
+child $r$ in every unary rule.
+
+\paragraph{Exactness.}
+Write $\approx$ for finite congruence of values under the rules.
+By~\cite{transfer}, full conversion on the inputs is joinability
+under $(P\,u)\,v\to u\,A(u,v)$ at application positions. The
+transfer requires $A$ to have head $y$ with a nonempty list
+of arguments. The value argument of~\cite[p.~4]{distance} now
+applies. Products commute with rigid substitution since no clause
+inspects a rigid interior. They respect congruence, and the three
+rules give $(\sigma a)\app b\approx a\app A(a,b)$ even in the
+special clauses. Hence a weak step preserves value equality.
+
+Conversely represent $n_i$ by $S_i=P^iP$, $\sigma$ by applying
+$P$, $J$ by application, $Q_j(r)$ by $(P\,r)\,S_j$ and $Z_k(r)$
+by $(P^{k+1}r)\,P$ on representatives. Put $h_0(v)=v$ and
+$h_{i+1}(v)=h_i(A(S_i,v))$ on words. Represent $K(i,j)$ by
+$h_i(S_j)$. Induction gives $S_i\,v\eqb P\,h_i(v)$ under full
+conversion. Thus products represent application, and the rules
+preserve conversion. For $K$ apply $P$ on both sides first and
+cancel it, valid by the transfer since a single outer $P$
+cannot contract on a single argument.
+
+\paragraph{Projection.}
+Equality is having a common finite reduct. Indeed parallel
+steps have the diamond property by induction on the source.
+At a name join the parameter steps, opening if either step opens
+and repeating the joins in every copy. At constructors join
+children. Parallel steps contain single steps and expand into
+finite reductions. This works also with any one rule deleted.
+At equal rigid terms expose $J$ if necessary and project to
+either child. If the common reduct still has a name, open it
+there too. Prefix removal also preserves equality. An inert
+name can only match itself at the root, with equal parameters
+in the unary case.
+\newpage
+\section{A finite set of constants}
+
+Write $F_i=K(i,0)$ and $E_j=K(1,j)$ for $j>0$. Let $h$ be
+the greatest height of a tail, giving leaves height zero.
+Choose $b$ larger than every index in the two input values,
+with $b\ge h+M+D+12$. Allow $K(i,j)$ for $i,j\le b$, with
+exceptions
+\[
+ E_s\quad(b-M<s\le b),\qquad F_i\quad(b-D<i\le b).
+\]
+Exceptions are allowed but the algorithm will never open them.
+For now there is no bound on unary symbols.
+
+\paragraph{Which rules can leave this set?}
+In a $K(i,j)$ rule the spine supplies $K(j,i-1)$ for $j>0$
+and $K(i,i-1)$ at zero. The other constants are exactly the
+records in the tails at $(i-1,j)$. Indeed a number stands for
+a stack and a star for any nonstack. A record introduces that
+literal $K$. Lemma~\ref{product} shows that the other operations
+preserve the union of the constants, including in $H_{i-1}$.
+Unary rules add no constants.
+
+When both indices assigned to the leaves are positive, only
+bottom pairs record. At $(0,0)$ every numerical answer is at
+most $h$. With just one positive assignment, raising it from
+one to $m$ adds $m-1$ to each positive numerical answer, leaving
+zeros and stars unchanged. This follows by induction, since two
+zero leaves cannot be paired and a computed number is positive.
+Thus $E_s$ gives indices at most $s+M$ and $F_i$ for $i>1$
+at most $i+D$. Only exceptions can leave the set.
+
+\paragraph{What a left path records.}
+At a rigid term expose $J$, record the right stack index or
+$*$ for a nonstack, then go left. Every finite part of this
+sequence is invariant under equality. Offset zero is the
+initial term. In $A(n_t,v)$ with rigid $v$ the first two products
+give $J(J(v,n_t),n_t)$. Every nonleaf is a nonstack. Thus the
+observations until reaching $v$ form the length $d$ block
+\[
+ W_t=c_d\cdots c_3\,t\,t,\qquad
+ c_u=t\ \text{if }V_u=x,\quad c_u=*\ \text{otherwise}.
+\]
+
+At $K(i,j)$ we read $W_0\cdots W_{i-2}$, empty if $i=1$.
+The following short part is given by this table. Read the
+evaluated tails in the indicated order and then a star.
+\[
+\begin{array}{c|c|c|c}
+ &\text{positions}&\text{short length}&\text{next constant}\\ \hline
+ j>0&d,\ldots,3&d-1&K(j,i-1)\\
+ j=0&d,\ldots,4&d-2&K(i,i-1)
+\end{array}
+\]
+The star is the second or third product on page 3. At zero
+the third product has left child $K(i,i-1)$ and a nonstack
+right child even if the third argument was a stack.
+\newpage
+\begin{lemma}[Alignment]\label{align}
+In the sequence from a constant, a run $W_0\cdots W_{q-2}$
+with $q\ge h+8$ starts at a constant of first index at least $q$.
+\end{lemma}
+\begin{proof}
+Adapt the alignment argument of~\cite{equations}. Place $d$ in
+the run is zero followed by $d(q-2)$ places free of zero.
+An earlier zero within $W_0$ would repeat at its end, and later
+complete blocks in the group have no zero. In a short part
+a zero repeats within $3d$ places on entering the next group
+of complete blocks, possibly through $E_j$ for $j\ge2$.
+If only $E_1$ or $F_1$ follows, the required final entry
+$q-2$ is impossible since the leaf indices are at most one
+and tails add at most $h$. Thus the run begins at a genuine
+$W_0$. At first index $2\le i<q$, place $di-1$ should be $i-1$.
+It is the last star of the positive short part, or a zero or
+star beginning $K(i,i-1)$ in the zero case.
+\end{proof}
+
+\begin{lemma}\label{kcut}
+An exceptional constant equals only itself among terms over the
+allowed constants, even with arbitrary unary symbols.
+\end{lemma}
+\begin{proof}
+Call the run in Lemma~\ref{align} a run of index $q$.
+An exceptional $F_i$ begins a run of index $i$, then reaches
+$K(i,i-1)$ at offset $di-2$. No later first index exceeds $i$.
+An exceptional $E_s$ reaches $F_s$ at offset $d-1$ and has
+no later first index above $s$. Compare the larger run at
+these respective offsets to distinguish two exceptions of the
+same kind. The kinds differ at offset zero by alignment.
+A run of index greater than $b$ anywhere excludes every exception.
+
+\paragraph{From $F_i$.}
+Choose the $D$ tail at position $t$. Go left $di-t$ times
+and right once. At any positive left offset $a\le di-t$
+we are strictly before $K(i,i-1)$. No exceptional $F$ can
+match by alignment. Matching $E_s$ would put a run of index
+$s$ at $a+d-1$. The only possible constant there is
+$K(i,i-1)$ since the following gap is $di-1$. Hence $s\le i$.
+The run of index $i$ there forces $s\ge i$ in the sequence of
+$E_s$. Thus $a=(i-1)d-1$, the last entry $i-2$ of $W_{i-2}$.
+The first entry in $E_i$ is a star, zero or at least $i$ by
+the assignment $(0,i)$. This excludes a match.
+
+In the chosen tail $y^D x$ gives $n_{i-1+D}$. Its first wrap
+gives $\sigma F_{i+D}$, its second gives $Z_1(F_{i+D})$ and
+subsequent wraps add $Q_0$. Call this value $v$. The right
+choice gives $v$ for $t\ge4$, and $A(K(i,i-1),v)$ for $t=3$.
+In the latter the first product has stripped $v$ on the left,
+and later operators are rigid.
+\newpage
+Continue left or strip a prefix to reach $F_{i+D}$. Every
+rigid term after the right choice has a run of index $i+D>b$.
+Repeat the walk at the larger index. Now even before turning
+right, the next constant $K(i,i-1)$ has first index above $b$.
+Thus at every positive address the walk avoids all exceptions
+up to equality.
+
+\paragraph{From $E_s$.}
+Choose an $M$ tail at position $t$. Go left $d-t$ times and
+right once. At each preceding positive offset $a$ we are strictly
+before $F_s$, excluding an exceptional $F$ by alignment.
+The run of index $s$ at offset $d-1-a$ from there would be
+strictly inside the first short part of any exceptional $E$.
+Thus neither kind can match. With $C_s(v)=Q_s(H_s(v))$ the
+right choice gives
+\[
+\begin{array}{c|l}
+ (x^M y)\,x & \sigma F_{s+M}\\
+ (x^a y)\,(x^M y)&\sigma K(s+a,s+M)\\
+ \key r(x^M y)& C_s^{r-1}(Q_s(K(s,s+M))).
+\end{array}
+\]
+The first case continues from $F_{s+M}$ as above. In the
+other cases the selected value has one distinct literal
+constant $K(i,j)$ with $j>b$. Every rigid subterm leads left
+to this constant and then to one with first index $j$.
+
+Follow such a path to $K(i,j)$. While $i>1$, reach $K(i-1,j)$
+in its definition using an occurrence of $x\,y$ in the chosen
+$M$ tail. Such a pair exists because $M>0$. Literal occurrences
+are accessible by child choices, taking the left child at a
+unary name and stripping prefixes as needed. Both assigned
+indices are positive. Each intermediate rigid term thus leads
+left to $K(j,i-1)$ or $K(i-1,j)$, the latter leading next to
+$K(j,i-2)$. At $E_j$ repeat the jump. Every constant in that
+definition has first index at least $j$. The long run therefore
+excludes all exceptions after the right choice. Prefixes differ
+in sort.
+
+\paragraph{Why one walk suffices.}
+Suppose an allowed term is equal to the initial exception.
+Only finitely many symbols occur in a finite chain of contextual
+equation instances witnessing equality. Each walk reaches
+unbounded constants. Stop at the first visit to a later constant
+absent from the chain and delete only its rule. All other rules
+remain, even those mentioning it. The chain is still valid.
+Project along the walk by page 3. The inert root forces the
+very same root on the other side. Earlier pairs are also equal
+under the full rules.
+
+The allowed side could not have reached that constant without
+opening an exception. At a positive address this contradicts
+avoidance. At the initial address pairwise distinction forces
+the same exception, proving the lemma.
+\end{proof}
+\newpage
+\section{Two distances to an argument}
+
+Until the first exception, each choice of child and each prefix
+removal preserves allowed constants. Every nonstack over them
+reaches an exception. First go left after removing any prefixes.
+A rigid term leads to a literal constant. Positive second indices
+decrease the sum at the next constant. From $F_i$ with $i>1$
+three transitions reach $K(i-1,i-2)$. Thus we reach $F_1$,
+unless we already stopped. Now the $D$ walk from page 5 works
+also at $i=1$. Iterate to cross $b-D$, stopping at the first
+exception on the way.
+
+Breadth-first search therefore computes the shortest distance
+$\dist$ to an exception, counting one for each choice or prefix
+removal. This search needs no bound on the unary symbols.
+Projection and Lemma~\ref{kcut} transport a shortest path in
+either direction, so $\dist$ is invariant under equality.
+
+\paragraph{A context can copy its hole.}
+Build formal contexts from one rigid hole $z$, stacks, $J$,
+prefixes and unary names, with no literal $K$. Every rigid
+context reaches $z$ by following operators of $J$ and parameters
+of names. For any allowed rigid $r$ and nonstack context $C$,
+\begin{equation}\label{weight}
+                       \dist(C[r])=w(C)+\dist(r).
+\end{equation}
+The hole has weight zero. A name or prefix adds one. At $J$
+add one to the minimum weight of the nonstack children. Indeed
+a name exposes its parameter on the left. Its rule introduces
+no constant, so every route to an exception first enters an
+intact copy of the parameter. This proves the name step, and
+at $J$ the common summand $\dist(r)$ passes through the minimum.
+This is the weight calculation of~\cite[Lemma 5]{distance}.
+
+\paragraph{Count left choices only.}
+Define $\ell(z)=0$. Each $J$ or name adds one to the length of
+its operator or parameter respectively. Ignore initial prefixes
+on a nonstack. For a rigid $C$, the number $\ell(C)$ counts
+the left choices to the hole. It measures a finite context even
+if the left path in $r$ is infinite.
+
+\begin{lemma}\label{length}
+For rigid contexts $C,T$, if $C[r]\approx T[r]$ then
+$\ell(C)=\ell(T)$.
+\end{lemma}
+\begin{proof}
+Otherwise take the shorter number of left choices on both
+sides. Projection equates $r$ to a nontrivial rigid context on
+$r$. Its weight is positive by~\eqref{weight}, a contradiction.
+\end{proof}
+
+In particular one can count through repeated copies of a
+divergent parameter. We next use this to distinguish two different
+names even if they are given different parameters.
+\newpage
+\section{Reading the unary index}
+
+For $k>0$ write $a=\sigma^k z$. The rule for $Z_k(z)$ gives
+$J(z,c_0)$ where
+\[
+ c_k=A(a,n_0),\qquad c_i=A(\sigma^i z,c_{i+1})
+                                      \quad(i=k-1,\ldots,0).
+\]
+In $c_k$ the second spine product $a\app A(a,a)$ has left
+child $z$ by Lemma~\ref{product}. The remaining $d-2$ products
+append literal arguments to a rigid operator. Thus
+$\ell(c_k)=d-1$. Each preceding layer adds $d$ since it starts
+with rigid operator $c_{i+1}$. The right child therefore has
+length
+\[
+                     \lambda(k)=dk+d-1 .
+\]
+At $Q_0$ the same computation with $a=z$ gives $d-1$.
+
+\begin{lemma}\label{offset}
+Let a rigid context $U\ne z$ expose children $U_l,U_r$.
+If $U[r]\approx Z_m(v)$ for $m>0$, then $v\approx U_l[r]$,
+the right child is rigid and
+\begin{equation}\label{gap}
+                    \ell(U_r)=\ell(U_l)+\lambda(m).
+\end{equation}
+In particular positive $Z$ names can be equal only at equal
+indices and on equal parameters.
+\end{lemma}
+\begin{proof}
+Left projection gives the parameter equality. Replace $v$ by
+$U_l[r]$ using congruence, then project right. This equates
+$U_r[r]$ with the right context of $Z_m$ applied to $U_l[r]$.
+It has rigid sort. Lengths add under composition by following
+the two left paths in order. Apply Lemma~\ref{length} over the
+shared argument $r$. For $U=Z_k(z)$ the left length is zero
+and the right length is $\lambda(k)$, strictly increasing in $k$.
+\end{proof}
+
+\paragraph{Choose the finite alphabet.}
+Take $j_0$ at least the greatest $Q$ index in both input values
+and all allowed nonexceptional constant definitions, including
+zero. Take $n$ at least the greatest $Z$ index there and
+$n>h+D+3$. Allow
+\[
+  Q_j\quad(0\le j\le j_0),\qquad Z_k\quad(1\le k\le n).
+\]
+Mark $Z_k$ whenever $n-D<k\le n$. There are $D$ marked names.
+They are allowed but, as with exceptional constants, the
+algorithm will never need to open them.
+
+The remaining work is to prove two facts. No other allowed
+rules can introduce an outside symbol. A marked name can only
+match that very symbol at the root of an allowed term. For
+the second fact it is essential that~\eqref{gap} puts no prior
+restriction on the proposed parameter $v$.
+\newpage
+\begin{lemma}\label{bound}
+Only an exceptional constant or a marked name can introduce a
+symbol outside the allowed sets.
+\end{lemma}
+\begin{proof}
+The constant case follows from page 4 and the choice of indices.
+Unary rules introduce no constants. We need only count the
+unary symbols created outside a formal parameter.
+
+First, $n_t\app b$ on a nonstack with at most one prefix
+creates only $Q$ of index below $t$ and positive $Z$ of index
+at most $h$. Induct on $t$. At zero there is just a prefix.
+For $t>0$ compute $A(n_{t-1},b)$. If $t-1>0$, every nonstack
+subvalue has at most one prefix by induction up the body.
+Indeed the only stack is the corresponding leaf. Calls with
+left stack use the previous stage, giving a single prefix.
+Calls with right stack use a rigid operator or the one-prefix
+clause. A pair of nonstacks creates no names.
+
+If $t=1$, each tail has at most $h+1$ prefixes on any nonstack
+subvalue, since a new prefix comes only from a left $n_0$.
+A right $n_0$ therefore creates at most $Z_h$, counting $Q_0$
+as $Z_0$. The spine starts by applying $b$ to the stack, then
+a rigid operator to it. The final $n_{t-1}$ applies to a rigid
+body, so the previous stage suffices. This proves the induction.
+
+In $A(z,n_j)$ the same reasoning with stack on the other
+side gives $Q$ of index at most $j$ and positive $Z$ of index at
+most $h$. At positive $j$ use the mixed bound just proved at $j$
+and the rigid or one-prefix clauses. At zero the first two
+spine products are $\sigma z$ and $J(z,A(z,z))$. The tail
+bound is unchanged.
+
+For $Z_k(z)$ new names occur only in $c_k$. The other layers
+use two nonstacks throughout. At $x=\sigma^k z$, $y=n_0$ the
+only stack is the leaf $y$. A positive prefix chain either
+begins at a rigid nonleaf with at most $h$ added prefixes, or
+is $y^u x$ with $k+u$ prefixes. When applied to $y$, the first
+kind gives index at most $h$. In the second case $(y^u x)\,y$
+records $(1+u,0)$ under $Y$, so
+\[
+                         k+u-1\le k+D .
+\]
+The first two spine products create no names. Thus for an
+unmarked index all new names stay allowed.
+\end{proof}
+
+\paragraph{Example continued.}
+For $d=3$ and $V_3=(y\,(y\,x))\,y$ the chosen tail in $c_k$
+evaluates to $(\sigma^{k+2}z)\app n_0=Z_{k+1}(z)$. From
+$Z_k(z)$ take right, then $3k$ left choices, then right.
+This reaches the larger name, whereas going left twice more
+in place of the final right reaches $z$ in the right context.
+\newpage
+\begin{lemma}\label{zcut}
+If a marked $Z_k(r)$ equals an allowed term, that term has
+root $Z_k$ and its parameter equals $r$ under $\approx$.
+\end{lemma}
+\begin{proof}
+Write $L,R$ for left and right choices. At the chosen $D$ tail
+$\key p(y^D x)$ in position $t$ use the address
+\[
+                        R\,L^{dk+d-t}\,R\,L^{p-1}.
+\]
+The first right enters $c_0$. Go through $k$ layers and down
+to position $t$ in $c_k$. The right choice there gives
+$Q_0^{p-1}(Z_{k+D}(r))$. Indeed $y^D x$ has $k+D$ prefixes
+and the first wrap adds one before applying to $n_0$. The
+last left choices reach $Z_{k+D}(r)$. Repeat from there, with
+the same argument each time.
+
+\paragraph{Intermediate positions.}
+In a complete layer $c_i$ with $i<k$, every visited left child
+has length at least $\ell(c_{i+1})$. A rigid right child has
+length at most $\ell(c_{i+1})+h$. To see this, the two leaves
+have stripped lengths zero and $\ell(c_{i+1})$. A product of
+two nonstacks adds exactly one to the stripped operator length,
+regardless of its prefix count. Induct on the tail height.
+The two initial spine arguments have stripped length zero.
+
+In $c_k$ we turn at $t\ge3$ before visiting the second
+product. Each rigid right tail has length at most $h$. Here
+$n_0$ on the left adds only a prefix. On the right it gives a
+$J$ or a unary name, adding one to the stripped left length.
+There is no other stack. Thus at either kind of layer the
+difference of right and left lengths is at most $h$ whenever
+the right child is rigid. At each intervening $Q_0$ the
+difference is $d-1$. Neither can attain $\lambda(m)$ for a
+marked $m$. By Lemma~\ref{offset} no intermediate position
+equals any marked name on any parameter.
+
+Later $Z$ endpoints have index above $n$, so again cannot match
+a marked name. Every visited root is rigid and nonconstant,
+and all its constants are allowed. Lemma~\ref{kcut} therefore
+excludes equality with any exceptional constant, even after
+the unary index has left the allowed range.
+
+\paragraph{Projection.}
+Choose a later $Z$ symbol absent from the whole proposed finite
+equality chain. Omit its rule and project to its first visit as
+on page 6. The inert unary root forces the same symbol on the
+other side. By Lemma~\ref{bound} that side must have opened an
+exceptional constant or a marked name. The former is impossible
+throughout and the latter is impossible at a positive address.
+Thus the starting root is marked. Lemma~\ref{offset} and left
+projection give exactly $k$ and equality of parameters.
+\end{proof}
+\newpage
+\section{The decision procedure}
+
+\paragraph{Basic comparisons.}
+Compare stacks literally, reject different sorts and strip
+matching prefixes. An exceptional constant matches only itself.
+Accept identical constants. A marked unary name requires the
+same symbol on the other side. For any matching unary symbols
+compare their parameters. Otherwise expose $J$ on the two
+rigid sides and require both child comparisons.
+
+Each rule is exact by projection, congruence and
+Lemmas~\ref{kcut} and~\ref{zcut}. On a true pair use the least
+node count of a common reduct under the full rules as a cost.
+It decreases strictly on every requested child. For a matching
+unary name the common reduct either keeps that name or has a
+common reduct of the parameters on the left. In a forced split
+the common reduct has root $J$. Open first, repeating any
+earlier parameter steps in every copy, and take the indicated
+child. A common prefix also projects to a smaller reduct.
+
+\paragraph{Finite descriptions.}
+Use as bases the input values, allowed constants and definitions
+of nonexceptional constants, closed under subterms. Add literal
+stacks from the allowed unmarked unary rules. A description
+consists of a base with a list of frames, outermost first. Use
+one frame per allowed unary symbol, including the marked ones,
+one for a nonstack prefix, and one for every $J$-rooted
+subcontext of an unmarked unary rule on $z$. A unary or $J$
+frame takes a rigid input. A prefix takes a nonstack. Each
+frame adds positive weight by~\eqref{weight}.
+
+A matching prefix or unary symbol pops its frame. To split a
+$J$ or unmarked unary frame take its two formal children, after
+opening if necessary. A literal stack ends that child comparison.
+Encode a nonstack child by an empty list at $z$, prepending
+a frame for a prefix or name, and stopping at $J$ with its one
+context frame. Put this replacement before the untouched suffix.
+This describes the child by induction, using the same suffix
+at every copy of the hole. In particular no need arises to test
+the argument under a marked symbol.
+
+At an empty list use the base. A literal child, prefix predecessor
+or parameter is again a base. Use the stored definition for a
+nonexceptional constant, and the same child encoding over the
+parameter base for an unmarked unary name. The other side still
+uses its own indicated move.
+
+\paragraph{Locality.}
+On two nonempty lists each continuing move therefore reads
+only their top frames and the choice of child. Its replacements
+work over any correctly sorted suffixes. There is no early
+test on whole lists. This verifies the hypothesis of the bound
+in~\cite[pp.~2, 10--11]{distance} even when one of the frames
+is a marked symbol.
+\newpage
+\begin{proof}[Proof of Theorem~\ref{main}]
+On nonstacks reject unequal distances. Write $\delta_0$ for
+the initial common distance, $B$ for the greatest nonstack
+base distance and $N$ for the number of ordered frame pairs.
+Let $W$ be the maximum of zero, all replacement weights and all
+distances of nonstack successors of a single base. It bounds
+one increase. Reject a repeated description pair on the branch
+or a distance above
+\[
+                          \max(B,\delta_0)+NW .
+\]
+Stack comparisons stop before the distance tests.
+
+Here is the argument for the bound. Above $B$ both lists
+are nonempty. If the top pair returns without dipping below
+the first distance, both starting suffixes stay hidden because
+each has strictly smaller distance. Replay the same basic moves
+on the new suffixes and repeat. On a true pair this contradicts
+the strict decrease in cost. Now consider a path ending above
+$\max(B,\delta_0)$. After its last visit at or below that
+threshold, choose a minimum in the remaining suffix. It lies
+within $W$ of the threshold. Its top pair cannot occur again
+on that suffix. If the endpoint is higher still, raise the
+threshold by $W$ and repeat. Each crossing uses a new pair.
+This proves the bound.
+
+Thus no true branch is lost, also for the repetition test by
+strict decrease. Positive weights bound list lengths. Only
+finitely many descriptions remain, so every branch ends and
+finite branching gives termination. Acceptance implies equality
+by induction on this finite tree. Section 3 gives both directions
+for full conversion.
+\end{proof}
+
+\paragraph{Scope.}
+Any list without the two forbidden pairs can be extended to
+pass the tests. Choose positive $D,M$ larger than every old
+record coordinate and append $\mathcal L(y^D x)$ and
+$\mathcal L(x^M y)$. Each raises its own maximum as required
+and contributes only $(1,0)$ to the other test. This changes
+the letter. It gives no reduction for the original list.
+
+A first boundary is a growing tail below another application.
+For $x\,((y\,(y\,x))\,y)$ in $c_k$, the outer operator
+$\sigma^k z$ strips its prefixes against $Z_{k+1}(z)$.
+The resulting $J$ has left child $z$ and right length $dk+1$.
+This exceeds the small bound on page 10, although the residue
+modulo $d$ still excludes $\lambda(m)$. For $d=3$ put $B=(y\,(y\,x))\,y$ and
+take instead $V_3=x\,(B\,x)$. Now $B\,x$ gives
+$J(Z_{k+1}(z),\sigma^k z)$ of length two. The gap at $V_3$
+is exactly $3k+2=\lambda(k)$. Even this match of lengths
+does not imply equality with $Z_k(z)$. Project right and then
+left $3k$ times. The next right children are $\sigma^k z$
+and the rigid value of $V_3$, of different sorts. A general
+test for hidden growth is still missing. The general question
+of a single fixed binary letter remains open.
+\newpage
+\section*{Lean verification}
+
+The proof uses three separate pieces of Lean verification.
+The links refer to the exact source revisions. Each stated
+hypothesis still has to be checked for the concrete application.
+
+\paragraph{Conversion.}
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/16b914c7fc7bd187a93255be506475380937277c/formal/FrontierResearch/SolePrefix.lean\#L148}{\texttt{SolePrefix.criterion}}
+identifies full conversion with weak joinability for
+$P\,x\,y=x\,(y\,V_1\cdots V_d)$ with $d\ge1$. The first two
+arguments in our application are $x,x$. The transfer places
+no restriction on the remaining tails.
+
+\paragraph{Lengths.}
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/16b914c7fc7bd187a93255be506475380937277c/formal/FrontierResearch/RelativeLength.lean\#L8}{\texttt{RelativeLength.View}}
+requires a relation preserved by left projection and a numerical
+weight invariant under that relation. Use rigid terms over
+allowed constants, $\approx$ and $\delta$. Make the projection
+fix every exceptional constant so that its domain stays closed. Lemma~\ref{kcut} preserves the relation there.
+All other left projections stay in the domain.
+
+A \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/16b914c7fc7bd187a93255be506475380937277c/formal/FrontierResearch/RelativeLength.lean\#L17}{\texttt{Span}} reaches its
+parameter after a given number of left projections with weight
+strictly greater than the parameter's at every earlier position.
+Equation~\eqref{weight} gives this property throughout the left
+path in a rigid context, stopping at the hole.
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/16b914c7fc7bd187a93255be506475380937277c/formal/FrontierResearch/RelativeLength.lean\#L30}{\texttt{length}} checks
+agreement through a common representative.
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/16b914c7fc7bd187a93255be506475380937277c/formal/FrontierResearch/RelativeLength.lean\#L45}{\texttt{offset}} gives
+\eqref{gap} from the three spans to the two parameters, with
+no literal identification between them.
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/16b914c7fc7bd187a93255be506475380937277c/formal/FrontierResearch/RelativeLength.lean\#L60}{\texttt{different}} and
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/16b914c7fc7bd187a93255be506475380937277c/formal/FrontierResearch/RelativeLength.lean\#L71}{\texttt{tooShort}} give
+index discrimination and the short branch test.
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/16b914c7fc7bd187a93255be506475380937277c/formal/FrontierResearch/RelativeLength.lean\#L119}{\texttt{cycle}}
+shows why strictness matters.
+
+\paragraph{Height.}
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/16b914c7fc7bd187a93255be506475380937277c/formal/FrontierResearch/FrameBound.lean\#L43}{\texttt{FrameBound.cap}}
+bounds numerical traces.
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/16b914c7fc7bd187a93255be506475380937277c/formal/FrontierResearch/FrameBound.lean\#L143}{\texttt{replay}} and
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/16b914c7fc7bd187a93255be506475380937277c/formal/FrontierResearch/FrameBound.lean\#L186}{\texttt{reject}} verify the
+abstract list argument. The product semantics, both separation
+proofs, calculation of the spans and application to the concrete
+algorithm are ordinary mathematics. We make no claim of full
+mechanization, efficiency or priority.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{statman} R. Statman. \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Problem 7}, TLCA list.
+\bibitem{pair} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/c18738ee58f59597c0e8f6398464064198ef74ce/output/pdf/tlca7.pdf}{Two fixed binary combinators suffice}, 2026.
+\bibitem{distance} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/c18738ee58f59597c0e8f6398464064198ef74ce/output/pdf/distance.pdf}{A distance bound for one binary combinator}, 2026.
+\bibitem{equations} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/c18738ee58f59597c0e8f6398464064198ef74ce/output/pdf/equations.pdf}{A finite test for an infinite family of stack equations}, 2026.
+\bibitem{transfer} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/c18738ee58f59597c0e8f6398464064198ef74ce/notes/2026-12-14-sole-fresh-count.md}{What a fresh final variable remembers}, first family, 2026.
+\end{thebibliography}
+\end{document}
