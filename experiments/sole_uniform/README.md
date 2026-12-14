@@ -91,3 +91,31 @@ passed. Two earlier assertions were too strong.
 the numerical theorem from the concrete decision proof. The
 [unrestricted question](../../research/questions/Q005.md)
 is open.
+
+## Arbitrary second argument
+
+The [local argument](../../notes/2026-12-14-sole-uniform-local.md)
+drops the restriction on V₂. Run
+`python3 experiments/sole_uniform/local.py` with the same
+interpreter. [Direct output](../../results/sole-uniform-local.json)
+includes hashes of the two Python sources.
+
+Use each of the 46 allowed nonleaf second arguments of up to
+four leaves with each third argument x, y, x y or y x. Add
+12 controls at d=3,4 with rise 1 or 2 in V₂, including a
+preceding record or an enclosing prefix. Counts include
+repeated tests. At each of the 196 lists examine the same
+nine K and five unary rules as above. The opaque hole is
+K(17,21). Also test n_j for j=0,1,2 on both sides of the
+hole with zero, one or two prefixes. The B_m parser considers
+all splittings of a trace into permitted words. It tests
+the R_j membership of each mixed product and the required
+suffix at each J with a stack argument or Q in the resulting
+DAGs and unary openings. No K is opened at the hole.
+
+The run passed 1,764 K openings, 588 paired F runs, 980
+unary rules, 3,528 mixed contexts and 4,982 local safety
+tests. In 32 cases the specified path reached the stripped
+second argument containing the higher Z. The peak DAG
+had 11,774 nodes. These tests cannot establish
+the uniform bound on pieces or the projection argument.

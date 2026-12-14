@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "K_openings": 1764,
+    "largest_DAG": 11774,
+    "lists": 196,
+    "local_safety_predicates": 4982,
+    "mixed_contexts": 3528,
+    "positive_R": 16,
+    "second_F_runs": 588,
+    "selected_second_argument_paths": 32,
+    "unary_rules": 980,
+    "zero_R": 180
+  },
+  "python": "3.12.4",
+  "sources": {
+    "check.py": "651275064c3e96832b029b032879ea29a7056d797080bcdfccb61a624af24c8b",
+    "local.py": "6d7611bf3c518824c81fdac04022f7fb47e704a16503ce9ee7b09ad33749c001"
+  }
+}
