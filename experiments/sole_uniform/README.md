@@ -1144,3 +1144,45 @@ These checks test local identities
 and some counts, leaving general
 retention to the proof.
 [Output](../../results/sole-uniform-layer.json).
+
+## All leaf lists and the two periodic cases
+
+Run `python3 experiments/sole_uniform/leaves.py`.
+It compares [the direct test](../../notes/2026-12-14-sole-uniform-leaves-bounded.md)
+with a traversal of the actual terms
+in layer.py. Use all 504 lists of
+length three through eight and nine
+explicit mixed lists. Evaluate both
+orientations of a high stack or
+prefix opposite zero at h+2 and h+6.
+All 4,104 index maxima agree. At every
+three-slot leaf list a compiled C
+root really occurs at two zeros.
+Eight mixed lists pass. The negative
+control gives an index one too large.
+
+For each [periodic letter](../../notes/2026-12-14-sole-uniform-leaves-period.md)
+test 42² layers against the product
+of the square and the last argument.
+Include Ω, six stacks and five counts
+on seven rigid seeds. The affirmative
+check recursively compares the two
+exposures until literal matches.
+Test 12 odd cycles per letter. On
+the same seven seeds read the nine
+delays at counts zero through eight.
+For each distinct pair of counts
+find a differing observation by
+breadth-first traversal, failing
+the check if 2,000 seen pairs do
+not suffice. There were 252 witnesses
+per letter. Maximum depths were
+17 for x and 1 for y. The T₁
+example at counts 1,2 for x needed
+depth 5. The y test also separates
+56 S roots from the putative trim.
+These are local checks. The experiment
+uses no decision oracle for arbitrary
+parameters and does not implement
+the full trimming operation.
+[Output](../../results/sole-uniform-leaves.json).

@@ -34,6 +34,13 @@ One computable bound works for both
 stacks and prefixes. See the
 [review](../reviews/sole-uniform-layer.md).
 
+**Every list of leaves.**
+[All orders and multiplicities](2026-12-14-sole-uniform-leaves.md)
+are allowed. A short test covers all
+lengths from three on. A separate
+periodic value handles the two short
+cases starting with y. See [review](../reviews/sole-uniform-leaves.md).
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)

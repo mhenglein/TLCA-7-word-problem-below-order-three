@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "bound_pairs": 4104,
+    "cycles": 24,
+    "excluded_trim": 56,
+    "layer_x": 1764,
+    "layer_y": 1764,
+    "leaf_lists": 504,
+    "max_depth_x": 17,
+    "max_depth_y": 1,
+    "mixed_fail": 1,
+    "mixed_pass": 8,
+    "separated_x": 252,
+    "separated_y": 252,
+    "single_loop_depth": 5,
+    "third_C": 8,
+    "trace_x": 63,
+    "trace_y": 63
+  },
+  "python": "3.12.4",
+  "sha256": {
+    "layer.py": "fd2d5356083f637de88bf5105be9cbb9680e78dc47215a081a7c31d27e70b9c9",
+    "leaves.py": "1187ec17a571a62559d30cc5c94eed79270a59a4e6fb7ee503ac0b9c35e818f4"
+  }
+}
