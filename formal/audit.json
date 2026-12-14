@@ -12656,6 +12656,161 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.inBody",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.shift",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.allowed",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.stepOfMove",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.mapStep",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.unshift",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.Spine.unique",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.Spine.preserve",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.append",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.prefixStep",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.advance",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.inspect",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.unprobe",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.joins",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.criterion",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.Example.ok",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.Example.unfoldT",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.Example.yes",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.Example.stuckP",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.Example.stuckR",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.Example.stuckS",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.Example.keep",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.Example.stays",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.Example.operator",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.Example.noR",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.Example.noS",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SolePrefix.Example.no",
+      "module": "FrontierResearch.SolePrefix",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

@@ -106,6 +106,7 @@ import FrontierResearch.SoleSiteDecide
 import FrontierResearch.CostTransfer
 import FrontierResearch.SoleSubterm
 import FrontierResearch.SoleOrigin
+import FrontierResearch.SolePrefix
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -1893,3 +1894,31 @@ import FrontierResearch.SoleOrigin
 #print axioms FrontierResearch.SoleOrigin.yes
 #print axioms FrontierResearch.SoleOrigin.no
 #print axioms FrontierResearch.SoleOrigin.failure
+
+#print axioms FrontierResearch.SolePrefix.inBody
+#print axioms FrontierResearch.SolePrefix.shift
+#print axioms FrontierResearch.SolePrefix.allowed
+#print axioms FrontierResearch.SolePrefix.stepOfMove
+#print axioms FrontierResearch.SolePrefix.mapStep
+#print axioms FrontierResearch.SolePrefix.unshift
+#print axioms FrontierResearch.SolePrefix.Spine.unique
+#print axioms FrontierResearch.SolePrefix.Spine.preserve
+#print axioms FrontierResearch.SolePrefix.append
+#print axioms FrontierResearch.SolePrefix.prefixStep
+#print axioms FrontierResearch.SolePrefix.advance
+#print axioms FrontierResearch.SolePrefix.inspect
+#print axioms FrontierResearch.SolePrefix.unprobe
+#print axioms FrontierResearch.SolePrefix.joins
+#print axioms FrontierResearch.SolePrefix.criterion
+#print axioms FrontierResearch.SolePrefix.Example.ok
+#print axioms FrontierResearch.SolePrefix.Example.unfoldT
+#print axioms FrontierResearch.SolePrefix.Example.yes
+#print axioms FrontierResearch.SolePrefix.Example.stuckP
+#print axioms FrontierResearch.SolePrefix.Example.stuckR
+#print axioms FrontierResearch.SolePrefix.Example.stuckS
+#print axioms FrontierResearch.SolePrefix.Example.keep
+#print axioms FrontierResearch.SolePrefix.Example.stays
+#print axioms FrontierResearch.SolePrefix.Example.operator
+#print axioms FrontierResearch.SolePrefix.Example.noR
+#print axioms FrontierResearch.SolePrefix.Example.noS
+#print axioms FrontierResearch.SolePrefix.Example.no
