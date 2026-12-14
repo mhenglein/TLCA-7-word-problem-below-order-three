@@ -110,6 +110,7 @@ import FrontierResearch.SolePrefix
 import FrontierResearch.SingleExit
 import FrontierResearch.ManyExits
 import FrontierResearch.ExitTrace
+import FrontierResearch.FrameBound
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -1967,3 +1968,17 @@ import FrontierResearch.ExitTrace
 #print axioms FrontierResearch.ExitTrace.Example.same
 #print axioms FrontierResearch.ExitTrace.Example.changed
 #print axioms FrontierResearch.ExitTrace.Example.deeper
+
+#print axioms FrontierResearch.FrameBound.crossing
+#print axioms FrontierResearch.FrameBound.cap
+#print axioms FrontierResearch.FrameBound.split
+#print axioms FrontierResearch.FrameBound.readTop
+#print axioms FrontierResearch.FrameBound.replace
+#print axioms FrontierResearch.FrameBound.replay
+#print axioms FrontierResearch.FrameBound.drop
+#print axioms FrontierResearch.FrameBound.noLoop
+#print axioms FrontierResearch.FrameBound.reject
+#print axioms FrontierResearch.FrameBound.Example.needsTwo
+#print axioms FrontierResearch.FrameBound.Example.expanding
+#print axioms FrontierResearch.FrameBound.Example.unbounded
+#print axioms FrontierResearch.FrameBound.Example.dipped

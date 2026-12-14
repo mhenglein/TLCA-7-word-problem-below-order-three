@@ -13006,6 +13006,88 @@
       "name": "FrontierResearch.ExitTrace.Example.deeper",
       "module": "FrontierResearch.ExitTrace",
       "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.FrameBound.crossing",
+      "module": "FrontierResearch.FrameBound",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.FrameBound.cap",
+      "module": "FrontierResearch.FrameBound",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.FrameBound.split",
+      "module": "FrontierResearch.FrameBound",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.FrameBound.readTop",
+      "module": "FrontierResearch.FrameBound",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.FrameBound.replace",
+      "module": "FrontierResearch.FrameBound",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.FrameBound.replay",
+      "module": "FrontierResearch.FrameBound",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.FrameBound.drop",
+      "module": "FrontierResearch.FrameBound",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.FrameBound.noLoop",
+      "module": "FrontierResearch.FrameBound",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.FrameBound.reject",
+      "module": "FrontierResearch.FrameBound",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.FrameBound.Example.needsTwo",
+      "module": "FrontierResearch.FrameBound",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.FrameBound.Example.expanding",
+      "module": "FrontierResearch.FrameBound",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.FrameBound.Example.unbounded",
+      "module": "FrontierResearch.FrameBound",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "FrontierResearch.FrameBound.Example.dipped",
+      "module": "FrontierResearch.FrameBound",
+      "allowed_axioms": []
     }
   ]
 }
