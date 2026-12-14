@@ -1,0 +1,368 @@
+% Standalone build from repository root. Use an empty directory for OUTPUT.
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode -o OUTPUT paper/requests.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={A growing argument in a one-letter word problem},pdfauthor={TLCA 7 project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eqb}{\mathrel{\equiv}}
+\newcommand{\app}{\mathbin{\cdot}}
+\newcommand{\Y}[2]{Y_{#1}(#2)}
+\newcommand{\Z}[2]{Z_{#1}(#2)}
+\newcommand{\Hh}[2]{H_{#1}(#2)}
+\newcommand{\K}[2]{K(#1,#2)}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\title{A growing argument in a one-letter word problem}
+\author{TLCA 7 project}
+\date{14 December 2026\\[2pt]\normalsize\itshape Working paper}
+\begin{document}
+\maketitle
+
+\section{The decision and its difficulty}
+
+Write $T$ for the application tree $(y\,x)\,y$. It is part of the body.
+The alphabet has just one letter. Fix $d\ge3$ and set
+\[
+ P=\lambda x\,y.\,x\,A(x,y),\qquad A(x,y)=y\,x\,x\,V_3\cdots V_d,
+ \qquad V_i\in\{x,y,T\}.
+\]
+Application associates to the left. We assume at least one $V_i=T$.
+The case of leaves alone has a separate proof~\cite{leaves}.
+
+\begin{theorem}\label{main}
+Given the list and any two finite nonempty application trees of
+copies of $P$, full untyped $\beta\eta$ conversion of their lambda
+translations is decidable.
+\end{theorem}
+
+Statman asked about mixtures of all proper unary and binary
+letters~\cite{statman}. Two fixed binary letters suffice for
+undecidability~\cite{pair}. Whether one suffices remains open here.
+
+\paragraph{Why following a branch helps.}
+In the product below a request $Y_j(r)$ reappears with a larger
+argument $H_j(r)$. It does this once for each copy of $T$. Simply
+remembering the requests already seen may never stop.
+Instead compare two trees by following corresponding children.
+A numerical measure cannot increase. Once it stops decreasing,
+each side either stays in a finite set or keeps repeating requests
+with changing arguments. The paths to those requests have a
+special form. If both sides keep growing, their next requests
+must line up or a short observation distinguishes the two trees.
+
+\paragraph{Example.}
+For the list $T,x,T$ the next requests lie at paths
+$RLLR$ and $RR$, reading $R$ as right and $L$ as left.
+An $L$ after $R$ fixes where that request started. A string of right choices alone could leave the two
+paths one step out of phase. Section~\ref{observations} detects
+this by reading the fourth entry down a left spine.
+
+\paragraph{Transfer.}
+Write $\equiv$ for conversion. By the fresh variable argument
+for $x(y\,V_1\cdots V_d)$~\cite{copies}, equivalence here is exactly
+having a common reduct by $(P\,a)\,b\to a\,A(a,b)$ in all application
+contexts. The result allows arbitrary application trees in those
+positions. In particular $P\,a\equiv P\,b$ implies $a\equiv b$,
+since a single prefix has no root step.
+
+\newpage
+\section{A product on finite expressions}
+
+Write $S_0=P$ and $S_{i+1}=P\,S_i$. The values are stacks $n_i$
+and nonstacks $\sigma^k r$, where $r$ is rigid. The operation
+$\sigma$ increments a stack index and is a unary constructor on
+nonstacks. Rigid terms are
+\[
+ J(r,b),\quad \K ij\ (i>0),\quad
+ \Z kr,\quad \Y jr\ (j>0),
+\]
+where $b$ is any value. All indices are nonnegative.
+$K$ is a constant for each pair of indices. The unary symbols
+$Z,Y$ name products needing a separate equation. Interpret all
+applications in $A$ by this product, taking the first matching clause.
+\begin{align}
+ n_0\app b&=\sigma b,& r\app b&=J(r,b),\notag\\
+ n_i\app n_j&=\sigma\K ij\quad(i>0),&(\sigma^{k+1}r)\app n_0&=\Z kr,\notag\\
+ (\sigma r)\app n_j&=\Y jr\quad(j>0),&
+ (\sigma a)\app b&=a\app A(a,b).\label{prod}
+\end{align}
+
+\begin{lemma}\label{total}
+The product is total. Two nonstacks give a rigid result built from
+their rigid parts without new $K,Z,Y$. A nonstack applied to a stack
+gives a rigid result. A stack of positive index applied to a nonstack gives one
+prefix on a rigid result.
+\end{lemma}
+\begin{proof}
+Take two nonstacks. Induct on their total prefix count. The last
+clause removes one prefix \emph{before} supplying $x=a,y=b$.
+Every bottom pair in $A$ uses one occurrence of each variable.
+Every nonleaf already evaluated has returned a rigid result by
+induction. Thus every sum of counts in the body, and also in the
+last application to $A(a,b)$, is strictly smaller. For example,
+$(\sigma r)\app(\sigma r)$ uses $A(r,\sigma r)$, whose first
+product uses $A(r,r)$. No distinctness of the two inputs is needed.
+
+Induct on $j$ for the mixed products. Compute $n_j\app b$ first
+for every nonstack $b$. At zero use the prefix. Otherwise
+$A(n_{j-1},b)$ starts with $b\app n_{j-1}$, rigid by the earlier
+stage. The spine and each $T$ now use rigid operators. Applying
+$n_{j-1}$ to the result gives one prefix, also when $j=1$.
+
+Next apply a nonstack to $n_j$. A rigid operator and the named
+cases are immediate. Otherwise $j>0$ and the operator is $\sigma a$
+with $a$ a nonstack. Compute $n_j\app a=\sigma u$ with $u$ rigid.
+The second application to $a$ uses two nonstacks. Each $T$ gives
+$(\sigma u)\app n_j=\Y ju$. The spine stays rigid. Finally apply
+$a$ to this rigid result using the two-nonstack case.
+\end{proof}
+
+For rigid $v$, form $\Hh jv$ by starting at $v$ and applying
+$A(n_t,-)$ for $t=j-1,\ldots,0$. Then $n_j\app v=\sigma\Hh jv$.
+Each layer uses just $J$, stacks and copies of its rigid input.
+In particular $H_0$ is the identity.
+
+\newpage
+\section{Equality is a finite proof with three kinds of rules}
+
+Write $B_0(r)=\Z0r$ and $B_j(r)=\Y jr$ for $j>0$.
+Give each name one definition. In the last two rules the parameter
+$r$ stands for an arbitrary rigid term.
+\begin{align}
+ \K ij&\to H_{i-1}(A(n_{i-1},n_j)),\notag\\
+ \Z kr&\to a\app A(a,n_0) \qquad(a=\sigma^k r),\label{rules}\\
+ \Y jr&\to J(r,A(r,n_j)).\notag
+\end{align}
+The first right side is defined. For $j>0$ the first two
+applications of $A$ give $\sigma\K j{i-1}$ and $B_{i-1}(\K j{i-1})$.
+For $j=0$ they give $n_i$ and $\sigma\K i{i-1}$, so the third
+application gives a rigid result. All definitions have root $J$.
+For the last two, compute with a rigid variable as parameter.
+Substitution for it commutes with the computation by induction
+on \eqref{prod}. No case inspects the inside of a rigid term.
+
+Let $\approx$ denote finite congruence under the constructors
+generated by \eqref{rules}, respecting the rigid, nonstack and
+value sorts. Stacks are constants. Compute increments first.
+
+\begin{lemma}\label{exact}
+Two words are convertible exactly when their values computed at
+$n_0$ by \eqref{prod} are related by $\approx$.
+\end{lemma}
+\begin{proof}
+Every equation relates rigid terms. Thus related terms have the
+same category and prefix count. Prefixed terms have related
+predecessors and related stacks coincide. The product respects
+$\approx$ by induction on the calculation. For a rigid operator
+use congruence of $J$, even if the operator changed at the root.
+For the last clause use induction in evaluation order through the
+body, then at the last application. The remaining clauses use
+congruence directly. Now $(\sigma a)\app b\approx a\app A(a,b)$
+in all cases by \eqref{rules}. Thus contraction preserves the value
+up to $\approx$.
+
+Conversely put $h_0(u)=u$, $h_{i+1}(u)=h_i(A(S_i,u))$ on words.
+Induction gives $S_i\,u\equiv P\,h_i(u)$. Represent $n_i$ by $S_i$,
+$\K ij$ by $h_i(S_j)$, $J$ by application and $\sigma$ by prefixing
+$P$. For a representative $R$ of $r$, represent $\Z kr$ by
+$(P^{k+1}R)\,P$ and $\Y jr$ by $(P\,R)\,S_j$, using iterated prefixes.
+Induction on \eqref{prod} now makes the representative of a product
+convertible to the application of the representatives. Use the $h_i$
+identity on stacks and one contraction in the last clause. The last
+two rules of \eqref{rules} therefore preserve conversion on representatives.
+For $K$, prefix both representatives to get words convertible to
+$S_i\,S_j$, then cancel $P$. Every word converts to its own value's
+representative, proving the converse.
+\end{proof}
+
+\newpage
+\section{The part that stays finite}
+
+\paragraph{Common reducts.}
+The rules are confluent. Allow a parallel step to act in the
+arguments and optionally open the old root, using the resulting
+arguments. Two such steps from a term join by parallel steps.
+Induct on the term, first joining the arguments. If both opened
+the root, use the joined arguments in every copy in the same rule.
+If just one opened it, open the other to this same term.
+If neither opened, join the arguments in place. This proves the
+diamond property. Parallel steps include single steps and are finite
+sequences of them. Hence $\approx$ is having a common finite
+forward reduct. At a rigid root open a name if needed to expose
+$J$. Equality projects to its children, denoted $L$ and $R$.
+
+\paragraph{Eliminating positive second indices in $K$.}
+In its rule with $j>0$ put $u=\K j{i-1}$. The body starts after
+two applications with $B_{i-1}(u)$. Each $T$ contributes $B_j(u)$.
+Append these or stacks by $J$ and apply $H_{i-1}$. The sum of
+the two indices drops by one in every $K$ reference. Expand away
+these constants in every term and rule side. The transformation
+takes each eliminated equation to an identity and all others to
+the remaining rules, which themselves follow from the originals.
+Thus equality is preserved and reflected. The parallel step proof
+still applies.
+
+\paragraph{The remaining constants.}
+Put $F_i=\K i0$ and $u=\K i{i-1}$ with the elimination understood.
+Here $u$ contains only $F_1$ among the remaining constants.
+For $i>1$ two positive steps send $(i,i-1)$ to $(i-1,i-2)$.
+After two applications the spine of the body has $\sigma u$.
+Each $T$ now supplies $\sigma F_i$. Thus the third application
+gives $J(u,A(u,\sigma F_i))$ for $T$, or $B_t(u)$ for a stack $n_t$.
+Append the remaining arguments by $J$ and apply $H_{i-1}$.
+In particular $F_i$ can occur in its own rule.
+
+\paragraph{Zero requests.}
+In the rule for $\Z kr$ start after two applications of $A(a,n_0)$
+with $a\app A(a,a)$. Append $a,n_0$ or $\Z kr$ at each position.
+Apply $A(\sigma^t r,-)$ for $t=k-1,\ldots,0$ to this rigid value,
+then use it as the right child of $J$ with left child $r$.
+Each layer uses only $J$, prefixes and its inputs by Lemma~\ref{total}.
+
+Consequently closure under taking subterms and opening only $F,Z$
+at roots is finite. Only the initial $F$ indices and 1 occur. Their
+rules supply finitely many further $Z$ subterms. Opening a $Z$
+can add only that same request or names from its parameter.
+There is no rebuilding of enclosing contexts in this closure.
+
+\newpage
+\section{Recognizing a growing request}\label{observations}
+
+For $\Y jr$ put $u=\Hh jr$. Its expansion is
+\[
+ J(r,J(u,A(u,r))\,b_3\cdots b_d),\qquad
+ b_t=\begin{cases}
+ r& V_t=x,\\
+ n_j&V_t=y,\\
+ Y_j(u)&V_t=T .
+ \end{cases}
+\]
+Juxtaposition inside this display uses $J$. The only newly introduced
+$Y$ symbols occur at addresses $RL^{d-t}R$ for $V_t=T$.
+
+Let $\mu$ count the maximum nesting of $Y$ on any branch.
+Count $F_1$ as zero, since its rule uses no $Y$. Give $F_i$ for
+$i>1$ the weight of its rule with $F_i,F_1$ counted as zero.
+No occurrence of $F_i$ in that rule lies under $Y$. Indeed it
+appears only through $\sigma F_i$ and the two-nonstack calculation
+$A(u,\sigma F_i)$ introduces no names. Thus opening any root or
+taking a child never increases $\mu$. A path starting at a $Y$
+root and retaining $\mu$ must follow one of the displayed addresses
+to another request. Outside these copies the weight is at most
+$\mu(r)$.
+
+\paragraph{Left observations.}
+At each rigid root record the index of its right child if a stack
+and a star otherwise. Continue at the left child. Equality preserves
+every observation. Every sequence eventually follows $F_1$.
+Indeed $J,Y,Z$ pass to a child or parameter. For $F_i$ the left
+spine leads through the term $u$ on page 4 to $F_1$.
+At $F_1$ a block of length $d-2$ repeats. Positions $d$ down to 4
+give 0 for a leaf and a star for $T$. The last entry is a star
+from $J$ if $V_3=T$ and from $Z_0(F_1)$ otherwise.
+
+In $\Hh jr$ the observations start with $U_0\cdots U_{j-1}$ and
+continue with those of $r$. Each $U_t$ is the reversed list with
+$t$ for $x$ and stars for $y,T$, followed by $t,t$.
+\begin{lemma}\label{test}
+No positive iterate of $H_j$ fixes a parameter up to $\approx$
+when $j>0$. Also $\Y jr\approx\Y ls$ iff $j=l$ and $r\approx s$.
+\end{lemma}
+\begin{proof}
+A fixed parameter would repeat the prepended blocks forever.
+For $j>1$ this gives positive entries forever. With $j=1$ the
+tail has periods $d,d-2$, hence two. But the repeated $U_0$ has
+two adjacent zeros and also a star. For the second claim project
+to $L$ for the parameters, then separately through any displayed
+address and $L$ to get $\Hh jr\approx\Hh ls$. If $j<l$ cancel
+the common observation blocks. The sequence of $r$ now equals
+$U_j\cdots U_{l-1}$ followed by that of $s$. Again positive entries
+recur forever. Interchange sides for $l<j$. Congruence suffices
+in the other direction.
+\end{proof}
+
+\paragraph{One step out of phase.}
+Suppose $V_d=T$. A request $\Y jr$ cannot equal the right child of
+an expanded $\Y ls$. From each take $R$ then $L$ and compare
+observation $d-1$, counting from one. On the first side we reach
+$J(u,A(u,r))\,b_3\cdots b_{d-1}$ with $u=\Hh jr$.
+There are $d-2$ observations before $u$, whose first entry is a
+star. On the other side $R$ gives $Y_l(H_l(s))$, so $L$ gives
+$H_l(s)$. Its entry $d-1$ is zero.
+
+\newpage
+\section{A finite comparison}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use Lemma~\ref{exact} and the elimination on page 4. Compare the
+two terms according to the following rules. Keep the ordered pairs
+on the current branch.
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item Accept identical terms. Reject a repeated ordered pair.
+Also reject if a $Y$ root on one side earlier faced the very same
+opposing term now facing a $Y$ root on that side, with unchanged
+$\mu$ there.
+\item Stacks must agree. A prefix on a nonstack must match another
+such prefix. Remove them. A rigid term must face a rigid term.
+\item For two $Y$ roots use Lemma~\ref{test}. For two $Z$ roots with
+the same index compare parameters. If $V_d=T$ and just one root
+is $Y$, reject any disagreement in the finite observation above.
+Reject a missing rigid child.
+\item Otherwise expose $J$ at both roots and compare both pairs of
+corresponding children.
+\end{enumerate}
+
+Each comparison is necessary and the answers together suffice by
+projection and congruence. In particular the left child recovers the
+$Z$ parameter. On equal inputs the minimum size of a common reduct
+strictly decreases at each recursive call. When the target root is
+$J$, one may open a name first and repeat any earlier parameter
+steps in all copies. The child pairs thus share the smaller child
+reducts. For matching names either the root survived or the left
+child gives the parameter reduct. Prefixes project directly.
+This justifies rejecting literal repetition.
+
+For the second repetition test no weight was lost. Thus each next
+request on that side is obtained at one of the displayed addresses,
+with fixed index and parameter advanced by $H_j$. By Lemma~\ref{test}
+the two requests cannot both equal the same opposing term.
+
+On an infinite branch both weights eventually stabilize. If neither
+side sees $Y$ again, finite closure forces a repeated pair. If just
+one sees $Y$ infinitely often the other eventually stays in a finite
+set, so the second repetition test applies.
+
+If both see $Y$ repeatedly, they follow the same choices, grouped
+on each side into words $RL^nR$. Simultaneous starts would compare
+parameters or reject. At a start on one side the other must therefore
+be inside a word. The next choice $R$ starts the first word and ends
+the other, since there is no other interior use of $R$. The next
+choice must again be $R$. This requires a word $RR$, hence $V_d=T$.
+But the new request already faces the right child of an opened
+request, so the observation test rejects before that choice.
+
+Thus there is no infinite branch. Since branching is finite, the
+whole comparison terminates.
+\end{proof}
+
+\section*{Lean verification}
+\small
+The \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/b6d3194a6d8cc9e68b9e64e5e5f9c586395c6bda/formal/FrontierResearch/SolePrefix.lean\#L148}{\texttt{SolePrefix.criterion}}
+theorem checks the transfer for arbitrary nonempty argument lists.
+The product, rules and decision are ordinary proofs. They require the displayed
+form of $T$ at separate positions.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{statman} R. Statman. \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Problem 7}, TLCA list.
+\bibitem{pair} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/2d92128913af89f0b6ebbe2c965da573172cc8d6/output/pdf/tlca7.pdf}{Two fixed binary combinators suffice}, 2026.
+\bibitem{copies} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/2d92128913af89f0b6ebbe2c965da573172cc8d6/output/pdf/copies.pdf}{A binary combinator that passes back repeated arguments}, 2026.
+\bibitem{leaves} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/2d92128913af89f0b6ebbe2c965da573172cc8d6/research/claims/C120.md}{Every argument after two copies may be either variable}, 2026.
+\end{thebibliography}
+\end{document}
