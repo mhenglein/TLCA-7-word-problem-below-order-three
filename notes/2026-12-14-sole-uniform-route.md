@@ -1,0 +1,15 @@
+# Moving the stop to a positive pair
+
+14 December 2026 · [issue 432](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/432#issuecomment-7692455074) · base `fe1539aa4405fe7c7e1d8f8b31512c0a38d83f8c`
+
+## Route before implementation
+
+Test the full family of [the paused restriction draft](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/5d1998d83a21c3ca8eff4bd714b25e87add670a6/notes/2026-12-14-sole-boundary.md). In particular the largest actual unary rise R may be smaller than D. Use [the length paper](../paper/length.tex) for products, projection, alignment, descent, unary bounds and the final comparison.
+
+1. Stop at K(a,H) for H ≥ s, where a and s are well separated and large compared to the letter and inputs. Require both positive coordinates to be at least a when either reaches s. The attempted tie ordering in [A320](../research/approaches/A320.md) cannot decide which tied rule to open first. This cut acts before reaching either large E or its unbounded successors.
+2. Restrict the proof about these stops to values reached by prefix removal, either exposed child, or taking a parameter, starting from an input. Before a constant is opened all literal constants come from one input or one definition. Test a second constraint on the left observations. A mixed product over an opaque rigid argument should impose a restriction after each large stack observation. Only boundedly many such pieces can lead to a literal in one definition, even after iterating unary openings.
+3. The left path at K(a,H) alternates large and smaller runs. A restricted matching term must reach a literal during the first few pairs. Pin it using alignment in both directions. Its support should then lie strictly below H unless the initial terms agree. Follow occurrences of x y to decrease the first coordinate while keeping H fixed. The other side cannot open a literal along this route. Look for a contradiction between its old support and the required new one. Handle the absence of x y separately.
+4. If separation holds, delete these rules. Prove conservativity on reached inputs by induction on a common reduct. Only now allow arbitrary contexts on the remaining constants. Leave all unary rules for now. Separate the F column using the true largest rise R and the finite-proof ceiling. Use distance to a stopped constant and apply the unary argument with R. Supply explicit finite ranges, no guessed ceiling.
+5. Falsify by direct product evaluation on small trees, including divergent steps, co-located records, shifts, mixed prefixes and R < D. Check the combinatorial obstruction separately and obtain independent mathematical review. Check which claims, if any, can be verified in Lean without changing the shared audit.
+
+The result needed here is uniform conversion for this grammar. A failed cut or a merely per-letter result does not settle [the unrestricted question](../research/questions/Q005.md). Determine separately what still works with no growing unary occurrence.
