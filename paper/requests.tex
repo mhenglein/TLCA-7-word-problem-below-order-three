@@ -667,12 +667,12 @@ $a\app n_0=Z_{k-1}(r)$. The subsequent layers on two nonstacks
 introduce no new names.
 
 \paragraph{Comparison.}
-At recursion depth $n$, starting at zero, check all paths of at most
-$n$ child choices, using the full rules, even beyond $E_b$.
-Expose rigid roots as needed, check categories and stack indices,
-and descend through corresponding $J$ children or matching prefixes.
-Reject any difference. This finite test never decides a positive
-answer by itself.
+At recursion depth $n$, starting at zero, require matching categories,
+equal stack indices on stacks and equal prefix counts on nonstacks.
+For nonstacks look under the prefixes at the rigid parts. Compare
+the first $n$ left observations, using the full rules even beyond
+$E_b$. Reject any disagreement. This tests only one spine and
+never gives a positive answer by itself.
 
 For the actual calls accept identity and reject a repeated ordered
 pair on the branch. Reject $E_b$ against a different term by
@@ -730,11 +730,12 @@ infinitely often.
 \begin{proof}
 Otherwise the opposing terms on these visits are distinct by the
 repetition test. Pass to a subsequence with fixed $C,j,r_0$ and
-$m$ tending to infinity. The context must use its input. Follow a
-fixed path through it to that input, using $L$ through a request.
-As the tested depths tend to infinity, this path on the fixed side
-must arrive at one fixed rigid term. Its observations must agree
-to unbounded initial lengths with those of the changing parameters.
+$m$ tending to infinity. The context must use its input. Strip its initial prefixes. The rigid part reaches the input
+by a fixed number of $L$ steps. Indeed $C$ has no $K$ of its own.
+Going left at $J$ or taking the parameter of $Q$ can end only at
+the formal input, since no stack is rigid. The observations of the
+fixed opponent after that same offset must therefore agree with
+those of the changing parameters to unbounded initial lengths.
 
 At $j=0$ each remaining change prepends a zero, yet the eventual
 $F_1$ block contains a star. At $j>0$ each change prepends
@@ -765,6 +766,10 @@ The forced $R$ finishes that other word. The next $R$ can only
 finish the word $RR$. Repeating this argument forces the last
 position to be $T$ or $U$ and all remaining choices to be right.
 Each request faces the right child of an opened request.
+We will compare observations after $R$ then $L$. The next call
+already compares the two $R$ children. Its observations after
+the first are exactly those from the subsequent $L$ children.
+This call eventually tests any fixed position.
 
 \paragraph{Both indices positive.}
 Compare after $R$ then $L$ at observation $d-1$ as on page 6.
