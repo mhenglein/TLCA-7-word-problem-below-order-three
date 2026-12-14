@@ -4,6 +4,8 @@
 
 [Read the paper (PDF)](output/pdf/tlca7.pdf) · [Editable LaTeX](paper/tlca7.tex) · [Lean proof](formal/FrontierResearch/PairResult.lean) · [Reproduce the checks](#what-is-verified)
 
+For a single letter of the form `P x y = x (y V₁ … V_d)`, [an earlier x and a final y suffice](notes/2026-12-14-sole-uniform-spaced.md). If the last slot is y and any earlier slot is x, the algorithm decides βη equality of finite nonempty words even when both diverge. The [review](reviews/sole-uniform-spaced.md) distinguishes the written argument from the conditional Lean lemmas and bounded tests. The unrestricted one-letter problem remains open.
+
 For one letter, the [joint address test](notes/2026-12-14-sole-uniform-pair.md) and [sibling comparisons](notes/2026-12-14-sole-uniform-sibling.md) settle more cases. These are sufficient tests with ordinary proofs. The unrestricted one-letter case remains open.
 
 [New one-letter cases](notes/2026-12-14-sole-uniform-guide.md) include every right comb V in P x y = x (y V) and a [mixed family with unbounded jumps](notes/2026-12-14-sole-uniform-jumps.md). The decisions are ordinary proofs with supporting Lean lemmas. The unrestricted one-letter question remains open.

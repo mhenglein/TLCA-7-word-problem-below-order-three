@@ -1627,3 +1627,117 @@ of a billion, above every path
 considered here. The tests use
 fixed indices. They do not run
 the eventual residue calculation.
+
+## A second slot x
+
+Run `python3 experiments/sole_uniform/second_run.py`.
+See [output](../../results/sole-uniform-second-run.json)
+and [proof](../../notes/2026-12-14-sole-uniform-second-run.md).
+Enumerate first slots through four
+leaves apart from x and add eight
+longer expressions listed in main.
+Use d=3,4,5 with the indicated
+tail in each case. Take f=2h+16
+and m−f=−2,0,2. No random seed.
+These choices exercise projections
+even when the indices would not be
+used for an actual tie.
+
+Evaluate delayed products in both
+passes. Check the ground walks at
+every shift from zero through df.
+Compare at most d(max(m,f)+2h+8)
+left observations at each shift
+and, if needed, a further stream
+of that length from the right
+child at position d−2. Inconclusive
+comparisons fail the check. At the
+unary assignment use one inert
+argument and follow the chosen
+path in the first slot where x
+occurs. Check the bound on right
+choices and the actual high prefix
+or free name on that argument.
+These controls do not test arbitrary
+parameters or establish a cutoff.
+
+## Last layer of a high action
+
+Run `python3 experiments/sole_uniform/terminal.py`.
+See [output](../../results/sole-uniform-terminal.json)
+and [cancellation](../../notes/2026-12-14-sole-uniform-terminal.md).
+Use d=3 with second slot x, third
+slot y y and first slot a nonleaf
+containing x through four leaves,
+plus the four longer examples in
+main. Use level 17 for both types
+of high first argument. Compare
+the resulting layers on unordered
+pairs from stacks 0,1,2,5,16,17,18
+and prefixes 0,1,2,4,15 on each
+of two bases, an inert constant
+or the layer on two zero stacks.
+Use the same base when comparing
+prefixes. Count each stack pair
+only once per first slot and pass.
+
+Use literal full products with one
+B per layer, independent of the
+path and period formulas. Expand
+a B only for a needed J exposure.
+Check up to 2,000 distinct pairs
+in breadth-first order. If that
+limit is reached, also inspect the
+first 160 positions on the left
+path and their right children.
+Only a mismatch of stack, prefix
+count or inert head gives separation.
+An exhausted search is unknown.
+The sample does not establish the
+general theorem or its threshold.
+
+## An earlier x with final y
+
+From the repository root run
+
+```sh
+python3 experiments/sole_uniform/spaced.py
+```
+
+[Source](spaced.py) · [output](../../results/sole-uniform-spaced.json)
+· [theorem](../../notes/2026-12-14-sole-uniform-spaced.md)
+· [review](../../reviews/sole-uniform-spaced.md).
+
+Use every first slot with one through
+four leaves other than x, and both
+halves l,r of special(1,1,1,1) and
+their application. For each take
+the five tails in the script, with
+first literal x at positions two
+through five and one tail with two
+occurrences. The first-return tables
+label the sample. No random choices.
+
+Take m=2 height(A)+15 with
+leaf height zero. Compare actual
+projections to the required values
+using both the delayed calculation
+of [second_run.py](second_run.py)
+and the whole unnamed B products
+of [layer.py](layer.py). They share
+the syntax traversal, interned nodes
+and prefix operations. The two
+calculations use different products
+and opening rules. Take the end to
+be stack 0, 1 or m+2, an inert z
+or a prefix of length m+2 on the
+rigid r=J(z,σ^{m+1}z). Check
+the ground and unary ends, every
+complete ground block including
+the last zero and first positive
+observation, every unary observation
+from 0 to m−2 and the first product
+of U_m. Counts include both
+calculations. This checks bounded
+observations only. It does not run
+either decision cutoff.
