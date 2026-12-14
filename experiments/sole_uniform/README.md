@@ -1144,3 +1144,204 @@ These checks test local identities
 and some counts, leaving general
 retention to the proof.
 [Output](../../results/sole-uniform-layer.json).
+
+## All leaf lists and the two periodic cases
+
+Run `python3 experiments/sole_uniform/leaves.py`.
+It compares [the direct test](../../notes/2026-12-14-sole-uniform-leaves-bounded.md)
+with a traversal of the actual terms
+in layer.py. Use all 504 lists of
+length three through eight and nine
+explicit mixed lists. Evaluate both
+orientations of a high stack or
+prefix opposite zero at h+2 and h+6.
+All 4,104 index maxima agree. At every
+three-slot leaf list a compiled C
+root really occurs at two zeros.
+Eight mixed lists pass. The negative
+control gives an index one too large.
+
+For each [periodic letter](../../notes/2026-12-14-sole-uniform-leaves-period.md)
+test 42² layers against the product
+of the square and the last argument.
+Include Ω, six stacks and five counts
+on seven rigid seeds. The affirmative
+check recursively compares the two
+exposures until literal matches.
+Test 12 odd cycles per letter. On
+the same seven seeds read the nine
+delays at counts zero through eight.
+For each distinct pair of counts
+find a differing observation by
+breadth-first traversal, failing
+the check if 2,000 seen pairs do
+not suffice. There were 252 witnesses
+per letter. Maximum depths were
+17 for x and 1 for y. The T₁
+example at counts 1,2 for x needed
+depth 5. The y test also separates
+56 S roots from the putative trim.
+These are local checks. The experiment
+uses no decision oracle for arbitrary
+parameters and does not implement
+the full trimming operation.
+[Output](../../results/sole-uniform-leaves.json).
+
+## Repetitions at the end
+
+Run `python3 experiments/sole_uniform/repeat.py`.
+Use both slot orders with 1 through 10
+copies of the final argument. For each
+specialization at floor 48 compare
+actual openings of two spines at all
+49 pairs of seven values. Check all
+slot depths on the original B, its
+opening and its specialization. Then
+put R under 1 through s applications.
+In U use a parameter with copies of n₇
+on its left path. At each of 90 proper
+depths an unguarded P_s returns n₇.
+P_t at the first R gives the start
+of a list instead. Check it against
+47 required earlier observations per
+case. There are 55 G cases returning
+zero and 75 list recoveries. These
+are checks of literal paths only.
+[Output](../../results/sole-uniform-repeat.json).
+
+## A prefix before the mixed leaf list
+
+Run `python3 experiments/sole_uniform/prefixed.py`.
+Take all 30 right combs of one to
+four leaves for V₁, six V₂ including
+both leaves and both squares, both
+orders and one through three copies.
+Use seven values, all pairs and both
+specializations at floor 12 to check
+the opening identities for 1,080
+letters. This floor tests commutation
+only. If the first two products
+give a prefix, check the revised
+projection and construct the only
+possible opposing operands for a
+mixed match. At an ordinary-shape
+opponent search for a differing
+observation between the required
+left children, using the full
+ordinary exposures after specialization.
+There were 3,600 such tests. Each
+gave a witness at depth at most 4.
+The bounds were depth 24 and 256
+seen pairs per test. The remaining
+1,008 candidates also had a prefix.
+The checks do not compute the
+predicate on classes.
+[Output](../../results/sole-uniform-prefixed.json).
+
+## Just one earlier slot
+
+Run `python3 experiments/sole_uniform/leading.py`.
+Use all 72 trees of three and four
+leaves with a nonleaf operator and
+eight larger examples. Take both
+orders with s=1,2,3. Test openings
+at all pairs of eight inputs in
+both specializations, floor 16 for
+the product identity. For final y
+check right counts from 0 to 6. At
+each possible shorter count use the
+forced alternative first input and
+compare the necessary stripped terms
+when that count applies. For final x
+compare the required heads against
+the forced nonstack operand at zero
+and positive stacks. In all 14,124
+tests a differing observation was
+found by depth four. The limits were
+depth 24 and 256 seen pairs. On
+9,600 positive stacks check four
+more successive openings to recover
+the same stack repeatedly. These
+checks exercise local consequences
+of [the decision](../../notes/2026-12-14-sole-uniform-leading.md).
+They do not test arbitrary equality
+or global proof bounds.
+[Output](../../results/sole-uniform-leading.json).
+
+## Overlap before arbitrary slots
+
+Run `python3 experiments/sole_uniform/overlap.py`.
+Use the [position tests](../../notes/2026-12-14-sole-uniform-overlap-positions.md)
+on all 29,524 strings of length one
+through ten over x,y and a hole,
+starting with a hole at position zero.
+Check all 16 sets of paired labels
+by attempting all assignments of
+two colors to the four arguments.
+For 722 passing strings the search
+examines the first possible B at
+each relevant depth, including 1,444
+changes of target, 970 possible
+earlier stops and 3,814 later ones.
+No proof search is used. The first
+shortest passing string in that
+enumeration is .xyxyxxy.
+
+Check the example family up to
+50 trailing slots. For one through
+five use three explicit application
+trees in rotation and a fixed
+five-slot initial part. At all pairs
+of seven values in both specializations
+at floor 24, check commutation of the
+openings and all leaf observations.
+Inspect every computed trailing slot
+for prefix bodies, counting distinct
+subterms within that slot. Each of
+4,842 high prefix bodies occurs in
+one input. The last slot differs
+literally from both inputs in all
+490 openings. The floor tests local
+identities only.
+[Output](../../results/sole-uniform-overlap.json).
+
+## Branch observations with no direct leaf
+
+Run `python3 experiments/sole_uniform/branches.py` for
+the [path test](../../notes/2026-12-14-sole-uniform-branches-paths.md).
+Four fixed pairs of trailing count
+and minimum right choices are
+(0,2), (1,2), (0,3), (2,4).
+Use a short deterministic placement
+with a cap of 100 on the trial left
+run, assemble actual trees and
+check the observations from the
+trees alone for the desired primary
+paths. In each case the same pair
+fails if the root loses the required
+left depth and also for at least
+one single deletion outside that
+pair. Test all pairs of six values
+at floor 16 in both specializations.
+These 288 openings give 20,160
+comparisons of visible leaves before
+and after specialization. The
+[output](../../results/sole-uniform-branches.json)
+includes all addresses in the first
+tree. The short placement is tested
+only in these four examples.
+
+Run `python3 experiments/sole_uniform/branch_growth.py`
+for the [changed initial part](../../notes/2026-12-14-sole-uniform-branches-family.md#3-equal-growth-in-all-four-evaluations).
+Use all four trees, the four
+orientations with zero and levels
+h+2,h+11 for h the new height.
+Compute the maximum new index by
+actual term traversal and the
+separate arithmetic calculation.
+Every rise is one. The same paths
+give another 2,240 comparisons.
+[Output](../../results/sole-uniform-branch-growth.json).
+The observations are literal.
+Neither computation decides equality
+of arbitrary words.

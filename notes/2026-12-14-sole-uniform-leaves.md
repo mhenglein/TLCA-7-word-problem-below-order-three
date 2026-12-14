@@ -27,8 +27,9 @@ fixed within a comparison.
   contracts to P ((P P) P). To
   evaluate an application from it
   recognize the preceding argument.
-  Every possible prefix count is
-  bounded, and a separate check of
+  For each current argument there
+  is a computable bound on candidate
+  prefix counts. A separate check of
   the one-step cycle rules out two
   distinct counts in the y,x case.
 * At d≥3 use [the four evaluations](2026-12-14-sole-uniform-leaves-bounded.md).

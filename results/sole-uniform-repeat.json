@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "constant_zero": 55,
+    "early_exclusion": 4230,
+    "entered_parameter": 90,
+    "opening_G": 1960,
+    "opening_U": 1960,
+    "recovered_G": 55,
+    "recovered_U": 20,
+    "slot_G": 12740,
+    "slot_U": 12740
+  },
+  "floor": 48,
+  "python": "3.12.4",
+  "sha256": {
+    "layer.py": "fd2d5356083f637de88bf5105be9cbb9680e78dc47215a081a7c31d27e70b9c9",
+    "repeat.py": "8c1bf41ac7028092722e14a2df8d316bef0fe3c659db208b95a0fb88c6a711b0"
+  }
+}
