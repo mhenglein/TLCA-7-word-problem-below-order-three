@@ -1102,6 +1102,30 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-requests-release
   - Next: Issue 386 records the exact SHA, public readback and CI.
 
+- [A275: Test a changing zero request and infinitely many stack constants](../research/approaches/A275.md) (completed)
+  - Owner: Codex TLCA-7-substitute
+  - Next: Try a jump of two and check both exits.
+
+- [A276: Check one exceptional constant with parameterized equations](../research/approaches/A276.md) (completed)
+  - Owner: Codex TLCA-7-substitute-cut
+  - Next: Check the exact direct references before choosing an exception.
+
+- [A277: Check termination with a growing zero parameter](../research/approaches/A277.md) (completed)
+  - Owner: Codex TLCA-7-substitute-path
+  - Next: Look for a changed parameter with a new request inside it.
+
+- [A278: Extend the growing argument paper to a changing zero request](../research/approaches/A278.md) (completed)
+  - Owner: Codex TLCA-7-substitute-paper
+  - Next: Keep the original positive-request proof separate from the appendix.
+
+- [A279: Reconstruct the changing zero request appendix](../research/approaches/A279.md) (completed)
+  - Owner: Codex TLCA-7-substitute-reader
+  - Next: Track any change to the two parameter contexts.
+
+- [A280: Combine the two arguments and test only one left spine](../research/approaches/A280.md) (completed)
+  - Owner: Codex TLCA-7-substitute-release
+  - Next: Issue 392 records public main, CI and remaining work.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -1622,11 +1646,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C130: A decision for any list of leaves and repeated mixed requests](../research/claims/C130.md) (established)
   - Owner: Codex TLCA-7-relay
-  - Next: Handle a mixed argument whose inner parameter is an application.
+  - Next: C132 allows an application as the inner argument, including changes at zero.
 
 - [C131: An equal starting term preserves escape by finite addresses](../research/claims/C131.md) (established)
   - Owner: Codex TLCA-7-trace
   - Next: Construct avoiding routes for more specific ground systems.
+
+- [C132: Changing parameters at zero and unbounded stack constants](../research/claims/C132.md) (established)
+  - Owner: Codex TLCA-7-substitute
+  - Next: Test (y (x (x y))) y, which can jump two levels and changes the zero-index observations.
 
 ## Experiments
 
