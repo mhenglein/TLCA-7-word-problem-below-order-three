@@ -177,5 +177,10 @@ other branch. See the [review](../reviews/sole-uniform-turns.md).
 allow **either** maximum in a part without the other.
 Each row can use its own maximum or its own turn test.
 See the [ordinary and Lean review](../reviews/sole-uniform-slices.md).
+At every tie with first argument x, a
+[fixed-letter reduction](2026-12-14-sole-uniform-retain.md)
+retains finitely many ground equations but still
+allows unbounded unary indices. See the
+[review of paired propagation](../reviews/sole-uniform-retain.md).
 Other first arguments with repeated variables and
 bodies outside this y-headed family remain to be treated.

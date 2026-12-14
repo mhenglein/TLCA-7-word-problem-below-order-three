@@ -1,25 +1,23 @@
-# Draft · TLCA 7 · Equality with one binary letter
+# TLCA 7 · Research checkpoint
 
-14 Dec 2026, 13:28 UTC · [Coordination issue #236](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/236) · [Published results](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/main)
+14 December 2026 · [Verified baseline](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/f53b5c1a8c40c4c991e4fee0807a8b02cf837a35) · [Coordination issue](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/236) · [Previous draft](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/c7d39a8d551279319d96510369b799f65e78a849)
 
-**Work in progress.** The last reviewed research commit is `6238c821f4b658b29f5723ca8d8c5390a2e99a9e`. This snapshot uses `6238c821f4b658b29f5723ca8d8c5390a2e99a9e` plus the working changes listed below, if any. Treat all additions as provisional. Use the published results for citations.
+Main is at `f53b5c1a8c40c4c991e4fee0807a8b02cf837a35`. The research checkout was at `6959c3de861656cba09a5025f2739fd5bacc92ee` when these files were selected. Use main for citations. Treat any additions below as provisional.
 
 ## Where to resume
 
-Read notes/2026-12-14-sole-uniform-guide.md and the latest two-record descent in #236. Check whether the matching branch can carry both required marks in the remaining example. Preserve the distinction between the proved grammar and unrestricted bodies. An exhausted search is inconclusive.
-
-Read the latest issue comments and check ownership before editing. Compare with the latest main branch and any subsequent drafts. Work on a fresh branch. Carry forward only the intended changes.
+The fixed-letter ground reduction is on main. Follow the cancellation plan in notes/2026-12-14-sole-uniform-cancel-route.md. Test whether a rigid argument can be replaced by a variable outside finitely many exceptional classes. The unary indices remain unbounded.
 
 ## Verification
 
-Run from the repository root with the project's pinned toolchain.
+Read the issue for current ownership and later checks before resuming. Run the following from a clean checkout with the pinned tools.
 
 ```sh
 python3 -B scripts/check.py && python3 -B scripts/check_formal.py
 ```
 
-These are the starting checks. Include any new modules in the relevant audit and replay them before publication. Verify the exact theorem hypotheses, record independent review and update the issue with evidence and limitations. A successful test of the base does not validate unfinished additions.
+The published baseline has its own checks. This snapshot has been checked for file integrity only. New files may lack imports, registration, tests or review. Confirm the relevant results independently and carry only verified changes to a fresh branch from main. Keep this file off main.
 
-## Snapshot contents
+## Differences from main
 
-This checkpoint records the open problem and next test. The research files match the reviewed commit. There is no additional proof in this snapshot.
+- `notes/2026-12-14-sole-uniform-cancel-route.md`
