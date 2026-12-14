@@ -27,7 +27,7 @@ Set T=(P P) P and Q=P[P]^d. Then T → P Q since every vᵢ becomes P here. Use 
     Q ≡ (Q A(Q,P))[P]^{d−3},
     A(Q,P) = (P Q Q)[Z(Q,P)] ≡ (Q (Q[Q]^d))[Z(Q,P)].
 
-The inner contraction has all d arguments equal to Q. The **outer** Z(Q,P) can contain P as well. Form C by substituting the last expression into the first, replacing Q by K and P by n₀, and using J for the displayed applications. All those applications have a rigid left value. Return J(r,b) at r · b unless it is exactly C, in which case return K. This preserves conversion to the representative by the two displayed equations.
+The inner contraction has all d arguments equal to Q. The **outer** Z(Q,P) can contain P as well. Form C by substituting the last expression into the first, replacing Q by K and P by n₀, and using J for the displayed applications. In this substitution keep both the list Z(K,n₀) on the inner tree and the d−3 trailing n₀ arguments of the outer tree. All those applications have a rigid left value. Return J(r,b) at r · b unless it is exactly C, in which case return K. This preserves conversion to the representative by the two displayed equations.
 
 For example at d=3, v₃=y, write * for the raw constructor J with left association. Then
 
