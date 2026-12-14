@@ -43,7 +43,8 @@ full untyped $\beta\eta$ conversion of their translations is decidable.
 \end{theorem}
 
 This is a restricted follow-up to Statman's question~\cite{statman}.
-The case through $\UU1$ was proved in~\cite[Theorem 7]{requests}.
+If no $\UU m$ with $m\ge2$ occurs, the identical statement is
+\cite[Theorem 7]{requests}, including the case of leaves alone.
 Suppose the largest exponent in the list is $M\ge2$. The proof
 uses the value construction of that paper, recalled below.
 
@@ -66,10 +67,11 @@ short path to the right. The new layer reaches $n_0$ in two steps.
 The constant instead reaches a prefixed term in three.
 
 \paragraph{Conversion.}
-By the transfer theorem~\cite[Lemma 2]{copies}, full conversion
+For $P$ here the transfer theorem~\cite{transfer} says full conversion
 here is having a common reduct by $(P\,a)\,b\to a\,A(a,b)$ in
 application contexts. The result permits any nonempty argument
-list after $y$. We use no normalization assumption.
+list after $y$. In particular a common reduct of $P\,a$ and $P\,b$
+still begins with $P$, so this prefix cancels.
 
 \newpage
 \section{Values and equations}
@@ -77,9 +79,9 @@ list after $y$. We use no normalization assumption.
 A value is a stack $n_i$ or a nonstack $\sigma^k r$, $k\ge0$.
 Set $\sigma n_i=n_{i+1}$. The rigid terms $r$ are
 $J(r,b)$ with any value $b$, constants $\Ka ij$ with $i>0$,
-and unary names $\QQ jr$ and $Z_k(r)$ with $k>0$. Other indices
-may be zero. Write $Z_0=Q_0$. Evaluate $P$ as $n_0$ and each
-application by the first matching clause
+and unary names $\QQ jr$ ($j\ge0$) and $Z_k(r)$ ($k>0$).
+Indices are natural numbers. Write $Z_0=Q_0$. Evaluate $P$ as $n_0$ and each
+application by the first matching clause in row order
 \begin{align*}
  n_0\app b&=\sigma b,& r\app b&=J(r,b),\\
  n_i\app n_j&=\sigma\Ka ij\quad(i>0),&
@@ -98,8 +100,9 @@ In particular $H_0(v)=v$. Use the rules
 
 \begin{lemma}\label{product}
 The product is total. Two nonstacks give a rigid term without
-new names. Mixed products retain precisely the constants of their
-nonstack input. For rigid $v$, $n_j\app v=\sigma H_j(v)$.
+new names. A mixed product has precisely the $K$ of the nonstack.
+In mixed cases a nonstack on the left gives a rigid term,
+and $n_j$ on the left for $j>0$ gives one prefix on a rigid term. For rigid $v$, $n_j\app v=\sigma H_j(v)$.
 Outside $v$ the only names introduced by $H_j$ are $Q_l$ with $l<j$.
 \end{lemma}
 \begin{proof}
@@ -117,7 +120,9 @@ The spine stays rigid. Applying $n_{j-1}$ to the result gives one
 prefix on a rigid term.
 
 Next apply a nonstack to $n_j$, inducting on its prefix count.
-Outside immediate cases $j>0$ and the operator is $\sigma a$.
+For a rigid left side use $J$. For positive prefix count and
+$j=0$ use $Z$. At one prefix and $j>0$ use $Q_j$.
+Otherwise $j>0$ and the operator is $\sigma a$ with $a$ nonstack.
 In $A(a,n_j)$ the first product is one prefix on a rigid term,
 the second is rigid. In $\UU m$ the inner $a\app n_j$ uses a shorter
 prefix count and gives a rigid term. Further applications of $a$
@@ -137,7 +142,12 @@ are constructor cases, two nonstacks, or the final application
 of $n_{j-1}$ to a rigid term.
 \end{proof}
 
-For example with $\UU2$ present, $H_2(v)$ can contain
+All these inductions work with a formal rigid variable. A rigid
+argument could itself be a request, a constant or an application.
+The calculation never opens it, even when its copies meet. Each
+product clause commutes with substituting for rigid variables.
+No $K$ can disappear since $A$ uses both inputs and each
+constructor keeps its inputs. For example with $\UU2$ present, $H_2(v)$ can contain
 $Q_0(H_1(v))$ from applying $n_1$ twice to $v$.
 This is why nesting must be taken into account.
 
@@ -156,58 +166,111 @@ such an argument occurs.
 \end{array}
 \]
 For $i>1$ the inner power starts with $\sigma K(i-1,j)$.
-The remaining factors preserve this one constant by
-Lemma~\ref{product}. At $i=1$ the power gives $n_{j+m}$, so
+The further applications of $n_{i-1}$ to this nonstack give one
+prefix on a rigid term. The application of $n_j$ to their result
+gives a nonstack, followed by a rigid result on applying to $n_j$.
+All these operations retain exactly that constant. At $i=1$ the power gives $n_{j+m}$, so
 $\UU m$ supplies $Q_j(K(j,j+m))$ at $j>0$ and $\sigma F_{m+1}$
 at zero. With $j>0$ the spine after two products is
 $Q_{i-1}(K(j,i-1))$. A $T$ gives $Q_j(K(j,i-1))$.
 At $j=0$ the spine then has $\sigma K(i,i-1)$ and $T$ gives
 $\sigma F_i$. The third application makes it rigid. A leaf there
 implies a further application since $\UU M$ occurs. Hence every
-rule has root $J$.
-
-Let $\approx$ be finite congruence under these rules. As in
-\cite[Lemmas 3--4]{requests}, conversion is exactly $\approx$ on
-values. In detail the product respects congruence by induction
-on its calculation. Rules preserve sorts and prefixes, and no
-product inspects the inside of a rigid term. They ensure
-$(\sigma a)\app b\approx a\app A(a,b)$ at the exceptional clauses.
-Conversely represent $n_i$ by $S_i=P^iP$ with iterated prefixes.
-Let $h_0(w)=w$, $h_{i+1}(w)=h_i(A(S_i,w))$. Then $S_i\,w$
-converts to $P\,h_i(w)$. Represent $K(i,j)$ by $h_i(S_j)$,
-$J$ by application, $\sigma$ by a prefix, $Q_j(r)$ by $(P\,r)\,S_j$
-and $Z_k(r)$ by $(P^{k+1}r)\,P$ on representatives. Induction
-makes the product represent application. Thus each rule preserves
-conversion, cancelling a common $P$ for $K$ by page 1.
+constant rule has root $J$. Every literal occurrence persists
+through the outer $H_{i-1}$, which creates no further $K$.
+For $Z_k$ the right side repeatedly removes operator prefixes
+against a nonstack until the operator is $r$, hence has root
+$J$ and left child $r$. This also holds for $Q_j$ directly.
 
 \newpage
-\section{A finite set of exceptions}
+\section{Equality and finite addresses}
 
-Parallel reduction acting in the arguments and optionally opening
-the old root has the diamond property. Join the arguments by induction
-and repeat the joining steps in each copy of the same right side.
-Thus equality is having a common finite reduct, even with any one
-$K$ rule omitted. After exposing $J$, equality projects to the two
-children $L,R$. In particular $L$ of any $Q$ or $Z$ is its parameter.
+Let $\approx$ be the least congruence on these sorted expressions
+containing all the rules. Use every rigid parameter instance.
+We give the two directions as in~\cite[Lemmas 3--4]{requests}
+to check the effect of the extra names.
 
-At each rigid root record the index of the right child if a stack,
-a star otherwise. Continue down the left spine. By the calculations
-on page 3, $H_j(r)$ prepends blocks $W_0,\ldots,W_{j-1}$ to the
-observations of $r$. Each $W_t$ has length $d$, with reversed
-positions $d$ down to 3 giving $t$ for $x$ and stars otherwise,
-then $t,t$. At $K(i,j)$ there are $i-1$ complete blocks then a
-short part ending in a star. For $j>0$ its length is $d-1$
-and the next constant is $K(j,i-1)$. At zero its length is $d-2$
-and the next is $K(i,i-1)$. Indeed the third product then gives
-$Q_t(K(i,i-1))$ for a stack argument $n_t$ or a $J$ with the
-same left child otherwise. The short parts count the remaining
-spine arguments and this last star.
+\paragraph{From words to values.}
+Every rule preserves sorts, stack indices and outer prefix counts.
+Equal prefixed terms have equal predecessors. Induct on a product
+calculation to replace either input by an equal one. For each
+constructor clause this uses congruence, including a change of a
+rigid root. For the last clause apply induction to each product
+in $A$ in evaluation order, then to the last application.
+Thus the product respects $\approx$. For $(\sigma a)\app b$ the
+last clause or one of the three rules gives
+$a\app A(a,b)$ up to $\approx$. In the stack exception $a=n_{i-1}$,
+$b=n_j$, the latter product is exactly the prefix on the right
+side of the $K(i,j)$ rule. Weak contraction now preserves
+$\approx$ in all contexts, so the transfer applies.
 
-All sequences eventually reach $F_1$. Positive steps decrease the
-index sum, and from $F_i$ at $i>1$ the zero step and two positive
-ones lead to $K(i-1,i-2)$. The $F_1$ block repeats with length
-$d-2$, giving zeros for leaves and stars for nonleaves down to
-position 4, then a star.
+\paragraph{From values to words.}
+Represent $n_i$ by $S_i=P^i P$, $J$ by application and $\sigma$
+by a prefix. Write $h_0(w)=w$, $h_{i+1}(w)=h_i(A(S_i,w))$ on
+words. One root contraction and induction give
+$S_i\,w\eqb P\,h_i(w)$. Represent $K(i,j)$ by $h_i(S_j)$ and
+$Q_j(r),Z_k(r)$ by $(P\,r)\,S_j,(P^{k+1}r)\,P$ using the
+parameter's representative. Induction on the calculation gives
+application up to conversion. For the named products use these
+representatives, and for the last clause use one contraction.
+Hence the last two rules preserve conversion. For $K$ prefix both
+sides. Both represent $S_i\,S_j$, so cancel $P$. Every word
+converts to its value's representative. This proves the converse.
+
+\paragraph{Projection, even with one constant rule removed.}
+In a parallel step act recursively on the arguments, allowing
+identity, then optionally open the old root on those results.
+For two such steps join the argument images in parallel by
+induction. If either opened, take the right side on the joined
+arguments. The unopened side can open now. The opened side
+repeats the argument joins in all copies. Otherwise keep the
+constructor. This diamond yields confluence by a finite grid,
+since parallel and ordinary steps have the same finite closure.
+
+Thus equality is having a common reduct. Expose $J$ at both
+rigid roots. Once exposed, neither can change its root. Hence
+equality projects to corresponding children $L,R$. If only one
+can expose $J$, the other is the omitted atom and equality is
+impossible. Stripping a common prefix also preserves equality.
+Induction on a finite list of such choices (an address) preserves
+equality at the endpoint. Opening a rule costs no choice. An
+address is positive when it has at least one choice.
+\newpage
+\section{Observations and exceptional constants}
+
+Use the full rules. For a rigid term $v$ let $o_v(h)$, $h\ge1$,
+be $t$ if $R(L^{h-1}v)=n_t$, and $*$ otherwise. Here $L$ follows
+the left child after exposing $J$ and $R$ the right child.
+The star includes every nonstack. Thus a finite initial segment
+takes finitely many products, even for divergent terms. Projection
+makes the sequence invariant under equality. A run at offset $k$
+starts at $o_v(k+1)$.
+
+At $A(n_t,v)$ the spine starts with $J(J(v,n_t),n_t)$.
+Each later $x$ supplies $n_t$. Every other tail is a nonstack.
+Thus $H_j(v)$ prepends the complete blocks $W_0,\ldots,W_{j-1}$
+to the observations of $v$, where
+\[
+ W_t=c_d\cdots c_3\,t\,t,\qquad c_i=
+ \begin{cases} t&V_i=x,\\ *&\text{otherwise.}\end{cases}
+\]
+From $K(i,j)$ follow $i-1$ complete blocks. For $j>0$ the short
+part that follows reads positions $d$ through 3 in reverse, then
+a star at $Q_{i-1}(K(j,i-1))$. Its left child is $K(j,i-1)$.
+For $j=0$ read positions $d$ through 4, then a star. Indeed
+$\sigma K(i,i-1)$ on a stack $n_t$ gives $Q_t(K(i,i-1))$,
+and on a nonstack gives a $J$ with the same left child and rigid
+right child. Thus the next constant is $K(i,i-1)$. In the short
+parts $x,y$ supply $i-1,j$ and nonleaves give stars.
+
+Before reaching a constant $L$ always goes
+to a proper subterm at $J,Q,Z$. Thus a constant is reached.
+Positive second index transitions
+decrease the index sum. From $F_i$, $i>1$, three transitions
+give $K(i-1,i-2)$. Hence all sequences eventually repeat the
+$F_1$ block of length $d-2$, with zeros for leaves and stars for
+nonleaves down to position 4, then a star. In particular only
+finitely many entries are positive.
 
 Choose $b\ge M+8$ above all input indices. Allow $K(i,j)$ at
 $j>0$ with $\max(i-1,j)\le b$ and $F_i$ for $i\le b$. The table
@@ -217,6 +280,7 @@ stays inside except possibly at
 \]
 Indeed all other $E_j$ have $j+m\le b$, and $m+1\le b$.
 
+\newpage
 \begin{lemma}\label{align}
 In any exceptional $E_r$, each run $W_0\cdots W_{q-2}$ with
 $q\ge8$ starts at a constant of first index at least $q$.
@@ -224,16 +288,17 @@ $q\ge8$ starts at a constant of first index at least $q$.
 \begin{proof}
 Its $d$th entry is a zero followed by $d(q-2)$ places free of
 zero. It must end a true $W_0$. An earlier zero there would
-repeat. A zero in a short part is followed within $3d$ places by
+repeat at the end of the block. In later complete blocks
+zero never occurs. A zero in a short part is followed within $3d$ places by
 another zero if the next constant has first index at least two,
 or if it is $K(1,j)$ with $j\ge2$, which leads to $F_j$.
 From $K(1,1)$ or $F_1$ the final large entry cannot occur.
 At a genuine start of first index $2\le i<q$, entry $di-1$
 would have to be $i-1$. Instead the short part ends in a star or
-the next $W_0$ begins there.
+the next $W_0$ begins there, giving zero or a star. In fact the short part
+starts at position $d(i-1)+1$ and has length $d-1$ or $d-2$.
 \end{proof}
 
-\newpage
 \begin{lemma}\label{cut}
 An exception equals only itself among terms using allowed constants.
 \end{lemma}
@@ -246,7 +311,9 @@ At $E_s$ choose any occurrence of $\UU M$.
 Take $k$ left choices, where $k\le d-3$ counts the later arguments,
 then $R$ to $Q_s(K(s,s+M))$ and $L$ to $K(s,s+M)$. After $h$
 left choices with $1\le h\le k$, the run through $W_{s-2}$ now
-starts at offset $d-1-h$. No exception has that run so early.
+starts at offset $d-1-h$. In every $E_r$ this is inside its
+first short part of length $d-1$, before the next constant.
+Since $s\ge9$, Lemma~\ref{align} with $q=s$ excludes that start.
 
 From the right choice onward every visited rigid term has a run
 through $W_{b-1}$. Indeed $s+M>b$. From $K(i,j)$ at $i>1$ and
@@ -263,7 +330,11 @@ avoids equality to every exception.
 
 Given a finite proof equating an allowed term with $E_s$, omit the
 rule of a later external constant on the walk absent from the proof.
-Project to that address. Only the literal target can reduce to that
+There are infinitely many distinct
+targets since each jump increases the second coordinate by $M$.
+The chosen target is fresh on the walk. Project to it by page 4
+in the system without that rule. Equality here implies full
+equality at all earlier addresses. Only the literal target can reduce to that
 atom since every other opening has root $J$. From the allowed term
 one must therefore open an exception. Until then taking children
 and every permitted opening preserve the allowed set. At a positive
@@ -271,6 +342,7 @@ address this contradicts avoidance. At address zero the term itself
 is an exception, necessarily $E_s$.
 \end{proof}
 
+\newpage
 \section{How a request changes}
 
 Set $J_r^0(v)=v$, $J_r^{m+1}(v)=J(r,J_r^m(v))$. In the rule for
@@ -286,21 +358,23 @@ with $a=T$ or $m$, at $RL^{d-t}R$. Every other new request has
 index below $j$ by Lemma~\ref{product}, since $A(u,r)$ uses two
 nonstacks. No positive $Z$ is introduced outside the parameter.
 
-\newpage
 \begin{lemma}\label{index}
 $Q_j(r)\approx Q_l(s)$ iff $j=l$ and $r\approx s$.
 \end{lemma}
 \begin{proof}
 Project to $L$ for the parameters and through one $\UU M$
 address then $L$ for the changed parameters. The change prepends
-$W_0\cdots W_{j-1}$ then a star since $M\ge2$. The number of
-positive entries of any fixed sequence is finite. Counting the
+$W_0\cdots W_{j-1}$ then a star since $M\ge2$. Page 5 gives only finitely many
+positive entries, even if the parameter contains requests.
+Each additional block $W_t$ with $t>0$ adds at least two. Counting the
 added positive entries distinguishes different indices except
 zero and one. In that case the sequence beginning with a star
 followed by the observations of $r$ would repeat $W_0$ forever.
 Its tail would have periods $d,d-2$, hence two by comparing
-positions $i,i+d,i+2$. Two adjacent zeros and a star in $W_0$
-exclude this. Congruence suffices conversely.
+positions $i,i+d,i+2$. Every position of the infinite repetition of $W_0$ can be
+shifted by multiples of $d$ into this tail. Thus the whole
+repetition would have period two. Two adjacent zeros force all
+entries to be zero, contradicting the star at $\UU M$. Congruence suffices conversely.
 \end{proof}
 
 \paragraph{A refined observation.}
@@ -308,9 +382,12 @@ At each rigid term on the left spine also follow right choices
 for at most $\max(3,M)$ steps. Record the distance to the first
 nonrigid value and whether it is a prefix or a stack, with the
 index if a stack. Record if all steps give rigid values.
-Each such entry refines the original one and respects equality.
+Each such entry refines the original one and respects equality
+by projection. No unbounded path is tested at a finite stage.
 
-\paragraph{The comparison.}
+\newpage
+\section{Comparing the two values}
+
 Start at recursion depth zero. At depth $n$ check categories,
 stack indices and nonstack prefix counts. Compare the first $n$
 refined observations of the rigid parts, using the full equations
@@ -344,13 +421,26 @@ a root $Z_k$ for $k>0$. In $A(\sigma^k r,n_0)$ a $T$ gives the
 same $Z_k(r)$ and $\UU m$ gives $Q_0$ on an expression built from
 $r,Z_{k-1}(r)$ and constructors. Further layers use two nonstacks.
 Thus new positive $Z$ outside $r$ can only repeat or lower the
-subscript on $r$. This gives a finite set $S$. Do not open $Q_0$.
+subscript on $r$. This gives a finite set $S$. Do not open $Q_0$ in forming $S$. In more detail, the first
+two products of $A(a,n_0)$ for $a=\sigma^k r$ are $\sigma a$
+and $(\sigma a)\app a$, with the latter rigid. For $T$ the
+second product is instead $(\sigma a)\app n_0=Z_k(r)$.
+The remaining product $a\app A(a,n_0)$ uses two nonstacks.
+Thus opening a positive $Z$ in this closure can introduce a
+new positive $Z$ only with the same parameter and smaller
+subscript. All existing subterms were already included.
+There are finitely many original parameters and indices to start
+with. A closure computation keeping each term just once stops.
+In a recursive comparison two names with matching subscripts
+can go to their parameters directly. A $J$ or prefix goes to
+proper subterms. Opening any other name except $Q$ visits only
+members of $S$ if it starts in $S$.
 
 \newpage
 \section{Descent through nested requests}
 
-A side can leave $S$ only by opening a request. For a formal rigid
-input $z$, consider finite contexts made from $z,J$, prefixes,
+A descent takes a child of an exposed $J$, strips a prefix or
+enters a request parameter. For rigid $z$ use contexts of $z,J$, prefixes,
 stacks and $Q$ of bounded indices. They have no $K$ or positive $Z$.
 All copies of the hole receive the same input. Composition $C B$
 means $C[B[z]]$. Write $D_j^*$ for an arbitrary finite composition
@@ -377,7 +467,8 @@ A stack or the hole ends the descent.
 At $Q_j(B[z])$ keep $r=B[z]$ intact at first. Following displayed
 paths gives $Q_j(w(r))$ for $w$ in $D_j^*$. Intermediate points
 on these paths use finitely many subcontexts of the defining rule
-on $w(r)$. If this continues forever the infinite assertion holds.
+on $w(r)$. Here $B$ may itself contain requests of index $j$
+or higher. We do not yet enter $B$. If this continues forever the infinite assertion holds.
 
 Otherwise leaving these paths enters the current parameter or
 one of finitely many off-path subcontexts on it. The latter have
@@ -389,17 +480,23 @@ patterns, preserving the strict index order.
 On entering $w(r)$ peel off its first change if any. That change
 is itself a fixed context of lower indices. Use the lower-index
 induction with the remaining suffix as input. This again appends
-just $D_j^* B$ on the inside. Continue through the finitely many
-layers. At any time only the current incomplete layer and its
-unentered suffix matter. If a descent in a layer is infinite its
-induction hypothesis already gives the assertion. At $r$ use size
-induction on the proper subcontext $B$ of the starting request.
+just $D_j^* B$ on the inside. Fix the finite word $w$ at departure
+from the displayed paths. Induct also on its remaining length $N$.
+At $N>0$ an infinite descent before entering the suffix satisfies
+the lower-index assertion. A finite descent reaching the suffix
+enters one copy with $N-1$ layers left. It never returns to a
+sibling. Thus duplication cannot reset $N$. The same finite list
+of patterns suffices for all $N$ since only the current layer and
+its unentered suffix matter. At $N=0$ use size induction on
+the proper subcontext $B$ of the starting request.
 This adds a finite union of alternatives. For $j=0$ the lower
 case has only constructors.
 \end{proof}
 
 Apply the lemma from each $Q_j(r_0)$ in $S$ with $r_0$ as the
-input. Entering $r_0$ returns to $S$. Every rigid formal context
+input. After leaving $S$, stop on entering any member of $S$,
+including any subterm of $r_0$. This can only shorten the descent.
+Every rigid formal context
 has a fixed left offset to its input. Take $L$ through $J$ and
 the parameter of $Q$. The only possible rigid leaf is the hole.
 
@@ -425,8 +522,12 @@ of arbitrarily long compositions at one index $j$, to increasing
 lengths. Select infinite subsequences fixing the first change, then
 the second, and so on. The fixed sequence must agree with each
 initial segment forced by the selected changes. This includes the
-refined entries wherever the segment determines them. Each change
-adds at least one left position after erasing $D_{0,T}$.
+refined entries wherever the segment determines them. In detail, a change adds $jd$ positions for $T$,
+or $jd+1$ for $\UU m$, before $L$ reaches its input.
+The latter extra entry is $j$ for $m=1$ and a star for $m>1$.
+Erasing $D_{0,T}$ thus leaves a strictly positive contribution.
+At any stated finite position, take a longer fixed prefix and a
+visit of large enough depth to test it.
 
 At $j>1$ the complete blocks force infinitely many positive
 entries, impossible on the eventual $F_1$ sequence. Consider $j=0$
@@ -436,7 +537,8 @@ result of $T$ or $\UU m$. In $J_r^m(n_j)$ the immediate right
 child is a stack or rigid. If any $T$ or $\UU m$ occurs at
 position 4 or later, the repeated $F_1$ block has a prefixed
 immediate right child $\sigma F_1$ or $\sigma F_{m+1}$.
-This is already a contradiction.
+This contradicts the immediate right test at every sufficiently
+late occurrence of this position in the periodic tail.
 
 Thus the sole nonleaf must be $V_3=\UU M$. At $j=0$ every change
 adds a star. For $d>3$ the repeated block has a zero. At $d=3$
@@ -463,12 +565,16 @@ Suppose a branch is infinite. By Lemma~\ref{fixed} both sides
 eventually avoid the finite set $S$. By Lemma~\ref{layers} they
 then follow consecutive displayed paths at fixed indices. A
 simultaneous start stops or enters the parameters. Neither occurs
-on this suffix. The intermediate roots are $J$, so the directions
-on the two sides agree.
+on this suffix. In an $RL^kR$ path the intermediate roots
+are all $J$. Each call on this suffix therefore exposes $J$ and
+compares corresponding children. The direction taken on the
+branch is common to both sides.
 
 At a start on one side the other is inside a word $RL^kR$.
-The forced $R$ finishes the other word, leaving the two states
-start and $R$. The next choice must again be $R$, so it can
+On the first side only $R$ is possible. The other has already
+taken $R$ and perhaps some left choices. Its only allowed $R$
+is the final one. This leaves a start on the other side and just
+the first $R$ consumed on the first side. The next choice must again be $R$, so it can
 only complete $RR$. The states exchange sides. Repeating forces
 all subsequent choices to be right and the final argument to be
 $T$ or $\UU m$.
@@ -479,13 +585,15 @@ call on the two $R$ children. From the first term we reach the spine
 $J(u,A(u,r))\,b_3\cdots b_{d-1}$ with $u=H_j(r)$.
 On the other side we reach the changed parameter.
 At $j,l>0$ observation $d-1$ gives a star from the start of $W_0$
-and zero from the penultimate position of $W_0$.
+and zero from the penultimate position of $W_0$. Indeed
+the first spine has $d-3$ tails then $A(u,r)$ before $u$.
+The other starts with $W_0$ itself.
 
 If either index is zero, take the recurring order with $l=0$.
 A final $T$ repeats the zero request. A final $\UU1$ produces
 an arbitrarily long run of zeros, but the first spine has a star
 at $d-2$ from $A(u,r)$. With final $\UU m$, $m\ge2$, each fixed
-initial position of the changed zero parameter eventually reaches
+initial position on the changed parameter at zero eventually reaches
 $n_0$ after exactly $m$ right choices. For $j>0$ the two zeros
 in $W_0$ on the first side disagree already.
 
@@ -496,20 +604,50 @@ the same final change, so it takes a further $m$ choices to reach
 $n_0$. Thus the first $m$ choices are rigid, unlike on the other
 side. This includes $d=3$ and $m=2$.
 
-Each disagreement is at a fixed position and is eventually tested.
+All disagreements have a fixed position. If it is position $h$
+after $R,L$, the call immediately after $R$ checks it at $h+1$
+once the depth reaches $h+1$. The child comparisons are required
+even when the infinite branch itself would keep taking $R$.
 There is no infinite branch. Finite branching gives termination,
 and the value criterion gives both implications for conversion.
 \end{proof}
 
+\newpage
 \section*{Lean verification}
-\small
-\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/30ae6f416c8feff16ef71be32ec42cae43b155c9/formal/FrontierResearch/SolePrefix.lean\#L148}{\texttt{SolePrefix.criterion}}
-checks the transfer on page 1. The product, restrictions and decision
-above are ordinary proofs. The general one-letter question is open here.
+
+There are two dependencies. For exponents at most one we use
+Theorem 7 of~\cite{requests}, with precisely the same list and
+closed inputs. For larger exponents the only imported mathematical
+result is the transfer theorem~\cite{transfer}. Lemma 2 of
+\cite{copies} states the repeated-argument case. Its proof counts
+the arguments on a fresh variable. This count works for arbitrary
+right arguments because each root contraction still appends
+exactly $d$ of them.
+
+More precisely, for words $s,t$ over a single $P$ of the form
+$x(y\,V_1\cdots V_d)$, $d>0$, and variables, the Lean theorem says
+that the two lambda translations are convertible exactly when the
+words have a common weak reduct. The instances here have no free
+variables. The first two $V_i$ are both $x$. The rest are finite
+trees over $x,y$, as required. The statement allows divergence
+on both inputs.
+
+The hypothesis \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/30ae6f416c8feff16ef71be32ec42cae43b155c9/formal/FrontierResearch/SoleClock.lean\#L9}{\texttt{FromY}} counts the left edges from $A$ to $y$.
+The hypothesis \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/30ae6f416c8feff16ef71be32ec42cae43b155c9/formal/FrontierResearch/SolePrefix.lean\#L12}{\texttt{Uses}} enforces this alphabet on each side.
+See \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/30ae6f416c8feff16ef71be32ec42cae43b155c9/formal/FrontierResearch/SolePrefix.lean\#L148}{\texttt{SolePrefix.criterion}}
+for the checked equivalence and~\cite{transfer} for the argument.
+
+The product, exception test and comparison algorithm are ordinary
+mathematical proofs. No Lean decision theorem for this family is
+claimed. The general one-letter question remains open here. The
+joint problem has a separate negative answer using two fixed
+letters~\cite{pair}.
 
 \begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
 \bibitem{statman} R. Statman. \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Problem 7}, TLCA list.
 \bibitem{requests} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/30ae6f416c8feff16ef71be32ec42cae43b155c9/output/pdf/requests.pdf}{A growing argument in a one-letter word problem}, 2026.
 \bibitem{copies} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/30ae6f416c8feff16ef71be32ec42cae43b155c9/output/pdf/copies.pdf}{A binary combinator that passes back repeated arguments}, 2026.
+\bibitem{transfer} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/30ae6f416c8feff16ef71be32ec42cae43b155c9/notes/2026-12-14-sole-fresh-count.md}{What a fresh final variable remembers}, first family, 2026.
+\bibitem{pair} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/30ae6f416c8feff16ef71be32ec42cae43b155c9/output/pdf/tlca7.pdf}{Two fixed binary combinators suffice}, 2026.
 \end{thebibliography}
 \end{document}
