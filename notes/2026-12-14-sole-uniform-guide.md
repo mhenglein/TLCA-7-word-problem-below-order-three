@@ -174,6 +174,18 @@ preceding test when m≥f+1 or when
 the operator of V₁ is a right
 comb of x's. See [review](../reviews/sole-uniform-terminal.md).
 
+**An earlier x and a final y.**
+The [two finite bounds](2026-12-14-sole-uniform-spaced.md)
+now give a uniform decision when
+the final slot is y and **any**
+earlier slot is x. Arbitrary trees
+may separate them. The proof uses
+no assumption on either first-return
+table. [Lean](SoleUniformSpaced.lean)
+checks the conditional argument
+excluding two opposing high
+observations. See [review](../reviews/sole-uniform-spaced.md).
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)

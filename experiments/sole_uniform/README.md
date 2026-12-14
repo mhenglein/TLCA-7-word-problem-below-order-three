@@ -1695,3 +1695,49 @@ count or inert head gives separation.
 An exhausted search is unknown.
 The sample does not establish the
 general theorem or its threshold.
+
+## An earlier x with final y
+
+From the repository root run
+
+```sh
+python3 experiments/sole_uniform/spaced.py
+```
+
+[Source](spaced.py) · [output](../../results/sole-uniform-spaced.json)
+· [theorem](../../notes/2026-12-14-sole-uniform-spaced.md)
+· [review](../../reviews/sole-uniform-spaced.md).
+
+Use every first slot with one through
+four leaves other than x, and both
+halves l,r of special(1,1,1,1) and
+their application. For each take
+the five tails in the script, with
+first literal x at positions two
+through five and one tail with two
+occurrences. The first-return tables
+label the sample. No random choices.
+
+Take m=2 height(A)+15 with
+leaf height zero. Compare actual
+projections to the required values
+using both the delayed calculation
+of [second_run.py](second_run.py)
+and the whole unnamed B products
+of [layer.py](layer.py). They share
+the syntax traversal, interned nodes
+and prefix operations. The two
+calculations use different products
+and opening rules. Take the end to
+be stack 0, 1 or m+2, an inert z
+or a prefix of length m+2 on the
+rigid r=J(z,σ^{m+1}z). Check
+the ground and unary ends, every
+complete ground block including
+the last zero and first positive
+observation, every unary observation
+from 0 to m−2 and the first product
+of U_m. Counts include both
+calculations. This checks bounded
+observations only. It does not run
+either decision cutoff.
