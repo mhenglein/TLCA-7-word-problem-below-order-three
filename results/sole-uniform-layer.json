@@ -1,0 +1,27 @@
+{
+  "counts": {
+    "U_path": 126,
+    "contraction": 504,
+    "failed_shorter_projection": 2,
+    "last_x": 7,
+    "last_y": 7,
+    "length_4": 4,
+    "length_5": 8,
+    "length_6": 2,
+    "list_trace_G": 168,
+    "list_trace_U": 168,
+    "nonpure_G": 1512,
+    "nonpure_U": 1512,
+    "open_C": 294,
+    "open_K": 126,
+    "open_S": 336,
+    "open_U": 126,
+    "opening_G": 2016,
+    "opening_U": 2016,
+    "peak_nodes": 20930,
+    "product_translation": 4368
+  },
+  "floor": 32,
+  "python": "3.12.4",
+  "source_sha256": "fd2d5356083f637de88bf5105be9cbb9680e78dc47215a081a7c31d27e70b9c9"
+}

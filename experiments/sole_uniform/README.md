@@ -1015,3 +1015,132 @@ checks of the formulas using the same
 product implementation. They do not
 decide the symbolic questions.
 [Output](../../results/sole-uniform-advice.json).
+
+## A ground walk with one layer removed
+
+Run `python3 experiments/sole_uniform/ground_pump.py`.
+See [the tail and Q arguments](../../notes/2026-12-14-sole-uniform-lower.md).
+For the seven lists in lift.py, N=3,4,
+take the three stack inputs 0,1,N
+and K(1,0) with 0,1,2 prefixes.
+Compare the direct delay omitting the
+outer layer with d left choices and
+read the positive blocks. For each Q
+index from 1 to N compare the right
+path on K(1,0) and U₁(K(1,0)) against
+the expected H and its complete blocks.
+
+The checks covered 84 terminals, 42
+U parameters, 180 residuals and 396
+zero-free observations. There were 98
+Q paths with 704 observations and
+42 checks of the following block.
+Largest DAG 20,956 nodes, cap
+400,000. These are finite controls
+using the earlier evaluator. They
+do not decide a success set or test
+the eventual separation threshold.
+[Output](../../results/sole-uniform-ground-pump.json).
+
+## Two ceilings in unary comparisons
+
+Run `python3 experiments/sole_uniform/unary_pump.py`
+for [the separate ceiling](../../notes/2026-12-14-sole-uniform-passive.md).
+Use the same seven letters. Specialize
+at floors 3 and 2 with ordinary
+ceilings 4 and 3 respectively and
+separate ceiling 1. Take offsets 0,1,2
+and the nine operands in the script.
+These include active and inactive
+markers and two ordinary requests whose
+index does **not** move under substitution.
+
+There were 28 active and 14 inactive
+W tests and 42 checks of the last Z in
+the body, including when W is inactive.
+There were 14 inactive zero requests.
+For the 182 other symbolic children
+test the ordinary label bounds, then
+compare both exposures in the two
+specializations, 364 comparisons.
+There were 322 checks of the projected
+endpoint in the ordinary nonstack case.
+The root checker enforces the ceilings.
+The intermediate `walk` operations
+test the actual endpoint formulas
+independently of activation. The two
+unchanged ordinary indices on each
+letter gave 14 examples where lowering
+the prefix alone does not transfer
+an opening. Largest ground DAG 129,394
+nodes, symbolic 937, cap 400,000.
+Finite tests only, using the existing
+products and separate scans of literal
+support. They do not test induction
+on all comparisons or compute the
+threshold of a particular input.
+[Output](../../results/sole-uniform-unary-pump.json).
+
+## Two slots including the double prefix
+
+Run `python3 experiments/sole_uniform/two.py`
+for the [two-slot proof](../../notes/2026-12-14-sole-uniform-two.md).
+The symbolic products now return two
+prefixes at n₁ on n₀ and use the special
+D₀ opening. Use every V with two or
+three leaves and two explicit larger
+positive ties, 22 trees. At floor 3
+compare six by six products and layers
+per tree for each specialization.
+There were 792 pairs per specialization,
+22 prefixed I cases and 242 rigid I
+cases. Test F at indices 2,3,4 by
+actual walking. The last stack entry
+was lost in all 66 runs and all 66
+second starts agreed. There were 198
+positive transitions and 352 intermediate
+unary observations. Largest DAG 6,609
+nodes, cap 400,000. The two tuples
+(C,A₀,R,G) were (1,1,1,1) and
+(2,1,1,0). The checks test local
+formulas using the previous evaluators.
+They do not implement comparison on
+all words. [Output](../../results/sole-uniform-two.json).
+
+## A single layer for both sorts of argument
+
+Run `python3 experiments/sole_uniform/layer.py`
+for [the last two slots](../../notes/2026-12-14-sole-uniform-layer.md).
+Seven explicit lists of earlier slots
+times two orders. There are four cases
+of length four, eight of length five and
+two of length six. On the six inputs
+n₀,n₁,n₂,z,σz,σ²z test each pair.
+Replacing one B down the right of the
+saturated product agrees with evaluating
+the contraction in all 504 cases.
+Compare translation of every ordinary
+product in those bodies with the compiled
+product, opening C where appropriate,
+and check S separately at designated
+bottom squares. Check the left paths
+of all 126 U cases.
+
+Add h₀,h₁,R(h₁),J(R(h₁),z),σ³⁴R(h₁)
+and B(z,h₁). In both specializations
+at floor 32 compare the 12 by 12
+products and body openings with direct
+evaluation. In the prefix case use
+B(n₁,J(z,σ³⁶z)) as parameter. Check
+both projections, the level bounds,
+168 list traces per specialization
+and the preceding argument when R is
+on the left. Peak 20,930 distinct nodes
+in a single case. There is no random
+sampling or proof search. As a negative
+control at d=4,V₁=y,V₂=x, both orders
+miss the penultimate argument at n₀,n₀.
+These checks test local identities
+and some counts, leaving general
+retention to the proof.
+[Output](../../results/sole-uniform-layer.json).
