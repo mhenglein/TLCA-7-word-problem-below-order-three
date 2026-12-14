@@ -1,26 +1,21 @@
 # TLCA 7 · Research checkpoint
 
-14 December 2026 · [Research issue](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/236) · [Earlier snapshot](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/6fd3d91bc293e564de669a07c9b49765920dddca)
+14 December 2026 · [Main](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/38f69625b213fc7df175aefd125b7dd72b906182) · [Issue 236](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/236) · [Previous draft](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/755af9aef58b5ade5a10a56ab1804eef6ea549c3)
 
-[Main at capture](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/872d6b6a85436be8340975ced9602bd96e2c3ef6) is the published baseline and supersedes earlier drafts for results already there. Keep this file off main.
+Main supersedes the previously published parts of this draft. Older snapshots remain in the history. Do not merge these resumption notes onto main.
 
-## Verification and limits
+Main covers every nonempty list ending in a literal y. It contains the reviewed ordinary proof, supporting Lean lemmas and finite checks. The wrap notes test a different final argument.
 
-The published result covers a literal x before the final y. Later notes explore an x inside an application. These notes have not passed a complete review. The unrestricted one-letter question remains open.
+## Next check
 
-This snapshot includes work through `6f5a71686b4b24d1d3bc340e480c2277df1adeba` with 6 additional selected working files. Integration checks covered file integrity and scope. The full provisional tree has not been certified.
+For a final B y, verify both right projections and the cost bound on the earlier slots before claiming a larger family. The unrestricted one-letter problem remains open.
 
-## Next test
+## Scope
 
-Verify that the proposed observation survives a composite slot, including ties and diverging inputs. Check both grounded and unary cases before generalising the decision algorithm.
+Research checkout through `e2608868e56c7c16160fc9a265a6ed1f5648daf4`. Only the selected research files are captured. Draft results are provisional.
 
-Recheck ownership and the current default branch before resuming. Preserve later changes and keep source claims distinct from checked results.
+Additional in-progress files at capture
 
-## Files changed from the baseline
-
-- `notes/2026-12-14-sole-uniform-final-y-cost.md`
-- `notes/2026-12-14-sole-uniform-final-y-ground.md`
-- `notes/2026-12-14-sole-uniform-final-y-route.md`
-- `notes/2026-12-14-sole-uniform-rightmost-ground.md`
-- `notes/2026-12-14-sole-uniform-rightmost-route.md`
-- `notes/2026-12-14-sole-uniform-rightmost-unary.md`
+- `notes/2026-12-14-sole-uniform-wrap-marks.md`
+- `notes/2026-12-14-sole-uniform-wrap-paths.md`
+- `notes/2026-12-14-sole-uniform-wrap-route.md`

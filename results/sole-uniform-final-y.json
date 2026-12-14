@@ -1,0 +1,30 @@
+{
+  "counts": {
+    "both_ties": 10,
+    "cost_0": 59,
+    "cost_1": 33,
+    "cost_2": 17,
+    "cost_3": 15,
+    "cost_4": 15,
+    "cost_5": 6,
+    "letters": 145,
+    "max_inside": 24,
+    "positions": 326668,
+    "prefix_hits": 1074,
+    "prefix_paths": 1620,
+    "probes": 7560,
+    "stack_hits": 1056,
+    "stack_paths": 1620,
+    "unmixed": 47
+  },
+  "python": "3.12.4",
+  "sha256": {
+    "brief.py": "43ecaa44d375f729c577f4243df502f629f6aa081fc4e4444c241f0983418458",
+    "exits.py": "679bc646ed96fda79db127b076593356d830149e7efbf8238c3b29adc191fed4",
+    "final_y.py": "f0e1d6818f12ab568183677934b162963b5ece03108a283eb104de4888e1ce6b",
+    "first_returns.py": "4ebd6799d80950e278a45bdb62283125be24d30f8f9c0ca39e602636f73140c8",
+    "layer.py": "fd2d5356083f637de88bf5105be9cbb9680e78dc47215a081a7c31d27e70b9c9",
+    "second_run.py": "e7b7439ee53c3fb9a2792accd3f3ece4cff87b7b58938e31dc6262f3acccbd6f",
+    "spaced.py": "a20807ba40269a27a2e875f82501556e18d770a93f6b50f4e1b59fc7bf7de70f"
+  }
+}
