@@ -8,7 +8,7 @@
 
 **What changed.** [Lean now checks the simulation](formal/FrontierResearch/PairTape.lean) from any supplied binary Turing table to both two-letter comparisons. The same letter X does two jobs. With T it computes the next state. With itself it repeats the computation. Even [comparing consecutive inputs](research/claims/C082.md) is as hard as the halting problem.
 
-**One fixed binary letter remains open.** The gap is comparing two divergent inputs for [the remaining non-erasing letters](research/questions/Q005.md). The [repeated-argument paper](output/pdf/copies.pdf) gives an ordinary decision proof for every P x y=x (y x … x), with any fixed positive number of x arguments. [Editable LaTeX](paper/copies.tex). After two initial x arguments, [each further argument can be x or y](research/claims/C120.md). The same calculation stalls at x (y x y).
+**One fixed binary letter remains open.** The gap is comparing two divergent inputs for [the remaining non-erasing letters](research/questions/Q005.md). The [repeated-argument paper](output/pdf/copies.pdf) gives an ordinary decision proof for every P x y=x (y x … x), with any fixed positive number of x arguments. [Editable LaTeX](paper/copies.tex). After two initial x arguments, [each further argument can be x or y](research/claims/C120.md). The same calculation stalls at x (y x y). [Lean checks the step from βη conversion to weak joinability](formal/FrontierResearch/SolePrefix.lean#L148) for arbitrary subtrees after y.
 
 The [one-letter paper](output/pdf/sole.pdf) gives three Lean-checked decisions for P x y = (x x) B(x,y). The [latest](formal/FrontierResearch/SoleSiteDecide.lean#L73) bounds height only where an argument can change. The [four-page paper](output/pdf/subterm.pdf) handles [nested calls under two syntax tests](research/claims/C105.md). Lean checks [the key inequality](formal/FrontierResearch/SoleSubterm.lean#L244). The finite search for this class has an ordinary proof.
 
@@ -40,7 +40,7 @@ Use Python 3.12 and Lean with Lake 4.33.1. No external Lean packages are needed.
 python3.12 scripts/check_formal.py
 ```
 
-For a clean run with experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See the [combined receipt](results/origin-check.json), [replay record](research/approaches/A209.md) and [exact axiom sets](formal/audit.json).
+For a clean run with experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See the [combined receipt](results/prefix-check.json), [replay record](research/approaches/A236.md) and [exact axiom sets](formal/audit.json).
 
 ## Papers and build instructions
 

@@ -4430,7 +4430,8 @@
         "research/claims/C117.md",
         "research/claims/C118.md",
         "research/claims/C119.md",
-        "research/claims/C120.md"
+        "research/claims/C120.md",
+        "research/claims/C121.md"
       ],
       "reviews": []
     },
@@ -7293,7 +7294,7 @@
       "status": "established",
       "path": "research/claims/C117.md",
       "owner": "Codex TLCA-7-fresh-count",
-      "next_step": "Use the transfer in further one-letter decisions.",
+      "next_step": "C121 covers the first family in Lean. Check the second family separately.",
       "depends_on": [
         "C019",
         "C048",
@@ -7334,7 +7335,7 @@
       "status": "established",
       "path": "research/claims/C119.md",
       "owner": "Codex TLCA-7-copies",
-      "next_step": "Allow a list with both parameters or formalize the finite values.",
+      "next_step": "The transfer is covered by C121. The finite values are ordinary mathematics.",
       "depends_on": [
         "C019",
         "C117",
@@ -7351,6 +7352,88 @@
       "reviews": [
         "reviews/copies-paper.md",
         "reviews/copies-source.md"
+      ]
+    },
+    {
+      "id": "A234",
+      "title": "Count prefixes in an open weak path",
+      "status": "completed",
+      "path": "research/approaches/A234.md",
+      "owner": "Codex TLCA-7-prefix-lean",
+      "next_step": "Extend the transfer to further letters or prove a terminating weak comparison.",
+      "depends_on": [
+        "C019",
+        "C117"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SolePrefix.lean"
+      ],
+      "reviews": [
+        "reviews/sole-prefix.md"
+      ]
+    },
+    {
+      "id": "A235",
+      "title": "Audit the open prefix theorem against full conversion",
+      "status": "completed",
+      "path": "research/approaches/A235.md",
+      "owner": "Codex TLCA-7-prefix-review",
+      "next_step": "Preserve the index convention D=d+1 and the distinction from a decision.",
+      "depends_on": [
+        "A234"
+      ],
+      "evidence": [
+        "reviews/sole-prefix.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A236",
+      "title": "Replay the open prefix test with the full audit",
+      "status": "completed",
+      "path": "research/approaches/A236.md",
+      "owner": "Codex TLCA-7-prefix-release",
+      "next_step": "Issue 348 records the exact release, CI and readback.",
+      "depends_on": [
+        "A230",
+        "A234",
+        "A235"
+      ],
+      "evidence": [
+        "paper/copies.tex",
+        "output/pdf/copies.pdf",
+        "results/prefix-check.json",
+        "reviews/copies-publication.md",
+        "formal/FrontierResearch/SolePrefix.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/sole-prefix.md",
+        "reviews/copies-paper.md",
+        "reviews/copies-publication.md"
+      ]
+    },
+    {
+      "id": "C121",
+      "title": "A formal test by weak joinability for an arbitrary list of right subtrees",
+      "status": "established",
+      "path": "research/claims/C121.md",
+      "owner": "Codex TLCA-7-prefix-lean",
+      "next_step": "Construct terminating comparison for arbitrary right subtrees or encode an undecidable problem.",
+      "depends_on": [
+        "C019",
+        "C117",
+        "A234",
+        "A235",
+        "A236"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SolePrefix.lean",
+        "results/prefix-check.json",
+        "research/approaches/A234.md"
+      ],
+      "reviews": [
+        "reviews/sole-prefix.md"
       ]
     }
   ]

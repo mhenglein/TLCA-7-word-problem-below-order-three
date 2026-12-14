@@ -938,6 +938,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-tail-reader
   - Next: Keep the two initial x arguments explicit.
 
+- [A234: Count prefixes in an open weak path](../research/approaches/A234.md) (completed)
+  - Owner: Codex TLCA-7-prefix-lean
+  - Next: Extend the transfer to further letters or prove a terminating weak comparison.
+
+- [A235: Audit the open prefix theorem against full conversion](../research/approaches/A235.md) (completed)
+  - Owner: Codex TLCA-7-prefix-review
+  - Next: Preserve the index convention D=d+1 and the distinction from a decision.
+
+- [A236: Replay the open prefix test with the full audit](../research/approaches/A236.md) (completed)
+  - Owner: Codex TLCA-7-prefix-release
+  - Next: Issue 348 records the exact release, CI and readback.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -1406,7 +1418,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C117: A fresh argument recovers all removed prefixes](../research/claims/C117.md) (established)
   - Owner: Codex TLCA-7-fresh-count
-  - Next: Use the transfer in further one-letter decisions.
+  - Next: C121 covers the first family in Lean. Check the second family separately.
 
 - [C118: A single infinite prefix gives a decision over x (y x)](../research/claims/C118.md) (established)
   - Owner: Codex TLCA-7-one-stream
@@ -1414,11 +1426,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C119: A uniform decision for passing back any positive number of copies](../research/claims/C119.md) (established)
   - Owner: Codex TLCA-7-copies
-  - Next: Allow a list with both parameters or formalize the finite values.
+  - Next: The transfer is covered by C121. The finite values are ordinary mathematics.
 
 - [C120: Every argument after two copies may be either variable](../research/claims/C120.md) (established)
   - Owner: Codex TLCA-7-copy-tail
   - Next: Solve the circular product for x (y x y).
+
+- [C121: A formal test by weak joinability for an arbitrary list of right subtrees](../research/claims/C121.md) (established)
+  - Owner: Codex TLCA-7-prefix-lean
+  - Next: Construct terminating comparison for arbitrary right subtrees or encode an undecidable problem.
 
 ## Experiments
 

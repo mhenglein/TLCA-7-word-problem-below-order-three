@@ -1,0 +1,12 @@
+# Independent reading of the open prefix theorem
+
+14 December 2026 · [A235](../research/approaches/A235.md) · [issue 347](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/347) · [reviewed branch](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/commit/b6d3194a6d8cc9e68b9e64e5e5f9c586395c6bda)
+
+An independent Codex reader compared [TLCA 7](https://tlca.di.unito.it/opltlca/problem7.pdf) and [RTA 96](https://www.cs.tau.ac.il/~nachum/rtaloop/problems/96.html) with the original definitions, [SolePrefix](../formal/FrontierResearch/SolePrefix.lean) and its dependencies. Verdict was PASS for [C121](../research/claims/C121.md). The review did not run a build.
+
+1. [FromY](../formal/FrontierResearch/SoleClock.lean#L9) gives the right body y V₁ … V_D. [The atom and allowed words](../formal/FrontierResearch/SolePrefix.lean#L9) permit any such subtrees and any free variables. They exclude other atoms. The theorem's local index d means D−1. The case d=0 gives a single argument after y.
+2. The probe shifts all previous indices. [Substitution](../formal/FrontierResearch/SolePrefix.lean#L45) respects weak paths and reverses this shift. [Spine](../formal/FrontierResearch/SolePrefix.lean#L60) counts exactly kD arguments. Each root step adds D. Internal contractions on either side preserve the invariant. At a join the two counts agree. [Unprobe](../formal/FrontierResearch/SolePrefix.lean#L121) cancels the strictly positive D and reverses the shift.
+3. [Criterion](../formal/FrontierResearch/SolePrefix.lean#L148) uses Traces.complete for full unrestricted βη conversion and the four-rule induction in one direction. In reverse, each weak path gives a sound derivation. There is no normalization, closedness or termination assumption.
+4. [The controls](../formal/FrontierResearch/SolePrefix.lean#L158) use T=(P (P P)) P for P x y=x (y x). Two steps expose P T. The Live invariant covers all weak steps under arguments and separates T from T T.
+
+The reader counted 27 theorems and 27 matching focused reports. Twenty are axiom-free. Only mapStep uses propext alone. The six using propext and Quot.sound are unshift, unprobe, joins, criterion, Example.yes and Example.no. The index convention above addresses the sole wording concern. No mathematical or formal objection remains. The reader required the [separate full check](../research/approaches/A236.md).

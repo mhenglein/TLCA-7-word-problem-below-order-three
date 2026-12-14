@@ -2,13 +2,15 @@
 
 From the repository root run `python3.12 scripts/check_formal.py` with Lean and Lake 4.33.1 on PATH. This uses Lean core and the standard distribution. No external Lean package is needed.
 
-The [formal check](../research/approaches/A209.md) covers 1,786 named declarations and 121 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
+The [formal check](../research/approaches/A236.md) covers 1,813 named declarations and 122 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
 
 ## A proof rule on the full alphabet
 
 [CostTransfer.backwards](FrontierResearch/CostTransfer.lean#L129) keeps the index of a counted comparison when pulling it back along [weak reductions](FrontierResearch/WeakOpen.lean#L14) of either or both words. Both paths may contract inside arguments. The result holds for open words, including duplication and erasure. The [nested-call decision](../research/claims/C100.md) uses this lemma and an ordinary argument for a finite set of comparisons.
 
 ## One fixed letter
+
+[SolePrefix.criterion](FrontierResearch/SolePrefix.lean#L148) identifies full βη conversion with weak joinability on open words for P x y=x (y V₁ … V_D), D positive. Each Vᵢ is an arbitrary body. At D=1 and V₁=x the [positive](FrontierResearch/SolePrefix.lean#L169) and [negative](FrontierResearch/SolePrefix.lean#L233) proofs use the same divergent T. [The value algorithm](../output/pdf/copies.pdf) for repeated x arguments has an ordinary proof.
 
 [SoleOrigin.criterion](FrontierResearch/SoleOrigin.lean#L93) compares two calls for P x y=(x x) (y G), with G arbitrary. The left state must be saturated and [have no predecessor modulo conversion](FrontierResearch/SoleOrigin.lean#L11). [Forced](FrontierResearch/SoleOrigin.lean#L74) gives a lower proof index at the prescribed time. [Fresh](FrontierResearch/SoleOrigin.lean#L137) supplies a sufficient test when G=(x x) U. The [three-page working paper](../output/pdf/origin.pdf) gives the statement, example and limits. See [C111](../research/claims/C111.md). The full searches for [C109](../research/claims/C109.md) and [C110](../research/claims/C110.md) have ordinary proofs.
 
