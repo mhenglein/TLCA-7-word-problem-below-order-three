@@ -119,3 +119,24 @@ tests. In 32 cases the specified path reached the stripped
 second argument containing the higher Z. The peak DAG
 had 11,774 nodes. These tests cannot establish
 the uniform bound on pieces or the projection argument.
+
+## Two arguments
+
+For the [short case](../../notes/2026-12-14-sole-uniform-short.md)
+run `python3 experiments/sole_uniform/short.py`. The
+[output](../../results/sole-uniform-short.json) gives the three
+source hashes and interpreter version. Use the 46 admissible V
+with two to four leaves and three more five-leaf controls. For
+G=(y (y x)) y these are G y, y G and (y (y (y x))) y. Check
+K(i,j) through i=4,j=2, including both shapes at D. For the
+numerical case at D compute extra records from a second pass
+with y set to the value of V at two zero stacks. Compare
+positive groups and both runs of F_i for i>1. Repeat the five
+unary tests and nine contraction tests with the double prefix.
+The proof depth limit is 24.
+
+The checks passed 588 K openings including 147 pairs of F runs,
+245 unary rules, 8 selected paths and 441 contractions. The
+peak DAG had 17,818 nodes. A preliminary run over all V up to
+five leaves hit the 400,000 node cap at x (x (x (x y))) during
+the attempted D comparison. That run is inconclusive.

@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "D_nonstack": 35,
+    "D_stack": 14,
+    "K_openings": 588,
+    "direct_F_jumps": 16,
+    "largest_DAG": 17818,
+    "letters": 49,
+    "local_safety_predicates": 447,
+    "paired_F_runs": 147,
+    "positive_R": 4,
+    "positive_groups": 392,
+    "root_contractions": 441,
+    "selected_paths": 8,
+    "unary_rules": 245,
+    "zero_R": 45
+  },
+  "python": "3.12.4",
+  "sources": {
+    "check.py": "651275064c3e96832b029b032879ea29a7056d797080bcdfccb61a624af24c8b",
+    "local.py": "6d7611bf3c518824c81fdac04022f7fb47e704a16503ce9ee7b09ad33749c001",
+    "short.py": "5f262dc828b767f91248276fcb3a510bf197ca0c4585a377e070c910e171ca31"
+  }
+}
