@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "F_jumps": 72,
+    "K_openings": 3420,
+    "double_prefix": 61,
+    "external_rise": 7,
+    "higher_Z_in_layer": 48,
+    "largest_DAG": 114641,
+    "lengths": 1140,
+    "lists": 380,
+    "positive_R": 24,
+    "root_contractions": 3420,
+    "unary_rules": 1900
+  },
+  "python": "3.12.4",
+  "sources": {
+    "check.py": "651275064c3e96832b029b032879ea29a7056d797080bcdfccb61a624af24c8b",
+    "local.py": "6d7611bf3c518824c81fdac04022f7fb47e704a16503ce9ee7b09ad33749c001",
+    "mixed.py": "f335c546b15586fcdc4ff9652b957f0b1c8d89b56e212b2bccb36ca96dbfce6a"
+  }
+}

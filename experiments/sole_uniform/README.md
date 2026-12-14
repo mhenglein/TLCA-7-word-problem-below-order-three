@@ -140,3 +140,27 @@ The checks passed 588 K openings including 147 pairs of F runs,
 peak DAG had 17,818 nodes. A preliminary run over all V up to
 five leaves hit the 400,000 node cap at x (x (x (x y))) during
 the attempted D comparison. That run is inconclusive.
+
+## Nonleaf first argument
+
+For [the whole-tree test](../../notes/2026-12-14-sole-uniform-mixed.md)
+run `python3 experiments/sole_uniform/mixed.py`. The
+[output](../../results/sole-uniform-mixed.json) records the three
+source hashes and interpreter version. Use all 46 allowed V₁
+on two through four leaves, with each of x, y, x y or y x as
+V₂, both alone and followed by y. Add twelve named controls
+at d=2,3 with a potential internal or spanning rise. Counts
+include repeats. Check the nine K and five unary openings,
+including the stripped lengths of the two Z and Q₀ right sides.
+The exceptional D opening uses separate records on the second
+argument, then on A with the new stack indices if necessary.
+Check the nine contraction tests with proof depth limit 24.
+
+The checks passed 3,420 K openings and 3,420 contractions,
+1,900 unary rules and 1,140 lengths over 380 test lists.
+There were 61 double-prefix cases, 24 lists of positive rise
+and 7 where a rise crossed the first two positions with
+no rise in either argument. The largest DAG had 114,641
+nodes. These computations test the product, records, support
+and length calculations. They do not search for all paths
+or prove separation at any simultaneous increase.
