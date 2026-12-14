@@ -781,7 +781,11 @@ $y$ the first $y\,x$ already gives a nonstack. Lemma~\ref{product}
 retains nonstacks and their literal constants in all enclosing
 products. Thus the third position check on page 3 still works.
 At $F_i$ with $i>1$, the shift on page 4 gives the sole
-constant $F_{i+D}$ throughout the selected tail. At $i=1$ the
+constant $F_{i+D}$ throughout the selected tail. Every nonstack has a left
+descent to a literal constant. Strip prefixes, then take the
+operator of $J$ or the parameter of a unary symbol. Each
+choice reaches a proper rigid subterm until a constant is
+reached. In this tail it must be $F_{i+D}$. At $i=1$ the
 displayed subtree still gives $\sigma F_{1+D}$.
 
 Use the same $di-t$ left choices and right turn as on page 5.
@@ -810,7 +814,11 @@ Choose $k_0>h+2$ above all $Z$ indices in the input values
 and nonexceptional constant rules and large enough that
 $\lambda(k_0)>(d+1)h$. Let $S_k$ consist of terms over the
 allowed constants with $Z$ indices at most $k+D-1$. Do not
-yet restrict $Q$.
+yet restrict $Q$, stack indices or prefix counts. A projection
+only strips a prefix or takes a child after exposing a root.
+It never applies a stored prefix as an operator. Rules use
+opaque rigid parameters, so arbitrary stored values cannot
+create an extra index during substitution.
 
 \begin{lemma}\label{copy}
 For $k\ge k_0$ and $Z_k(r)\in S_k$, there is a nonempty
@@ -820,7 +828,7 @@ path to $Z_{k+D}(r)$ with these properties.
 path belongs to $S_{k+1}$. Before the endpoint, all positive
 $Z$ roots after the start have index below $k$.
 \item At any proper intermediate match to $Z_k(v)$ the exposed
-left child is literally $r$.
+left child is literally $r$. This holds for arbitrary rigid $v$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -886,7 +894,9 @@ For $c\ge0$ omit only the equations for $Z_j$ with $j>c$.
 Write $\approx_c$ for congruence in this system. It implies
 ordinary equality. The parallel proof of Section 3 gives
 projection at active roots and parameter comparison at matching
-inert roots.
+inert roots. The exclusions from the full system apply since
+any match here is also a full match. We compute lengths and
+distances in the full system only.
 
 \begin{lemma}\label{descent}
 For all $k\ge k_0$, if $Z_k(r),T\in S_k$ and
@@ -950,8 +960,14 @@ as relation.
 \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/20ff05229ccc33672d0edafc8f2a74eda2cc7815/formal/FrontierResearch/ProofDescent.lean\#L24}{\texttt{Walk}}
 lists the local requirements on each step and the endpoint.
 Use the indicated projection, fixing terms where the choice is
-undefined. Lemma~\ref{copy} and the rule bounds supply the
-premises.
+undefined. Projection works on \emph{all} related terms at the
+current root. The return condition also has no smallness
+hypothesis. At the start use reflexivity. At any later step
+a match with $Z_k(v)$ on \emph{any} argument forces the left
+child $r$ by Lemma~\ref{copy}. Projecting gives $v\approx_c r$.
+The visited root itself need not be $Z_k$. It can be $J$.
+Only the preservation of smallness below $k$ needs the
+matching input to be small.
 \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/20ff05229ccc33672d0edafc8f2a74eda2cc7815/formal/FrontierResearch/ProofDescent.lean\#L45}{\texttt{impossible}}
 reuses a lower representative at returns.
 \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/20ff05229ccc33672d0edafc8f2a74eda2cc7815/formal/FrontierResearch/ProofDescent.lean\#L69}{\texttt{descent}}

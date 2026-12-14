@@ -8,9 +8,9 @@ Keep the notation, product, calculation of lengths and decision of [the length p
 
 Use d≥3 and arbitrary tails without x x or y y. Assume that every opening has root J. Suppose there is a finite set of allowed constants containing the constants of the inputs, with an exceptional subset. All other allowed constants open using only allowed constants. An exception equals only itself over those constants, even with arbitrary unary symbols. Every nonstack over the allowed constants reaches an exception. Thus (1) and Lemmas 5–6 of the paper hold.
 
-Suppose **some subtree** of a tail is (y^{D+1}x) y with D≥1 maximal among such occurrences. Write yᵃx for a nested application of a copies of y around x. Here D need only bound this kind of subtree. By the proof of Lemma 7 every new positive Z index introduced by Z_k is at most max(h,k+D). The displayed occurrence gives Z_{k+D}(z). The Q bounds are unchanged.
+Suppose **some subtree** of a tail is (y^{D+1}x) y with D≥1 maximal among such occurrences. Write yᵃx for a nested application of a copies of y around x. Here D need only bound this kind of subtree. We need a bound on **every** new positive index. By the proof of Lemma 7 these can arise only in the last layer. At x=σᵏz, y=n₀, a chain applied to y either starts at a rigid nonleaf with at most h added prefixes or has form yᵃx. Only the latter can give a large index, namely k+a−1. For any positive rise its application to y is exactly one of the counted subtrees. Thus every new positive index is at most max(h,k+D). The displayed occurrence gives Z_{k+D}(z). The Q bounds are unchanged.
 
-Choose k₀>h+2 above every Z index in the inputs and nonexceptional constant rules and with λ(k₀)=dk₀+d−1>(d+1)h. Write S_k for terms over the allowed constants with positive Z indices at most k+D−1. There is no bound on Q indices yet.
+Choose k₀>h+2 above every Z index in the inputs and nonexceptional constant rules and with λ(k₀)=dk₀+d−1>(d+1)h. Write S_k for terms over the allowed constants with positive Z indices at most k+D−1. There is no bound on Q indices, stack indices or stored prefixes here. Projection can strip prefixes. It never combines the stored prefix with a new operand. A rule opening substitutes a rigid value into a formal context. All additions of names are accounted for by the formal rule itself.
 
 **Claim.** For k≥k₀, if Z_k(r) and T are in S_k and equal, T has root Z_k and its parameter is equal to r. Thus the algorithm can cut at n=k₀+D−1, marking all k from k₀ through n. Its alphabet is contained in S_k for every such k. For actual comparisons take j₀ as in the paper to make the Q alphabet finite.
 
@@ -19,7 +19,7 @@ Choose k₀>h+2 above every Z index in the inputs and nonexceptional constant ru
 Open Z_k(z) once. Follow a path in that right side to the chosen Z_{k+D}(z). We need the following properties after substituting any rigid r from S_k.
 
 1. Every visited root is nonconstant, every constant remains allowed and Z indices are at most k+D. Each intermediate unary root is Q or Z of index below k. Leave a unary root on the left.
-2. At any proper intermediate position equal to Z_k(v) the exposed left child is literally r. Ordinary equality suffices for this implication.
+2. At any proper intermediate position equal to Z_k(v) the exposed left child is literally r. Ordinary equality suffices for this implication. Here v is arbitrary, with no assumption that it belongs to S_k. The right comparison in Lemma 6 replaces v by the projected left context on r before applying any weight law.
 
 As on page 10 go right, left dk+d−t times, then right for a tail at position t containing the occurrence. Through these layers and the last spine the difference of right and left lengths for rigid children is at most h. Equation (2) excludes a match there. We reach the entire tail evaluated on x=σᵏz and y=n₀.
 
@@ -33,7 +33,7 @@ For a chosen occurrence in the operator go left. For one in the operand take rig
 
 ## Descending from an unknown ceiling
 
-Fix c≥0. Omit just the Z rules above c. Write ≈_c for finite congruence in this system. It implies ordinary equality. The same parallel proof and projection apply. An inert unary symbol can equal only itself at the root with ≈_c equal parameters. All Q rules and all constant rules are present. Prove the claim for ≈_c by downward induction on k. Above c use inertness. Take k≤c assuming the claim at every larger index.
+Fix c≥0. Omit just the Z rules above c. Write ≈_c for finite congruence in this system. It implies ordinary equality. The same parallel proof and projection apply. Full-system exclusions and necessary conditions apply to ≈_c as well. We use the distances in the full system, without needing to compute them after deletions. An inert unary symbol can equal only itself at the root with ≈_c equal parameters. All Q rules and all constant rules are present. Prove the claim for ≈_c by downward induction on k. Above c use inertness. Take k≤c assuming the claim at every larger index.
 
 Consider the path above. No proper intermediate term can match Z_l(v) under ≈_c for k<l≤k+D with v in S_l. Indeed all path terms belong to S_l since k+D≤l+D−1, and no intermediate root is that symbol. Apply the induction hypothesis for l. At the endpoint the induction hypothesis for k+D shows that no term in S_k can equal the endpoint, whether its symbol is active or inert.
 
@@ -51,4 +51,6 @@ Use the numerical M,D tests of the length paper with D≥1 and its stated M cond
 
 At i>1 on F_i the selected tail is a nonstack whose sole literal constant is F_{i+D}, by the shift calculation. At i=1 the displayed occurrence still gives σF_{1+D} and is retained. The tail is a nonstack on every assignment of two stacks, since that occurrence is one. Thus the spine and first cutoff arguments are unchanged. At t≥4 choose right, strip prefixes and follow left to the sole constant. At t=3 the right child is A(K(i,i−1),v) for the selected value v, with left path leading first to stripped v. In both cases every subsequent rigid term until F_{i+D} has the required high run when starting at an exception. Below the band only accessibility is needed. The short-part induction and E argument are unchanged. Thus every hypothesis of the conditional lemma holds.
 
-For example put B=(y (y x)) y and d=3. Both x B and x (B x) satisfy the new test with D=1 and M=0. In the latter the outer J has gap 3k+2, but left child z. The argument tolerates this possible return without having to refute it directly. The other records of the chosen tail remain restricted in the K argument. This does not settle [Q005](../research/questions/Q005.md).
+For example put B=(y (y x)) y and d=3. Both x B and x (B x) satisfy the new test with D=1 and M=0. In the latter the outer J has gap 3k+2, but left child z. The argument tolerates this possible return without having to refute it directly. To justify left descent, strip initial prefixes and take the operator of J or the parameter of a unary symbol at each proper step. This reaches a literal constant by strict descent through subterms. For i>1 the Y restriction leaves only F_{i+D} as a possible endpoint.
+
+The other records of the chosen tail remain restricted in the K argument. This does not settle [Q005](../research/questions/Q005.md).
