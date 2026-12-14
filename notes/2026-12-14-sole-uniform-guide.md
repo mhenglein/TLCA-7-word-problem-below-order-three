@@ -19,9 +19,13 @@ identity. The one-letter question for unrestricted bodies
 For d≥3 and V₁=x the [per-letter decision](2026-12-14-sole-uniform-per-letter.md)
 allows all remaining slots, including x x,
 y y and simultaneous positive ties.
-The proof needs three integers chosen
-for the letter. The uniform result
-above is independent of these integers.
+[One bounded integer](2026-12-14-sole-uniform-advice.md)
+suffices for each such letter. It counts
+positive answers to an effective list of
+questions about the letter. No uniform
+method for obtaining the count is known.
+The mixed-pair decision above is
+independent of this count.
 
 ## Which cases need a new argument?
 
@@ -260,6 +264,17 @@ addition to the two ground integers.
 This gives a decision for each fixed
 letter in this family. See the [review
 and checked scope](../reviews/sole-uniform-per-letter.md).
+
+The [ground replacement](2026-12-14-sole-uniform-ground-prune.md)
+removes the unknown starting index there.
+Both steps together require just
+[one count](2026-12-14-sole-uniform-advice.md)
+bounded by 2(h+2)+16(h+d+3), where
+h is at least one and bounds slot heights.
+A sequence of sound total procedures
+stabilizes at once for all pairs of words
+on the letter, with at most that many
+changes. See the [review](../reviews/sole-uniform-advice.md).
 
 Other first arguments with repeated variables and
 bodies outside this y-headed family remain to be treated.

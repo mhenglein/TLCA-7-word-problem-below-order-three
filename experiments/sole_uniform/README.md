@@ -978,3 +978,40 @@ products and a separate shift and proof
 traversal. They give no verdict on the
 eventual number of positive answers.
 [Output](../../results/sole-uniform-per-letter.json).
+
+## Ground support and the last positive delay
+
+Run `python3 experiments/sole_uniform/advice.py`
+for the [ground replacement argument](../../notes/2026-12-14-sole-uniform-ground-prune.md).
+Use the seven lists in lift.py. On each
+use N=max(3,h+1), h at least one.
+Specialize symbolic offsets 0 to 3.
+Inspect K support directly with a cut
+at N+1 to cover both edges of the
+symbolic smallness bounds, including
+the extra unit for R on a positive
+small stack. This tests the support
+formula alone, without the larger gap
+needed in the theorem. Also check the
+final mixed delays on K(1,0) at N=3,4
+with prefix counts 0,1,2,3. Locate
+the last Q, the initial nonstack segment
+and the later H start by walking.
+
+The first trial hit the 400,000 node
+cap in an opening at the mirror letter.
+That run is UNKNOWN. For the recorded
+run limit nonstack support examples and
+paired opening checks to N+c≤5, keeping
+all stack support and delay checks.
+The direct support traversal agreed on
+125 accepted and 71 rejected examples.
+There were 76 opening checks and 56 last
+steps, with 132 initial nonstack checks
+and 14 versus 28 observations at the
+two positive cases. The largest DAG
+had 8,547 nodes. These are bounded
+checks of the formulas using the same
+product implementation. They do not
+decide the symbolic questions.
+[Output](../../results/sole-uniform-advice.json).
