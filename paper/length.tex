@@ -1236,8 +1236,11 @@ since above $c$ this holds by inertness.
 Write $S$ for the current set and $z$ for its assigned root.
 Before the endpoint, no match in $S$ can have a later assigned
 root. Separation at its stage would force that literal root
-on the path. At the endpoint, separation there excludes
-\emph{all} matches in $S$ because the endpoint is absent.
+on the path. The endpoint's own later set contains both
+the endpoint and every term of $S$. By separation at that
+later stage a match in $S$ would have to be the endpoint
+itself. Its absence from $S$ excludes \emph{all} such
+matches, even to a root of still higher rank.
 
 Suppose $z$ equals a different term $t$ of $S$. Carry a match
 from $t$ along the path. Whenever the matching term is $z$,
