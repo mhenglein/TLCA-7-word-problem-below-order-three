@@ -1,0 +1,12 @@
+# Review of the distance to a prefix
+
+14 December 2026 · [issue 400](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/400) · [first reading](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/75ffa6469bbd2e4d9c579a8e082b0d9e1be50302/notes/2026-12-14-sole-reentry.md) · [correction](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/dd6bd878d727808a6420e0c77454fbc6304e958e/notes/2026-12-14-sole-reentry.md)
+
+**Pass after correction.** The independent reader accepted the product construction, access to a prefix, the positive weight on a rigid frame and repetition over the two uninspected tails. The first version left open whether infinitely many different nonrigid values could occur. This matters because the positive weight argument there only concerns rigid frames.
+
+* At the shortest spine choose a tail T_p with p≥2. In the definition of F₁ its value v has Z₁(F₁) under p−2 zero requests. At position three the value occurs through J(F₁,A(F₁,v)). Follow the operator in the body to v. At a positive Z₁ put a=σr. The expression A(a,a) places a unchanged as its second right argument, after the first product is rigid. This is an actual occurrence of a prefix, even with no fourth tail.
+* A new request on a rigid input introduces no prefix in this grammar. A path to a prefix must enter the input, possibly a copy. The ordered list matters since an H can separate consecutive runs of C. Counting just the final run loses that H.
+* A segment at or above its starting distance cannot expose either original tail. A later occurrence of both starting frames repeats the basic transitions. The distance and repetition tests are omitted during replay. The finite minimum size of a common reduct excludes this on true inputs.
+* The added **Nonrigid values** paragraph covers the initial state, all base moves and steps out of a nonempty list. Stripping a prefix takes a subterm in S. Only a literal stack among the added finitely many stacks can be a nonrigid child of a generated frame. Thus two nonrigid sides use only finitely many base pairs.
+
+The reader rechecked the correction, conditional on the stated grammar of G. With no inner powers, H uses only J, stacks and its rigid input. The remaining generated contexts admit Q but no positive Z or prefix. This is why the condition holds. The proof does not apply unchanged to the other target in [C135](../research/claims/C135.md).

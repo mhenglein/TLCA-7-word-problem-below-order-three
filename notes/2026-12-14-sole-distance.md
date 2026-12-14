@@ -1,10 +1,10 @@
 # Use a distance to the exceptional constants
 
-14 December 2026 · [A289](../research/approaches/A289.md) · candidate ordinary proof
+14 December 2026 · [A289](../research/approaches/A289.md) · ordinary proof after [independent review](../reviews/sole-distance.md)
 
 Write L(U)=(y U) y, x⁰y=y and xᵐ⁺¹y=x (xᵐy). The notation Lᵖ means p iterations on the body, with p positive. In child addresses below we spell out “left” when there could be ambiguity.
 
-**Proposed theorem.** Let d≥3. Take V₃,…,V_d independently from
+**Theorem.** Let d≥3. Take V₃,…,V_d independently from
 
     x,   y,   Lᵖ(x),   Lᵖ(xᵐy)      (p,m≥1).
 

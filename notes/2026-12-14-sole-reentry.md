@@ -1,12 +1,12 @@
 # When the new request has the same index
 
-14 December 2026 · [A287](../research/approaches/A287.md) · candidate ordinary proof for independent review
+14 December 2026 · [A287](../research/approaches/A287.md) · ordinary proof after [independent review](../reviews/sole-reentry.md)
 
 Let T₀=x and T_{p+1}=(y T_p) y. Take d≥3 and choose each V₃ through V_d from x, y and T_p for arbitrary p≥1. Use one binary letter
 
     P x y = x A(x,y),           A(x,y)=y x x V₃ … V_d.
 
-**Proposed theorem.** There is a uniform decision for unrestricted untyped βη conversion between any two finite nonempty application trees over this P.
+**Theorem.** There is a uniform decision for unrestricted untyped βη conversion between any two finite nonempty application trees over this P.
 
 The [earlier paper](../output/pdf/requests.pdf) treats p≤1. Assume at least one p≥2. Even T₂ puts a request of index j inside the parameter of another request at j. Instead of decreasing the index, measure the shortest path to a prefix. It is finite for every fixed rigid value in this family. Every new outer layer delays it. Hence an infinite branch would have a suffix where **both** layer counts stay positive. Only on such a suffix can we safely repeat a segment. Two independent counters with unrestricted tests at zero would not justify this step.
 

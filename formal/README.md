@@ -2,13 +2,15 @@
 
 From the repository root run `python3.12 scripts/check_formal.py` with Lean and Lake 4.33.1 on PATH. This uses Lean core and the standard distribution. No external Lean package is needed.
 
-The [formal check](../research/approaches/A272.md) covers 1,852 named declarations and 125 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
+The [formal check](../research/approaches/A293.md) covers 1,865 named declarations and 126 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
 
 ## A proof rule on the full alphabet
 
 [CostTransfer.backwards](FrontierResearch/CostTransfer.lean#L129) keeps the index of a counted comparison when pulling it back along [weak reductions](FrontierResearch/WeakOpen.lean#L14) of either or both words. Both paths may contract inside arguments. The result holds for open words, including duplication and erasure. The [nested-call decision](../research/claims/C100.md) uses this lemma and an ordinary argument for a finite set of comparisons.
 
 ## One fixed letter
+
+[FrameBound.cap](FrontierResearch/FrameBound.lean#L43) bounds a trace using the number of possible high labels and a bound on one increase. [Replay](FrontierResearch/FrameBound.lean#L143) and [rejection](FrontierResearch/FrameBound.lean#L186) handle a return to the same top symbols while both original tails stay hidden. [Examples](FrontierResearch/FrameBound.lean#L200) include a terminating return that exposes the tails. The [formal scope](../research/claims/C136.md) excludes the interpretation of the lists and distances for [the decision in the paper](../output/pdf/distance.pdf).
 
 [ExitTrace.project](FrontierResearch/ExitTrace.lean#L23) matches each finite address from a comparison. [Omission](FrontierResearch/ExitTrace.lean#L68) preserves a literal marker whose equation was excluded. [Transfer](FrontierResearch/ExitTrace.lean#L94) preserves escape along unbounded avoiding routes from any equal term. [Four controls](FrontierResearch/ExitTrace.lean#L109) include the allowed rule that breaks literal preservation. All ten results are axiom-free. [The application](../research/claims/C129.md) remains ordinary mathematics.
 

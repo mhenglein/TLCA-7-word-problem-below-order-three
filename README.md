@@ -12,7 +12,9 @@
 
 The key is the number of child choices needed to reach a larger index. One increase is cheap. A second needs quadratically many choices. Lean checks the [conversion step](formal/FrontierResearch/SolePrefix.lean#L148) and the restriction rules for [one exit](formal/FrontierResearch/SingleExit.lean#L192) and [several exits](formal/FrontierResearch/ManyExits.lean#L107). [Lean also checks how a path transfers to an equal tree](formal/FrontierResearch/ExitTrace.lean#L94). The index bounds and the decision procedure have ordinary proofs.
 
-A [second decision](research/claims/C133.md) allows each V to be x, y, (y x) y or (y (xᵐy)) y. Here xᵐy means m nested applications of x to y. Each position can use a different positive m. The key is that each new request inside a changed argument has a smaller index. This gives an ordinary proof even for divergent inputs. [Paper](output/pdf/powers.pdf) · [LaTeX](paper/powers.tex) · [Earlier case through m=1](output/pdf/requests.pdf#page=9).
+A [second decision](research/claims/C135.md) allows each V to be x, y, Lᵖ(x) or Lᵖ(xᵐy), where L(U) = (y U) y and xᵐy means m nested applications of x to y. Each position can use different positive p and m. Equal inputs have the same shortest distance to a visible target. Each layer adds to that distance, even if it copies its input. This yields a finite bound on comparisons. [Paper](output/pdf/distance.pdf) · [LaTeX](paper/distance.tex) · [Earlier case p=1](output/pdf/powers.pdf) · [Case through m=1 for p=1](output/pdf/requests.pdf#page=9).
+
+[Lean](formal/FrontierResearch/FrameBound.lean) checks two abstract steps, the height bound and the repetition of part of a comparison. The distance calculation and its use for the actual letters have [ordinary proofs](research/claims/C136.md).
 
 The [repeated-argument paper](output/pdf/copies.pdf) treats x (y x … x) with any positive number of x arguments. A [separate argument](research/claims/C122.md) handles x (y x y).
 
@@ -46,7 +48,7 @@ Use Python 3.12 and Lean with Lake 4.33.1. No external Lean packages are needed.
 python3.12 scripts/check_formal.py
 ```
 
-For a clean run with experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See the [combined receipt](results/trace-check.json), [replay record](research/approaches/A272.md) and [exact axiom sets](formal/audit.json).
+For a clean run with experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See the [combined receipt](results/frame-check.json), [replay record](research/approaches/A293.md) and [exact axiom sets](formal/audit.json).
 
 ## Papers and build instructions
 
@@ -56,6 +58,7 @@ The main paper gives the result and the two uses of X on page 1. Pages 2–3 pro
 | --- | --- | --- |
 | **Two fixed binary combinators suffice for an undecidable word problem** | [LaTeX](paper/tlca7.tex) | [PDF](output/pdf/tlca7.pdf) |
 | A Turing table on two counters | [LaTeX](paper/minsky-1967.tex) | [PDF](output/pdf/minsky-1967.pdf) |
+| A distance bound for one binary combinator · working paper | [LaTeX](paper/distance.tex) | [PDF](output/pdf/distance.pdf) |
 | Nested requests in a one-letter word problem · working paper | [LaTeX](paper/powers.tex) | [PDF](output/pdf/powers.pdf) |
 | A growing argument in a one-letter word problem · working paper | [LaTeX](paper/requests.tex) | [PDF](output/pdf/requests.pdf) |
 | A finite test for an infinite family of stack equations · working paper | [LaTeX](paper/equations.tex) | [PDF](output/pdf/equations.pdf) |
@@ -81,7 +84,7 @@ export SOURCE_DATE_EPOCH=1797120000
 tectonic -Z deterministic-mode -o "$out" paper/tlca7.tex
 ```
 
-For the latest paper use `paper/powers.tex` in the same command. To build all eighteen, replace the last command with `for f in paper/*.tex; do tectonic -Z deterministic-mode -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. See the [earlier publication check](reviews/edge-publication.md), [nested-call readback](reviews/subterm-publication.md), [call theorem readback](reviews/origin-publication.md), [repeated-argument checks](reviews/copies-publication.md), [first stack edition](reviews/equations-publication.md), [extended edition](reviews/equations-extension.md), [growing requests](reviews/requests-paper.md), [the appendix](reviews/sole-substitute-paper.md) and [nested requests](reviews/sole-powers-paper.md).
+For the latest paper use `paper/distance.tex` in the same command. To build all nineteen, replace the last command with `for f in paper/*.tex; do tectonic -Z deterministic-mode -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. See the [earlier publication check](reviews/edge-publication.md), [nested-call readback](reviews/subterm-publication.md), [call theorem readback](reviews/origin-publication.md), [repeated-argument checks](reviews/copies-publication.md), [first stack edition](reviews/equations-publication.md), [extended edition](reviews/equations-extension.md), [growing requests](reviews/requests-paper.md), [the appendix](reviews/sole-substitute-paper.md), [nested requests](reviews/sole-powers-paper.md) and [the distance proof](reviews/sole-distance-paper.md).
 
 ## Research history
 

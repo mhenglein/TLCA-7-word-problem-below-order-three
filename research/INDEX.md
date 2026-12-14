@@ -1150,6 +1150,46 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-powers-release
   - Next: Issue 398 records public main, CI and remaining work.
 
+- [A287: Synchronize the two lists of contexts by distance to a prefix](../research/approaches/A287.md) (completed)
+  - Owner: Codex TLCA-7-reentry
+  - Next: Measure distance to an exceptional constant when prefixes are introduced.
+
+- [A288: Test access to a prefix and replay above both tails](../research/approaches/A288.md) (completed)
+  - Owner: Codex TLCA-7-reentry-review
+  - Next: Check that additional rules preserve the finite bases or supply a frame.
+
+- [A289: Replace the phase analysis by distance to the exceptional set](../research/approaches/A289.md) (completed)
+  - Owner: Codex TLCA-7-distance
+  - Next: Test the increase of positive Z subscripts when the inner argument starts with y.
+
+- [A290: Challenge the separation, finite alphabet and replay over two tails](../research/approaches/A290.md) (completed)
+  - Owner: Codex TLCA-7-distance-review
+  - Next: Check accessibility of the target for any change of alphabet.
+
+- [A291: Bound the distance by counting labels and justify replay of a segment](../research/approaches/A291.md) (completed)
+  - Owner: Codex TLCA-7-frame-bound
+  - Next: Track the separate premises of the replay theorem and the numerical bound.
+
+- [A292: Check the two abstract arguments and their assumptions](../research/approaches/A292.md) (completed)
+  - Owner: Codex TLCA-7-frame-reader
+  - Next: Check the external mapping of basic moves when applying the bound.
+
+- [A293: Audit and replay the combined frame proof](../research/approaches/A293.md) (completed)
+  - Owner: Codex TLCA-7-frame-gate
+  - Next: Preserve the full inventory on the next replay.
+
+- [A294: Explain the distance calculation and finite bound in one article](../research/approaches/A294.md) (completed)
+  - Owner: Codex TLCA-7-distance-paper
+  - Next: Keep the distance, costs and connection to the formal results explicit.
+
+- [A295: Reconstruct the distance proof from the question and article](../research/approaches/A295.md) (completed)
+  - Owner: Codex TLCA-7-distance-reader
+  - Next: Recheck the two targets for any future changes to this article.
+
+- [A296: Integrate the two distances and the abstract comparison bound](../research/approaches/A296.md) (completed)
+  - Owner: Codex TLCA-7-distance-release
+  - Next: Issue 408 records release, CI, checks and handoff.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -1682,7 +1722,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C133: A uniform decision for independent inner powers in repeated requests](../research/claims/C133.md) (established)
   - Owner: Codex TLCA-7-powers
-  - Next: Determine how to compare arguments when a change introduces a request at its own index.
+  - Next: C135 permits arbitrarily many further wrappings at each position.
+
+- [C134: A prefix distance decides repeated wrappings of x](../research/claims/C134.md) (established)
+  - Owner: Codex TLCA-7-reentry
+  - Next: Use C135 if an inner power can introduce a prefix.
+
+- [C135: A distance bound decides repeated wrappings with independent inner powers](../research/claims/C135.md) (established)
+  - Owner: Codex TLCA-7-distance
+  - Next: Handle a rule generating larger Z subscripts, or separate them without enumerating them.
+
+- [C136: A height bound for finite traces and replay above two tails](../research/claims/C136.md) (established)
+  - Owner: Codex TLCA-7-frame-bound
+  - Next: The abstract label and list results leave the concrete interpretation outside Lean.
 
 ## Experiments
 

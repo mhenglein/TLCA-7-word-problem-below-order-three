@@ -4443,7 +4443,10 @@
         "research/claims/C130.md",
         "research/claims/C131.md",
         "research/claims/C132.md",
-        "research/claims/C133.md"
+        "research/claims/C133.md",
+        "research/claims/C134.md",
+        "research/claims/C135.md",
+        "research/claims/C136.md"
       ],
       "reviews": []
     },
@@ -8649,7 +8652,7 @@
       "status": "established",
       "path": "research/claims/C133.md",
       "owner": "Codex TLCA-7-powers",
-      "next_step": "Determine how to compare arguments when a change introduces a request at its own index.",
+      "next_step": "C135 permits arbitrarily many further wrappings at each position.",
       "depends_on": [
         "C121",
         "C129",
@@ -8671,6 +8674,273 @@
         "reviews/sole-powers-induction.md",
         "reviews/sole-powers-observations.md",
         "reviews/sole-powers-paper.md"
+      ]
+    },
+    {
+      "id": "A287",
+      "title": "Synchronize the two lists of contexts by distance to a prefix",
+      "status": "completed",
+      "path": "research/approaches/A287.md",
+      "owner": "Codex TLCA-7-reentry",
+      "next_step": "Measure distance to an exceptional constant when prefixes are introduced.",
+      "depends_on": [
+        "C121",
+        "C130"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-reentry.md"
+      ],
+      "reviews": [
+        "reviews/sole-reentry.md"
+      ]
+    },
+    {
+      "id": "A288",
+      "title": "Test access to a prefix and replay above both tails",
+      "status": "completed",
+      "path": "research/approaches/A288.md",
+      "owner": "Codex TLCA-7-reentry-review",
+      "next_step": "Check that additional rules preserve the finite bases or supply a frame.",
+      "depends_on": [
+        "A287"
+      ],
+      "evidence": [
+        "reviews/sole-reentry.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A289",
+      "title": "Replace the phase analysis by distance to the exceptional set",
+      "status": "completed",
+      "path": "research/approaches/A289.md",
+      "owner": "Codex TLCA-7-distance",
+      "next_step": "Test the increase of positive Z subscripts when the inner argument starts with y.",
+      "depends_on": [
+        "C121",
+        "C133",
+        "A287"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-distance.md"
+      ],
+      "reviews": [
+        "reviews/sole-distance.md"
+      ]
+    },
+    {
+      "id": "A290",
+      "title": "Challenge the separation, finite alphabet and replay over two tails",
+      "status": "completed",
+      "path": "research/approaches/A290.md",
+      "owner": "Codex TLCA-7-distance-review",
+      "next_step": "Check accessibility of the target for any change of alphabet.",
+      "depends_on": [
+        "A289"
+      ],
+      "evidence": [
+        "reviews/sole-distance.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A291",
+      "title": "Bound the distance by counting labels and justify replay of a segment",
+      "status": "completed",
+      "path": "research/approaches/A291.md",
+      "owner": "Codex TLCA-7-frame-bound",
+      "next_step": "Track the separate premises of the replay theorem and the numerical bound.",
+      "depends_on": [
+        "A287",
+        "A289"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/FrameBound.lean"
+      ],
+      "reviews": [
+        "reviews/frame-bound.md"
+      ]
+    },
+    {
+      "id": "A292",
+      "title": "Check the two abstract arguments and their assumptions",
+      "status": "completed",
+      "path": "research/approaches/A292.md",
+      "owner": "Codex TLCA-7-frame-reader",
+      "next_step": "Check the external mapping of basic moves when applying the bound.",
+      "depends_on": [
+        "A291"
+      ],
+      "evidence": [
+        "reviews/frame-bound.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A293",
+      "title": "Audit and replay the combined frame proof",
+      "status": "completed",
+      "path": "research/approaches/A293.md",
+      "owner": "Codex TLCA-7-frame-gate",
+      "next_step": "Preserve the full inventory on the next replay.",
+      "depends_on": [
+        "A272",
+        "A291"
+      ],
+      "evidence": [
+        "results/frame-check.json",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/frame-bound.md"
+      ]
+    },
+    {
+      "id": "A294",
+      "title": "Explain the distance calculation and finite bound in one article",
+      "status": "completed",
+      "path": "research/approaches/A294.md",
+      "owner": "Codex TLCA-7-distance-paper",
+      "next_step": "Keep the distance, costs and connection to the formal results explicit.",
+      "depends_on": [
+        "A284",
+        "A287",
+        "A289",
+        "A291"
+      ],
+      "evidence": [
+        "paper/distance.tex",
+        "output/pdf/distance.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-distance-paper.md"
+      ]
+    },
+    {
+      "id": "A295",
+      "title": "Reconstruct the distance proof from the question and article",
+      "status": "completed",
+      "path": "research/approaches/A295.md",
+      "owner": "Codex TLCA-7-distance-reader",
+      "next_step": "Recheck the two targets for any future changes to this article.",
+      "depends_on": [
+        "A294"
+      ],
+      "evidence": [
+        "reviews/sole-distance-paper.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A296",
+      "title": "Integrate the two distances and the abstract comparison bound",
+      "status": "completed",
+      "path": "research/approaches/A296.md",
+      "owner": "Codex TLCA-7-distance-release",
+      "next_step": "Issue 408 records release, CI, checks and handoff.",
+      "depends_on": [
+        "A286",
+        "A287",
+        "A288",
+        "A289",
+        "A290",
+        "A291",
+        "A292",
+        "A293",
+        "A294",
+        "A295"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-reentry.md",
+        "notes/2026-12-14-sole-distance.md",
+        "results/frame-check.json",
+        "formal/FrontierResearch/FrameBound.lean",
+        "paper/distance.tex",
+        "output/pdf/distance.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-reentry.md",
+        "reviews/sole-distance.md",
+        "reviews/frame-bound.md",
+        "reviews/sole-distance-paper.md"
+      ]
+    },
+    {
+      "id": "C134",
+      "title": "A prefix distance decides repeated wrappings of x",
+      "status": "established",
+      "path": "research/claims/C134.md",
+      "owner": "Codex TLCA-7-reentry",
+      "next_step": "Use C135 if an inner power can introduce a prefix.",
+      "depends_on": [
+        "C121",
+        "C130",
+        "A287",
+        "A288",
+        "A294",
+        "A295",
+        "A296"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-reentry.md",
+        "research/approaches/A287.md",
+        "paper/distance.tex",
+        "output/pdf/distance.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-reentry.md",
+        "reviews/sole-distance-paper.md"
+      ]
+    },
+    {
+      "id": "C135",
+      "title": "A distance bound decides repeated wrappings with independent inner powers",
+      "status": "established",
+      "path": "research/claims/C135.md",
+      "owner": "Codex TLCA-7-distance",
+      "next_step": "Handle a rule generating larger Z subscripts, or separate them without enumerating them.",
+      "depends_on": [
+        "C121",
+        "C133",
+        "C134",
+        "A289",
+        "A290",
+        "A294",
+        "A295",
+        "A296"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-distance.md",
+        "research/approaches/A289.md",
+        "paper/distance.tex",
+        "output/pdf/distance.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-distance.md",
+        "reviews/sole-distance-paper.md"
+      ]
+    },
+    {
+      "id": "C136",
+      "title": "A height bound for finite traces and replay above two tails",
+      "status": "established",
+      "path": "research/claims/C136.md",
+      "owner": "Codex TLCA-7-frame-bound",
+      "next_step": "The abstract label and list results leave the concrete interpretation outside Lean.",
+      "depends_on": [
+        "A291",
+        "A292",
+        "A293",
+        "A296"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/FrameBound.lean",
+        "results/frame-check.json",
+        "research/approaches/A291.md"
+      ],
+      "reviews": [
+        "reviews/frame-bound.md"
       ]
     }
   ]
