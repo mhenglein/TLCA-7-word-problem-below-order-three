@@ -188,5 +188,11 @@ can be exceptional for cancellation in
 a single unary opening. The
 [review](../reviews/sole-uniform-cancel.md)
 records the scope of the counterexample.
+The [required slot](2026-12-14-sole-uniform-slot.md)
+settles that particular letter and the last
+example in the two-intermediate-set note.
+It uses the remaining directions from
+the last competing match. See the
+[review](../reviews/sole-uniform-slot.md).
 Other first arguments with repeated variables and
 bodies outside this y-headed family remain to be treated.

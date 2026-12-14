@@ -728,3 +728,47 @@ by depth five. Counts include repeats across
 different groups. Peak DAG size 102,302.
 [Output](../../results/sole-uniform-cancel.json).
 The unbounded result is a separate proof.
+
+## The required slot
+
+Run `python3 experiments/sole_uniform/slot.py`.
+See the [last-visit proof](../../notes/2026-12-14-sole-uniform-slot.md)
+and [output](../../results/sole-uniform-slot.json).
+Extend the separate-sets sample with the
+lists in `tails`, including the cancellation
+example, shared slots in either order, an
+extra low record and candidates for aligned
+runs. Remove exact duplicates. Evaluate the
+syntax test at i=17 and 29 and compare
+outcomes. Of the original 380 ties the new
+test adds the last one. The distinct extra
+sample has 18 outside the tie, 315 previous
+successes, 30 new successes and 28 unresolved
+by these tests.
+
+For all new ties and the earlier missing tie
+use the delayed evaluator at i=17. Check
+every allowed selection of the new test,
+with one fixed positive decrement choice,
+in both applications. Use K(53,59) as
+the unary parameter. Inspect the actual
+positions strictly between the source and
+the record. Where the direct observations
+of the earlier turn calculation permit a
+competing root, replay the entire remaining
+list of directions from that root. Compare
+right observations, exclude further current
+or later symbols before the end and require
+the target literal. This replay does not call
+the slot or mark tests. A surviving position
+is inconclusive for equality.
+
+There were 1,730 paths per application
+and 180,457 inspected positions in total.
+214 suffixes were replayed. Of these 167
+differed at a right observation, 17 had
+a different final root, six hit a forbidden
+label and nine entered the marker. All 15
+survivors came from rejected choices.
+Peak DAG size 17,973. The calculation
+does not check unbounded equivalence.
