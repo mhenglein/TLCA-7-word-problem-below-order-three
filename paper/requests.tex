@@ -503,7 +503,7 @@ count. Acting on this with $n_j$ gives one prefix, so the last
 application uses $Q_j$. Finally apply $a$ to the rigid body.
 At $j=0$ the initial clauses are $n_0\app b=\sigma b$ and,
 for a left nonstack, either $J$ or $Z_k$. A $U$ inside the
-definition of $Z_k$ is computed separately in Appendix~D.
+definition of $Z_k$ is computed in Appendix~\ref{change} on page 12.
 
 \begin{lemma}\label{keepK}
 A mixed product retains exactly the literal $K$ of its nonstack input.
@@ -628,33 +628,40 @@ $K(i,j)$ to $K(i-1,j)$ at $i>1$ using the same column of
 the table. At $E_{b+1}$ repeat and continue forever.
 
 From $K(b,b+1)$ onward every visited rigid term has the forbidden
-run. Indeed during each descent or later jump it is a literal
-subterm of the current definition. Going left at $J$ and taking
-parameters reaches a literal constant. By the table each possible
-constant has a coordinate above $b$. Its own complete blocks or
-those of the next constant contain the run. A prefix is already
+run. We use only the specified walk to a literal occurrence.
+During a descent with $j>b$ the only possible constants in
+the definition are $K(j,i-1)$ and $K(i-1,j)$. At a later
+jump from $E_j$ they are $F_j$ and $K(j,j+1)$. Taking $L$ through
+a parameter visits the parameter itself. Thus each intermediate
+rigid term is a literal subterm and going left from it reaches a
+listed constant. If its first index exceeds $b$ its own complete
+blocks supply the run. Otherwise its second index exceeds $b$,
+so the next constant supplies it. A prefix is already
 distinguishable. By Lemma~\ref{zeroalign} every visit up to equality
 to $E_b$ lies in the finite prefix strictly before $K(b,b+1)$.
 Take the last such term $v$, possibly an intermediate $J$ there.
 
 Suppose $t$ on allowed constants equals $E_b$. Fix a finite proof
-of $t\approx v$. Choose a later constant outside the allowed set
-on this path whose rule is absent from the proof. Omit just that
-rule. In the resulting system the address from $v$ still reaches
+of $t\approx v$. Only finitely many rules occur in this proof.
+Choose a later external constant whose rule it omits. Withhold
+that rule. In the resulting system the address from $v$ still reaches
 the chosen constant, stopping before opening it. Project equality
 at each step. An unmatched constructor or an atom against an
 exposed $J$ would contradict the common reduct property. Only
 the literal target can reduce to that atom, since all other openings
 give $J$. Hence the path from $t$ reaches it too.
 
-This requires a first opening of $E_b$. Each matched child is
+Until $E_b$ opens, each child of $t$ on this walk still uses only
+allowed constants. Taking subterms preserves this, the rules in $M$
+preserve it by page 10 and $Q,Z$ add no constants. Thus reaching
+an external constant requires opening $E_b$. Each matched child is
 equal even in the full system, so a positive number of child steps
 before this opening would contradict the last visit. With zero
 steps $t$ itself is $E_b$, since all openings give $J$.
 \end{proof}
 
 \newpage
-\section{Changing parameters and finite tests}
+\section{Changing parameters and finite tests}\label{change}
 
 For a rigid $r$ and $j\ge0$ set
 \[
@@ -670,7 +677,9 @@ Put $u=H_j(r)$. The rule for $Q_j(r)$ now gives
  \end{cases}
 \]
 As on page 5 juxtaposition here uses $J$. Indeed $n_j\app r=\sigma u$
-and $r\app n_j=J(r,n_j)$. This includes $j=0$. Outside the new
+and $r\app n_j=J(r,n_j)$. In particular at $Z_0=Q_0$, $T$ returns
+$Q_0(r)$ and $U$ gives $(\sigma J(r,n_0))\app n_0=Q_0(J(r,n_0))$.
+Outside the new
 requests the contexts use only $J$, prefixes, stacks and the
 parameter. The new requests have addresses $RL^{d-t}R$.
 
@@ -738,12 +747,16 @@ On an infinite branch avoiding $S$ from some point on, each side
 eventually follows consecutive request paths.
 \end{lemma}
 \begin{proof}
-A side can leave $S$ only by opening a $Q_j(r_0)$ there.
+Stack comparisons stop. Descent through $J$ or a prefix and
+comparison of parameters take subterms. Openings of $K$ other
+than $E_b$ and of positive $Z_k$ stay in $S$ by construction.
+Thus only opening $Q_j(r_0)$ can leave $S$, including $Z_0=Q_0$.
 Use as contexts all subterms of the rule for $Q_j(z)$ and of
 $D_{j,a}(z)$ with a formal rigid $z$, including $z$ and $Q_j(z)$.
 Take these for each of the finitely many starting indices.
-They contain no $K$, so a rigid context must reach $z$ by going
-left at $J$ and taking parameters at $Q$.
+A rigid context is $z$, a $J$ with a rigid left operand,
+or a $Q$ with rigid parameter. There is no $K$. Taking $L$ thus
+reaches one occurrence of $z$ by structural descent.
 
 Follow a branch. A constructor descent stays in these subterms.
 At a displayed new request $Q_j(D_{j,a}(p))$ we can take
@@ -773,15 +786,16 @@ $m$ tending to infinity. By Lemma~\ref{contexts} the fixed
 opponent's observations after a fixed offset must agree to
 unbounded initial lengths with those of these parameters.
 
-At $j=0$ each remaining change prepends a zero, yet the eventual
+At $j=0$ only $U$ changes remain. Each prepends zero, yet the eventual
 $F_1$ block contains a star. At $j>0$ each change prepends
 $U_0\cdots U_{j-1}$ with an optional $j$. The fixed sequence must
 be an infinite concatenation of these blocks. Indeed select an
 infinite subsequence with the same first choice, then one with
 the same second choice, and continue. Each selected finite prefix
 agrees with the fixed observations. For $j>1$ this forces infinitely
-many positive entries. For $j=1$ only finitely many extra ones are
-possible. The tail then repeats $U_0$ and the $F_1$ block,
+many positive entries. At $j=1$ infinitely many $U$ choices force
+infinitely many ones. Otherwise only $T$ occurs eventually and
+the tail repeats both $U_0$ and the $F_1$ block,
 impossible by the period two argument on page 6.
 \end{proof}
 
@@ -797,11 +811,17 @@ Simultaneous starts are impossible. Comparing two requests either
 stops or enters their finite parameters. No new request can then
 be encountered before returning to $S$.
 
-Thus the directions coincide, grouped on each side into words
-$RL^nR$. At a start on one side the other is inside a word.
-The forced $R$ finishes that other word. The next $R$ can only
-finish the word $RR$. Repeating this argument forces the last
-position to be $T$ or $U$ and all remaining choices to be right.
+The paths in Appendix~\ref{change} have the form $RL^nR$ where
+$n$ is the number of later arguments at the chosen position.
+Every intermediate root is $J$. Hence the child choices on these
+paths agree. At a start one side must choose $R$. The other
+has consumed $RL^k$ of some word. It can choose $R$ only to
+finish that word. The resulting states are a start and $R$, in
+one order. The next choice must again be $R$, possible at the
+interior state only to finish $RR$. This requires $T$ or $U$ at
+the last position. The two states have now exchanged sides.
+Induction repeats this argument at every step, whatever positions
+were chosen earlier.
 Each request faces the right child of an opened request.
 We will compare observations after $R$ then $L$. The next call
 already compares the two $R$ children. Its observations after

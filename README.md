@@ -12,7 +12,7 @@
 
 The key is the number of child choices needed to reach a larger index. One increase is cheap. A second needs quadratically many choices. Lean checks the [conversion step](formal/FrontierResearch/SolePrefix.lean#L148) and the restriction rules for [one exit](formal/FrontierResearch/SingleExit.lean#L192) and [several exits](formal/FrontierResearch/ManyExits.lean#L107). [Lean also checks how a path transfers to an equal tree](formal/FrontierResearch/ExitTrace.lean#L94). The index bounds and the decision procedure have ordinary proofs.
 
-A [second decision](research/claims/C130.md) allows each V to be x, y or (y x) y. That last choice can make the same computation reappear with a larger argument. Comparing corresponding children lets us detect a mismatch or reduce to smaller questions. [Eight-page paper](output/pdf/requests.pdf) · [LaTeX](paper/requests.tex). The decision is an ordinary proof.
+A [second decision](research/claims/C132.md) allows each V to be x, y, (y x) y or (y (x y)) y. The last choice can change a request even at index zero. The proof keeps one constant closed and compares a growing number of observations down the left side of the two trees. [Paper](output/pdf/requests.pdf) · [Extension on page 9](output/pdf/requests.pdf#page=9) · [LaTeX](paper/requests.tex). The algorithm has an ordinary proof.
 
 The [repeated-argument paper](output/pdf/copies.pdf) treats x (y x … x) with any positive number of x arguments. A [separate argument](research/claims/C122.md) handles x (y x y).
 
@@ -80,7 +80,7 @@ export SOURCE_DATE_EPOCH=1797120000
 tectonic -Z deterministic-mode -o "$out" paper/tlca7.tex
 ```
 
-For the two latest papers use `paper/equations.tex` or `paper/requests.tex` in the same command. To build all seventeen, replace the last command with `for f in paper/*.tex; do tectonic -Z deterministic-mode -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. See the [earlier publication check](reviews/edge-publication.md), [nested-call readback](reviews/subterm-publication.md), [call theorem readback](reviews/origin-publication.md), [repeated-argument checks](reviews/copies-publication.md), [first stack edition](reviews/equations-publication.md), [extended edition](reviews/equations-extension.md) and [growing requests](reviews/requests-paper.md).
+For the two latest papers use `paper/equations.tex` or `paper/requests.tex` in the same command. To build all seventeen, replace the last command with `for f in paper/*.tex; do tectonic -Z deterministic-mode -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. See the [earlier publication check](reviews/edge-publication.md), [nested-call readback](reviews/subterm-publication.md), [call theorem readback](reviews/origin-publication.md), [repeated-argument checks](reviews/copies-publication.md), [first stack edition](reviews/equations-publication.md), [extended edition](reviews/equations-extension.md), [growing requests](reviews/requests-paper.md) and [the appendix](reviews/sole-substitute-paper.md).
 
 ## Research history
 

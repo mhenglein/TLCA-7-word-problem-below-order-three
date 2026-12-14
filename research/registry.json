@@ -4441,7 +4441,8 @@
         "research/claims/C128.md",
         "research/claims/C129.md",
         "research/claims/C130.md",
-        "research/claims/C131.md"
+        "research/claims/C131.md",
+        "research/claims/C132.md"
       ],
       "reviews": []
     },
@@ -8341,7 +8342,7 @@
       "status": "established",
       "path": "research/claims/C130.md",
       "owner": "Codex TLCA-7-relay",
-      "next_step": "Handle a mixed argument whose inner parameter is an application.",
+      "next_step": "C132 allows an application as the inner argument, including changes at zero.",
       "depends_on": [
         "C120",
         "C121",
@@ -8387,6 +8388,147 @@
       ],
       "reviews": [
         "reviews/exit-trace.md"
+      ]
+    },
+    {
+      "id": "A275",
+      "title": "Test a changing zero request and infinitely many stack constants",
+      "status": "completed",
+      "path": "research/approaches/A275.md",
+      "owner": "Codex TLCA-7-substitute",
+      "next_step": "Try a jump of two and check both exits.",
+      "depends_on": [
+        "C121",
+        "C129",
+        "C130"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-substitute.md"
+      ],
+      "reviews": [
+        "reviews/sole-substitute-cut.md",
+        "reviews/sole-substitute-path.md"
+      ]
+    },
+    {
+      "id": "A276",
+      "title": "Check one exceptional constant with parameterized equations",
+      "status": "completed",
+      "path": "research/approaches/A276.md",
+      "owner": "Codex TLCA-7-substitute-cut",
+      "next_step": "Check the exact direct references before choosing an exception.",
+      "depends_on": [
+        "A275"
+      ],
+      "evidence": [
+        "reviews/sole-substitute-cut.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A277",
+      "title": "Check termination with a growing zero parameter",
+      "status": "completed",
+      "path": "research/approaches/A277.md",
+      "owner": "Codex TLCA-7-substitute-path",
+      "next_step": "Look for a changed parameter with a new request inside it.",
+      "depends_on": [
+        "A275"
+      ],
+      "evidence": [
+        "reviews/sole-substitute-path.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A278",
+      "title": "Extend the growing argument paper to a changing zero request",
+      "status": "completed",
+      "path": "research/approaches/A278.md",
+      "owner": "Codex TLCA-7-substitute-paper",
+      "next_step": "Keep the original positive-request proof separate from the appendix.",
+      "depends_on": [
+        "A270",
+        "A275"
+      ],
+      "evidence": [
+        "paper/requests.tex",
+        "output/pdf/requests.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-substitute-paper.md"
+      ]
+    },
+    {
+      "id": "A279",
+      "title": "Reconstruct the changing zero request appendix",
+      "status": "completed",
+      "path": "research/approaches/A279.md",
+      "owner": "Codex TLCA-7-substitute-reader",
+      "next_step": "Track any change to the two parameter contexts.",
+      "depends_on": [
+        "A278"
+      ],
+      "evidence": [
+        "reviews/sole-substitute-paper.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A280",
+      "title": "Combine the two arguments and test only one left spine",
+      "status": "completed",
+      "path": "research/approaches/A280.md",
+      "owner": "Codex TLCA-7-substitute-release",
+      "next_step": "Issue 392 records public main, CI and remaining work.",
+      "depends_on": [
+        "A274",
+        "A275",
+        "A276",
+        "A277",
+        "A278",
+        "A279"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-substitute.md",
+        "results/trace-check.json",
+        "paper/requests.tex",
+        "output/pdf/requests.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-substitute-cut.md",
+        "reviews/sole-substitute-path.md",
+        "reviews/sole-substitute-paper.md"
+      ]
+    },
+    {
+      "id": "C132",
+      "title": "Changing parameters at zero and unbounded stack constants",
+      "status": "established",
+      "path": "research/claims/C132.md",
+      "owner": "Codex TLCA-7-substitute",
+      "next_step": "Test (y (x (x y))) y, which can jump two levels and changes the zero-index observations.",
+      "depends_on": [
+        "C121",
+        "C129",
+        "C130",
+        "A275",
+        "A276",
+        "A277",
+        "A278",
+        "A279",
+        "A280"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-substitute.md",
+        "research/approaches/A275.md",
+        "paper/requests.tex",
+        "output/pdf/requests.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-substitute-cut.md",
+        "reviews/sole-substitute-path.md",
+        "reviews/sole-substitute-paper.md"
       ]
     }
   ]
