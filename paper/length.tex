@@ -789,14 +789,20 @@ reached. In this tail it must be $F_{i+D}$. At $i=1$ the
 displayed subtree still gives $\sigma F_{1+D}$.
 
 Use the same $di-t$ left choices and right turn as on page 5.
-For $i>1$, strip any prefixes of the selected value $v$ and
-follow left to the sole constant. At $t=3$ start instead with
-$A(K(i,i-1),v)$, whose left path first reaches stripped $v$.
+For $i>1$, write the computed tail value as $v=\sigma^u W$,
+$W$ rigid. For $t\ge4$ remove $u$ prefixes. For $t=3$ the
+right turn gives $A(K(i,i-1),v)$. Take $d$ left steps. Its
+first product has left child $W$ by Lemma~\ref{product} and
+the other $d-1$ products append arguments. In both cases
+continue left from $W$ to the first constant. This computes
+an address in the evaluated value, independently of which
+copy of the constant it reaches.
 Thus after the turn every rigid position has the high run as
 before. The $E$ proof and the alignment check are unchanged.
 For $F_1$ only accessibility matters. Follow a retained
-occurrence of $F_{1+D}$, using either child of $J$, left for
-a unary parameter, and prefix removal. Stop early if an
+occurrence of $F_{1+D}$ in the whole opening. At $J$ choose
+the first child containing it. At a unary name go left and
+at a prefix strip it. This recursion on subterms ends there. Stop early if an
 exception intervenes. This proves Lemma~\ref{kcut} and the
 accessibility needed for~\eqref{weight}. All length calculations
 and Lemma~\ref{bound} still apply.
@@ -836,16 +842,23 @@ Use the first $R L^{dk+d-t}R$ of page 10 to enter the selected
 tail. Equation~\eqref{gap} excludes a match along the intervening
 layers as before. We now follow a copy of the displayed subtree
 on $x=\sigma^k z$, $y=n_0$. It gives $Z_{k+D}(z)$. All
-calculations are on the formal hole. Substitute $r$ afterwards.
+calculations use a rigid hole. No chosen step enters the hole.
+Substitution of $r$ preserves every constructor above it and
+commutes with every product by Section 3, even for a name
+with an active rule inside $r$.
 
-Every nonleaf in this tail is a nonstack. Every stripped length
+Every nonleaf in this tail contains $x$ by the bottom-pair
+condition. Its value is a nonstack by Lemma~\ref{product}
+since $x$ is a nonstack. In particular
+$y\,x=n_0\app\sigma^k z=\sigma^{k+1}z$ is a prefixed
+nonstack. The only stack is the leaf $y$. Every stripped length
 is at most $h$ by the height induction on page 10. Prefix
 counts are at most $h$ except on $y^a x$, whose stripped value
 is $z$. Indeed a left $n_0$ adds a prefix, and all other
 applications return rigid values. In particular any subtree
 containing the displayed occurrence has at most $h$ prefixes.
 
-Descend the syntax path. At each stage we may have the value
+Induct on the number of ancestors left before the chosen occurrence, stopping at the occurrence. At each stage we may have the value
 or its stripped form. Remove any remaining prefixes. For a
 left $y$, continue with its operand. For a right $y$ and a
 selected occurrence in the operator, the product gives either
@@ -864,9 +877,15 @@ excludes a match. For $W=z$ the left child is exactly the
 required parameter.
 \newpage
 If the selected occurrence is in the operator, go left.
-If in the operand, take $R L^{du}$. Each layer leads to
-the previous operand stripped. Only the innermost operand
-$v$ can have prefixes. For $u=0$ this move just takes $R$.
+If in the operand, set $v_u=v$ and
+$v_i=A(\sigma^i W,v_{i+1})$ for $i=u-1,\ldots,0$. The product
+rule gives $J(W,v_0)$ by induction on $u$. At zero take $R$
+and strip $v$ if needed. Otherwise each $v_i$ for $i<u$ is
+rigid. Its first product has stripped $v_{i+1}$ on the left
+by Lemma~\ref{product}. Each of the other $d-1$ products
+adds a $J$. Hence $L^d$ reaches stripped $v_{i+1}$ and only
+$v_u$ can need stripping. Induction over the layers gives
+$R L^{du}$, reaching the selected operand in stripped form.
 
 Consider intermediate products in a layer with operand of
 stripped length $a$. After the first product, each later
@@ -880,12 +899,10 @@ is at most $\ell(W)+dh$ by the same stripping calculation.
 These differences are all at most $(d+1)h$. A nonrigid right
 child already excludes a match by sort.
 
-We have followed one intact copy, even when the product
-duplicated others. Before the endpoint all unary roots encountered
-inside the tail have low index and are left by parameter
-projection. No $K$ was opened. At unary roots the left choice goes
-directly to the stored parameter. Lemma~\ref{bound}'s calculation bounds the
-indices in the initial opening by $k+D$, as required.
+Thus one intact copy suffices despite duplication. Every
+intervening unary root is low and left by parameter projection.
+No $K$ was opened. Lemma~\ref{bound} bounds the initial
+opening by $k+D$.
 \end{proof}
 
 \section{Descending from a finite proof}
@@ -910,20 +927,21 @@ $l>k$ because $k+D\le l+D-1$. Thus no term before the
 endpoint can match under $\approx_c$ a $Z_l(v)$ in $S_k$
 with $l>k$. The induction hypothesis at $l$ would force
 that very root. At the endpoint the induction hypothesis
-at $k+D$ excludes every match in $S_k$, even if the endpoint
-is still active.
+at $k+D$ excludes every match in $S_k$. If $k+D>c$ this
+is the inert case. Otherwise use the already proved active case.
 
 Suppose $T$ lacks root $Z_k$. It cannot have a higher index
 by the preceding argument at the start. Carry a matching term
 in $S_k$ along the path, beginning with $T$. We show it
 can always continue.
 \newpage
-At a visit before the endpoint, a matching term with root
+Induct on the number of steps taken along this one fixed
+finite path. Before each step, a matching term with root
 $Z_k$ would imply a return to the starting class. Indeed its
 parameter is $\approx_c$ equal to $r$ by left projection and
 Lemma~\ref{copy}, since ordinary equality is necessary for a
-match. In that case reuse $T$ at this very visit. Equivalently
-one may start again at the last such return.
+match. In that case replace only the matching term by $T$,
+using transitivity. Keep the current position on the path.
 
 We now have a match in $S_k$ without a $Z$ root of index
 at least $k$. It cannot have exceptional constant root by
@@ -933,6 +951,10 @@ transports the match. Any smaller positive $Z$ rule introduces
 indices at most $\max(h,k-1+D)$, every $Q$ rule introduces
 positive $Z$ at most $h$, and the remaining constant rules
 stay inside $S_k$. Thus the projected term still lies in $S_k$.
+This advances the position by one. At the next nonfinal visit
+a higher root is again excluded by the induction on indices,
+and a root of index $k$ again allows replacement. There are
+only as many iterations as edges of the original path.
 
 This supplies a match at the endpoint, a contradiction.
 Consequently $T$ has root $Z_k$. Compare the parameters by
