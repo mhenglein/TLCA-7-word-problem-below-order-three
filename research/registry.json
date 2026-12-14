@@ -4442,7 +4442,8 @@
         "research/claims/C129.md",
         "research/claims/C130.md",
         "research/claims/C131.md",
-        "research/claims/C132.md"
+        "research/claims/C132.md",
+        "research/claims/C133.md"
       ],
       "reviews": []
     },
@@ -8507,7 +8508,7 @@
       "status": "established",
       "path": "research/claims/C132.md",
       "owner": "Codex TLCA-7-substitute",
-      "next_step": "Test (y (x (x y))) y, which can jump two levels and changes the zero-index observations.",
+      "next_step": "C133 treats all finite lists of inner powers, even when the exponents differ.",
       "depends_on": [
         "C121",
         "C129",
@@ -8529,6 +8530,147 @@
         "reviews/sole-substitute-cut.md",
         "reviews/sole-substitute-path.md",
         "reviews/sole-substitute-paper.md"
+      ]
+    },
+    {
+      "id": "A281",
+      "title": "Allow arbitrary inner powers in several growing requests",
+      "status": "completed",
+      "path": "research/approaches/A281.md",
+      "owner": "Codex TLCA-7-powers",
+      "next_step": "Test a change that introduces another request at the same index.",
+      "depends_on": [
+        "C121",
+        "C129",
+        "C132"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-powers.md"
+      ],
+      "reviews": [
+        "reviews/sole-powers-induction.md",
+        "reviews/sole-powers-observations.md"
+      ]
+    },
+    {
+      "id": "A282",
+      "title": "Check index descent and several exceptional constants",
+      "status": "completed",
+      "path": "research/approaches/A282.md",
+      "owner": "Codex TLCA-7-powers-review",
+      "next_step": "Track the mixed products when a change contains another request.",
+      "depends_on": [
+        "A281"
+      ],
+      "evidence": [
+        "reviews/sole-powers-induction.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A283",
+      "title": "Test the extra observations and the two moving sides",
+      "status": "completed",
+      "path": "research/approaches/A283.md",
+      "owner": "Codex TLCA-7-powers-probes",
+      "next_step": "Separate repeated paths from descent into a parameter.",
+      "depends_on": [
+        "A281"
+      ],
+      "evidence": [
+        "reviews/sole-powers-observations.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A284",
+      "title": "Explain the index descent in a mathematical supplement",
+      "status": "completed",
+      "path": "research/approaches/A284.md",
+      "owner": "Codex TLCA-7-powers-paper",
+      "next_step": "Preserve the distinction between the transfer and the ordinary decision proof.",
+      "depends_on": [
+        "A278",
+        "A281"
+      ],
+      "evidence": [
+        "paper/powers.tex",
+        "output/pdf/powers.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-powers-paper.md"
+      ]
+    },
+    {
+      "id": "A285",
+      "title": "Reconstruct the decision from the original question and the supplement",
+      "status": "completed",
+      "path": "research/approaches/A285.md",
+      "owner": "Codex TLCA-7-powers-reader",
+      "next_step": "Recheck the context induction if a new change breaks the index bound.",
+      "depends_on": [
+        "A284"
+      ],
+      "evidence": [
+        "reviews/sole-powers-paper.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A286",
+      "title": "Integrate the decision for inner powers and preserve the exact gap",
+      "status": "completed",
+      "path": "research/approaches/A286.md",
+      "owner": "Codex TLCA-7-powers-release",
+      "next_step": "Issue 398 records public main, CI and remaining work.",
+      "depends_on": [
+        "A280",
+        "A281",
+        "A282",
+        "A283",
+        "A284",
+        "A285"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-powers.md",
+        "results/trace-check.json",
+        "paper/powers.tex",
+        "output/pdf/powers.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-powers-induction.md",
+        "reviews/sole-powers-observations.md",
+        "reviews/sole-powers-paper.md"
+      ]
+    },
+    {
+      "id": "C133",
+      "title": "A uniform decision for independent inner powers in repeated requests",
+      "status": "established",
+      "path": "research/claims/C133.md",
+      "owner": "Codex TLCA-7-powers",
+      "next_step": "Determine how to compare arguments when a change introduces a request at its own index.",
+      "depends_on": [
+        "C121",
+        "C129",
+        "C132",
+        "A281",
+        "A282",
+        "A283",
+        "A284",
+        "A285",
+        "A286"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-powers.md",
+        "research/approaches/A281.md",
+        "paper/powers.tex",
+        "output/pdf/powers.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-powers-induction.md",
+        "reviews/sole-powers-observations.md",
+        "reviews/sole-powers-paper.md"
       ]
     }
   ]

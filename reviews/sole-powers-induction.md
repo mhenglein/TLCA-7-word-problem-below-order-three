@@ -1,0 +1,14 @@
+# Review of the products, exceptional constants and descent
+
+14 December 2026 · [issue 394](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/394) · [original argument](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/101bc7189f919f369def031ef826027fcacb94b4/notes/2026-12-14-sole-powers.md) · [revised proof](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/064ccd270e1c8e89e6a9480f9c2deb1fbae60d40/paper/powers.tex)
+
+The independent read-only reviewer passed the mathematics of sections 1–4 subject to clarifying the induction and the initial shift. The cases with T and U₂ or U₃ gave no counterexample. The checks apply to the stated grammar and do not establish a result for general one-letter inputs.
+
+* At stage t the products of n_{t−1} with a rigid input or a single prefix have already been defined. Iterating n₀ can add several prefixes but no names. At a positive stage iteration produces one prefix per output. The last two operations in U_m on this side have nonstack operands. In particular all requests introduced in H_t have index below t and none are positive Z.
+* In the four rows of the U_m column the contributions are K(i−1,j), K(j,j+m), F_{i−1} and F_{m+1}. A mixed product retains the existing constants exactly. At b≥M+8 a jump at a largest exponent leaves the allowed set from every E_s with b−M<s≤b.
+* The short part of E_r lasts d−1 choices. After h positive initial left choices on the jump path the required run starts at offset d−1−h. No constant starts at that offset in any E_r. By alignment no such run can start there. Page 6 now states this with q=s.
+* The original description of an incomplete layer needed a measure when lower requests copy the input. After leaving the displayed paths fix the finite word of changes. Page 9 uses a subsidiary induction on its remaining length. Until a copy of the suffix is entered, the outer layer can use the lower-index induction with that suffix opaque. A branch cannot return to any sibling after entering the copy. Entry decreases the remaining length. At length zero the original parameter may still have larger requests, but the initial context is smaller. A visit to **any** member of the finite set ends a segment, including a subterm of the original input.
+
+The [revised note](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/064ccd270e1c8e89e6a9480f9c2deb1fbae60d40/notes/2026-12-14-sole-powers.md) includes both details.
+
+**Recheck passed.** The same reviewer confirmed the shifted offsets on page 6 and the length induction with opaque input on page 9. No unresolved objection was reported within this scope. The [final version](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/7eef00cd9722a4a3303ca4213284281c9d0161e1/paper/powers.tex) expands this induction over pages 9–10. The [paper reader](sole-powers-paper.md) also considered that version.

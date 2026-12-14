@@ -1126,6 +1126,30 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-substitute-release
   - Next: Issue 392 records public main, CI and remaining work.
 
+- [A281: Allow arbitrary inner powers in several growing requests](../research/approaches/A281.md) (completed)
+  - Owner: Codex TLCA-7-powers
+  - Next: Test a change that introduces another request at the same index.
+
+- [A282: Check index descent and several exceptional constants](../research/approaches/A282.md) (completed)
+  - Owner: Codex TLCA-7-powers-review
+  - Next: Track the mixed products when a change contains another request.
+
+- [A283: Test the extra observations and the two moving sides](../research/approaches/A283.md) (completed)
+  - Owner: Codex TLCA-7-powers-probes
+  - Next: Separate repeated paths from descent into a parameter.
+
+- [A284: Explain the index descent in a mathematical supplement](../research/approaches/A284.md) (completed)
+  - Owner: Codex TLCA-7-powers-paper
+  - Next: Preserve the distinction between the transfer and the ordinary decision proof.
+
+- [A285: Reconstruct the decision from the original question and the supplement](../research/approaches/A285.md) (completed)
+  - Owner: Codex TLCA-7-powers-reader
+  - Next: Recheck the context induction if a new change breaks the index bound.
+
+- [A286: Integrate the decision for inner powers and preserve the exact gap](../research/approaches/A286.md) (completed)
+  - Owner: Codex TLCA-7-powers-release
+  - Next: Issue 398 records public main, CI and remaining work.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -1654,7 +1678,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C132: Changing parameters at zero and unbounded stack constants](../research/claims/C132.md) (established)
   - Owner: Codex TLCA-7-substitute
-  - Next: Test (y (x (x y))) y, which can jump two levels and changes the zero-index observations.
+  - Next: C133 treats all finite lists of inner powers, even when the exponents differ.
+
+- [C133: A uniform decision for independent inner powers in repeated requests](../research/claims/C133.md) (established)
+  - Owner: Codex TLCA-7-powers
+  - Next: Determine how to compare arguments when a change introduces a request at its own index.
 
 ## Experiments
 

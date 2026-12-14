@@ -12,7 +12,7 @@
 
 The key is the number of child choices needed to reach a larger index. One increase is cheap. A second needs quadratically many choices. Lean checks the [conversion step](formal/FrontierResearch/SolePrefix.lean#L148) and the restriction rules for [one exit](formal/FrontierResearch/SingleExit.lean#L192) and [several exits](formal/FrontierResearch/ManyExits.lean#L107). [Lean also checks how a path transfers to an equal tree](formal/FrontierResearch/ExitTrace.lean#L94). The index bounds and the decision procedure have ordinary proofs.
 
-A [second decision](research/claims/C132.md) allows each V to be x, y, (y x) y or (y (x y)) y. The last choice can change a request even at index zero. The proof keeps one constant closed and compares a growing number of observations down the left side of the two trees. [Paper](output/pdf/requests.pdf) · [Extension on page 9](output/pdf/requests.pdf#page=9) · [LaTeX](paper/requests.tex). The algorithm has an ordinary proof.
+A [second decision](research/claims/C133.md) allows each V to be x, y, (y x) y or (y (xᵐy)) y. Here xᵐy means m nested applications of x to y. Each position can use a different positive m. The key is that each new request inside a changed argument has a smaller index. This gives an ordinary proof even for divergent inputs. [Paper](output/pdf/powers.pdf) · [LaTeX](paper/powers.tex) · [Earlier case through m=1](output/pdf/requests.pdf#page=9).
 
 The [repeated-argument paper](output/pdf/copies.pdf) treats x (y x … x) with any positive number of x arguments. A [separate argument](research/claims/C122.md) handles x (y x y).
 
@@ -56,6 +56,7 @@ The main paper gives the result and the two uses of X on page 1. Pages 2–3 pro
 | --- | --- | --- |
 | **Two fixed binary combinators suffice for an undecidable word problem** | [LaTeX](paper/tlca7.tex) | [PDF](output/pdf/tlca7.pdf) |
 | A Turing table on two counters | [LaTeX](paper/minsky-1967.tex) | [PDF](output/pdf/minsky-1967.pdf) |
+| Nested requests in a one-letter word problem · working paper | [LaTeX](paper/powers.tex) | [PDF](output/pdf/powers.pdf) |
 | A growing argument in a one-letter word problem · working paper | [LaTeX](paper/requests.tex) | [PDF](output/pdf/requests.pdf) |
 | A finite test for an infinite family of stack equations · working paper | [LaTeX](paper/equations.tex) | [PDF](output/pdf/equations.pdf) |
 | A binary combinator that passes back repeated arguments · working paper | [LaTeX](paper/copies.tex) | [PDF](output/pdf/copies.pdf) |
@@ -80,7 +81,7 @@ export SOURCE_DATE_EPOCH=1797120000
 tectonic -Z deterministic-mode -o "$out" paper/tlca7.tex
 ```
 
-For the two latest papers use `paper/equations.tex` or `paper/requests.tex` in the same command. To build all seventeen, replace the last command with `for f in paper/*.tex; do tectonic -Z deterministic-mode -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. See the [earlier publication check](reviews/edge-publication.md), [nested-call readback](reviews/subterm-publication.md), [call theorem readback](reviews/origin-publication.md), [repeated-argument checks](reviews/copies-publication.md), [first stack edition](reviews/equations-publication.md), [extended edition](reviews/equations-extension.md), [growing requests](reviews/requests-paper.md) and [the appendix](reviews/sole-substitute-paper.md).
+For the latest paper use `paper/powers.tex` in the same command. To build all eighteen, replace the last command with `for f in paper/*.tex; do tectonic -Z deterministic-mode -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. See the [earlier publication check](reviews/edge-publication.md), [nested-call readback](reviews/subterm-publication.md), [call theorem readback](reviews/origin-publication.md), [repeated-argument checks](reviews/copies-publication.md), [first stack edition](reviews/equations-publication.md), [extended edition](reviews/equations-extension.md), [growing requests](reviews/requests-paper.md), [the appendix](reviews/sole-substitute-paper.md) and [nested requests](reviews/sole-powers-paper.md).
 
 ## Research history
 
