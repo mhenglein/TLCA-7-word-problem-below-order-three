@@ -186,6 +186,16 @@ checks the conditional argument
 excluding two opposing high
 observations. See [review](../reviews/sole-uniform-spaced.md).
 
+**Any final y for d≥4.**
+[Counting left choices inside
+a slot](2026-12-14-sole-uniform-final-y.md)
+removes the earlier x requirement.
+Every intervening slot may be an
+application tree. [Lean](SoleUniformFinalY.lean)
+checks the cost bound on finite
+trees exposing the prefix labels.
+See [review](../reviews/sole-uniform-final-y.md).
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)

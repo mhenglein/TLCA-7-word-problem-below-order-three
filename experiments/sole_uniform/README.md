@@ -1741,3 +1741,49 @@ of U_m. Counts include both
 calculations. This checks bounded
 observations only. It does not run
 either decision cutoff.
+
+## Hidden occurrences with final y
+
+From the repository root run
+
+```sh
+python3 experiments/sole_uniform/final_y.py
+```
+
+[Source](final_y.py) · [output](../../results/sole-uniform-final-y.json)
+· [proof](../../notes/2026-12-14-sole-uniform-final-y.md)
+· [review](../../reviews/sole-uniform-final-y.md).
+
+Use all first slots with two to
+four leaves and at least one
+eligible x, followed by y, x y,
+y. Add the three placements in
+the script of y x, x x, either
+half of special(1,1,1,1), and
+their combined example, each with
+zero to four further y arguments.
+Remove duplicates. No random seed.
+
+Test blocks i=1,3,7 in lists
+of i+10 layers ending at n₀.
+In the unary case use an inert
+base. Use the two product
+calculations described for
+[the earlier test](#an-earlier-x-with-final-y).
+Select all minimum left costs
+inside slots from syntax. Predict
+the path to each x, including
+the rights required to cross an
+operator, and follow it on the
+actual exposed terms. Separately
+branch on both exposed children
+from every slot through depth
+six and left cost ρ, stopping
+at the observed sort or the
+inert base. Require each such
+hit to give the same index and
+cost ρ. A lack of such hits
+within six is inconclusive on
+longer paths. Counts cover both
+presentations. No decision cutoff
+is executed.
