@@ -1267,3 +1267,40 @@ of [the decision](../../notes/2026-12-14-sole-uniform-leading.md).
 They do not test arbitrary equality
 or global proof bounds.
 [Output](../../results/sole-uniform-leading.json).
+
+## Overlap before arbitrary slots
+
+Run `python3 experiments/sole_uniform/overlap.py`.
+Use the [position tests](../../notes/2026-12-14-sole-uniform-overlap-positions.md)
+on all 29,524 strings of length one
+through ten over x,y and a hole,
+starting with a hole at position zero.
+Check all 16 sets of paired labels
+by attempting all assignments of
+two colors to the four arguments.
+For 722 passing strings the search
+examines the first possible B at
+each relevant depth, including 1,444
+changes of target, 970 possible
+earlier stops and 3,814 later ones.
+No proof search is used. The first
+shortest passing string in that
+enumeration is .xyxyxxy.
+
+Check the example family up to
+50 trailing slots. For one through
+five use three explicit application
+trees in rotation and a fixed
+five-slot initial part. At all pairs
+of seven values in both specializations
+at floor 24, check commutation of the
+openings and all leaf observations.
+Inspect every computed trailing slot
+for prefix bodies, counting distinct
+subterms within that slot. Each of
+4,842 high prefix bodies occurs in
+one input. The last slot differs
+literally from both inputs in all
+490 openings. The floor tests local
+identities only.
+[Output](../../results/sole-uniform-overlap.json).

@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "accepted": 722,
+    "changed_target": 1444,
+    "earlier_stop": 970,
+    "family": 50,
+    "graphs": 16,
+    "high_origins": 4842,
+    "later_stop": 3814,
+    "opening_G": 245,
+    "opening_U": 245,
+    "patterns": 29524,
+    "wrong_last_projection": 490
+  },
+  "python": "3.12.4",
+  "sha256": {
+    "layer.py": "fd2d5356083f637de88bf5105be9cbb9680e78dc47215a081a7c31d27e70b9c9",
+    "overlap.py": "c526a3f1822e5c69ae1237a9aee80df8f20f8dbf4b7526186cc0b19de3251727"
+  },
+  "shortest": {
+    "1": ".xyxyxxy"
+  }
+}

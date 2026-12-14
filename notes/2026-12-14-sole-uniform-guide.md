@@ -51,6 +51,16 @@ suffices, with no minimum on the
 number of preceding arguments.
 See [review](../reviews/sole-uniform-leading.md).
 
+**Arbitrary slots after the leaves.**
+[Three position tests](2026-12-14-sole-uniform-overlap.md)
+allow any number of trailing application
+trees when an earlier block supplies
+enough overlapping observations.
+The joint cutoff still works. Lean
+checks the source of high prefixes
+and a conditional height contradiction.
+See [review](../reviews/sole-uniform-overlap.md).
+
 **Every list of leaves.**
 [All orders and multiplicities](2026-12-14-sole-uniform-leaves.md)
 are allowed. A short test covers all
