@@ -2,13 +2,15 @@
 
 From the repository root run `python3.12 scripts/check_formal.py` with Lean and Lake 4.33.1 on PATH. This uses Lean core and the standard distribution. No external Lean package is needed.
 
-The [formal check](../research/approaches/A192.md) covers 1,774 named declarations and 120 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
+The [formal check](../research/approaches/A209.md) covers 1,786 named declarations and 121 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
 
 ## A proof rule on the full alphabet
 
 [CostTransfer.backwards](FrontierResearch/CostTransfer.lean#L129) keeps the index of a counted comparison when pulling it back along [weak reductions](FrontierResearch/WeakOpen.lean#L14) of either or both words. Both paths may contract inside arguments. The result holds for open words, including duplication and erasure. The [nested-call decision](../research/claims/C100.md) uses this lemma and an ordinary argument for a finite set of comparisons.
 
 ## One fixed letter
+
+[SoleOrigin.criterion](FrontierResearch/SoleOrigin.lean#L93) compares two calls for P x y=(x x) (y G), with G arbitrary. The left state must be saturated and [have no predecessor modulo conversion](FrontierResearch/SoleOrigin.lean#L11). [Forced](FrontierResearch/SoleOrigin.lean#L74) gives a lower proof index at the prescribed time. [Fresh](FrontierResearch/SoleOrigin.lean#L137) supplies a sufficient test when G=(x x) U. The [three-page working paper](../output/pdf/origin.pdf) gives the statement, example and limits. See [C111](../research/claims/C111.md). The full searches for [C109](../research/claims/C109.md) and [C110](../research/claims/C110.md) have ordinary proofs.
 
 [SoleSubterm.separate](FrontierResearch/SoleSubterm.lean#L244) proves the obstruction for a context and one of its proper subterms. The letter, grammar, strict rank threshold and saturation assumptions are given in [C104](../research/claims/C104.md). This includes open words using only that atom and variables. See the [equal-rank example](FrontierResearch/SoleSubterm.lean#L265) and [conversion that breaks the weakened lemma](FrontierResearch/SoleSubterm.lean#L297). The [four-page article](../output/pdf/subterm.pdf) also proves a decision under two tests. The second test and the finite search for this grammar are outside Lean.
 
