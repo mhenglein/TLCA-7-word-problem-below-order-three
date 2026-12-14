@@ -158,5 +158,11 @@ with [arbitrary final argument](2026-12-14-sole-uniform-direct-last.md)
 suffice when both F maxima occur as whole arguments
 at slots e≥3 and f≥4 respectively. See the
 [review](../reviews/sole-uniform-direct.md).
+[The spacing test](2026-12-14-sole-uniform-spacing.md)
+admits either early slot and nested maxima when the
+operators on the selected paths are numerical and the
+specified alignments fail. It uses [a right-turn bound](2026-12-14-sole-uniform-inherit.md)
+to identify the parameter at intermediate matches.
+See the [spacing review](../reviews/sole-uniform-spacing.md).
 Other first arguments with repeated variables and
 bodies outside this y-headed family remain to be treated.

@@ -515,3 +515,52 @@ material. Peak DAG size was 38,392 out of 400,000.
 The direct walk tests use small indices. They check
 formulas for the large-index proof and do not test
 separation at arbitrary parameters or proof ceilings.
+
+## Numerical operators over nested jumps
+
+Run `python3 experiments/sole_uniform/spacing.py`. See
+[the proof](../../notes/2026-12-14-sole-uniform-spacing.md)
+and [output](../../results/sole-uniform-spacing.json).
+Use four positive ties with C>0, eight choices of
+applications above their two maxima, and four orders
+including both early slots. Add three exact forbidden
+spacings, four nonnumerical operators and three C=0
+examples. The tests recognize paths in each tree
+from scratch and verify the predicted gate. They
+replay the paths whenever the syntax permits, even
+when the spacing or terminal test fails.
+
+1. Compare the direct product evaluator at i=3,4
+   to a variant delaying rigid layers on a nonstack
+   right assignment. The delayed version constructs
+   the ordinary body on demand for each visited
+   layer. It uses the known layer decomposition of
+   a two-nonstack product and of a positive stack
+   on the left. Compare the selected direction,
+   both children's outer tags, prefix counts and
+   indices at each exposed position. The reference
+   evaluator does not defer these layers.
+2. Use the delayed evaluator at i=5,15,22. In
+   both versions check the two endpoints and
+   the predicted observations in large blocks on
+   the ground and unary sides. Identify the unary
+   parameter by the fresh literal K(53,59).
+   This tests the decomposition on visited paths.
+   It does not compare all deferred subtrees.
+
+In 138 lists the gate passed 129, excluded three by
+spacing, two by the C=0 restriction and four by syntax.
+There were 67 second-position selections. At i=3,4
+the two evaluators matched at 28,328 choices and
+passed 544 ground and 544 unary paths. At the three
+larger indices the delayed checks passed 816 paths of
+each kind, including 492 large right turns. Peak DAG
+sizes were 192,299 and 25,814 respectively.
+
+An earlier eager trial at i=4,5 reached 400,000
+nodes on the tuple (1,1,2,2) with two successive
+large operators in both selections. This larger
+eager run remains UNKNOWN. The delayed version
+covers the selected paths at index 5 within the
+same cap. No equality verdict follows merely from
+a gate failing or from a path reaching its target.
