@@ -1627,3 +1627,36 @@ of a billion, above every path
 considered here. The tests use
 fixed indices. They do not run
 the eventual residue calculation.
+
+## A second slot x
+
+Run `python3 experiments/sole_uniform/second_run.py`.
+See [output](../../results/sole-uniform-second-run.json)
+and [proof](../../notes/2026-12-14-sole-uniform-second-run.md).
+Enumerate first slots through four
+leaves apart from x and add eight
+longer expressions listed in main.
+Use d=3,4,5 with the indicated
+tail in each case. Take f=2h+16
+and m−f=−2,0,2. No random seed.
+These choices exercise projections
+even when the indices would not be
+used for an actual tie.
+
+Evaluate delayed products in both
+passes. Check the ground walks at
+every shift from zero through df.
+Compare at most d(max(m,f)+2h+8)
+left observations at each shift
+and, if needed, a further stream
+of that length from the right
+child at position d−2. Inconclusive
+comparisons fail the check. At the
+unary assignment use one inert
+argument and follow the chosen
+path in the first slot where x
+occurs. Check the bound on right
+choices and the actual high prefix
+or free name on that argument.
+These controls do not test arbitrary
+parameters or establish a cutoff.

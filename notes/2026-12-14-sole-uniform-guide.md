@@ -147,6 +147,19 @@ counts in the two minimum paths
 suffice even with arbitrary later
 slots. See [review](../reviews/sole-uniform-sibling.md).
 
+**Arbitrary first slot before x.**
+With d≥3, V₁≠x and V₂=x,
+[the run test](2026-12-14-sole-uniform-second-run.md)
+excludes a whole interval of possible
+shifts. This allows arbitrary paired
+trees in two later slots under the
+stated conditions on maximum occurrences,
+including the first slot (x x) (x x)
+from the sibling example. Lean checks
+a conditional bound on the size of
+the observed argument. See the
+[review](../reviews/sole-uniform-second.md).
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)
