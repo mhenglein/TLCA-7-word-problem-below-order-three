@@ -1439,3 +1439,69 @@ such path used. Check stack sorts
 and counts in the contraction through
 i=3, j=3 with i positive. See
 [output](../../results/sole-uniform-jumps.json).
+
+## First returns for arbitrary slots
+
+The [two tables](../../notes/2026-12-14-sole-uniform-exits.md)
+are implemented in `exits.py`. In
+Python with that directory on the
+import path, use
+
+```python
+from exits import Body, tie
+v = (("x", "x"), ("x", "y"))
+ground, unary = Body((v,)).tables()
+passed = not tie(ground) and not tie(unary)
+```
+
+Supply a tuple of slots, each a
+leaf "x" or "y" or a pair of
+subtrees. Body requires both types
+of bottom and first slot different
+from x. Other letters in the family
+have separate decisions. The code
+computes the test, leaving the actual
+word procedure to the proof.
+
+Run `python3 experiments/sole_uniform/first_returns.py`
+and `python3 experiments/sole_uniform/return_tails.py`
+from the repository root. The first
+uses all applicable A through six
+leaves, plus 81 combinations of four
+exponents (1 through 3) on the two
+orientations of the two basic forms,
+18 two-core applications and 36
+four-slot cases. It compares the
+prescribed tables to those at J₀+17
+and to a separate first-return search.
+The second tests ordered pairs
+from a fixed set of cores, powers
+and bottom pairs. See the generators
+for the exact bounds. Counts are
+per trial, including possible
+repetitions between generators.
+
+The separate search collects calls
+during shape evaluation, including
+every individual layer of a U.
+Two nonstacks emit at most S names,
+which cannot return, so those interior
+trees are omitted. Start at 3h+15
+and follow the graph to first marked
+vertices. Inactive search branches
+below 2h+9 are discarded using only
+the elementary bounds outside the
+two marked families. In the unary
+search a ground name is also low.
+The formal tables and the search
+share the short count table, shape
+conventions and boundary indexing.
+The search does not use the formulas
+for maximum returns. Its largest
+permitted graph has 20,000 names.
+Exhaustion would give no answer.
+See [first output](../../results/sole-uniform-exits.json)
+and [second output](../../results/sole-uniform-return-tails.json).
+The second covers all nine mixed
+bottom patterns, with bits in
+xx, xy, yx, yy order.

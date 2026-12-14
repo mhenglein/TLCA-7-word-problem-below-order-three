@@ -105,6 +105,18 @@ them. The proof uses the largest
 jump in either branch. See
 [review](../reviews/sole-uniform-jumps.md).
 
+**A joint test for all remaining slots.**
+[First returns](2026-12-14-sole-uniform-exits.md)
+give two computable tables. Except
+at a specified positive tie they
+suffice for a uniform decision.
+In particular the only potential
+exceptions require both x y and
+(y^s x) y for some s≥2. Intermediate
+positive pairs, including high
+diagonals, are covered by the tables.
+See [review](../reviews/sole-uniform-exits.md).
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)
