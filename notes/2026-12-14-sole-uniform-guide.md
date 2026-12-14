@@ -33,6 +33,40 @@ requires V₁ to have a nonleaf operator.
 One computable bound works for both
 stacks and prefixes. See the
 [review](../reviews/sole-uniform-layer.md).
+The [extension to repetitions](2026-12-14-sole-uniform-repeat.md)
+also allows any positive number of
+copies of that final leaf, so a
+mixed list of leaves after three
+arbitrary arguments suffices. See
+[review](../reviews/sole-uniform-repeat.md).
+With [a projection depending on
+the class](2026-12-14-sole-uniform-prefixed.md)
+just **two** arbitrary arguments
+before that mixed list suffice.
+See [review](../reviews/sole-uniform-prefixed.md).
+The [remaining short prefix](2026-12-14-sole-uniform-leading.md)
+is now covered too. **Any suffix of
+leaves containing both variables**
+suffices, with no minimum on the
+number of preceding arguments.
+See [review](../reviews/sole-uniform-leading.md).
+
+**Arbitrary slots after the leaves.**
+[Three position tests](2026-12-14-sole-uniform-overlap.md)
+allow any number of trailing application
+trees when an earlier block supplies
+enough overlapping observations.
+The joint cutoff still works. Lean
+checks the source of high prefixes
+and a conditional height contradiction.
+See [review](../reviews/sole-uniform-overlap.md).
+
+**Every list of leaves.**
+[All orders and multiplicities](2026-12-14-sole-uniform-leaves.md)
+are allowed. A short test covers all
+lengths from three on. A separate
+periodic value handles the two short
+cases starting with y. See [review](../reviews/sole-uniform-leaves.md).
 
 ## Which cases need a new argument?
 

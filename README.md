@@ -4,6 +4,8 @@
 
 [Read the paper (PDF)](output/pdf/tlca7.pdf) · [Editable LaTeX](paper/tlca7.tex) · [Lean proof](formal/FrontierResearch/PairResult.lean) · [Reproduce the checks](#what-is-verified)
 
+[Every list of leaves](notes/2026-12-14-sole-uniform-leaves.md) is now covered for P x y = x (y V₁ … V_d). Arbitrary earlier arguments are allowed if the list ends in [a block of leaves containing both x and y](notes/2026-12-14-sole-uniform-leading.md). A [further criterion](notes/2026-12-14-sole-uniform-overlap.md) allows arbitrary trailing trees under three position tests. These are ordinary proofs with supporting Lean lemmas. The unrestricted one-letter question remains open.
+
 **One-letter extension.** [A uniform decision procedure](notes/2026-12-14-sole-uniform-guide.md) now handles P x y = x (y x V₂ … V_d) for every d ≥ 1 and arbitrary remaining arguments, including when both words diverge. The [ground](notes/2026-12-14-sole-uniform-ground-pump.md) and [unary](notes/2026-12-14-sole-uniform-decision.md) arguments remove the earlier need for a count depending on P. The [two-slot proof](notes/2026-12-14-sole-uniform-two.md) covers the shorter case.
 
 [Another family](notes/2026-12-14-sole-uniform-layer.md) permits arbitrary earlier arguments when the last two are x and y in either order and d ≥ 5. These are ordinary proofs. Lean checks supporting lemmas. [Review and limits](reviews/sole-uniform-layer.md) · [Experiments](experiments/sole_uniform/README.md)
