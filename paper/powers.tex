@@ -440,66 +440,101 @@ members of $S$ if it starts in $S$.
 \section{Descent through nested requests}
 
 A descent takes a child of an exposed $J$, strips a prefix or
-enters a request parameter. For rigid $z$ use contexts of $z,J$, prefixes,
-stacks and $Q$ of bounded indices. They have no $K$ or positive $Z$.
-All copies of the hole receive the same input. Composition $C B$
-means $C[B[z]]$. Write $D_j^*$ for an arbitrary finite composition
-of changes at index $j$, omitting identity changes.
+enters a request parameter. Use a formal rigid leaf $z$. The
+contexts are finite expressions in $z,J$, prefixes, stacks and
+$Q$. They have no $K$ or positive $Z$. Composition $CB$ means
+$C[B[z]]$, using the same argument in every copy. A context
+can also be a stack with no hole. A rigid context must contain
+a hole since $J$ requires a rigid left child and $Q$ a rigid
+parameter. A descent stops at a stack or at $z$.
+
+\paragraph{Stopping before a substitution.}
+For any rigid term $a$, trace the copies of $a$ inserted for $z$
+in $C[a]$. Until one such copy is entered, every step is a step
+of $C[z]$ followed by substitution. Indeed a child or prefix
+step commutes with substitution. The opening of $Q$ also does
+so by page 3. This proves the assertion by induction on the
+number of steps. If no copy is ever entered the entire descent
+lifts to this formal one. We count only requests \emph{outside}
+the hole. No condition is imposed on the indices inside $a$.
+
+Write $D_j^*$ for an arbitrary finite composition of the changes
+on page 7 at index $j$. Omit identity factors.
 
 \begin{lemma}\label{layers}
-From any fixed finite list of these contexts descend until reaching
-the input. All terms visited up to that point lie in a finite union
-of patterns
+For any fixed finite list of starting contexts and all rigid
+substitutions, terms visited up to entry into the substituted input
+lie in a finite union of patterns
 \[
  C_0 D_{j_1}^* C_1\cdots D_{j_h}^* C_h[z],
  \qquad j_1<\cdots<j_h
 \]
-with fixed contexts $C_i$. An infinite descent before that stop
-eventually follows only consecutive displayed request paths at one
-fixed index.
+evaluated on that input. The $C_i$ are fixed contexts. An infinite
+descent before entry eventually follows only consecutive displayed
+request paths at one fixed index.
 \end{lemma}
 \begin{proof}
-Induct on the upper bound on request indices and then on the
-starting context size. Without requests all steps are proper
-descents. At a constructor use size induction on its children.
-A stack or the hole ends the descent.
+For one starting context $C$ and an exclusive bound $p$ on its
+request indices, use lexicographic induction on
+\[
+                 (p,\ |C|)\in\mathbb N^2 ,
+\]
+where $|C|$ counts the nodes of the formal expression with each
+hole counted once. Require also that every starred index be
+below $p$. The preceding paragraph makes both assertions uniform
+in the input. Take unions for a finite list. At $z$ or a stack
+the descent ends. At a prefix or $J$ include the starting term
+and use the smaller pairs $(p,|C'|)$ for its immediate subcontexts
+$C'$. This covers $p=0$.
+\newpage
+Suppose $C=Q_j(B[z])$, $j<p$. First work with a second formal
+leaf $a$ in place of the whole of $B[z]$. The displayed paths
+of page 7 lead successively to $Q_j(w(a))$, $w\in D_j^*$.
+Intermediate terms have form $E[w(a)]$ for the finitely many
+proper path prefixes of the defining rule. Substituting back gives
+patterns $E D_j^* B$, with $E=Q_j$ also allowed. If displayed
+paths continue for ever this proves the infinite assertion.
 
-At $Q_j(B[z])$ keep $r=B[z]$ intact at first. Following displayed
-paths gives $Q_j(w(r))$ for $w$ in $D_j^*$. Intermediate points
-on these paths use finitely many subcontexts of the defining rule
-on $w(r)$. Here $B$ may itself contain requests of index $j$
-or higher. We do not yet enter $B$. If this continues forever the infinite assertion holds.
+\paragraph{Leaving the displayed paths.}
+After a finite word $w$, either take the parameter $w(a)$ or
+enter a context $E[w(a)]$ off these paths. There are finitely
+many such $E$. Indeed in the rule on a formal parameter the
+only new requests of index $j$ are the displayed endpoints.
+At an intermediate $J$ walk to the first child outside the union
+of paths to those endpoints. Its subtree contains none of them.
+By page 7 its remaining requests have indices below $j$.
 
-Otherwise leaving these paths enters the current parameter or
-one of finitely many off-path subcontexts on it. The latter have
-indices strictly below $j$, since all new $Q_j$ were at the
-displayed positions. Use the lower-index induction up to the
-current parameter. Append $D_j^* B$ on the inside of the resulting
-patterns, preserving the strict index order.
+Use induction on $(j,|E|)$ with the entire $w(a)$ as the opaque
+input. This is smaller since $j<p$, regardless of $|E|$ or
+what is in $w(a)$. A resulting pattern $F$ on this input gives
+$F D_j^* B$. All stars of $F$ have smaller indices than $j$.
+An infinite descent before entering $w(a)$ already satisfies the
+conclusion by induction.
 
-On entering $w(r)$ peel off its first change if any. That change
-is itself a fixed context of lower indices. Use the lower-index
-induction with the remaining suffix as input. This again appends
-just $D_j^* B$ on the inside. Fix the finite word $w$ at departure
-from the displayed paths. Induct also on its remaining length $N$.
-At $N>0$ an infinite descent before entering the suffix satisfies
-the lower-index assertion. A finite descent reaching the suffix
-enters one copy with $N-1$ layers left. It never returns to a
-sibling. Thus duplication cannot reset $N$. The same finite list
-of patterns suffices for all $N$ since only the current layer and
-its unentered suffix matter. At $N=0$ use size induction on
-the proper subcontext $B$ of the starting request.
-This adds a finite union of alternatives. For $j=0$ the lower
-case has only constructors.
+\paragraph{Entering the parameter.}
+Fix the word at departure. Use a subsidiary induction on the
+number $N$ of changes still around $a$. For $N>0$ write the
+remaining word as $D w'$, with $D$ one of finitely many changes
+at $j$. All requests of $D$ outside its hole have indices below
+$j$. Use the smaller pair $(j,|D|)$ up to entry into $w'(a)$.
+Again the only patterns needed are $F D_j^* B$ from this fixed
+finite list of $D$'s. If entry occurs, the branch enters one copy
+with $N-1$ changes left and can never return to a sibling. The
+previous $F$ then disappears. This proves that the same finite
+union works at every length. If entry never occurs on an infinite
+branch the lower-index conclusion applies.
+
+At $N=0$ we finally process $B[z]$. Use $(p,|B|)$, smaller than
+$(p,|C|)$ by size, even when $B$ has requests of index at least
+$j$. Its patterns are separate alternatives, with no surviving
+$D_j^*$ appended. This covers every finite departure and proves
+both assertions.
 \end{proof}
 
-Apply the lemma from each $Q_j(r_0)$ in $S$ with $r_0$ as the
-input. After leaving $S$, stop on entering any member of $S$,
-including any subterm of $r_0$. This can only shorten the descent.
-Every rigid formal context
-has a fixed left offset to its input. Take $L$ through $J$ and
-the parameter of $Q$. The only possible rigid leaf is the hole.
-
+Apply the lemma to the requests $Q_j(r_0)$ in $S$, taking $r_0$
+as input. After leaving $S$, stop at any return to $S$, including
+a subterm of $r_0$. This can only shorten a descent. Every visit
+outside $S$ belongs to such a segment by page 8.
 \newpage
 \section{Why a fixed opponent cannot recur}
 
@@ -517,9 +552,19 @@ there would only be finitely many terms. Take lengths tending to
 infinity. Strip initial prefixes. The fixed outer contexts together
 reach the input of this first growing block at a fixed left offset.
 
-The observations of a fixed rigid term would therefore match those
-of arbitrarily long compositions at one index $j$, to increasing
-lengths. Select infinite subsequences fixing the first change, then
+Indeed each $J$ passes to its rigid left child and each $Q$ to
+its parameter, until the hole is reached. Let $c$ be this fixed
+offset, $v$ the rigid part of the fixed opponent and $v_n$ the
+term at the root of the growing block on a visit of depth $n$.
+For the refined sequence $\widehat o$ the test gives
+\[
+ \widehat o_v(c+h)=\widehat o_{v_n}(h),\qquad 1\le h\le n-c.
+\]
+By page 5, $L^e v=F_1$ for some fixed $e$, even when $v$ contains
+requests. From $F_1$ left steps follow the same cycle of
+$d-2$ rigid terms before returning. Thus the left side eventually
+cycles through all its refined positions, in some rotation.
+No alignment of $c$ with $e$ is needed. Select infinite subsequences fixing the first change, then
 the second, and so on. The fixed sequence must agree with each
 initial segment forced by the selected changes. This includes the
 refined entries wherever the segment determines them. In detail, a change adds $jd$ positions for $T$,
@@ -558,27 +603,66 @@ whose own right child at $d>3$ is $n_0$. This exhausts the cases.
 \end{proof}
 
 \newpage
-\section{The two changing sides}
+\section{Comparing the two paths}
+
+Call the opening of a request at the beginning of a displayed
+path a start. Put
+\[
+ \mathcal K=\{d-t:3\le t\le d,\ V_t\text{ is }T
+                              \text{ or some }\UU m\}.
+\]
+Each such path has precisely the directions $RL^kR$ for some
+$k\in\mathcal K$. The index and $k$ play different roles.
+The index is unchanged at the next request, while $k$ can be
+chosen anew at every start.
+
+\begin{lemma}\label{phase}
+On any infinite branch of the comparison, the direction sequence
+eventually consists only of $R$. From then on one side is at a
+start and the other has made one right choice since its last
+start. These roles alternate and $0\in\mathcal K$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{fixed} both sides eventually avoid $S$. For each
+side separately apply Lemma~\ref{layers} to the segment of its
+last departure. Take a suffix after both conclusions hold.
+On each side the suffix consists of the end of a displayed path
+and an infinite concatenation of whole displayed paths. The
+intermediate terms are all $J$ by page 7. The two sides cannot
+start together. The rule on two requests either stops or takes
+both parameters instead of the initial $R$. Consequently every
+call on the suffix is a comparison of the two left or the two
+right children. The direction is common.
+
+Here is the complete transition calculation. Use state $s$
+at a start and $i_k$ after the initial $R$ and $k$ subsequent
+left choices. The only possibilities on a complete path are
+\[
+ s\xrightarrow{R}i_0,\qquad
+ i_k\xrightarrow{L}i_{k+1}\quad(\exists h\in\mathcal K,\ h>k),
+ \qquad i_k\xrightarrow{R}s\quad(k\in\mathcal K).
+\]
+Wait for the next start, which exists since the lengths are at
+most $d-1$. Up to exchange the pair is $(s,i_k)$. Its only
+possible move is $R$, giving $(i_0,s)$ and requiring
+$k\in\mathcal K$. Its next move must again be $R$, giving
+$(s,i_0)$ and requiring $0\in\mathcal K$. The same argument
+repeats with the two states exchanged. It rules out every
+further left choice, even if more lengths are available.
+\end{proof}
+
+Thus the last position is a nonleaf, and every subsequent change
+uses that position. Each side makes arbitrarily many such changes.
+A right choice at one of the starts leads to another comparison,
+whose observation test includes the left child even if the branch
+itself takes another right choice.
+\newpage
+\section{The final disagreement}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-Suppose a branch is infinite. By Lemma~\ref{fixed} both sides
-eventually avoid the finite set $S$. By Lemma~\ref{layers} they
-then follow consecutive displayed paths at fixed indices. A
-simultaneous start stops or enters the parameters. Neither occurs
-on this suffix. In an $RL^kR$ path the intermediate roots
-are all $J$. Each call on this suffix therefore exposes $J$ and
-compares corresponding children. The direction taken on the
-branch is common to both sides.
-
-At a start on one side the other is inside a word $RL^kR$.
-On the first side only $R$ is possible. The other has already
-taken $R$ and perhaps some left choices. Its only allowed $R$
-is the final one. This leaves a start on the other side and just
-the first $R$ consumed on the first side. The next choice must again be $R$, so it can
-only complete $RR$. The states exchange sides. Repeating forces
-all subsequent choices to be right and the final argument to be
-$T$ or $\UU m$.
-
+After the case from~\cite{requests}, it remains to prove termination
+for $M\ge2$. Suppose a branch is infinite. By Lemma~\ref{phase}
+both orders of the two states recur at arbitrarily large depths.
 Thus $Q_j(r)$ faces the right child of an opened $Q_l(s)$.
 Compare after $R,L$ by ignoring the first observation of the next
 call on the two $R$ children. From the first term we reach the spine
@@ -592,10 +676,12 @@ The other starts with $W_0$ itself.
 If either index is zero, take the recurring order with $l=0$.
 A final $T$ repeats the zero request. A final $\UU1$ produces
 an arbitrarily long run of zeros, but the first spine has a star
-at $d-2$ from $A(u,r)$. With final $\UU m$, $m\ge2$, each fixed
+at $d-2$ from $A(u,r)$. With final $\UU m$, $m\ge2$, the zero change sends $s$ to
+$J_s^m(n_0)$. Its left child is $s$. Thus each fixed
 initial position on the changed parameter at zero eventually reaches
 $n_0$ after exactly $m$ right choices. For $j>0$ the two zeros
-in $W_0$ on the first side disagree already.
+in $W_0$ on the first side disagree already. They
+occur at $2d-3$ and $2d-2$ since $W_0$ begins at $d-1$.
 
 For $j=l=0$ consider position $d-2$ on the first spine. This
 is $J(r,A(r,r))$. Three right choices give $A(r,r)$, then
