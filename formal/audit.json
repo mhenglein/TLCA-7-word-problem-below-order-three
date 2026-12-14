@@ -13088,6 +13088,56 @@
       "name": "FrontierResearch.FrameBound.Example.dipped",
       "module": "FrontierResearch.FrameBound",
       "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.RelativeLength.floor",
+      "module": "FrontierResearch.RelativeLength",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.RelativeLength.length",
+      "module": "FrontierResearch.RelativeLength",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.RelativeLength.offset",
+      "module": "FrontierResearch.RelativeLength",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.RelativeLength.different",
+      "module": "FrontierResearch.RelativeLength",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.RelativeLength.tooShort",
+      "module": "FrontierResearch.RelativeLength",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.RelativeLength.Example.fromAbove",
+      "module": "FrontierResearch.RelativeLength",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.RelativeLength.Example.changeParameter",
+      "module": "FrontierResearch.RelativeLength",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.RelativeLength.Example.indices",
+      "module": "FrontierResearch.RelativeLength",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.RelativeLength.Example.shortBranch",
+      "module": "FrontierResearch.RelativeLength",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.RelativeLength.Example.cycle",
+      "module": "FrontierResearch.RelativeLength",
+      "allowed_axioms": []
     }
   ]
 }

@@ -111,6 +111,7 @@ import FrontierResearch.SingleExit
 import FrontierResearch.ManyExits
 import FrontierResearch.ExitTrace
 import FrontierResearch.FrameBound
+import FrontierResearch.RelativeLength
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -1982,3 +1983,14 @@ import FrontierResearch.FrameBound
 #print axioms FrontierResearch.FrameBound.Example.expanding
 #print axioms FrontierResearch.FrameBound.Example.unbounded
 #print axioms FrontierResearch.FrameBound.Example.dipped
+
+#print axioms FrontierResearch.RelativeLength.floor
+#print axioms FrontierResearch.RelativeLength.length
+#print axioms FrontierResearch.RelativeLength.offset
+#print axioms FrontierResearch.RelativeLength.different
+#print axioms FrontierResearch.RelativeLength.tooShort
+#print axioms FrontierResearch.RelativeLength.Example.fromAbove
+#print axioms FrontierResearch.RelativeLength.Example.changeParameter
+#print axioms FrontierResearch.RelativeLength.Example.indices
+#print axioms FrontierResearch.RelativeLength.Example.shortBranch
+#print axioms FrontierResearch.RelativeLength.Example.cycle
