@@ -1,0 +1,9 @@
+# Publication check of the stack equation article
+
+14 December 2026 · [issue 361](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/361) · [first edition](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/commit/17f8d56dc13212a8906ebc0002718c2154c31aeb) · [corrections](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/commit/0a8f4ed7621e972099772bd2673edfff24aacfb8)
+
+The [editable source](../paper/equations.tex) is self-contained with inline references. It is a four-page working paper on [C123](../research/claims/C123.md) and [C124](../research/claims/C124.md). The [reading copy](../output/pdf/equations.pdf) distinguishes two Lean theorems from the ordinary decision argument. The [revision after review](equations-paper.md) retains the statement, examples, partial status, five references, author and both links to pinned Lean declarations. It adds proof details and moves the transfer to page 1. The 15 earlier articles and PDFs are unchanged.
+
+From an isolated archive of just the revised source, the [README build](../README.md#papers-and-build-instructions) with Tectonic 0.17.0, cached packages, deterministic mode and SOURCE_DATE_EPOCH=1797120000 gave a byte-identical PDF. The SHA-256 is `27c1004ca54e93a5df2d8d8e7fd56b29d30658d8e53fbdd86becdab48ab6468a`. Checked A4, 11pt Latin Modern, embedded fonts, 3 cm text margins, title, author and seven external link targets. Inspected all four rendered pages, including the unchanged second and fourth renders at the final edit. A draft where the last reference spilled onto page five was rejected.
+
+See [A249](../research/approaches/A249.md) for proof replay and [issue 361](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/361) for exact public main readback and CI.

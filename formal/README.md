@@ -2,13 +2,15 @@
 
 From the repository root run `python3.12 scripts/check_formal.py` with Lean and Lake 4.33.1 on PATH. This uses Lean core and the standard distribution. No external Lean package is needed.
 
-The [formal check](../research/approaches/A236.md) covers 1,813 named declarations and 122 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
+The [formal check](../research/approaches/A249.md) covers 1,828 named declarations and 123 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
 
 ## A proof rule on the full alphabet
 
 [CostTransfer.backwards](FrontierResearch/CostTransfer.lean#L129) keeps the index of a counted comparison when pulling it back along [weak reductions](FrontierResearch/WeakOpen.lean#L14) of either or both words. Both paths may contract inside arguments. The result holds for open words, including duplication and erasure. The [nested-call decision](../research/claims/C100.md) uses this lemma and an ordinary argument for a finite set of comparisons.
 
 ## One fixed letter
+
+[SingleExit.criterion](FrontierResearch/SingleExit.lean#L192) restricts an infinite system of ground equations to a [region with one exit](FrontierResearch/SingleExit.lean#L131). A finite equality proof preserves all [depths of sufficiently fresh markers](FrontierResearch/SingleExit.lean#L101). The [controls](FrontierResearch/SingleExit.lean#L210) include failure without unbounded reach. All 15 results are axiom-free. The [application to stack values](../output/pdf/equations.pdf) is ordinary mathematics.
 
 [SolePrefix.criterion](FrontierResearch/SolePrefix.lean#L148) identifies full βη conversion with weak joinability on open words for P x y=x (y V₁ … V_D), D positive. Each Vᵢ is an arbitrary body. At D=1 and V₁=x the [positive](FrontierResearch/SolePrefix.lean#L169) and [negative](FrontierResearch/SolePrefix.lean#L233) proofs use the same divergent T. [The value algorithm](../output/pdf/copies.pdf) for repeated x arguments has an ordinary proof.
 

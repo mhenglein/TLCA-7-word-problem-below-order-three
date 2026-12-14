@@ -964,7 +964,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A240: Reduce recursive stack products to ground equations](../research/approaches/A240.md) (completed)
   - Owner: Codex TLCA-7-raw-values
-  - Next: Study infinite forward closure.
+  - Next: A243 handles a unique exceptional record.
 
 - [A241: Check totality and both directions for stack equations](../research/approaches/A241.md) (completed)
   - Owner: Codex TLCA-7-raw-reader
@@ -973,6 +973,34 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A242: Integrate the finite ground equation test](../research/approaches/A242.md) (completed)
   - Owner: Codex TLCA-7-raw-release
   - Next: Issue 354 has the SHA and public readback.
+
+- [A243: Cut an infinite family of equations at a single constant](../research/approaches/A243.md) (completed)
+  - Owner: Codex TLCA-7-infinite-stack
+  - Next: Find a cut when more than one exceptional pair occurs.
+
+- [A244: Check the single exit and all cases of higher weight](../research/approaches/A244.md) (completed)
+  - Owner: Codex TLCA-7-infinite-reader
+  - Next: Retain the height tie-break and all three cases for the second index.
+
+- [A245: Remove unneeded ground equations by tracking occurrence depth](../research/approaches/A245.md) (completed)
+  - Owner: Codex TLCA-7-exit-lean
+  - Next: Distinguish conservativity from finite computability.
+
+- [A246: Audit the formal single-exit statement and its assumptions](../research/approaches/A246.md) (completed)
+  - Owner: Codex TLCA-7-exit-review
+  - Next: Preserve all four hypotheses in applications.
+
+- [A247: Write a finite test for an infinite family of stack equations](../research/approaches/A247.md) (completed)
+  - Owner: Codex TLCA-7-exit-paper
+  - Next: Check any stronger test independently.
+
+- [A248: Read the ground equation paper from the original questions](../research/approaches/A248.md) (completed)
+  - Owner: Codex TLCA-7-equations-reader
+  - Next: Keep the finite proof and full transfer explicit.
+
+- [A249: Integrate and replay the single-exit argument](../research/approaches/A249.md) (completed)
+  - Owner: Codex TLCA-7-exit-release
+  - Next: Issue 361 records the main release, CI and public readback.
 
 ## Claims
 
@@ -1466,7 +1494,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C123: Nested arguments after two copies](../research/claims/C123.md) (established)
   - Owner: Codex TLCA-7-raw-values
-  - Next: Control the infinite forward expansion at y (x y).
+  - Next: C124 treats infinite forward expansion under a single-exit test.
+
+- [C124: A decision with infinitely many reachable stack equations](../research/claims/C124.md) (established)
+  - Owner: Codex TLCA-7-infinite-stack
+  - Next: Test an earlier cut in the two-exit case.
+
+- [C125: Only the inside rules are needed at a single exit](../research/claims/C125.md) (established)
+  - Owner: Codex TLCA-7-exit-lean
+  - Next: Try a finite region with more than one exit.
 
 ## Experiments
 

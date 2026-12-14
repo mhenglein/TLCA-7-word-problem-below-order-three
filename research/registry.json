@@ -4433,7 +4433,9 @@
         "research/claims/C120.md",
         "research/claims/C121.md",
         "research/claims/C122.md",
-        "research/claims/C123.md"
+        "research/claims/C123.md",
+        "research/claims/C124.md",
+        "research/claims/C125.md"
       ],
       "reviews": []
     },
@@ -7518,7 +7520,7 @@
       "status": "completed",
       "path": "research/approaches/A240.md",
       "owner": "Codex TLCA-7-raw-values",
-      "next_step": "Study infinite forward closure.",
+      "next_step": "A243 handles a unique exceptional record.",
       "depends_on": [
         "C120",
         "C121"
@@ -7571,7 +7573,7 @@
       "status": "established",
       "path": "research/claims/C123.md",
       "owner": "Codex TLCA-7-raw-values",
-      "next_step": "Control the infinite forward expansion at y (x y).",
+      "next_step": "C124 treats infinite forward expansion under a single-exit test.",
       "depends_on": [
         "C121",
         "A240",
@@ -7583,6 +7585,185 @@
       ],
       "reviews": [
         "reviews/sole-raw-values.md"
+      ]
+    },
+    {
+      "id": "A243",
+      "title": "Cut an infinite family of equations at a single constant",
+      "status": "completed",
+      "path": "research/approaches/A243.md",
+      "owner": "Codex TLCA-7-infinite-stack",
+      "next_step": "Find a cut when more than one exceptional pair occurs.",
+      "depends_on": [
+        "C123"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-infinite-stack.md"
+      ],
+      "reviews": [
+        "reviews/sole-infinite-stack.md"
+      ]
+    },
+    {
+      "id": "A244",
+      "title": "Check the single exit and all cases of higher weight",
+      "status": "completed",
+      "path": "research/approaches/A244.md",
+      "owner": "Codex TLCA-7-infinite-reader",
+      "next_step": "Retain the height tie-break and all three cases for the second index.",
+      "depends_on": [
+        "A243"
+      ],
+      "evidence": [
+        "reviews/sole-infinite-stack.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A245",
+      "title": "Remove unneeded ground equations by tracking occurrence depth",
+      "status": "completed",
+      "path": "research/approaches/A245.md",
+      "owner": "Codex TLCA-7-exit-lean",
+      "next_step": "Distinguish conservativity from finite computability.",
+      "depends_on": [
+        "A243"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SingleExit.lean"
+      ],
+      "reviews": [
+        "reviews/single-exit.md"
+      ]
+    },
+    {
+      "id": "A246",
+      "title": "Audit the formal single-exit statement and its assumptions",
+      "status": "completed",
+      "path": "research/approaches/A246.md",
+      "owner": "Codex TLCA-7-exit-review",
+      "next_step": "Preserve all four hypotheses in applications.",
+      "depends_on": [
+        "A243",
+        "A245"
+      ],
+      "evidence": [
+        "reviews/single-exit.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A247",
+      "title": "Write a finite test for an infinite family of stack equations",
+      "status": "completed",
+      "path": "research/approaches/A247.md",
+      "owner": "Codex TLCA-7-exit-paper",
+      "next_step": "Check any stronger test independently.",
+      "depends_on": [
+        "A240",
+        "A243",
+        "A245",
+        "C121"
+      ],
+      "evidence": [
+        "paper/equations.tex",
+        "output/pdf/equations.pdf"
+      ],
+      "reviews": [
+        "reviews/equations-paper.md",
+        "reviews/equations-publication.md"
+      ]
+    },
+    {
+      "id": "A248",
+      "title": "Read the ground equation paper from the original questions",
+      "status": "completed",
+      "path": "research/approaches/A248.md",
+      "owner": "Codex TLCA-7-equations-reader",
+      "next_step": "Keep the finite proof and full transfer explicit.",
+      "depends_on": [
+        "A247"
+      ],
+      "evidence": [
+        "reviews/equations-paper.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A249",
+      "title": "Integrate and replay the single-exit argument",
+      "status": "completed",
+      "path": "research/approaches/A249.md",
+      "owner": "Codex TLCA-7-exit-release",
+      "next_step": "Issue 361 records the main release, CI and public readback.",
+      "depends_on": [
+        "A242",
+        "A243",
+        "A244",
+        "A245",
+        "A246",
+        "A247",
+        "A248"
+      ],
+      "evidence": [
+        "paper/equations.tex",
+        "output/pdf/equations.pdf",
+        "results/exit-check.json",
+        "reviews/equations-publication.md",
+        "formal/FrontierResearch/SingleExit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/single-exit.md",
+        "reviews/equations-paper.md",
+        "reviews/equations-publication.md"
+      ]
+    },
+    {
+      "id": "C124",
+      "title": "A decision with infinitely many reachable stack equations",
+      "status": "established",
+      "path": "research/claims/C124.md",
+      "owner": "Codex TLCA-7-infinite-stack",
+      "next_step": "Test an earlier cut in the two-exit case.",
+      "depends_on": [
+        "C121",
+        "C123",
+        "A243",
+        "A244",
+        "A247",
+        "A248"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-infinite-stack.md",
+        "research/approaches/A243.md",
+        "paper/equations.tex",
+        "output/pdf/equations.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-infinite-stack.md",
+        "reviews/equations-paper.md"
+      ]
+    },
+    {
+      "id": "C125",
+      "title": "Only the inside rules are needed at a single exit",
+      "status": "established",
+      "path": "research/claims/C125.md",
+      "owner": "Codex TLCA-7-exit-lean",
+      "next_step": "Try a finite region with more than one exit.",
+      "depends_on": [
+        "A245",
+        "A246",
+        "A249"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SingleExit.lean",
+        "results/exit-check.json",
+        "research/approaches/A245.md"
+      ],
+      "reviews": [
+        "reviews/single-exit.md"
       ]
     }
   ]

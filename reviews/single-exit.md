@@ -1,0 +1,13 @@
+# Independent Lean reading of the restriction theorem
+
+14 December 2026 · [issue 358](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/358) · [reviewed module](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/cd53b857f71d592c3c005443f1ac8a8c6fd86b5d/formal/FrontierResearch/SingleExit.lean)
+
+A separate read-only Codex reviewer compared [A245](../research/approaches/A245.md) with the [ordinary proof](../notes/2026-12-14-sole-infinite-stack.md) and the focused axiom output. Verdict **PASS** for the stated restriction theorem.
+
+* [Equal](../formal/FrontierResearch/SingleExit.lean#L18) is finite inductive congruence under a binary constructor. In [Compare.trans](../formal/FrontierResearch/SingleExit.lean#L43), opening the same middle marker twice produces the same term. A pair can be compared child by child. This justifies the [equivalence](../formal/FrontierResearch/SingleExit.lean#L65) without assuming termination.
+* [Hit](../formal/FrontierResearch/SingleExit.lean#L84) counts constructor depth, giving zero cost to opening a marker. [Fresh](../formal/FrontierResearch/SingleExit.lean#L101) preserves every exact depth beyond a threshold, which suffices in place of taking the least depth.
+* [Boundary](../formal/FrontierResearch/SingleExit.lean#L131) requires a marker outside the region, guarded and closed retained definitions and unboundedly many reachable numbers outside the region and distinct from the exit. With a finite region the last condition follows from reaching infinitely many distinct markers. Lean permits infinite regions. Only retained definitions need a non-marker root.
+* [Earlier](../formal/FrontierResearch/SingleExit.lean#L137) forces a strictly shorter depth from the exit unless the term is that exit. Strong induction gives [separation](../formal/FrontierResearch/SingleExit.lean#L155). Restricting the finite comparison proves the hard direction of [criterion](../formal/FrontierResearch/SingleExit.lean#L192). The other includes the retained rules.
+* The [example](../formal/FrontierResearch/SingleExit.lean#L198) has an inhabited unbounded boundary. The [positive](../formal/FrontierResearch/SingleExit.lean#L222), [negative](../formal/FrontierResearch/SingleExit.lean#L225) and [failed assumption](../formal/FrontierResearch/SingleExit.lean#L230) cases check distinct implications.
+
+The reader matched all 15 named theorems to 15 reports with no axioms. See the [combined replay](../research/approaches/A249.md) for a separate executable check. No objection remains. The datatype has pairs, atoms and markers. No general constructor signature, product implementation, numerical test, effective procedure or lambda interpretation is asserted by this module.

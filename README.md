@@ -8,7 +8,9 @@
 
 **What changed.** [Lean now checks the simulation](formal/FrontierResearch/PairTape.lean) from any supplied binary Turing table to both two-letter comparisons. The same letter X does two jobs. With T it computes the next state. With itself it repeats the computation. Even [comparing consecutive inputs](research/claims/C082.md) is as hard as the halting problem.
 
-**One fixed binary letter remains open.** The gap is comparing two divergent inputs for [the remaining non-erasing letters](research/questions/Q005.md). The [repeated-argument paper](output/pdf/copies.pdf) gives an ordinary decision proof for every P x y=x (y x … x), with any fixed positive number of x arguments. [Editable LaTeX](paper/copies.tex). After two initial x arguments, [two finite tests](research/claims/C123.md) also allow nested applications. [A separate argument](research/claims/C122.md) handles x (y x y), where the original calculation calls itself. [Lean checks the step from βη conversion to weak joinability](formal/FrontierResearch/SolePrefix.lean#L148) for arbitrary subtrees after y.
+**One fixed binary letter remains open.** The gap is comparing two divergent inputs for [the remaining non-erasing letters](research/questions/Q005.md). The [new working paper](output/pdf/equations.pdf) gives a decision even when a single stack equation leads to infinitely many others. It covers [specific lists of nested arguments](research/claims/C124.md). [Editable LaTeX](paper/equations.tex). Lean verifies the [conversion step](formal/FrontierResearch/SolePrefix.lean#L148) and the [single-exit lemma](formal/FrontierResearch/SingleExit.lean#L192). The value calculation and the algorithm have ordinary proofs.
+
+The [repeated-argument paper](output/pdf/copies.pdf) treats x (y x … x) with any positive number of x arguments. A [separate argument](research/claims/C122.md) handles x (y x y).
 
 The [one-letter paper](output/pdf/sole.pdf) gives three Lean-checked decisions for P x y = (x x) B(x,y). The [latest](formal/FrontierResearch/SoleSiteDecide.lean#L73) bounds height only where an argument can change. The [four-page paper](output/pdf/subterm.pdf) handles [nested calls under two syntax tests](research/claims/C105.md). Lean checks [the key inequality](formal/FrontierResearch/SoleSubterm.lean#L244). The finite search for this class has an ordinary proof.
 
@@ -40,7 +42,7 @@ Use Python 3.12 and Lean with Lake 4.33.1. No external Lean packages are needed.
 python3.12 scripts/check_formal.py
 ```
 
-For a clean run with experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See the [combined receipt](results/prefix-check.json), [replay record](research/approaches/A236.md) and [exact axiom sets](formal/audit.json).
+For a clean run with experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See the [combined receipt](results/exit-check.json), [replay record](research/approaches/A249.md) and [exact axiom sets](formal/audit.json).
 
 ## Papers and build instructions
 
@@ -50,6 +52,7 @@ The main paper gives the result and the two uses of X on page 1. Pages 2–3 pro
 | --- | --- | --- |
 | **Two fixed binary combinators suffice for an undecidable word problem** | [LaTeX](paper/tlca7.tex) | [PDF](output/pdf/tlca7.pdf) |
 | A Turing table on two counters | [LaTeX](paper/minsky-1967.tex) | [PDF](output/pdf/minsky-1967.pdf) |
+| A finite test for an infinite family of stack equations · working paper | [LaTeX](paper/equations.tex) | [PDF](output/pdf/equations.pdf) |
 | A binary combinator that passes back repeated arguments · working paper | [LaTeX](paper/copies.tex) | [PDF](output/pdf/copies.pdf) |
 | Comparing one recursive binary combinator · working paper | [LaTeX](paper/sole.tex) | [PDF](output/pdf/sole.pdf) |
 | When one recursive call need not advance · working paper | [LaTeX](paper/origin.tex) | [PDF](output/pdf/origin.pdf) |
@@ -72,7 +75,7 @@ export SOURCE_DATE_EPOCH=1797120000
 tectonic -Z deterministic-mode -o "$out" paper/tlca7.tex
 ```
 
-For the repeated-argument working paper, use `paper/copies.tex` in the same command. To build all fifteen, replace the last command with `for f in paper/*.tex; do tectonic -Z deterministic-mode -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. See the [earlier publication check](reviews/edge-publication.md), [nested-call readback](reviews/subterm-publication.md), [call theorem readback](reviews/origin-publication.md) and [repeated-argument checks](reviews/copies-publication.md).
+For the stack equations use `paper/equations.tex` in the same command. To build all sixteen, replace the last command with `for f in paper/*.tex; do tectonic -Z deterministic-mode -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. See the [earlier publication check](reviews/edge-publication.md), [nested-call readback](reviews/subterm-publication.md), [call theorem readback](reviews/origin-publication.md), [repeated-argument checks](reviews/copies-publication.md) and [stack equation checks](reviews/equations-publication.md).
 
 ## Research history
 
