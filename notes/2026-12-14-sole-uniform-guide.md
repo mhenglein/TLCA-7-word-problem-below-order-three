@@ -16,11 +16,12 @@ identity. The one-letter question for unrestricted bodies
 [Q005](../research/questions/Q005.md) remains **open**.
 
 **Additional uniform result.**
-For d≥3 and V₁=x the [decision](2026-12-14-sole-uniform-decision.md)
+For **d≥1 and V₁=x** the [decision](2026-12-14-sole-uniform-two.md)
 allows arbitrary remaining slots,
 including x x, y y and simultaneous
 positive ties. It needs no advice.
-See [the review](../reviews/sole-uniform-unary-pump.md)
+See the [two-slot review](../reviews/sole-uniform-two.md)
+and [longer lists](../reviews/sole-uniform-unary-pump.md)
 for the ordinary and Lean scope.
 
 ## Which cases need a new argument?
@@ -292,6 +293,11 @@ This gives a [uniform decision](2026-12-14-sole-uniform-decision.md)
 for V₁=x at d≥3. The earlier counts
 are no longer needed in this family.
 See the [review](../reviews/sole-uniform-unary-pump.md).
+
+At d=2 [one fewer complete block](2026-12-14-sole-uniform-two-ground.md)
+and the [nonstack calculation](2026-12-14-sole-uniform-two.md)
+give the remaining first-slot-x cases.
+See [review](../reviews/sole-uniform-two.md).
 
 Other first arguments with repeated variables and
 bodies outside this y-headed family remain to be treated.

@@ -1080,3 +1080,29 @@ support. They do not test induction
 on all comparisons or compute the
 threshold of a particular input.
 [Output](../../results/sole-uniform-unary-pump.json).
+
+## Two slots including the double prefix
+
+Run `python3 experiments/sole_uniform/two.py`
+for the [two-slot proof](../../notes/2026-12-14-sole-uniform-two.md).
+The symbolic products now return two
+prefixes at n₁ on n₀ and use the special
+D₀ opening. Use every V with two or
+three leaves and two explicit larger
+positive ties, 22 trees. At floor 3
+compare six by six products and layers
+per tree for each specialization.
+There were 792 pairs per specialization,
+22 prefixed I cases and 242 rigid I
+cases. Test F at indices 2,3,4 by
+actual walking. The last stack entry
+was lost in all 66 runs and all 66
+second starts agreed. There were 198
+positive transitions and 352 intermediate
+unary observations. Largest DAG 6,609
+nodes, cap 400,000. The two tuples
+(C,A₀,R,G) were (1,1,1,1) and
+(2,1,1,0). The checks test local
+formulas using the previous evaluators.
+They do not implement comparison on
+all words. [Output](../../results/sole-uniform-two.json).
