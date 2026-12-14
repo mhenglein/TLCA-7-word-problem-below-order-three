@@ -13173,6 +13173,16 @@
       "name": "FrontierResearch.ProofDescent.Example.alias",
       "module": "FrontierResearch.ProofDescent",
       "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ProofDescent.Example.skip",
+      "module": "FrontierResearch.ProofDescent",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ProofDescent.Example.present",
+      "module": "FrontierResearch.ProofDescent",
+      "allowed_axioms": []
     }
   ]
 }

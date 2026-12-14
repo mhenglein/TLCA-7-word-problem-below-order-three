@@ -20,10 +20,10 @@ def Separate (V : View α) (k : Nat) : Prop :=
 
 /-- Every step projects the two sides together. Below k a matching small
     side stays small. A match at k is a return to the starting class.
-    At the end the index is too high to occur on a small term. -/
+    The final index is absent from the small set, which can contain larger indices. -/
 inductive Walk (V : View α) (k : Nat) (s : α) : α → Prop where
   | stop {x : α} (higher : k < V.index x) (inside : V.small (V.index x) x)
-      (outside : ∀ {y}, V.small k y → V.index y < V.index x) : Walk V k s x
+      (outside : ∀ {y}, V.small k y → V.index y ≠ V.index x) : Walk V k s x
   | step {x : α} (bound : V.index x ≤ k) (inside : ∀ {l}, k < l → V.small l x)
       (back : ∀ {y}, V.rel x y → V.index y = k → V.rel x s)
       (next : α → α)
@@ -48,7 +48,7 @@ theorem impossible (higher : ∀ {l}, k < l → Separate V l)
   induction walk generalizing y with
   | stop h inside outside =>
     have f := higher h _ y rfl inside (V.grow h sy) e
-    exact Nat.ne_of_lt (outside sy) f
+    exact outside sy f
   | step bound inside back next project keep _ ih =>
     rcases Nat.lt_or_eq_of_le (below higher bound inside sy e) with lt | eq
     · exact ih (keep e sy lt) (project e)
@@ -105,7 +105,7 @@ theorem twoSteps (s : Nat × Bool) : Walk counter s.1 s s := by
     (fun _ _ => rfl) jump (fun h => congrArg (· + 2) h)
     (fun _ _ h => Nat.succ_le_succ h) ?_
   exact .stop (Nat.lt_succ_of_lt (Nat.lt_succ_self _)) (Nat.le_succ _)
-    (fun h => Nat.succ_le_succ h)
+    (fun h => Nat.ne_of_lt (Nat.succ_le_succ h))
 
 theorem useDescent (k c : Nat) : Separate counter k := by
   refine descent (c := c) (b := 0) ?_ ?_ (Nat.zero_le k)
@@ -133,6 +133,30 @@ theorem alias : collapse.rel 2 1 ∧ ¬ Walk collapse 2 2 2 := by
     fun {l} h _ _ a _ _ e => (e l h).mp a
   exact ⟨eq, fun w => impossible above ⟨1, eq, Nat.le_succ 1, Nat.lt_succ_self 1⟩
     w (y := 1) (Nat.le_succ 1) eq⟩
+
+/-- The small set at k also admits 4. At k = 2 the walk can end at 3. -/
+def gap : View Nat where
+  index n := n
+  small k n := n ≤ k ∨ n = 4
+  grow h a := a.imp_left (fun b => Nat.le_trans b (Nat.le_of_lt h))
+  rel := Eq
+  flip := Eq.symm
+  chain := Eq.trans
+
+theorem skip : Walk gap 2 2 2 ∧ gap.small 2 4 ∧ 3 < gap.index 4 := by
+  refine ⟨?_, Or.inr rfl, Nat.lt_succ_self _⟩
+  refine .step (Nat.le_refl _) (fun h => Or.inl (Nat.le_of_lt h))
+    (fun _ _ => rfl) Nat.succ (fun e => congrArg Nat.succ e)
+    (fun _ _ h => Or.inl h) ?_
+  refine .stop (Nat.lt_succ_self 2) (Or.inl (Nat.le_refl _)) ?_
+  intro y sy e
+  change y = 3 at e
+  subst y
+  exact sy.elim (Nat.not_succ_le_self 2) (Nat.ne_of_lt (Nat.lt_succ_self 3))
+
+/-- An endpoint already admitted at level 3 cannot be used in the same way. -/
+theorem present : gap.small 3 4 ∧ ¬ (∀ y, gap.small 3 y → gap.index y ≠ 4) := by
+  exact ⟨Or.inr rfl, fun h => h 4 (Or.inr rfl) rfl⟩
 
 end Example
 end FrontierResearch.ProofDescent
