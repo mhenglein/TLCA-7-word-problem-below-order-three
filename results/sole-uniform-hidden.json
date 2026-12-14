@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "delays": 1032,
+    "distance_expansions": 12725,
+    "fixed": 55,
+    "highest_contact_cost": 9,
+    "largest_DAG": 234201,
+    "lists": 86,
+    "modified_block_bounds": 516,
+    "positive_groups": 344,
+    "residuals": 1326,
+    "short_contacts": 172,
+    "swapping": 31,
+    "ties": 12,
+    "ties_without_visible_x": 6
+  },
+  "python": "3.12.4",
+  "sources": {
+    "check.py": "651275064c3e96832b029b032879ea29a7056d797080bcdfccb61a624af24c8b",
+    "hidden.py": "c7fc356d1bfbc6894b0eac7e585834b65c77a740e4ba619f14662e39871f4a2a",
+    "local.py": "6d7611bf3c518824c81fdac04022f7fb47e704a16503ce9ee7b09ad33749c001",
+    "mixed.py": "f335c546b15586fcdc4ff9652b957f0b1c8d89b56e212b2bccb36ca96dbfce6a"
+  }
+}

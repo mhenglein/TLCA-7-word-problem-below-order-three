@@ -164,3 +164,41 @@ no rise in either argument. The largest DAG had 114,641
 nodes. These computations test the product, records, support
 and length calculations. They do not search for all paths
 or prove separation at any simultaneous increase.
+
+## Hidden contacts
+
+Run `python3 experiments/sole_uniform/hidden.py` for the
+[side-branch proof](../../notes/2026-12-14-sole-uniform-hidden.md).
+The [output](../../results/sole-uniform-hidden.json) gives
+source hashes and interpreter version. Take each nonleaf V₁
+of up to four leaves with V₂ from x y, y x, (y (y x)) y,
+retaining lists with both orientations. Add fourteen longer
+lists from seven choices of the left path in V₁, both with
+and without a visible x. The numerical test uses the actual
+maxima on the whole argument. Some short controls have R=0.
+
+* At each of four positive assignments a,b=1,2 compare the
+  route computed on the product DAG to the length predicted
+  by the syntactic list of labels and gaps and the bottom
+  orientation.
+* Use K(17,31) as inert hole and t=1,2. Breadth-first search
+  at W_t gives the contact cost. Strip nonstack prefixes
+  at zero cost. Explore both children without pruning by
+  μ, availability of a record or the expected indices.
+  The search must find a stack within H(d(t+1)+1).
+  Test W_t with p=0,1,2 prefixes on the argument up to
+  one step less than that shortest cost. Test both mixed
+  orders with n_{t+1} and the same prefixed argument
+  through that cost. A shorter contact or a stack at the
+  forbidden depth is a failure. Test μ on each block and
+  the lower bound on its nonempty residuals.
+
+The run covered 86 lists including 12 positive ties, 6
+without a visible x. It passed 344 positive groups, 172
+contacts, 516 block comparisons, 1,326 residuals and 1,032
+delays, with 12,725 distance expansions. Peak DAG size
+was 234,201. The maximum contact cost was 9. The state cap
+is 50,000 per search with the unchanged 400,000 DAG cap
+per letter. A trial with t through 3 and both t+1 and t+2
+for the delays hit the DAG cap at (x (x (x y)), y x).
+That wider trial is inconclusive.
