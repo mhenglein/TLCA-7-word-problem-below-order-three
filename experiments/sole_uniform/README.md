@@ -1896,3 +1896,60 @@ is no random seed.
   inconclusive. All checks are
   bounded and use indices below
   the sufficient thresholds.
+
+## Two right choices
+
+From the repository root run
+
+```sh
+python3 experiments/sole_uniform/wrap.py
+```
+
+[Source](wrap.py) · [output](../../results/sole-uniform-wrap.json)
+· [proof](../../notes/2026-12-14-sole-uniform-wrap.md)
+· [review](../../reviews/sole-uniform-wrap.md).
+
+Take both orders of the halves
+of special(e,e,e,e) at e=1,2,4.
+For cases satisfying (2), use
+the three placements in instances()
+with zero through two extra y
+arguments, the two B choices
+and four alternatives for t.
+Remove duplicates. Also take the
+six paired cases of part 2 §3.
+No random seed. Use delayed
+products with ground limits 500
+and whole products.
+
+* For i=1,3,7 in unpaired cases
+  check the actual ends after
+  2(i+9) right choices at stack
+  and prefix delays of i+9 layers.
+  Read block i with every minimum
+  path and separately branch over
+  exposed children to depth six
+  through the minimum cost, as
+  in the literal final y test.
+* At index i+30 build an E or U
+  opening and use its right child
+  as an adversarial input to
+  the competing layer. Include
+  level i, low U₀ and a rigid
+  first argument with one more
+  layer on the right. Test all
+  spine positions by FF, then
+  L^t F and L^d if needed.
+  Compare the actual sorts,
+  inert leaf and counts, stopping
+  at the first difference.
+  Missing witnesses are UNKNOWN.
+* In paired cases use i=4,17,63.
+  Require **literal identity**
+  with the opening at the first
+  product of the last layer
+  and also inside a low U₀
+  in the unary test. All actual
+  children are obtained from the
+  product implementations.
+  No asymptotic cutoff is run.

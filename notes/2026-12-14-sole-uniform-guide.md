@@ -217,6 +217,16 @@ checks the numerical bound under
 transition and reading hypotheses.
 See [review](../reviews/sole-uniform-duo.md).
 
+**Two right choices.**
+[An application B y in the last slot](2026-12-14-sole-uniform-wrap.md)
+also works under three finite
+syntax tests. A [counterexample](2026-12-14-sole-uniform-wrap-marks.md#3-a-counterexample-without-2)
+shows why a direct extension
+of the intermediate exclusion
+fails. [Lean](SoleUniformWrap.lean)
+checks that collision under
+the product laws. See [review](../reviews/sole-uniform-wrap.md).
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)
