@@ -1012,7 +1012,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A252: Use a marker address to distinguish many exits](../research/approaches/A252.md) (completed)
   - Owner: Codex TLCA-7-route
-  - Next: Check the case of a maximal record hidden behind a smaller one.
+  - Next: A257 reaches maximal markers hidden behind other ones.
 
 - [A253: Check the address lemma and left-spine positions](../research/approaches/A253.md) (completed)
   - Owner: Codex TLCA-7-route-reader
@@ -1029,6 +1029,30 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A256: Combine the stack arguments and verify many exits](../research/approaches/A256.md) (completed)
   - Owner: Codex TLCA-7-routes-release
   - Next: Issue 368 records the publication checks, SHA and CI.
+
+- [A257: Reach a hidden large record before the next increase](../research/approaches/A257.md) (completed)
+  - Owner: Codex TLCA-7-hidden
+  - Next: Test the role of each forbidden subtree separately.
+
+- [A258: Test the positions of blocks on a left spine](../research/approaches/A258.md) (completed)
+  - Owner: Codex TLCA-7-align-reader
+  - Next: Retain the lower bound on the length of an aligned run.
+
+- [A259: Check the two depth estimates and the last visit](../research/approaches/A259.md) (completed)
+  - Owner: Codex TLCA-7-cost-reader
+  - Next: Keep the bound for markers below the end of a walk.
+
+- [A260: Extend the stack paper to every list passing the subtree exclusions](../research/approaches/A260.md) (completed)
+  - Owner: Codex TLCA-7-extended
+  - Next: Preserve the short proof and both cost estimates.
+
+- [A261: Reconstruct the appendix from the paper alone](../research/approaches/A261.md) (completed)
+  - Owner: Codex TLCA-7-extended-reader
+  - Next: Preserve the distinction between full conversion and the abstract criterion.
+
+- [A262: Integrate the unrestricted record argument and verify the paper](../research/approaches/A262.md) (completed)
+  - Owner: Codex TLCA-7-hidden-release
+  - Next: Issue 374 records the revision and public readback.
 
 ## Claims
 
@@ -1538,11 +1562,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C127: Sufficient tests for arbitrarily large jumps](../research/claims/C127.md) (established)
   - Owner: Codex TLCA-7-route
-  - Next: Handle a maximal record that is not first.
+  - Next: C129 removes the two route tests.
 
 - [C128: Restricting finite congruence at several exits](../research/claims/C128.md) (established)
   - Owner: Codex TLCA-7-routes-lean
   - Next: Construct appropriate routes for other systems.
+
+- [C129: A uniform decision using only the three subtree exclusions](../research/claims/C129.md) (established)
+  - Owner: Codex TLCA-7-hidden
+  - Next: Determine how to handle a repeated argument inside a tail.
 
 ## Experiments
 
