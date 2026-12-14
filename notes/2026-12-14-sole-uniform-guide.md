@@ -164,5 +164,10 @@ operators on the selected paths are numerical and the
 specified alignments fail. It uses [a right-turn bound](2026-12-14-sole-uniform-inherit.md)
 to identify the parameter at intermediate matches.
 See the [spacing review](../reviews/sole-uniform-spacing.md).
+For C>0 the [suffix test](2026-12-14-sole-uniform-suffix.md)
+requires disagreement only with a whole list ending
+at the later label. That list can actually agree
+even when the right children distinguish the paths.
+See the [review](../reviews/sole-uniform-suffix.md).
 Other first arguments with repeated variables and
 bodies outside this y-headed family remain to be treated.

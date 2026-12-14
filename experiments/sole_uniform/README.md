@@ -564,3 +564,49 @@ eager run remains UNKNOWN. The delayed version
 covers the selected paths at index 5 within the
 same cap. No equality verdict follows merely from
 a gate failing or from a path reaching its target.
+
+## Forced direction words
+
+Run `python3 experiments/sole_uniform/suffix.py`. See
+[the proof](../../notes/2026-12-14-sole-uniform-suffix.md)
+and [output](../../results/sole-uniform-suffix.json).
+Use the preceding examples with C>0 and both
+syntax selections, and 108 variants of the
+example with a common list. For q=i−j=1,2,3,
+R=1,2 and G=0 take V₂ with 0,1,2 large operators
+and with or without an initial append. Form the
+corresponding E chain in V₅, with an optional
+extra large operator preceding the common
+suffix. Also perturb the final spacing by one.
+
+The delayed evaluator at i=5,15,22 checks
+the actual endpoints, the absence of K
+before the terminal after the source and the
+choice at each unary step by literal comparison
+of the left child to K(53,59). This literal test
+does not check equality of arbitrary parameters.
+When there is no allowed V₂ selection, stop at
+the first K after F_i on the ground left walk,
+with a limit of 5,000 steps. All such walks
+reached the first literal within this limit.
+
+Of 239 letters, 98 lack a V₂ selection, 69
+have unequal lists and 72 have exact suffix
+agreement. The list test adds 39 passing
+cases to the previous test. All 846 pairs
+of walks reached the prescribed terminals.
+In the 432 comparisons with identical suffix
+directions the inspected right children
+differed by stack status in every case.
+Peak DAG size was 46,497. These are bounded
+controls on the paths, with the same product
+definitions as in the spacing check.
+
+The initial test inadvertently excluded the
+starting K itself. The first sibling check
+also required every V₅ to give a **prefixed**
+nonstack at F. At q=2 without the extra
+operator the result can be rigid. There
+were 144 rigid siblings in total. The test
+requires a positive prefix only at outer y,
+which includes the example in the proof.
