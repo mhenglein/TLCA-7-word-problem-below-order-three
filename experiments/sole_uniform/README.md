@@ -1041,3 +1041,42 @@ using the earlier evaluator. They
 do not decide a success set or test
 the eventual separation threshold.
 [Output](../../results/sole-uniform-ground-pump.json).
+
+## Two ceilings in unary comparisons
+
+Run `python3 experiments/sole_uniform/unary_pump.py`
+for [the separate ceiling](../../notes/2026-12-14-sole-uniform-passive.md).
+Use the same seven letters. Specialize
+at floors 3 and 2 with ordinary
+ceilings 4 and 3 respectively and
+separate ceiling 1. Take offsets 0,1,2
+and the nine operands in the script.
+These include active and inactive
+markers and two ordinary requests whose
+index does **not** move under substitution.
+
+There were 28 active and 14 inactive
+W tests and 42 checks of the last Z in
+the body, including when W is inactive.
+There were 14 inactive zero requests.
+For the 182 other symbolic children
+test the ordinary label bounds, then
+compare both exposures in the two
+specializations, 364 comparisons.
+There were 322 checks of the projected
+endpoint in the ordinary nonstack case.
+The root checker enforces the ceilings.
+The intermediate `walk` operations
+test the actual endpoint formulas
+independently of activation. The two
+unchanged ordinary indices on each
+letter gave 14 examples where lowering
+the prefix alone does not transfer
+an opening. Largest ground DAG 129,394
+nodes, symbolic 937, cap 400,000.
+Finite tests only, using the existing
+products and separate scans of literal
+support. They do not test induction
+on all comparisons or compute the
+threshold of a particular input.
+[Output](../../results/sole-uniform-unary-pump.json).

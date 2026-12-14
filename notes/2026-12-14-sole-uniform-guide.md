@@ -1,4 +1,4 @@
-# A uniform decision when every bottom pair is mixed
+# Uniform one-letter decisions, including equal growth
 
 14 December 2026 · [issue 432](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/432) · [issue 236](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/236) · local research branch from `fe1539aa4405fe7c7e1d8f8b31512c0a38d83f8c`
 
@@ -15,18 +15,13 @@ normalization assumption. At d=0 the letter η-reduces to the
 identity. The one-letter question for unrestricted bodies
 [Q005](../research/questions/Q005.md) remains **open**.
 
-**Additional fixed-letter result.**
-For d≥3 and V₁=x the [per-letter decision](2026-12-14-sole-uniform-per-letter.md)
-allows all remaining slots, including x x,
-y y and simultaneous positive ties.
-A [uniform ground cut](2026-12-14-sole-uniform-ground-pump.md)
-leaves one [bounded unary count](2026-12-14-sole-uniform-per-letter.md#1-a-single-count-over-all-ground-restrictions)
-for each such letter. It counts
-positive answers to an effective list of
-questions about the letter. No uniform
-method for obtaining the count is known.
-The mixed-pair decision above is
-independent of this count.
+**Additional uniform result.**
+For d≥3 and V₁=x the [decision](2026-12-14-sole-uniform-decision.md)
+allows arbitrary remaining slots,
+including x x, y y and simultaneous
+positive ties. It needs no advice.
+See [the review](../reviews/sole-uniform-unary-pump.md)
+for the ordinary and Lean scope.
 
 ## Which cases need a new argument?
 
@@ -283,6 +278,20 @@ remove the ground contribution completely.
 With the same hypotheses the remaining
 count is at most 16(h+d+3). See the
 [review](../reviews/sole-uniform-ground-pump.md).
+
+### Eliminating the last count
+
+An ordinary U or Z can still increase
+on an argument containing a large
+substituted prefix. Give that prefix
+[a separate ceiling](2026-12-14-sole-uniform-passive.md).
+The [rank comparison](2026-12-14-sole-uniform-unary-rank.md)
+and [retention argument](2026-12-14-sole-uniform-unary-move.md)
+remove the remaining unary count.
+This gives a [uniform decision](2026-12-14-sole-uniform-decision.md)
+for V₁=x at d≥3. The earlier counts
+are no longer needed in this family.
+See the [review](../reviews/sole-uniform-unary-pump.md).
 
 Other first arguments with repeated variables and
 bodies outside this y-headed family remain to be treated.
