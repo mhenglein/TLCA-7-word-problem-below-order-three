@@ -1069,21 +1069,27 @@ This contradicts the endpoint and proves the induction. Each
 finite equality proof survives for some $c$, so the assertion
 also holds for full congruence.
 
-Choose $k$ above all input indices and $h+2$. Allow constants
-through $b=k+D-1$ and mark $F_k,\ldots,F_b$. For $k\le l\le b$
-we have $T_k\subseteq T_l$, giving exactly the exceptional
-constant property. Every nonstack reaches an exception. As
-on page 7 follow left to $F_1$, stopping at any earlier
-exception. Follow retained occurrences from $F_i$ to $F_{i+D}$
-until the first index at least $k$, which is at most $b$.
-No other constant need be opened on these individual paths.
+Fix $k\ge h+13$ above the input indices. Allow $K$ through
+$b=k+D-1$ and mark $F_k,\ldots,F_b$. Since
+$T_k\subseteq T_l$ for $l\ge k$, separation at each marked
+$l$ gives Lemma~\ref{kcut} on $T_k$. Page 18 bounds
+\emph{every} record. Hence all unmarked constant rules stay
+in $T_k$, even with extra $Y$ records. Unary rules add no
+constants. From any nonstack follow left as on page 7 to $F_1$,
+stopping at an earlier exception. Follow retained copies from
+$F_i$ to $F_{i+D}$ until the first index at least $k$, at
+most $b$. No other constant is opened on these last paths.
+This gives the distance and length arguments of Sections 5--6.
 
-This supplies the entire constant hypothesis for the distance
-calculation. The path in Appendix B uses only the presence of
-the displayed occurrence and the numerical bound on all rises.
-Apply Lemma~\ref{descent} with the newly chosen constants and
-the original unary rules. Its ceiling is independent of the
-one just used. Section 7 gives the decision.
+Now choose a \emph{separate} $k_0>h+4$ with
+$\lambda(k_0)>(d+1)h$, above all $Z$ indices in the inputs
+and unmarked constant definitions. For $m\ge k_0$ restrict
+$T_k$ to $Z$ indices through $m+D-1$ to obtain $S_m$.
+Unmarked constant definitions lie inside, and
+Lemma~\ref{bound} bounds unary rises regardless of the other
+records. Appendix B uses just that bound and the displayed
+occurrence. Apply Lemma~\ref{descent} with its own proof
+ceiling and Section 7 with $n=k_0+D-1$ and $j_0$ as on page 8.
 \end{proof}
 
 \paragraph{Verification and limit.}
