@@ -12811,6 +12811,81 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.SingleExit.Compare.symm",
+      "module": "FrontierResearch.SingleExit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SingleExit.Compare.trans",
+      "module": "FrontierResearch.SingleExit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SingleExit.compare_iff",
+      "module": "FrontierResearch.SingleExit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SingleExit.unfoldHit",
+      "module": "FrontierResearch.SingleExit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SingleExit.fresh",
+      "module": "FrontierResearch.SingleExit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SingleExit.earlier",
+      "module": "FrontierResearch.SingleExit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SingleExit.separate",
+      "module": "FrontierResearch.SingleExit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SingleExit.restrict",
+      "module": "FrontierResearch.SingleExit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SingleExit.includeRules",
+      "module": "FrontierResearch.SingleExit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SingleExit.criterion",
+      "module": "FrontierResearch.SingleExit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SingleExit.Example.along",
+      "module": "FrontierResearch.SingleExit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SingleExit.Example.valid",
+      "module": "FrontierResearch.SingleExit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SingleExit.Example.yes",
+      "module": "FrontierResearch.SingleExit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SingleExit.Example.no",
+      "module": "FrontierResearch.SingleExit",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SingleExit.Example.fails",
+      "module": "FrontierResearch.SingleExit",
+      "allowed_axioms": []
     }
   ]
 }

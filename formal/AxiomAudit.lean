@@ -107,6 +107,7 @@ import FrontierResearch.CostTransfer
 import FrontierResearch.SoleSubterm
 import FrontierResearch.SoleOrigin
 import FrontierResearch.SolePrefix
+import FrontierResearch.SingleExit
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -1922,3 +1923,19 @@ import FrontierResearch.SolePrefix
 #print axioms FrontierResearch.SolePrefix.Example.noR
 #print axioms FrontierResearch.SolePrefix.Example.noS
 #print axioms FrontierResearch.SolePrefix.Example.no
+
+#print axioms FrontierResearch.SingleExit.Compare.symm
+#print axioms FrontierResearch.SingleExit.Compare.trans
+#print axioms FrontierResearch.SingleExit.compare_iff
+#print axioms FrontierResearch.SingleExit.unfoldHit
+#print axioms FrontierResearch.SingleExit.fresh
+#print axioms FrontierResearch.SingleExit.earlier
+#print axioms FrontierResearch.SingleExit.separate
+#print axioms FrontierResearch.SingleExit.restrict
+#print axioms FrontierResearch.SingleExit.includeRules
+#print axioms FrontierResearch.SingleExit.criterion
+#print axioms FrontierResearch.SingleExit.Example.along
+#print axioms FrontierResearch.SingleExit.Example.valid
+#print axioms FrontierResearch.SingleExit.Example.yes
+#print axioms FrontierResearch.SingleExit.Example.no
+#print axioms FrontierResearch.SingleExit.Example.fails
