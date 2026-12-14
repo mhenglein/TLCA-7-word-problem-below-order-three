@@ -962,6 +962,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-self-release
   - Next: Issue 351 records the release checks and readback.
 
+- [A240: Reduce recursive stack products to ground equations](../research/approaches/A240.md) (completed)
+  - Owner: Codex TLCA-7-raw-values
+  - Next: Study infinite forward closure.
+
+- [A241: Check totality and both directions for stack equations](../research/approaches/A241.md) (completed)
+  - Owner: Codex TLCA-7-raw-reader
+  - Next: Check the numerical test.
+
+- [A242: Integrate the finite ground equation test](../research/approaches/A242.md) (completed)
+  - Owner: Codex TLCA-7-raw-release
+  - Next: Issue 354 has the SHA and public readback.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -1451,6 +1463,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C122: A decision for the circular case x (y x y)](../research/claims/C122.md) (established)
   - Owner: Codex TLCA-7-self-product
   - Next: Decide more lists containing nontrivial application trees.
+
+- [C123: Nested arguments after two copies](../research/claims/C123.md) (established)
+  - Owner: Codex TLCA-7-raw-values
+  - Next: Control the infinite forward expansion at y (x y).
 
 ## Experiments
 

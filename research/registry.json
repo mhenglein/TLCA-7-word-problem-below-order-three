@@ -4432,7 +4432,8 @@
         "research/claims/C119.md",
         "research/claims/C120.md",
         "research/claims/C121.md",
-        "research/claims/C122.md"
+        "research/claims/C122.md",
+        "research/claims/C123.md"
       ],
       "reviews": []
     },
@@ -7509,6 +7510,79 @@
       ],
       "reviews": [
         "reviews/sole-self-product.md"
+      ]
+    },
+    {
+      "id": "A240",
+      "title": "Reduce recursive stack products to ground equations",
+      "status": "completed",
+      "path": "research/approaches/A240.md",
+      "owner": "Codex TLCA-7-raw-values",
+      "next_step": "Study infinite forward closure.",
+      "depends_on": [
+        "C120",
+        "C121"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-raw-values.md"
+      ],
+      "reviews": [
+        "reviews/sole-raw-values.md"
+      ]
+    },
+    {
+      "id": "A241",
+      "title": "Check totality and both directions for stack equations",
+      "status": "completed",
+      "path": "research/approaches/A241.md",
+      "owner": "Codex TLCA-7-raw-reader",
+      "next_step": "Check the numerical test.",
+      "depends_on": [
+        "A240"
+      ],
+      "evidence": [
+        "reviews/sole-raw-values.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A242",
+      "title": "Integrate the finite ground equation test",
+      "status": "completed",
+      "path": "research/approaches/A242.md",
+      "owner": "Codex TLCA-7-raw-release",
+      "next_step": "Issue 354 has the SHA and public readback.",
+      "depends_on": [
+        "A239",
+        "A240",
+        "A241"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-raw-values.md",
+        "results/prefix-check.json"
+      ],
+      "reviews": [
+        "reviews/sole-raw-values.md"
+      ]
+    },
+    {
+      "id": "C123",
+      "title": "Nested arguments after two copies",
+      "status": "established",
+      "path": "research/claims/C123.md",
+      "owner": "Codex TLCA-7-raw-values",
+      "next_step": "Control the infinite forward expansion at y (x y).",
+      "depends_on": [
+        "C121",
+        "A240",
+        "A241"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-raw-values.md",
+        "research/approaches/A240.md"
+      ],
+      "reviews": [
+        "reviews/sole-raw-values.md"
       ]
     }
   ]
