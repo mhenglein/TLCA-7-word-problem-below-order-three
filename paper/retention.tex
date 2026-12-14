@@ -144,7 +144,8 @@ can only match itself under $\sim$. Define two projections.
 Fix stacks and inert constants, remove one prefix on nonstacks
 and otherwise take the respective child of $J$ after opening
 the root once if needed. They preserve $\sim$, since a common
-reduct retaining an active name can itself be opened.
+reduct retaining an active name can itself be opened. With
+all rules the same argument gives the full projections.
 
 \begin{lemma}[Retention]\label{retain}
 Suppose $U\approx V$ and $U\sim u$, $V\sim v$ with $u,v\in S_b$.
@@ -201,8 +202,9 @@ missing representative on every branch still needed.
 Use $\sim$ throughout. Keep the finite set of constants through
 $c$ and the inert literals in their definitions. Every nonstack
 over this set has a path by projections to an inert constant.
-Strip prefixes and follow left children to a literal constant.
-By \source{7}{page 7}, at positive second index the next constant
+Strip prefixes. Left children of $J$ and parameters of unary
+names are rigid proper subterms. Following them must therefore
+reach a literal constant. By \source{7}{page 7}, at positive second index the next constant
 has smaller index sum. From $F_i$ with $i>1$ three transitions
 reach $K(i-1,i-2)$. Unless already stopped we thus reach $F_1$.
 In the opening at $F_i$, even for $i=1$, the chosen occurrence
