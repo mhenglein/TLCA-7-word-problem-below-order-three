@@ -45,3 +45,62 @@ numbers of prefixes.
    applications, the critical implication
    and any computations. Timer or fuel
    exhaustion gives no negative verdict.
+
+## Further test after the finite observation proof
+
+A ground proof may contain unbounded numbers
+of exposures even at a fixed input. Try to
+reflect the **actual common reduct** after
+grounding h₀ to n_N using a symbolic stack
+h_c at each N+c. Represent stripped high
+products by R_c(v), without opening past
+c=0. Check the following dependencies.
+
+* A bound B on ordinary stacks and K,Q
+  indices suffices until entering a pure
+  ground part. Detect pure growth across
+  an intermediate finite interval by the
+  first observation of B+1 in a long run.
+  This should work even with arbitrarily
+  many left steps before the first high
+  subterm and unrestricted other labels.
+* Lift a finite common reduct using that
+  exclusion and cancellation at the R
+  roots. Recheck the nonstack case with
+  unbounded prefixes, high-on-high products
+  with unbounded shifts, and surviving
+  unary roots on a projected path.
+* Reflect from symbolic stacks to formal
+  words. Only the prefixed R and specified
+  contexts of R encode ordinary words. Do
+  not decode an arbitrary common reduct
+  pointwise. Recover a common reduct for
+  the required pairs of children and induct
+  on its size. Check possible ambiguity
+  at a second product, including high vs
+  zero, and the reduction under an R.
+
+If valid this gives exact reflection on the
+ground independently of the tie. It would
+still leave the decision on open words and
+the application to the tie to be justified.
+
+## Validation for the lift
+
+Check the missing-index and intermediate
+range argument separately in Lean with
+left observations, intervals of excluded
+zeros and the fixed-K test as hypotheses.
+Use it with a common-reduct induction on
+abstract projection obligations. Check
+precisely which local implications remain
+to be proved outside Lean.
+
+Compare a direct symbolic product evaluator
+with the earlier ground one at several
+small substitutions. Test raw offsets and
+prefixes beyond the baseline, including
+the ambiguous last product and both stack
+orientations. Check the claimed paths at
+the products themselves. A bounded check
+does not test all derivations of equality.

@@ -1,12 +1,12 @@
 # TLCA 7 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/ffbb4705d4b8070a101ac210a796f5a4c372cf92) · [Research issue](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/236) · [Previous snapshot](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/c1eab571e3a72febe48153fbb3965a7fe51de088)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/39c7ecc4a3cde24b6dbac8c5f52adf8d7832e1c0) · [Research issue](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/236) · [Previous snapshot](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/302b9ac525346cbd42c80f33309b68baf7f78644)
 
-Main includes the verified work through `b5b915346d5623b54411179ca8f92a75e7e50574` and supersedes the earlier draft for those results. This snapshot uses research revision `b5b915346d5623b54411179ca8f92a75e7e50574` and selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `dbd916e1bdbf80facbcd7d4d7ea10ad329eacee3` and supersedes the earlier draft for those results. This snapshot uses research revision `dbd916e1bdbf80facbcd7d4d7ea10ad329eacee3` and selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-The fixed mirror example defeats every fixed depth of the current inspection. Test whether a sufficiently large input can stand for a fresh variable in the whole run. Check the marker plan before claiming uniform termination.
+Main proves reflection at a sufficiently long rigid prefix in the stated family. Test whether counts of boundary questions yield computable thresholds without an equality oracle. The pumping route is exploratory and the unrestricted one-letter problem remains open.
 
 ## Verification
 
@@ -20,4 +20,4 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-- `notes/2026-12-14-sole-uniform-marker-route.md`
+- `notes/2026-12-14-sole-uniform-pump-route.md`
