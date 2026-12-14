@@ -383,6 +383,16 @@ replacing $a$ by $o(a)$ in any context preserves $D_z$, in either
 direction. Induct over the finite proof.
 \end{proof}
 
+\paragraph{Cutting a walk.}
+If a walk from $t$ reaches a node $a$ and then $z$, its address
+splits as $pq$ at that visit, with $a\approx t|_p$. Conversely,
+at every prefix $p$ of its address the walk visits $t|_p$.
+Indeed, just after the $k$th choice, before any opening there, the
+current term is the restriction to the first $k$ digits. Induct on
+$k$, starting at $t$, using the definition of $o$ at the next choice.
+At the same prefix of a walk from an equal tree the two visited
+nodes are therefore equal modulo $\approx$, even if one was opened.
+
 \begin{lemma}[Several exits]\label{several}
 Let $S$ and $B$ be disjoint sets of markers. Definitions in $S$ use
 only $S\cup B$. Suppose each $e\in B$ is equal to no other term
@@ -428,17 +438,18 @@ observations from a marker starts at a marker of first index at least $v$.
 \begin{proof}
 Its $d$th entry
 is zero followed by $d(v-2)$ entries without a zero. Thus it ends an
-actual $U_0$. A zero earlier in that block would repeat. A zero in
-a short block must be followed within $3d$ places by the end of
-the next $U_0$, unless the sequence enters $E_1$ or the repeating
-$F_0$. Indeed a marker of first index one otherwise goes directly to
-one with first index at least two. This leaves at most two short
-blocks and one $U_0$ before another zero. The final cycle and $E_1$ have
-only numbers $\le L+1$ by the height bound on page 4. Thus
-entering them within $3d$ places precludes ending at $v-2$.
-Since $d(v-2)>3d$, the zero ends $U_0$ as claimed. This fixes
-the start of our string at a marker with first index $i\ge2$.
-At an aligned start with $2\le i<v$ the entry in position $di-1$
+actual $U_0$. A zero earlier in that block would repeat. Suppose instead
+it lies in a short block with $r<d$ places left. Let $\K ab$ be
+the next marker on the left spine. If $a\ge2$, its $U_0$ ends in
+zero $r+d$ places later. If $a=1$ and $b\ge2$, the positive rule
+above gives $d-1$ entries then $\K b0$. Thus another zero occurs
+after $r+(d-1)+d<3d$ places. Both contradict $d(v-2)>3d$.
+For $a=1$ and $b\le1$ the only possibilities are
+$E_1\to F_0\to F_0$ and $F_0\to F_0$. Their numerical entries are
+$\le L+1$ by page 4 and cannot end the run at $v-2$.
+
+Hence the start coincides with the start of a marker with first
+index $i\ge2$. At an aligned start with $2\le i<v$ the entry in position $di-1$
 would have to be $i-1$. Instead it is the last star for $j>0$,
 or the start of $U_0$ at $\K i{i-1}$ for $j=0$. Neither can
 give $i-1$. This excludes every shorter run.
@@ -472,12 +483,15 @@ in which every literal marker is low at $h$.
 \end{lemma}
 \begin{proof}
 Construct an infinite walk avoiding equality to every low marker.
-If a finite tree of the indicated kind equals our starting marker,
-choose a later marker outside the tree whose rule the proof omits.
-Weights on the walk will be unbounded. By Lemma~\ref{address} the same
-address in the tree reaches that marker. Project equality to the
-first literal marker of the tree on this path, before opening it.
-A visited tree would equal a low marker.
+Suppose a finite tree $t$ of low markers equals the initial
+marker $s$. Select a later marker $z$ not literal in $t$ whose rule
+the proof omits. Weights on the walk below are unbounded.
+By Lemma~\ref{address} its address $w$ also reaches $z$ from $t$.
+This walk must open some marker, since child choices alone only
+reach literal subtrees of $t$. Split $w=pq$ just before its first
+opening. Then $t|_p$ is a literal marker of $t$, hence low.
+The chosen walk from $s$ visits $s|_p\approx t|_p$ before its
+next opening, including $p=\epsilon$. This contradicts avoidance.
 
 Start from $\K ij$ of weight $h$ with $j>0$. If $j<h$ then $i=h+1$.
 Follow the left spine to $\K jh$. From $\K ah$ with $a\ge2$
@@ -573,9 +587,14 @@ others have $p+k-2\ge k-1$, $q+k-1\ge k$.
 Thus through the next $\lfloor N/2\rfloor$ transitions $m\ge N/3$,
 excluding every $E$. Each costs at least $N/3$ by the depth bound.
 Since $\lfloor N/2\rfloor N/3>2TN$, strictly fewer can be taken.
-This leaves room for one more transition. Every literal marker in
-the reached tree is the last visited marker or a successor of the
-last one opened, even far from the chosen path.
+This leaves room for one more transition. If no marker was opened the endpoint is $E_r$.
+Otherwise write the walk as a prefix to the last opened marker $a$,
+its opening, then just child choices $p$. The endpoint is the
+literal subtree at $p$ of the definition of $a$. For every literal
+marker at position $q$ in that subtree, the position $pq$ in this
+definition leads to the same marker. This is one successor of $a$,
+independently of the length of $q$. Thus the bounds apply to
+all of them without charging for any unchosen branches.
 
 We verify lowness. The initial $E_r$ goes on its left spine to
 $F_{r-1}$ with $r-1\le h-3$. At any positive weight $\le h-1$
@@ -652,10 +671,17 @@ markers whose definitions the proof omits. By Lemma~\ref{address} the same addre
 equal subtrees at each corresponding child choice. Thus avoidance
 at positive address length transfers, in particular to $t=E_b$.
 
-If $t$ over retained markers and exits equals $E_b$, apply this
-argument to $t$ and $v$. Reaching such a marker forces a first exit. At positive address length, projection would give an
-exit up to equality on the walk from $v$ after the last such visit.
-At length zero $t$ itself is an exit, necessarily $E_b$.
+If $t$ over retained markers and exits equals $E_b$, fix one
+such address $w$ to an external marker from both $t$ and $v$.
+Before opening an exit, every current term from $t$ still uses
+only retained markers and exits. This holds initially, survives
+each child choice and follows for a retained opening by closure.
+Thus a walk ending at the external marker must open an exit.
+Split $w=pq$ just before the first such opening. At this point
+$t|_p$ is that exit, since every opened definition has a $J$ root.
+For $p\ne\epsilon$ the walk from $v$ visits $v|_p\approx t|_p$
+after the last visit, a contradiction. For $p=\epsilon$ the tree
+$t$ itself is an exit, necessarily $E_b$ by pairwise separation.
 
 Thus each exit is equal to no other tree over the retained markers
 and exits. Lemma~\ref{several} therefore applies. Use just the finite retained equations and the congruence
