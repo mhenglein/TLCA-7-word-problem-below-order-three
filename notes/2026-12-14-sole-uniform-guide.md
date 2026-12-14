@@ -147,6 +147,45 @@ counts in the two minimum paths
 suffice even with arbitrary later
 slots. See [review](../reviews/sole-uniform-sibling.md).
 
+**Arbitrary first slot before x.**
+With d≥3, V₁≠x and V₂=x,
+[the run test](2026-12-14-sole-uniform-second-run.md)
+excludes a whole interval of possible
+shifts. This allows arbitrary paired
+trees in two later slots under the
+stated conditions on maximum occurrences,
+including the first slot (x x) (x x)
+from the sibling example. Lean checks
+a conditional bound on the size of
+the observed argument. See the
+[review](../reviews/sole-uniform-second.md).
+
+**Cancelling a long common operator.**
+Suppose d≥3, V₂=x and V₁ is a
+nonleaf containing x. Then
+[(P^g r) s and (P^g r) t](2026-12-14-sole-uniform-terminal.md)
+are convertible exactly when s
+and t are, for all sufficiently
+large g computed from the letter
+alone. Open and divergent words
+are allowed. This also removes
+the reverse d−1 exception of the
+preceding test when m≥f+1 or when
+the operator of V₁ is a right
+comb of x's. See [review](../reviews/sole-uniform-terminal.md).
+
+**An earlier x and a final y.**
+The [two finite bounds](2026-12-14-sole-uniform-spaced.md)
+now give a uniform decision when
+the final slot is y and **any**
+earlier slot is x. Arbitrary trees
+may separate them. The proof uses
+no assumption on either first-return
+table. [Lean](SoleUniformSpaced.lean)
+checks the conditional argument
+excluding two opposing high
+observations. See [review](../reviews/sole-uniform-spaced.md).
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)
