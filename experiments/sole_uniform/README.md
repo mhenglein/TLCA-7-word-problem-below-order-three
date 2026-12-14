@@ -202,3 +202,34 @@ is 50,000 per search with the unchanged 400,000 DAG cap
 per letter. A trial with t through 3 and both t+1 and t+2
 for the delays hit the DAG cap at (x (x (x y)), y x).
 That wider trial is inconclusive.
+
+## One position
+
+Run `python3 experiments/sole_uniform/one.py` for
+[the nonperiodic cases](../../notes/2026-12-14-sole-uniform-one.md).
+[Output](../../results/sole-uniform-one.json) includes the
+interpreter and source hashes. Use all mixed nonleaf V
+through five leaves, excluding the 28 periodic cases in
+this range. Add three noncomb controls, two at positive ties.
+
+* For 167 noncombs compare root contractions by the nine
+  tests on P, P P and (P P) P with proof depth 24. Check
+  K through i=3, j=2, omitting D when appropriate. Count
+  the replacement only on an actual (1,0) record. Check
+  the positive-group prediction at both coordinates positive
+  and the Z length and bound at indices 1,2,3.
+* For the 30 combs use actual right-to-left numerical
+  evaluation up to the first nonstack. Check every
+  positive-left pair i≤7,j≤7 except (1,0) against the
+  table. Follow up to 200 transitions to a repeated vertex
+  with the specified cycle entry or four visits to the
+  specified progression. Test nine root contractions with
+  stack indices 0,1,2 on combs of height at most 3, and
+  the (0,0) contraction at height 4.
+
+The run passed 1,503 noncomb and 142 comb contractions,
+1,435 openings, 668 groups, 501 unary lengths, 825 cycles
+and 825 progressions. Peak DAG size was 40,949. Testing
+the nine contractions on height-four combs too reached
+the 400,000 node cap at x (x (x (x y))). That attempted
+extension is inconclusive.

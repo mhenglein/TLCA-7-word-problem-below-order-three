@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "D": 99,
+    "alias": 68,
+    "comb_contractions": 142,
+    "combs": 30,
+    "contractions": 1503,
+    "finite_cycles": 825,
+    "first_undefined": 1650,
+    "groups": 668,
+    "jumps": 23,
+    "largest_DAG": 40949,
+    "largest_prefix": 5,
+    "noncombs": 167,
+    "openings": 1435,
+    "periodic_excluded": 28,
+    "progressions": 825,
+    "ties": 2,
+    "unary_lengths": 501
+  },
+  "python": "3.12.4",
+  "sources": {
+    "check.py": "651275064c3e96832b029b032879ea29a7056d797080bcdfccb61a624af24c8b",
+    "hidden.py": "c7fc356d1bfbc6894b0eac7e585834b65c77a740e4ba619f14662e39871f4a2a",
+    "local.py": "6d7611bf3c518824c81fdac04022f7fb47e704a16503ce9ee7b09ad33749c001",
+    "mixed.py": "f335c546b15586fcdc4ff9652b957f0b1c8d89b56e212b2bccb36ca96dbfce6a",
+    "one.py": "fe81b4eddb65b3005e2e5c5d6aec5c49af1d9d61aed6a3fc3d62c73da8ede92b"
+  }
+}
