@@ -138,6 +138,15 @@ ground calculation. Lean checks
 the finite block cases. See
 [review](../reviews/sole-uniform-pair.md).
 
+**Comparisons beside a matched address.**
+[The sibling and period tests](2026-12-14-sole-uniform-sibling.md)
+give further uniform cases, including
+the last example of the joint test.
+At first slots y,x equal right
+counts in the two minimum paths
+suffice even with arbitrary later
+slots. See [review](../reviews/sole-uniform-sibling.md).
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)

@@ -1591,3 +1591,39 @@ and [the four blocks](../../notes/2026-12-14-sole-uniform-pair-blocks.md).
 These computations concern projection
 addresses. They do not compute final
 cutoffs for words.
+
+## Siblings on a minimum word
+
+Run `python3 experiments/sole_uniform/sibling.py`.
+See [output](../../results/sole-uniform-sibling.json)
+and [the extra tests](../../notes/2026-12-14-sole-uniform-sibling.md).
+The script tries the four remaining
+unary matches from the variants
+above at f=23. It also uses 84
+arrangements with two L blocks
+at f=18, varying the first two
+slots and the intervening slots
+over the finite lists in main.
+
+Compare the minimum addresses
+with the earlier position code.
+If the words alone still match,
+try right shapes and then the
+truncated distances of both
+children. This uses the sufficient
+test of a missing suffix. The
+whole translate test and the
+separate period argument are
+not used. Compare the fast rule
+for the right child with evaluation
+of every layer, including when
+computing the remaining cost along
+the long spine. Also vary counts,
+stack inputs and finite or infinite
+input costs separately. The two
+methods share the single product
+cost table. INF uses a first count
+of a billion, above every path
+considered here. The tests use
+fixed indices. They do not run
+the eventual residue calculation.
