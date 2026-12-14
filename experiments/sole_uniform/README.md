@@ -1787,3 +1787,49 @@ within six is inconclusive on
 longer paths. Counts cover both
 presentations. No decision cutoff
 is executed.
+
+## Zero in a third application
+
+From the repository root run
+
+```sh
+python3 experiments/sole_uniform/third.py
+```
+
+[Source](third.py) · [output](../../results/sole-uniform-third.json)
+· [proof](../../notes/2026-12-14-sole-uniform-third.md)
+· [review](../../reviews/sole-uniform-third.md).
+
+Use V₁=y^s y for s=0,…,5,
+y^s x for s=1,…,5 and the
+two controls in the code. For
+V₂ use four placements of the
+two halves of special(i,i,i,i),
+i=1,2,4. Set V₃=y. Use either
+a stack or a prefix at level 9
+or 19. The two prefix bases
+are an inert z and J(z,σ³z).
+There is no random choice.
+
+Using both the delayed names
+with ground limits 100 and
+the whole products as in
+[the earlier comparison](#an-earlier-x-with-final-y),
+check the predicted direct
+or second right return to
+zero. In the pure y case
+check the starting parameter
+and twelve successive equations
+of the right orbit. In the whole
+products independently compare
+each exceptional layer to its
+only possible nonzero match,
+substituting its initial right
+child as the new operand. Use
+[terminal.py](terminal.py)
+with 1,200 distinct pairs and
+a fallback left walk of up to
+160 choices. A missing mismatch
+is UNKNOWN. The small samples
+test the formulas below the
+theorem's sufficient bounds.

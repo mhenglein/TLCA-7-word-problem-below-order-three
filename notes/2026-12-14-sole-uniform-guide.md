@@ -196,6 +196,15 @@ checks the cost bound on finite
 trees exposing the prefix labels.
 See [review](../reviews/sole-uniform-final-y.md).
 
+**Three slots with final y.**
+[The zero exception](2026-12-14-sole-uniform-third.md)
+is also settled. The right walk
+can continue forever. A periodic
+equation excludes the required
+large observation. [Lean](SoleUniformThird.lean)
+checks the implication on classes.
+See [review](../reviews/sole-uniform-third.md).
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)
