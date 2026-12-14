@@ -24,6 +24,16 @@ See the [two-slot review](../reviews/sole-uniform-two.md)
 and [longer lists](../reviews/sole-uniform-unary-pump.md)
 for the ordinary and Lean scope.
 
+**Arbitrary first argument.**
+The [last two slots](2026-12-14-sole-uniform-layer.md)
+also suffice when they are x,y in
+either order, with all earlier slots
+arbitrary at d≥5. At d=4 this proof
+requires V₁ to have a nonleaf operator.
+One computable bound works for both
+stacks and prefixes. See the
+[review](../reviews/sole-uniform-layer.md).
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)

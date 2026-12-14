@@ -1106,3 +1106,41 @@ nodes, cap 400,000. The two tuples
 formulas using the previous evaluators.
 They do not implement comparison on
 all words. [Output](../../results/sole-uniform-two.json).
+
+## A single layer for both sorts of argument
+
+Run `python3 experiments/sole_uniform/layer.py`
+for [the last two slots](../../notes/2026-12-14-sole-uniform-layer.md).
+Seven explicit lists of earlier slots
+times two orders. There are four cases
+of length four, eight of length five and
+two of length six. On the six inputs
+n₀,n₁,n₂,z,σz,σ²z test each pair.
+Replacing one B down the right of the
+saturated product agrees with evaluating
+the contraction in all 504 cases.
+Compare translation of every ordinary
+product in those bodies with the compiled
+product, opening C where appropriate,
+and check S separately at designated
+bottom squares. Check the left paths
+of all 126 U cases.
+
+Add h₀,h₁,R(h₁),J(R(h₁),z),σ³⁴R(h₁)
+and B(z,h₁). In both specializations
+at floor 32 compare the 12 by 12
+products and body openings with direct
+evaluation. In the prefix case use
+B(n₁,J(z,σ³⁶z)) as parameter. Check
+both projections, the level bounds,
+168 list traces per specialization
+and the preceding argument when R is
+on the left. Peak 20,930 distinct nodes
+in a single case. There is no random
+sampling or proof search. As a negative
+control at d=4,V₁=y,V₂=x, both orders
+miss the penultimate argument at n₀,n₀.
+These checks test local identities
+and some counts, leaving general
+retention to the proof.
+[Output](../../results/sole-uniform-layer.json).
