@@ -285,22 +285,28 @@ A run of index greater than $b$ anywhere excludes every exception.
 Choose the $D$ tail at position $t$. Go left $di-t$ times
 and right once. At any positive left offset $a\le di-t$
 we are strictly before $K(i,i-1)$. No exceptional $F$ can
-match by alignment. Matching $E_s$ would put a run of index
-$s$ at $a+d-1$. The only possible constant there is
-$K(i,i-1)$ since the following gap is $di-1$. Hence $s\le i$.
+match by alignment. Suppose the term at $a$ matches $E_s$.
+The run of index $s$ at offset $d-1$ \emph{from that term}
+forces a constant at $a+d-1$ by Lemma~\ref{align}. But
+\[
+ 0<a+d-1\le di+d-4 < (di-2)+(di-1).
+\]
+Between the initial constant and this strict upper bound the
+only constant is at $di-2$. Any other offset is impossible
+immediately, including $3i-1$ when $d=t=3$ and $a=3i-3$.
+Thus $a+d-1=di-2$, at $K(i,i-1)$, and $s\le i$.
 The run of index $i$ there forces $s\ge i$ in the sequence of
 $E_s$. Thus $a=(i-1)d-1$, the last entry $i-2$ of $W_{i-2}$.
-The first entry in $E_i$ is a star, zero or at least $i$ by
+At this offset compare with the first entry of $E_i$, which is a star, zero or at least $i$ by
 the assignment $(0,i)$. This excludes a match.
 
 In the chosen tail $y^D x$ gives $n_{i-1+D}$. Its first wrap
 gives $\sigma F_{i+D}$, its second gives $Z_1(F_{i+D})$ and
 subsequent wraps add $Q_0$. Call this value $v$. The right
 choice gives $v$ for $t\ge4$, and $A(K(i,i-1),v)$ for $t=3$.
-In the latter the first product has stripped $v$ on the left,
-and later operators are rigid.
 \newpage
-For $t=3$ the right turn is at the last product before the next constant. For $t=d$ it is at the start of the short part. These coincide at $d=3$. Continue left or strip a prefix to reach $F_{i+D}$. Every
+At $t=3$ the first product of $A(K(i,i-1),v)$ has stripped
+$v$ on the left, and later operators are rigid. Here the right turn is at the last product before the next constant. For $t=d$ it is at the start of the short part. These coincide at $d=3$. Continue left or strip a prefix to reach $F_{i+D}$. Every
 rigid term after the right choice has a run of index $i+D>b$.
 Repeat the walk at the larger index. Now even before turning
 right, the next constant $K(i,i-1)$ has first index above $b$.
@@ -308,7 +314,7 @@ Thus at every positive address the walk avoids all exceptions
 up to equality.
 
 \paragraph{From $E_s$.}
-Choose an $M$ tail at position $t$. Go left $d-t$ times and
+This case is empty for $M=0$. Otherwise choose an $M$ tail at position $t$. Go left $d-t$ times and
 right once. At each preceding positive offset $a$ we are strictly
 before $F_s$, excluding an exceptional $F$ by alignment.
 The run of index $s$ at offset $d-1-a$ from there would be
