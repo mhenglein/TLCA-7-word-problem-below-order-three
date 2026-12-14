@@ -1,0 +1,142 @@
+{
+  "checks": {
+    "extra_threshold": 13,
+    "ground_zeros": 3,
+    "long_path_DAG_max": 15840,
+    "longest_observation": 183,
+    "search_DAG_max": 94878,
+    "symbolic_DAG": 5428,
+    "symbolic_pairs_without_witness": 2,
+    "targets_found": 44,
+    "unary_returns": 3,
+    "vertices_settled": 140098,
+    "witness_paths": 24
+  },
+  "python": "3.12.4",
+  "search": {
+    "4 ground 0": [
+      [
+        6,
+        9
+      ],
+      [
+        19,
+        22
+      ]
+    ],
+    "4 ground 1": [
+      [
+        6,
+        9
+      ],
+      [
+        19,
+        22
+      ]
+    ],
+    "4 unary 0": [
+      [
+        3,
+        3
+      ],
+      [
+        14,
+        14
+      ]
+    ],
+    "4 unary 1": [
+      [
+        3,
+        4
+      ],
+      [
+        14,
+        15
+      ]
+    ],
+    "6 ground 0": [
+      [
+        6,
+        9
+      ],
+      [
+        25,
+        28
+      ]
+    ],
+    "6 ground 1": [
+      [
+        6,
+        9
+      ],
+      [
+        25,
+        28
+      ]
+    ],
+    "6 unary 0": [
+      [
+        3,
+        3
+      ],
+      [
+        20,
+        20
+      ]
+    ],
+    "6 unary 1": [
+      [
+        3,
+        4
+      ],
+      [
+        20,
+        21
+      ]
+    ],
+    "7 ground 0": [
+      [
+        6,
+        9
+      ],
+      [
+        28,
+        31
+      ]
+    ],
+    "7 ground 1": [
+      [
+        6,
+        9
+      ],
+      [
+        28,
+        31
+      ]
+    ],
+    "7 unary 1": [
+      [
+        3,
+        4
+      ],
+      [
+        23,
+        24
+      ]
+    ]
+  },
+  "sources": {
+    "both.py": "06f9b3ffe5cf2ed9b9b5e7f165f1fe5b6bceda91f3391f7085dc40e8b619bb92",
+    "cancel.py": "5bf547da2788fd152b4cb023077a0b35e4aa59968eedc613f439e62d33f568f4",
+    "check.py": "651275064c3e96832b029b032879ea29a7056d797080bcdfccb61a624af24c8b",
+    "diagonal.py": "c7e2e1ea4c85df6c8f929c403ec9b307eae97bb3123912ca0c35f022fd4ad021",
+    "local.py": "6d7611bf3c518824c81fdac04022f7fb47e704a16503ce9ee7b09ad33749c001",
+    "mirror.py": "280af2145b70970db772df2964768b1d50c7e77dfa7e546c7d0540d4af0fccd1",
+    "nested.py": "99cd4eae5828e1bb59c2fafae4cfe83c06cfbe8484cd3a22f5f16d63d826aff0",
+    "slices.py": "384255325b8439884ddb37ac2a6c860bbb9c5eb77058b42dd00dc96dfd3eb367",
+    "slot.py": "e0d565c32c3b90ec1e185d4b184165fde59a3b9f497ad04c9956cd50cbb5dffd",
+    "spacing.py": "71c36f037ebbbc8c1766cc81d2739a5a8c12bb666f3e8b75d6af74068b0f26a1",
+    "turns.py": "e0fcaf5dc28e1de2a838f45f23ac6a7a3027a1217286049137d7a70b82ccb0e8",
+    "window.py": "814ff6400e1f479883695b8b6cc732d3f70257943c8f205c9e84351f0beb5e41"
+  }
+}
