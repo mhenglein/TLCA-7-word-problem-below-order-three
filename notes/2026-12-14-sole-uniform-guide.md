@@ -210,5 +210,26 @@ are equal and positive in each application.
 A projection whose length grows with the
 stage settles this tie. See the [review
 and Lean rank bound](../reviews/sole-uniform-mirror.md).
+
+### Testing a variable at a large stack
+
+For d≥3 with V₁=x and all remaining
+arguments arbitrary, [one sufficiently
+large stack](2026-12-14-sole-uniform-lift.md)
+tests **full equality** of two words
+with one free variable. The necessary
+height is computable from the two words
+and the letter. Thus open comparison
+with one variable reduces to closed
+comparison on that same letter, including
+at the tie. The [second part](2026-12-14-sole-uniform-decode.md)
+explains how to recover the open words.
+For the unary application of a long
+prefix to a rigid parameter the result
+so far concerns [finite observations](2026-12-14-sole-uniform-marker.md).
+See the [review](../reviews/sole-uniform-lift.md).
+The reduction alone does not decide
+the remaining closed comparisons.
+
 Other first arguments with repeated variables and
 bodies outside this y-headed family remain to be treated.

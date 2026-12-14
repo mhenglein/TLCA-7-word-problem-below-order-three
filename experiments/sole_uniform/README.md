@@ -855,3 +855,51 @@ search DAG had 94,878 nodes. Crossing
 400,000 concrete nodes or 200,000 symbolic
 nodes would give UNKNOWN. The marker for
 the inert argument is K(293,291).
+
+## Specializing a symbolic stack
+
+Run `python3 experiments/sole_uniform/lift.py` for
+the [ground reflection argument](../../notes/2026-12-14-sole-uniform-lift.md).
+Use the seven fixed lists in `letters()`,
+including the fixed mirror example. The
+symbolic products use explicit layers,
+two kinds of stacks and the raw name R.
+Compare with the separate eager product
+recursions of `Both` at N=2,3. The evaluators
+share node conventions, the A* evaluator
+and the designated square test. The map
+on R uses the eager high product.
+
+* Check every ordered pair of the 15
+  listed values at multiplication and
+  at A*, including high indices on
+  either side. Test commutation by
+  literal equality of the resulting DAG
+  nodes. In 3,150 pairs both checks pass.
+  Compare 504 nonraw openings literally,
+  counting repeated K cases. The 210 raw
+  decrements require agreement after
+  exposing the specialized roots.
+* For the [decoding](../../notes/2026-12-14-sole-uniform-decode.md)
+  check all four cases after d−1 choices
+  from A*(r,v) on a raw r. For n₀ we
+  require r itself, for high and positive
+  ordinary stacks the predicted raw
+  arrivals, and for nonstacks the parameters,
+  the last right sort and the exact
+  distance dp in the other child. There
+  are 3,567 such checks. For the 231 raw
+  inputs also check the first arrival
+  test in the zero versus high argument.
+  At V₂=x, V₃=y include a high offset of
+  19 and a nonstack with 21 prefixes.
+
+A concrete DAG reaching 400,000 nodes
+or a search beyond the 2,000 inspected
+left positions would be inconclusive.
+The largest DAGs had 70,277 ordinary
+and 38,467 symbolic nodes. The checks
+are small product and path controls.
+They do not test the asymptotic bound
+or lift arbitrary common reducts.
+[Output](../../results/sole-uniform-lift.json).
