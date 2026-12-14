@@ -105,6 +105,7 @@ import FrontierResearch.SoleSiteEnds
 import FrontierResearch.SoleSiteDecide
 import FrontierResearch.CostTransfer
 import FrontierResearch.SoleSubterm
+import FrontierResearch.SoleOrigin
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -1880,3 +1881,15 @@ import FrontierResearch.SoleSubterm
 #print axioms FrontierResearch.SoleSubterm.collision
 #print axioms FrontierResearch.SoleSubterm.fails_test
 #print axioms FrontierResearch.SoleSubterm.failure
+#print axioms FrontierResearch.SoleOrigin.spine
+#print axioms FrontierResearch.SoleOrigin.not_bare
+#print axioms FrontierResearch.SoleOrigin.cancel
+#print axioms FrontierResearch.SoleOrigin.align
+#print axioms FrontierResearch.SoleOrigin.forced
+#print axioms FrontierResearch.SoleOrigin.criterion
+#print axioms FrontierResearch.SoleOrigin.last_rank
+#print axioms FrontierResearch.SoleOrigin.fresh
+#print axioms FrontierResearch.SoleOrigin.double
+#print axioms FrontierResearch.SoleOrigin.yes
+#print axioms FrontierResearch.SoleOrigin.no
+#print axioms FrontierResearch.SoleOrigin.failure

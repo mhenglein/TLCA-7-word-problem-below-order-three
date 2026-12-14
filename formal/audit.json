@@ -12563,6 +12563,99 @@
         "propext",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.SoleOrigin.spine",
+      "module": "FrontierResearch.SoleOrigin",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.SoleOrigin.not_bare",
+      "module": "FrontierResearch.SoleOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleOrigin.cancel",
+      "module": "FrontierResearch.SoleOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleOrigin.align",
+      "module": "FrontierResearch.SoleOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleOrigin.forced",
+      "module": "FrontierResearch.SoleOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleOrigin.criterion",
+      "module": "FrontierResearch.SoleOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleOrigin.last_rank",
+      "module": "FrontierResearch.SoleOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleOrigin.fresh",
+      "module": "FrontierResearch.SoleOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleOrigin.double",
+      "module": "FrontierResearch.SoleOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleOrigin.yes",
+      "module": "FrontierResearch.SoleOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleOrigin.no",
+      "module": "FrontierResearch.SoleOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.SoleOrigin.failure",
+      "module": "FrontierResearch.SoleOrigin",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

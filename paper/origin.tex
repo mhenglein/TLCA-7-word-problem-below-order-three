@@ -1,0 +1,189 @@
+% From the repository root with an empty output directory OUTPUT
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode -o OUTPUT paper/origin.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={When one recursive call need not advance},pdfauthor={TLCA 7 project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\lk}[3]{\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/91c009e4f60b2dafb0c45f0896954dbdc4f656a4/formal/FrontierResearch/#1.lean\#L#3}{\textnormal{\texttt{#2}}}}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eqb}{\mathrel{\equiv}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\title{When one recursive call need not advance}
+\author{TLCA 7 project}
+\date{13 December 2026\\[2pt]\normalsize\itshape Working paper}
+\begin{document}
+\maketitle
+\section{The comparison}
+
+Fix a nonempty application tree $G(x,y)$ of leaves $x,y$ and the single letter
+\[
+ P=\lambda x\,y.\,(x\,x)\,(y\,G(x,y)).
+\]
+A word is a finite nonempty application tree with all leaves $P$. Write
+$\eqb$ for full untyped $\beta\eta$ conversion of the resulting lambda
+terms. Statman's question~\cite{statman} allows different letters together.
+Here $G$ is fixed before either word is given. Either variable may be
+repeated or absent in $G$. The whole body uses both.
+
+Put $R=P\,P$, $F(s)=s\,G(P,s)$ and $D(s)=s\,s$. Application associates
+to the left. A \emph{call} has a step $R\,s\longrightarrow R\,F(s)$,
+so two calls can be equal without equal arguments. When can we leave
+one argument untouched?
+
+Call $P$ bare, $P\,a$ partial, and a word with an application as operator
+saturated. A word $s$ is \emph{initial} if $s\not\eqb F(w)$ for every word $w$.
+This is a condition on the conversion class. Define
+\[
+ r(P)=0,\qquad r(u\,v)=1+
+ \begin{cases}r(v)&r(u)=0,\\r(u)&r(u)>0.\end{cases}
+\]
+
+\begin{theorem}\label{main}
+If $s$ is saturated and initial, then for every word $v$,
+\[
+ R\,s\eqb R\,v
+ \quad\Longleftrightarrow\quad
+ r(s)\le r(v)\ \text{ and }\ F^{\,r(v)-r(s)}(s)\eqb v.
+\]
+The exponent uses natural subtraction. In the forward direction the residual comparison has a strictly cheaper
+proof in the calculus of Section~\ref{proof}.
+\end{theorem}
+
+\paragraph{Example.}
+Take $G=(x\,x)\,U(x,y)$ with $U$ arbitrary. Put $h=P\,P\,P\,P\,P$
+and $s=D(h)$. Their ranks are four and five. We will prove that $s$ is
+initial. Thus $R\,s\not\eqb R\,h$, although $r(R\,s)=r(R\,h)=2$.
+But $R\,s\eqb R\,F(s)$, with state ranks five and six. Reversing this
+last pair shows why initiality matters.
+
+The theorem reduces two independent times to one subtraction.
+It does not decide initiality or the residual equality in general. The
+existence of one binary letter with undecidable equality remains open here.
+
+\newpage
+\section{Cancelling simultaneous steps}\label{proof}
+
+We use the four-rule characterization of full conversion from~\cite{head}.
+Here are the consequences we need, following~\cite[Sections 2--4]{sole}.
+A finite proof matches a variable with itself, splits applications into
+their two child comparisons, takes a head step on either side, or tests
+both words on the same fresh variable when at least one is bare or
+partial. The cost is the maximum count of splits and fresh tests on a branch.
+Head steps are free. A head step contracts the leading $P\,a\,u$,
+retaining any extra arguments.
+
+Rank is invariant. Give variables rank zero. A contraction replaces
+$P\,a\,u$ by $D(a)\,(u\,G(a,u))$, preserving rank $r(a)+2$.
+A test adds one to both ranks. Induction on a proof gives the assertion.
+
+A head step preserves saturation, since the new operator $D(a)$ is an
+application. Thus a finite proof between saturated words must reach a
+split. Neither the variable rule nor a fresh test can intervene. Each
+child has a cheaper proof. In $h\,u$ with $h$ saturated, every head step
+acts inside $h$, leaving $u$ fixed. We can restore those steps in the
+operator premise for free. An operator $P\,c$ with $c\ne P$ can fire once,
+giving the saturated operator $D(c)$ and the new last argument
+$u\,G(c,u)$, whose rank strictly exceeds $r(u)$.
+
+Rank separates $P$ from every closed application. Suppose a proof of
+least cost equates a partial $P\,c$ and a saturated word. Rank forces
+$c\ne P$. A split would match $P$ to an application, so a fresh test on
+$z$ is necessary. At the ensuing split the saturated operator on the right
+leaves $z$ fixed. If the partial fires, $z\,G(c,z)$ must match $z$,
+impossible by rank. Otherwise the operator premise is a cheaper
+counterexample. This proves class separation.
+
+\begin{lemma}\label{cancel}
+For $s$ saturated, if $F(s)\eqb F(w)$ has a proof of cost below $n$,
+then $s\eqb w$ has a proof of cost below $n$.
+\end{lemma}
+\begin{proof}
+Class separation excludes $w=P$. Hence $r(s)+1=r(w)+1$.
+By induction on $G$, the arguments $G(P,s)$ and $G(P,w)$ have equal
+rank. The operator $s$ is saturated. If $w$ is partial, its stored input
+is non-bare since $r(w)=r(s)\ge2$. Firing it would raise just one final
+rank, making the first split impossible. Thus the split recovers the
+operators. Its left premise has cost strictly below the cost of the given
+proof. Putting back any internal head steps preserves that bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Before the first split of the calls the only head steps are advances.
+If the original proof has cost $n$, the split gives a proof of $F^i(s)\eqb F^j(v)$
+of cost below $n$. The left orbit stays
+saturated. While $i,j>0$, apply Lemma~\ref{cancel} and decrease both
+indices. If only $j$ is positive, $s$ has a predecessor, a contradiction.
+Thus $j=0$ and the remaining $i$ equals $r(v)-r(s)$, since each left
+advance adds one. Conversely advance the left call that many times
+and use congruence.
+\end{proof}
+
+\newpage
+\section{Recognizing some initial states}
+
+From now on assume $G=(x\,x)\,U(x,y)$. Then
+$F(w)=w\,(R\,U(P,w))$. The last argument of an update always has
+rank two. An expansion before the first split gives exactly one further
+possibility.
+
+\begin{lemma}\label{last}
+If $h$ is saturated and $h\,u\eqb F(w)$, then $r(u)$ is two or three.
+\end{lemma}
+\begin{proof}
+A bare $w$ gives a partial word, impossible. Otherwise $r(w)=r(h)\ge2$.
+At the first split $u$ stays in place because $h$ is saturated. If the right operator does not fire,
+$u$ matches a call, of rank two. If it fires, it has the form $P\,c$ with
+$c\ne P$. The call $q=R\,U(P,w)$ is replaced as final argument by
+$q\,G(c,q)$, of rank three.
+\end{proof}
+
+\begin{corollary}\label{square}
+If $h$ is saturated and $r(h)\ge4$, then $D(h)$ is initial, so
+Theorem~\ref{main} applies to $R\,D(h)$ against every call.
+\end{corollary}
+\begin{proof}
+The last argument of $D(h)$ is $h$. Lemma~\ref{last} excludes every
+predecessor.
+\end{proof}
+
+\paragraph{Two initial states.}
+If $s,v$ are both saturated and initial, a positive time in
+Theorem~\ref{main} would give $v$ a predecessor. Hence
+$R\,s\eqb R\,v$ exactly when $s\eqb v$. The equation on the right may
+still involve divergent terms.
+
+\paragraph{Use in a decision proof.}
+Suppose a recursive comparison constructs the left call $R\,D(h)$
+and finds $R\,v$ as a literal subtree on the right. Reject when $r(v)<r(D(h))$.
+ Otherwise the next comparison
+uses $v$ itself, a strict subtree of that call. The constructed side can
+grow. A decision procedure using this observation must still justify
+the other shapes it constructs. The strict decrease in proof cost lets this
+rule participate in an induction proving completeness of a finite search.
+
+\section*{Lean verification}
+In \texttt{SoleOrigin}, \lk{SoleOrigin}{cancel}{34} proves Lemma~\ref{cancel}.
+\lk{SoleOrigin}{forced}{74} and \lk{SoleOrigin}{criterion}{93}
+give Theorem~\ref{main}, including its cost statement.
+\lk{SoleOrigin}{last\_rank}{112} and \lk{SoleOrigin}{double}{143}
+prove Lemma~\ref{last} and Corollary~\ref{square}.
+In the example, \lk{SoleOrigin}{yes}{157} proves $R\,s\eqb R\,F(s)$
+at state ranks five and six. \lk{SoleOrigin}{no}{164} proves $R\,s\not\eqb R\,h$.
+Reversing the positive example, \lk{SoleOrigin}{failure}{175} proves
+$R\,F(s)\eqb R\,s$ with the larger rank on the left.
+Run \texttt{python3.12 scripts/check\_formal.py} with Lean 4.33.1.
+
+\begin{thebibliography}{9}\small
+\bibitem{statman} R. Statman. \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Problem 7}. TLCA list of open problems.
+\bibitem{head} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/91c009e4f60b2dafb0c45f0896954dbdc4f656a4/output/pdf/head.pdf}{Four proof rules for equality below order three}, 2026.
+\bibitem{sole} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/91c009e4f60b2dafb0c45f0896954dbdc4f656a4/output/pdf/sole.pdf}{Comparing one recursive binary combinator}, 2026.
+\end{thebibliography}
+\end{document}
