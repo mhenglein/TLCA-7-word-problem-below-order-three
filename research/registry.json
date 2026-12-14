@@ -4438,7 +4438,8 @@
         "research/claims/C125.md",
         "research/claims/C126.md",
         "research/claims/C127.md",
-        "research/claims/C128.md"
+        "research/claims/C128.md",
+        "research/claims/C129.md"
       ],
       "reviews": []
     },
@@ -7809,7 +7810,7 @@
       "status": "completed",
       "path": "research/approaches/A252.md",
       "owner": "Codex TLCA-7-route",
-      "next_step": "Check the case of a maximal record hidden behind a smaller one.",
+      "next_step": "A257 reaches maximal markers hidden behind other ones.",
       "depends_on": [
         "A250",
         "C123",
@@ -7927,7 +7928,7 @@
       "status": "established",
       "path": "research/claims/C127.md",
       "owner": "Codex TLCA-7-route",
-      "next_step": "Handle a maximal record that is not first.",
+      "next_step": "C129 removes the two route tests.",
       "depends_on": [
         "C126",
         "A252",
@@ -7960,6 +7961,150 @@
       ],
       "reviews": [
         "reviews/many-exits.md"
+      ]
+    },
+    {
+      "id": "A257",
+      "title": "Reach a hidden large record before the next increase",
+      "status": "completed",
+      "path": "research/approaches/A257.md",
+      "owner": "Codex TLCA-7-hidden",
+      "next_step": "Test the role of each forbidden subtree separately.",
+      "depends_on": [
+        "C123",
+        "C126",
+        "C127"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-hidden.md"
+      ],
+      "reviews": [
+        "reviews/sole-align.md",
+        "reviews/sole-cost.md"
+      ]
+    },
+    {
+      "id": "A258",
+      "title": "Test the positions of blocks on a left spine",
+      "status": "completed",
+      "path": "research/approaches/A258.md",
+      "owner": "Codex TLCA-7-align-reader",
+      "next_step": "Retain the lower bound on the length of an aligned run.",
+      "depends_on": [
+        "A257"
+      ],
+      "evidence": [
+        "reviews/sole-align.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A259",
+      "title": "Check the two depth estimates and the last visit",
+      "status": "completed",
+      "path": "research/approaches/A259.md",
+      "owner": "Codex TLCA-7-cost-reader",
+      "next_step": "Keep the bound for markers below the end of a walk.",
+      "depends_on": [
+        "A257"
+      ],
+      "evidence": [
+        "reviews/sole-cost.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A260",
+      "title": "Extend the stack paper to every list passing the subtree exclusions",
+      "status": "completed",
+      "path": "research/approaches/A260.md",
+      "owner": "Codex TLCA-7-extended",
+      "next_step": "Preserve the short proof and both cost estimates.",
+      "depends_on": [
+        "C123",
+        "C124",
+        "C128",
+        "A257"
+      ],
+      "evidence": [
+        "paper/equations.tex",
+        "output/pdf/equations.pdf"
+      ],
+      "reviews": [
+        "reviews/equations-extension.md"
+      ]
+    },
+    {
+      "id": "A261",
+      "title": "Reconstruct the appendix from the paper alone",
+      "status": "completed",
+      "path": "research/approaches/A261.md",
+      "owner": "Codex TLCA-7-extended-reader",
+      "next_step": "Preserve the distinction between full conversion and the abstract criterion.",
+      "depends_on": [
+        "A260"
+      ],
+      "evidence": [
+        "reviews/equations-extension.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A262",
+      "title": "Integrate the unrestricted record argument and verify the paper",
+      "status": "completed",
+      "path": "research/approaches/A262.md",
+      "owner": "Codex TLCA-7-hidden-release",
+      "next_step": "Issue 374 records the revision and public readback.",
+      "depends_on": [
+        "A256",
+        "A257",
+        "A258",
+        "A259",
+        "A260",
+        "A261"
+      ],
+      "evidence": [
+        "results/routes-check.json",
+        "notes/2026-12-14-sole-hidden.md",
+        "paper/equations.tex",
+        "output/pdf/equations.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-align.md",
+        "reviews/sole-cost.md",
+        "reviews/equations-extension.md"
+      ]
+    },
+    {
+      "id": "C129",
+      "title": "A uniform decision using only the three subtree exclusions",
+      "status": "established",
+      "path": "research/claims/C129.md",
+      "owner": "Codex TLCA-7-hidden",
+      "next_step": "Determine how to handle a repeated argument inside a tail.",
+      "depends_on": [
+        "C123",
+        "C126",
+        "C128",
+        "A257",
+        "A258",
+        "A259",
+        "A260",
+        "A261",
+        "A262"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-hidden.md",
+        "research/approaches/A257.md",
+        "research/approaches/A262.md",
+        "paper/equations.tex",
+        "output/pdf/equations.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-align.md",
+        "reviews/sole-cost.md",
+        "reviews/equations-extension.md"
       ]
     }
   ]
