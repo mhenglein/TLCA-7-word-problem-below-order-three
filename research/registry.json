@@ -4448,7 +4448,10 @@
         "research/claims/C135.md",
         "research/claims/C136.md",
         "research/claims/C137.md",
-        "research/claims/C138.md"
+        "research/claims/C138.md",
+        "research/claims/C139.md",
+        "research/claims/C140.md",
+        "research/claims/C141.md"
       ],
       "reviews": []
     },
@@ -9159,7 +9162,7 @@
       "status": "established",
       "path": "research/claims/C137.md",
       "owner": "Codex TLCA-7-growing-index",
-      "next_step": "Investigate matching child lengths when the growth occurs below another application.",
+      "next_step": "Use C139 for hidden growth and C141 for M zero with mixed records.",
       "depends_on": [
         "C121",
         "C135",
@@ -9189,7 +9192,7 @@
       "status": "established",
       "path": "research/claims/C138.md",
       "owner": "Codex TLCA-7-relative-length",
-      "next_step": "The concrete paths and distance invariant require a separate interpretation.",
+      "next_step": "For a return at the same index use projection and the induction of C140.",
       "depends_on": [
         "A302",
         "A303",
@@ -9203,6 +9206,270 @@
       ],
       "reviews": [
         "reviews/relative-length.md"
+      ]
+    },
+    {
+      "id": "A308",
+      "title": "Handle hidden growth by descending from an arbitrary finite proof",
+      "status": "completed",
+      "path": "research/approaches/A308.md",
+      "owner": "Codex TLCA-7-proof-ceiling",
+      "next_step": "C141 handles the other records of one tail when M is zero.",
+      "depends_on": [
+        "C137",
+        "C138"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-ceiling.md"
+      ],
+      "reviews": [
+        "reviews/sole-ceiling.md"
+      ]
+    },
+    {
+      "id": "A309",
+      "title": "Challenge induction through an internal growth occurrence",
+      "status": "completed",
+      "path": "research/approaches/A309.md",
+      "owner": "Codex TLCA-7-ceiling-reader",
+      "next_step": "For any new walk check every projection prior to the endpoint.",
+      "depends_on": [
+        "A308"
+      ],
+      "evidence": [
+        "reviews/sole-ceiling.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A310",
+      "title": "Descend from a ceiling on the equations of a hypothetical proof",
+      "status": "completed",
+      "path": "research/approaches/A310.md",
+      "owner": "Codex TLCA-7-proof-descent",
+      "next_step": "Apply the induction separately to unary names and constant indices.",
+      "depends_on": [
+        "A308"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ProofDescent.lean"
+      ],
+      "reviews": [
+        "reviews/proof-descent.md"
+      ]
+    },
+    {
+      "id": "A311",
+      "title": "Audit the walk hypotheses and reuse of a lower representative",
+      "status": "completed",
+      "path": "research/approaches/A311.md",
+      "owner": "Codex TLCA-7-descent-reader",
+      "next_step": "Concrete projections and paths still require an independent interpretation.",
+      "depends_on": [
+        "A310"
+      ],
+      "evidence": [
+        "reviews/proof-descent.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A312",
+      "title": "Check proof descent with all 1,875 earlier declarations",
+      "status": "completed",
+      "path": "research/approaches/A312.md",
+      "owner": "Codex TLCA-7-descent-gate",
+      "next_step": "Preserve all earlier audit entries on the next replay.",
+      "depends_on": [
+        "A304",
+        "A310"
+      ],
+      "evidence": [
+        "results/descent-check.json",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/proof-descent.md"
+      ]
+    },
+    {
+      "id": "A313",
+      "title": "Extend the length paper to a growing occurrence below other applications",
+      "status": "completed",
+      "path": "research/approaches/A313.md",
+      "owner": "Codex TLCA-7-ceiling-paper",
+      "next_step": "Retain the distinction between a proof ceiling and an algorithm threshold.",
+      "depends_on": [
+        "A305",
+        "A308",
+        "A310"
+      ],
+      "evidence": [
+        "paper/length.tex",
+        "output/pdf/length.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-ceiling-paper.md"
+      ]
+    },
+    {
+      "id": "A314",
+      "title": "Reconstruct Theorem 9 from the article",
+      "status": "completed",
+      "path": "research/approaches/A314.md",
+      "owner": "Codex TLCA-7-ceiling-paper-reader",
+      "next_step": "Test the projection of a copy through any further grammar changes.",
+      "depends_on": [
+        "A313"
+      ],
+      "evidence": [
+        "reviews/sole-ceiling-paper.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A315",
+      "title": "Integrate the two applications of descent and distinguish their assumptions",
+      "status": "completed",
+      "path": "research/approaches/A315.md",
+      "owner": "Codex TLCA-7-ceiling-release",
+      "next_step": "Issue 427 records the release, verified checks and handoff.",
+      "depends_on": [
+        "A307",
+        "A308",
+        "A309",
+        "A310",
+        "A311",
+        "A312",
+        "A313",
+        "A314",
+        "A316",
+        "A317"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-ceiling.md",
+        "results/descent-check.json",
+        "formal/FrontierResearch/ProofDescent.lean",
+        "paper/length.tex",
+        "output/pdf/length.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-ceiling.md",
+        "reviews/proof-descent.md",
+        "reviews/sole-ceiling-paper.md",
+        "reviews/sole-column.md"
+      ]
+    },
+    {
+      "id": "A316",
+      "title": "Apply the same descent to a growing column of constants",
+      "status": "completed",
+      "path": "research/approaches/A316.md",
+      "owner": "Codex TLCA-7-column-descent",
+      "next_step": "Test a second exit to the same higher constant.",
+      "depends_on": [
+        "A308",
+        "A310",
+        "A313"
+      ],
+      "evidence": [
+        "paper/length.tex",
+        "output/pdf/length.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-column.md"
+      ]
+    },
+    {
+      "id": "A317",
+      "title": "Check descent for zero-column constants without the single-record test",
+      "status": "completed",
+      "path": "research/approaches/A317.md",
+      "owner": "Codex TLCA-7-column-reader",
+      "next_step": "Preserve the two independent applications of descent and their limits.",
+      "depends_on": [
+        "A316"
+      ],
+      "evidence": [
+        "reviews/sole-column.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C139",
+      "title": "Recognize a maximal unary rise below other applications",
+      "status": "established",
+      "path": "research/claims/C139.md",
+      "owner": "Codex TLCA-7-proof-ceiling",
+      "next_step": "Handle other records when both kinds of constant can grow.",
+      "depends_on": [
+        "C121",
+        "C136",
+        "C137",
+        "C138",
+        "C140",
+        "A308",
+        "A309",
+        "A313",
+        "A314",
+        "A315"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-ceiling.md",
+        "research/approaches/A308.md",
+        "paper/length.tex",
+        "output/pdf/length.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-ceiling.md",
+        "reviews/sole-ceiling-paper.md"
+      ]
+    },
+    {
+      "id": "C140",
+      "title": "Separation by downward induction with a return to the starting class",
+      "status": "established",
+      "path": "research/claims/C140.md",
+      "owner": "Codex TLCA-7-proof-descent",
+      "next_step": "The two concrete instantiations remain ordinary arguments.",
+      "depends_on": [
+        "A310",
+        "A311",
+        "A312",
+        "A315"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ProofDescent.lean",
+        "results/descent-check.json",
+        "research/approaches/A310.md"
+      ],
+      "reviews": [
+        "reviews/proof-descent.md"
+      ]
+    },
+    {
+      "id": "C141",
+      "title": "When M is zero the largest rise may occur alongside other records",
+      "status": "established",
+      "path": "research/claims/C141.md",
+      "owner": "Codex TLCA-7-column-descent",
+      "next_step": "Handle two distinct roots of the same index with simultaneous access to the same higher root.",
+      "depends_on": [
+        "C139",
+        "C140",
+        "A315",
+        "A316",
+        "A317"
+      ],
+      "evidence": [
+        "research/approaches/A316.md",
+        "paper/length.tex",
+        "output/pdf/length.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-ceiling-paper.md",
+        "reviews/sole-column.md"
       ]
     }
   ]

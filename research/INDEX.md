@@ -1234,6 +1234,46 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-length-release
   - Next: Issue 419 records exact release, checks, CI and handoff.
 
+- [A308: Handle hidden growth by descending from an arbitrary finite proof](../research/approaches/A308.md) (completed)
+  - Owner: Codex TLCA-7-proof-ceiling
+  - Next: C141 handles the other records of one tail when M is zero.
+
+- [A309: Challenge induction through an internal growth occurrence](../research/approaches/A309.md) (completed)
+  - Owner: Codex TLCA-7-ceiling-reader
+  - Next: For any new walk check every projection prior to the endpoint.
+
+- [A310: Descend from a ceiling on the equations of a hypothetical proof](../research/approaches/A310.md) (completed)
+  - Owner: Codex TLCA-7-proof-descent
+  - Next: Apply the induction separately to unary names and constant indices.
+
+- [A311: Audit the walk hypotheses and reuse of a lower representative](../research/approaches/A311.md) (completed)
+  - Owner: Codex TLCA-7-descent-reader
+  - Next: Concrete projections and paths still require an independent interpretation.
+
+- [A312: Check proof descent with all 1,875 earlier declarations](../research/approaches/A312.md) (completed)
+  - Owner: Codex TLCA-7-descent-gate
+  - Next: Preserve all earlier audit entries on the next replay.
+
+- [A313: Extend the length paper to a growing occurrence below other applications](../research/approaches/A313.md) (completed)
+  - Owner: Codex TLCA-7-ceiling-paper
+  - Next: Retain the distinction between a proof ceiling and an algorithm threshold.
+
+- [A314: Reconstruct Theorem 9 from the article](../research/approaches/A314.md) (completed)
+  - Owner: Codex TLCA-7-ceiling-paper-reader
+  - Next: Test the projection of a copy through any further grammar changes.
+
+- [A315: Integrate the two applications of descent and distinguish their assumptions](../research/approaches/A315.md) (completed)
+  - Owner: Codex TLCA-7-ceiling-release
+  - Next: Issue 427 records the release, verified checks and handoff.
+
+- [A316: Apply the same descent to a growing column of constants](../research/approaches/A316.md) (completed)
+  - Owner: Codex TLCA-7-column-descent
+  - Next: Test a second exit to the same higher constant.
+
+- [A317: Check descent for zero-column constants without the single-record test](../research/approaches/A317.md) (completed)
+  - Owner: Codex TLCA-7-column-reader
+  - Next: Preserve the two independent applications of descent and their limits.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -1782,11 +1822,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C137: A finite decision when both constants and unary indices can grow](../research/claims/C137.md) (established)
   - Owner: Codex TLCA-7-growing-index
-  - Next: Investigate matching child lengths when the growth occurs below another application.
+  - Next: Use C139 for hidden growth and C141 for M zero with mixed records.
 
 - [C138: A left projection invariant compares lengths to different parameters](../research/claims/C138.md) (established)
   - Owner: Codex TLCA-7-relative-length
-  - Next: The concrete paths and distance invariant require a separate interpretation.
+  - Next: For a return at the same index use projection and the induction of C140.
+
+- [C139: Recognize a maximal unary rise below other applications](../research/claims/C139.md) (established)
+  - Owner: Codex TLCA-7-proof-ceiling
+  - Next: Handle other records when both kinds of constant can grow.
+
+- [C140: Separation by downward induction with a return to the starting class](../research/claims/C140.md) (established)
+  - Owner: Codex TLCA-7-proof-descent
+  - Next: The two concrete instantiations remain ordinary arguments.
+
+- [C141: When M is zero the largest rise may occur alongside other records](../research/claims/C141.md) (established)
+  - Owner: Codex TLCA-7-column-descent
+  - Next: Handle two distinct roots of the same index with simultaneous access to the same higher root.
 
 ## Experiments
 

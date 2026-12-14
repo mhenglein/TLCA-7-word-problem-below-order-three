@@ -8,7 +8,7 @@
 
 **What changed.** [Lean now checks the simulation](formal/FrontierResearch/PairTape.lean) from any supplied binary Turing table to both two-letter comparisons. The same letter X does two jobs. With T it computes the next state. With itself it repeats the computation. Even [comparing consecutive inputs](research/claims/C082.md) is as hard as the halting problem.
 
-**One fixed binary letter remains open.** The gap is comparing two divergent inputs for [the remaining non-erasing letters](research/questions/Q005.md). For P x y = x (y x x V₃ … V_d) with d≥3, the [latest decision](research/claims/C137.md) includes the tail (y (y x)) y. Its equations generate ever larger indices. Counting left choices back to the same argument recovers the index even when that argument diverges. [Working paper](output/pdf/length.pdf) · [LaTeX](paper/length.tex) · [Lean length lemmas](formal/FrontierResearch/RelativeLength.lean). The decision itself has an ordinary proof. The test still needs a directly accessible tail of maximum growth.
+**One fixed binary letter remains open.** The gap is comparing two divergent inputs for [the remaining non-erasing letters](research/questions/Q005.md). For P x y = x (y x x V₃ … V_d) with d≥3, the [latest decision](research/claims/C139.md) handles a maximal increase inside a larger application. The proof counts left choices back to a shared argument. If that count allows a return, the same proposed counterexample can be reused there. [A second use of the same argument](research/claims/C141.md) removes the condition on other records in the chosen tail when M=0. The general case of growth in both arguments remains open. [Working paper](output/pdf/length.pdf#page=14) · [LaTeX](paper/length.tex) · [Case M=0](output/pdf/length.pdf#page=18) · [Earlier case](research/claims/C137.md). Lean checks the [length comparison](formal/FrontierResearch/RelativeLength.lean) and [downward induction](formal/FrontierResearch/ProofDescent.lean). The decision itself has an ordinary proof.
 
 For the same form of P, the [stack equation paper](output/pdf/equations.pdf) now gives a [uniform decision](research/claims/C129.md) whenever no V contains x x, y y or (y U) y. The algorithm needs only finitely many equations, even when expanding one of them reaches infinitely many others. [Editable LaTeX](paper/equations.tex).
 
@@ -50,7 +50,7 @@ Use Python 3.12 and Lean with Lake 4.33.1. No external Lean packages are needed.
 python3.12 scripts/check_formal.py
 ```
 
-For a clean run with experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See the [combined receipt](results/length-check.json), [replay record](research/approaches/A304.md) and [exact axiom sets](formal/audit.json).
+For a clean run with experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See the [combined receipt](results/descent-check.json), [replay record](research/approaches/A312.md) and [exact axiom sets](formal/audit.json).
 
 ## Papers and build instructions
 
@@ -87,7 +87,7 @@ export SOURCE_DATE_EPOCH=1797120000
 tectonic -Z deterministic-mode -o "$out" paper/tlca7.tex
 ```
 
-For the latest paper use `paper/length.tex` in the same command. To build all twenty, replace the last command with `for f in paper/*.tex; do tectonic -Z deterministic-mode -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. See the [earlier publication check](reviews/edge-publication.md), [nested-call readback](reviews/subterm-publication.md), [call theorem readback](reviews/origin-publication.md), [repeated-argument checks](reviews/copies-publication.md), [first stack edition](reviews/equations-publication.md), [extended edition](reviews/equations-extension.md), [growing requests](reviews/requests-paper.md), [the appendix](reviews/sole-substitute-paper.md), [nested requests](reviews/sole-powers-paper.md), [the distance proof](reviews/sole-distance-paper.md) and [the growing index proof](reviews/sole-length-paper.md).
+For the latest paper use `paper/length.tex` in the same command. To build all twenty, replace the last command with `for f in paper/*.tex; do tectonic -Z deterministic-mode -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. See the [earlier publication check](reviews/edge-publication.md), [nested-call readback](reviews/subterm-publication.md), [call theorem readback](reviews/origin-publication.md), [repeated-argument checks](reviews/copies-publication.md), [first stack edition](reviews/equations-publication.md), [extended edition](reviews/equations-extension.md), [growing requests](reviews/requests-paper.md), [the appendix](reviews/sole-substitute-paper.md), [nested requests](reviews/sole-powers-paper.md), [the distance proof](reviews/sole-distance-paper.md), [the growing index proof](reviews/sole-length-paper.md), [the extension](reviews/sole-ceiling-paper.md) and [the second use of descent](reviews/sole-column.md).
 
 ## Research history
 

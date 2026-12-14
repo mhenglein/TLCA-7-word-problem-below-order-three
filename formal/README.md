@@ -2,13 +2,15 @@
 
 From the repository root run `python3.12 scripts/check_formal.py` with Lean and Lake 4.33.1 on PATH. This uses Lean core and the standard distribution. No external Lean package is needed.
 
-The [formal check](../research/approaches/A304.md) covers 1,875 named declarations and 127 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
+The [formal check](../research/approaches/A312.md) covers 1,882 named declarations and 128 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
 
 ## A proof rule on the full alphabet
 
 [CostTransfer.backwards](FrontierResearch/CostTransfer.lean#L129) keeps the index of a counted comparison when pulling it back along [weak reductions](FrontierResearch/WeakOpen.lean#L14) of either or both words. Both paths may contract inside arguments. The result holds for open words, including duplication and erasure. The [nested-call decision](../research/claims/C100.md) uses this lemma and an ordinary argument for a finite set of comparisons.
 
 ## One fixed letter
+
+[ProofDescent.descent](FrontierResearch/ProofDescent.lean#L69) separates marked indices by descending from a bound on one proof. [Impossible](FrontierResearch/ProofDescent.lean#L45) reuses the lower representative at any return. The [two-step path](FrontierResearch/ProofDescent.lean#L99) changes a bit and jumps over one index. The [negative control](FrontierResearch/ProofDescent.lean#L128) merges two indices. All seven results are axiom-free. [The formal statement](../research/claims/C140.md) assumes local properties of walks. [Theorem 9](../output/pdf/length.pdf#page=14) supplies them by ordinary arguments.
 
 [RelativeLength.offset](FrontierResearch/RelativeLength.lean#L45) compares paths to two parameters. At every earlier position the weight must exceed that of the endpoint. [Different indices](FrontierResearch/RelativeLength.lean#L60) and [a short branch](FrontierResearch/RelativeLength.lean#L71) then exclude matches. A [fixed point](FrontierResearch/RelativeLength.lean#L119) tests the strict inequality. All ten results are axiom-free. [The application](../output/pdf/length.pdf#page=13) supplies the concrete weight and projections by ordinary arguments.
 

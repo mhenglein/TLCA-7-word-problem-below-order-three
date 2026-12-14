@@ -1,0 +1,16 @@
+# Reading the extension on hidden growth
+
+14 December 2026 · [issue 426](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/426) · [paper revision](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/f428f68fae5d6f8ff9efe0b76260ab0ad79211b7/paper/length.tex)
+
+The assignment starts with [TLCA 7](https://tlca.di.unito.it/opltlca/problem7.pdf) and [RTA 96](https://www.cs.tau.ac.il/~nachum/rtaloop/problems/96.html). Read Theorem 9 and the preceding lemmas independently of the notes, Lean and earlier reviews. Check the two measurements on a copied argument, the active endpoint and the reduction from full to bounded proofs.
+
+**First reading.** The independent reader distinguished Statman's mixed problem, where order counts arguments, from the present restricted question. The first verdict on pages 14–17 was that the proof looked plausible but lacked the details needed for Theorem 9. In particular, how does one reach the chosen constant at position three, follow an operand under repeated applications, or keep a walk from restarting at its initial index?
+
+**Changes and second reading.** The reader checked the [revised pages 14–17](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/838e2af51ce4ca9986458bfd0ebfb4564618c197/output/pdf/length.pdf#page=14) against the [revised source](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/838e2af51ce4ca9986458bfd0ebfb4564618c197/paper/length.tex). No notes, Lean files or other reviews were used.
+
+* At position three, d left choices in A(K(i,i−1),v) reach stripped v. For later positions strip its prefixes immediately. Left descent now reaches the sole literal constant. At F₁ it suffices to follow any retained copy.
+* In the calculation with x=σᵏz and y=n₀ the reader initially questioned whether y x was a stack. Its value is σᵏ⁺¹z, a prefixed nonstack because z is rigid. The reader confirmed this on rereading. Substitution of any rigid argument preserves the path outside the hole, including when the argument has active rules.
+* For an operand under u operator prefixes, induction on successive wrappers shows that one right and du left choices reach that operand stripped. This also identifies which right lengths need bounds. The page 10 height induction is used here.
+* A return substitutes a matching term at the current position. The next step still consumes one edge of the same finite path. A higher root is excluded before each step. At the endpoint the rule may be active or inert. Both cases use separation at that higher index.
+
+The reader found no remaining substantive objection to Theorem 9 given the preceding product, length, alignment and projection lemmas. One wording concern remains on page 15. The reader cited n₀ applied to a rigid name as an example returning a prefixed nonstack. The preceding clause already treats every left n₀ separately. In this calculation the only stack is n₀, and every other operator is a nonstack. Lemma 2 gives rigid output for such operators. The integrator kept the sentence with that explicit exception. This is a mathematical reading of the extension. It does not independently verify all the earlier results.
