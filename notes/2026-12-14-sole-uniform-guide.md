@@ -182,5 +182,11 @@ At every tie with first argument x, a
 retains finitely many ground equations but still
 allows unbounded unary indices. See the
 [review of paired propagation](../reviews/sole-uniform-retain.md).
+For one fixed tied letter
+[exponentially many classes](2026-12-14-sole-uniform-cancel.md)
+can be exceptional for cancellation in
+a single unary opening. The
+[review](../reviews/sole-uniform-cancel.md)
+records the scope of the counterexample.
 Other first arguments with repeated variables and
 bodies outside this y-headed family remain to be treated.

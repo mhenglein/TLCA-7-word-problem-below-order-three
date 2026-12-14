@@ -705,3 +705,26 @@ two tails. This case also exceeded the cap
 at i=6. Those full-support tests remain UNKNOWN.
 The delayed route checks do not require complete
 support enumeration.
+
+## Exceptional parameters in a single opening
+
+Run `python3 experiments/sole_uniform/cancel.py`.
+For the [fixed example](../../notes/2026-12-14-sole-uniform-cancel.md)
+build each Z opening for p=2,…,5 eagerly.
+The fresh marker K(403,409) is never exposed.
+Scan all literal subterms before opening any
+further name. For each k=0,…,p−2 check the
+predicted pair for every bit string of length
+through p−2−k. Independently search for
+inequivalence of each two seed descendants
+in a group by projecting to a different prefix
+count. Stop at ten steps and report UNKNOWN
+on failure. The seed descendants are ground
+and do not use the marker.
+
+All 42 predicted pairs in ten groups occurred.
+All 156 comparisons gave unequal prefixes
+by depth five. Counts include repeats across
+different groups. Peak DAG size 102,302.
+[Output](../../results/sole-uniform-cancel.json).
+The unbounded result is a separate proof.
