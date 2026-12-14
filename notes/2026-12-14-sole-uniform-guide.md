@@ -76,6 +76,47 @@ lengths from three on. A separate
 periodic value handles the two short
 cases starting with y. See [review](../reviews/sole-uniform-leaves.md).
 
+**All right combs V at x (y V).**
+[The short table](2026-12-14-sole-uniform-brief.md)
+and a separate periodic calculation
+complete this case. At V=x x
+[Lean checks the full decision](SoleUniformCycle.lean)
+including open words. For other one-
+and two-slot bodies there is a further
+sufficient test using four evaluations.
+See [review](../reviews/sole-uniform-brief.md).
+
+**All equal pairs or all unlike pairs.**
+[The combined theorem](2026-12-14-sole-uniform-double.md)
+covers either condition on the bottom
+pairs of A, in any number of slots.
+The missing short periodic cases
+use m+2 phases, including one case
+where an inner application really
+changes the predecessor calculation.
+See [review](../reviews/sole-uniform-double.md).
+
+**A mixture with unbounded equal jumps.**
+[The one-slot grammar](2026-12-14-sole-uniform-jumps.md)
+allows arbitrary applications among
+copies of (x x) (x^s y), and any
+numbers of x or y operators above
+them. The proof uses the largest
+jump in either branch. See
+[review](../reviews/sole-uniform-jumps.md).
+
+**A joint test for all remaining slots.**
+[First returns](2026-12-14-sole-uniform-exits.md)
+give two computable tables. Except
+at a specified positive tie they
+suffice for a uniform decision.
+In particular the only potential
+exceptions require both x y and
+(y^s x) y for some s≥2. Intermediate
+positive pairs, including high
+diagonals, are covered by the tables.
+See [review](../reviews/sole-uniform-exits.md).
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)
