@@ -661,3 +661,47 @@ operator (y x) y and operand (x y) x this
 retained a prefix. The corrected test strips
 on entry at that choice as required. No product
 formula changed.
+
+## Separate intermediate sets
+
+Run `python3 experiments/sole_uniform/slices.py`. See
+[the argument](../../notes/2026-12-14-sole-uniform-slices.md)
+and [output](../../results/sole-uniform-slices.json).
+Combine the preceding lists with five choices of
+offsets, positive records in both orientations
+at low t=1,2,3 and variants with separate or
+shared slots as specified by `controls`.
+Deduplicate exact lists. Of 391 lists, 11
+leave the positive tie. On the remaining 380
+the turn test passes 326. Allowing a single
+part with X adds 46, and Y adds seven. The
+one remaining case is the final three-slot
+letter in §6. This classification only applies
+to the specified tests.
+
+At i=15,22 use the delayed evaluator to follow
+every maximum positive record all the way to
+K(1,v) or U_v on the original parameter K(53,59).
+Inspect all proper root tags, count right choices
+and test the second product at a mark on the
+spine too. All 1,590 ground and 1,590 unary walks
+passed. There were 752 decrements and 12 tests
+of the spine record. The maximum observed number
+of right choices was eight. Peak DAG size was
+17,542. All walk checks include any left choices
+needed to expose mixed products.
+
+Separately use the eager evaluator for the
+three tuples (1,1,1,1), (2,1,1,0), (0,1,1,2)
+in three orders at i=6. In all 162 part tests
+the direct literal supports gave precisely the
+two indicators predicted by the numerical
+records, including the overlapping part through
+V₃. Peak DAG size was 37,271. The initial eager
+run over all of `controls` at i=h+5 exceeded
+400,000 nodes at the (1,1,1,1) tuple with
+(y³ x) (y y) and (x² y) (x x) as the first
+two tails. This case also exceeded the cap
+at i=6. Those full-support tests remain UNKNOWN.
+The delayed route checks do not require complete
+support enumeration.

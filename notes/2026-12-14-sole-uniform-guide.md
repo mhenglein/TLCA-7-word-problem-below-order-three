@@ -173,5 +173,9 @@ See the [review](../reviews/sole-uniform-suffix.md).
 also allow right choices behind nonnumerical operators
 under a finite test for competing matches on the
 other branch. See the [review](../reviews/sole-uniform-turns.md).
+[Two intermediate sets](2026-12-14-sole-uniform-slices.md)
+allow **either** maximum in a part without the other.
+Each row can use its own maximum or its own turn test.
+See the [ordinary and Lean review](../reviews/sole-uniform-slices.md).
 Other first arguments with repeated variables and
 bodies outside this y-headed family remain to be treated.
