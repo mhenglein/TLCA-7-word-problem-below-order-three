@@ -1741,3 +1741,95 @@ of U_m. Counts include both
 calculations. This checks bounded
 observations only. It does not run
 either decision cutoff.
+
+## Hidden occurrences with final y
+
+From the repository root run
+
+```sh
+python3 experiments/sole_uniform/final_y.py
+```
+
+[Source](final_y.py) · [output](../../results/sole-uniform-final-y.json)
+· [proof](../../notes/2026-12-14-sole-uniform-final-y.md)
+· [review](../../reviews/sole-uniform-final-y.md).
+
+Use all first slots with two to
+four leaves and at least one
+eligible x, followed by y, x y,
+y. Add the three placements in
+the script of y x, x x, either
+half of special(1,1,1,1), and
+their combined example, each with
+zero to four further y arguments.
+Remove duplicates. No random seed.
+
+Test blocks i=1,3,7 in lists
+of i+10 layers ending at n₀.
+In the unary case use an inert
+base. Use the two product
+calculations described for
+[the earlier test](#an-earlier-x-with-final-y).
+Select all minimum left costs
+inside slots from syntax. Predict
+the path to each x, including
+the rights required to cross an
+operator, and follow it on the
+actual exposed terms. Separately
+branch on both exposed children
+from every slot through depth
+six and left cost ρ, stopping
+at the observed sort or the
+inert base. Require each such
+hit to give the same index and
+cost ρ. A lack of such hits
+within six is inconclusive on
+longer paths. Counts cover both
+presentations. No decision cutoff
+is executed.
+
+## Zero in a third application
+
+From the repository root run
+
+```sh
+python3 experiments/sole_uniform/third.py
+```
+
+[Source](third.py) · [output](../../results/sole-uniform-third.json)
+· [proof](../../notes/2026-12-14-sole-uniform-third.md)
+· [review](../../reviews/sole-uniform-third.md).
+
+Use V₁=y^s y for s=0,…,5,
+y^s x for s=1,…,5 and the
+two controls in the code. For
+V₂ use four placements of the
+two halves of special(i,i,i,i),
+i=1,2,4. Set V₃=y. Use either
+a stack or a prefix at level 9
+or 19. The two prefix bases
+are an inert z and J(z,σ³z).
+There is no random choice.
+
+Using both the delayed names
+with ground limits 100 and
+the whole products as in
+[the earlier comparison](#an-earlier-x-with-final-y),
+check the predicted direct
+or second right return to
+zero. In the pure y case
+check the starting parameter
+and twelve successive equations
+of the right orbit. In the whole
+products independently compare
+each exceptional layer to its
+only possible nonzero match,
+substituting its initial right
+child as the new operand. Use
+[terminal.py](terminal.py)
+with 1,200 distinct pairs and
+a fallback left walk of up to
+160 choices. A missing mismatch
+is UNKNOWN. The small samples
+test the formulas below the
+theorem's sufficient bounds.
