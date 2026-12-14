@@ -61,6 +61,14 @@ checks the source of high prefixes
 and a conditional height contradiction.
 See [review](../reviews/sole-uniform-overlap.md).
 
+**No direct leaf required.**
+[Observations inside arguments](2026-12-14-sole-uniform-branches.md)
+give a further sufficient test. It
+admits letters where every V_i is
+an application and all four new
+layer indices increase equally.
+See [review](../reviews/sole-uniform-branches.md).
+
 **Every list of leaves.**
 [All orders and multiplicities](2026-12-14-sole-uniform-leaves.md)
 are allowed. A short test covers all

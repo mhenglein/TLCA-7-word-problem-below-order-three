@@ -1,0 +1,83 @@
+{
+  "counts": {
+    "increases": 32,
+    "observations": 2240
+  },
+  "examples": [
+    {
+      "height": 17,
+      "leaves": 275,
+      "rights": 2,
+      "rises": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "slots": 10,
+      "tail": 0
+    },
+    {
+      "height": 17,
+      "leaves": 274,
+      "rights": 2,
+      "rises": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "slots": 12,
+      "tail": 1
+    },
+    {
+      "height": 20,
+      "leaves": 932,
+      "rights": 3,
+      "rises": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "slots": 10,
+      "tail": 0
+    },
+    {
+      "height": 26,
+      "leaves": 3001,
+      "rights": 4,
+      "rises": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "slots": 15,
+      "tail": 2
+    }
+  ],
+  "python": "3.12.4",
+  "sha256": {
+    "branch_growth.py": "a7e87679f2795123219e8f62d814562d4f2c49fdc8e1fffe5bfa62a4b87fdde0",
+    "branches.py": "aa49e667b2bb6026b1d27009d77d9460f39f14981f74cff82d7c5a914f5be032",
+    "layer.py": "fd2d5356083f637de88bf5105be9cbb9680e78dc47215a081a7c31d27e70b9c9",
+    "leaves.py": "1187ec17a571a62559d30cc5c94eed79270a59a4e6fb7ee503ac0b9c35e818f4"
+  }
+}

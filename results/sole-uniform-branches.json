@@ -1,0 +1,85 @@
+{
+  "counts": {
+    "deletion_failure": 4,
+    "observations": 20160,
+    "openings_G": 144,
+    "openings_U": 144
+  },
+  "examples": [
+    {
+      "height": 17,
+      "leaves": 271,
+      "paths": {
+        "LLLLLLRR": "x",
+        "LLLLLRR": "y",
+        "LLLLRR": "x",
+        "LLLRLLLLLLRR": "y",
+        "LLLRLLLLLRR": "x",
+        "LLLRLLLLRR": "y",
+        "LLLRLLLRR": "x",
+        "LLLRLLRR": "x",
+        "LLLRLR": "y",
+        "LLLRR": "x",
+        "LLRLLLLLRR": "x",
+        "LLRLLLLRR": "y",
+        "LLRLLLRR": "x",
+        "LLRLLRR": "x",
+        "LLRLR": "y",
+        "LLRR": "x",
+        "LRLLLLRR": "y",
+        "LRLLLRR": "x",
+        "LRLLRLLLLLLRR": "y",
+        "LRLLRLLLLLRR": "x",
+        "LRLLRLLLLRR": "y",
+        "LRLLRLLLRR": "x",
+        "LRLLRLLRR": "x",
+        "LRLLRLR": "y",
+        "LRLLRR": "x",
+        "LRR": "y",
+        "RLLLLRR": "y",
+        "RLLLRR": "x",
+        "RLLRLLLLLLRR": "y",
+        "RLLRLLLLLRR": "x",
+        "RLLRLLLLRR": "y",
+        "RLLRLLLRR": "x",
+        "RLLRLLRR": "x",
+        "RLLRLR": "y",
+        "RLLRR": "x",
+        "RR": "x"
+      },
+      "rights": 2,
+      "slots": 10,
+      "tail": 0,
+      "visible": 36
+    },
+    {
+      "height": 17,
+      "leaves": 270,
+      "rights": 2,
+      "slots": 12,
+      "tail": 1,
+      "visible": 36
+    },
+    {
+      "height": 20,
+      "leaves": 928,
+      "rights": 3,
+      "slots": 10,
+      "tail": 0,
+      "visible": 67
+    },
+    {
+      "height": 26,
+      "leaves": 2997,
+      "rights": 4,
+      "slots": 15,
+      "tail": 2,
+      "visible": 141
+    }
+  ],
+  "python": "3.12.4",
+  "sha256": {
+    "branches.py": "aa49e667b2bb6026b1d27009d77d9460f39f14981f74cff82d7c5a914f5be032",
+    "layer.py": "fd2d5356083f637de88bf5105be9cbb9680e78dc47215a081a7c31d27e70b9c9"
+  }
+}
