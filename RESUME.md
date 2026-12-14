@@ -1,12 +1,12 @@
 # TLCA 7 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/48acb1e82635f1c32c0bf6f24c94544c862eb8a0) · [Research issue](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/236) · [Previous snapshot](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/84d4790ae06a846ba75193fa249e930ed94cbfcd)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/f24ceadecebd72eee8475cfae78e408a5b605769) · [Research issue](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/236) · [Previous snapshot](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/be43448146111d5fb53475ecf3a7cb952ee00f86)
 
-Main includes the verified work through `0016f56ec4b9893d9c7bea87b2ab9e90c72b1bd9` and supersedes the earlier draft for those results. This snapshot uses research revision `0016f56ec4b9893d9c7bea87b2ab9e90c72b1bd9`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `21b6994f3605ed95767a1974b4c7993c79f4f867` and supersedes the earlier draft for those results. This snapshot uses research revision `21b6994f3605ed95767a1974b4c7993c79f4f867`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-The bounded advice count on main is per letter. Test the proposed ground cut on tied growth and determine whether witnesses can be moved to a computable ceiling in both parts. No uniform algorithm has been verified.
+The uniform algorithm now covers all lists beginning with x. Check whether repeating the final argument allows recovery of the preceding argument. The unrestricted one-letter problem remains open.
 
 ## Verification
 
@@ -20,7 +20,7 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-- `RESUME.md`
-- `notes/2026-12-14-sole-uniform-ground-pump-route.md`
-- `notes/2026-12-14-sole-uniform-ground-pump.md`
-- `notes/2026-12-14-sole-uniform-lower.md`
+- `notes/2026-12-14-sole-uniform-leaves-bounded.md`
+- `notes/2026-12-14-sole-uniform-leaves-period.md`
+- `notes/2026-12-14-sole-uniform-leaves-route.md`
+- `notes/2026-12-14-sole-uniform-leaves.md`

@@ -1,0 +1,45 @@
+{
+  "checks": {
+    "ground_products": 792,
+    "intermediate_tests": 352,
+    "largest_runs": 3628,
+    "largest_specialization": 6609,
+    "lost_observation": 66,
+    "max_paths": 5332,
+    "nonstack": 88,
+    "positive": 66,
+    "positive_start": 198,
+    "prefixed_I": 22,
+    "rigid_I": 242,
+    "second_start": 66,
+    "slots": 22,
+    "unary_products": 792,
+    "zero": 22
+  },
+  "python": "3.12.4",
+  "sources": {
+    "both.py": "06f9b3ffe5cf2ed9b9b5e7f165f1fe5b6bceda91f3391f7085dc40e8b619bb92",
+    "check.py": "651275064c3e96832b029b032879ea29a7056d797080bcdfccb61a624af24c8b",
+    "diagonal.py": "c7e2e1ea4c85df6c8f929c403ec9b307eae97bb3123912ca0c35f022fd4ad021",
+    "ground_pump.py": "588199ad80cd4a2915379462c40d0dd0c6f80963965e23a810a0e6700b7349bb",
+    "lift.py": "801e4b30fca9517a295d572e83ba67e18c691aba1e92a9c2924e63b21e0b0715",
+    "local.py": "6d7611bf3c518824c81fdac04022f7fb47e704a16503ce9ee7b09ad33749c001",
+    "nested.py": "99cd4eae5828e1bb59c2fafae4cfe83c06cfbe8484cd3a22f5f16d63d826aff0",
+    "two.py": "a197be9673dace9faf489c8d11cda0bf4d5345976ef492ed0b4f00ea46cf7b70",
+    "unary_lift.py": "b066d069e2af7488b3df8edd7760effe82481048336d02499faf5cc52af32847"
+  },
+  "ties_C_A_R_G": [
+    [
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      2,
+      1,
+      1,
+      0
+    ]
+  ]
+}
