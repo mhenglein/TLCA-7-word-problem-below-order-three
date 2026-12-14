@@ -1157,21 +1157,25 @@ The spine gives $K(j,i-1)$ and the only other possible
 successor is $K(i-1,j)$ from $x\,y$. Neither increases weight.
 If $L>0$ then $x\,y$ occurs. Indeed $G\le D$, so $C>0$ or
 $A_*>0$. This requires a numerical subvalue greater than one
-under $X$. The first numerical application has to pair the
-zero leaf $x$ with $y$.
+under $X$. Take a lowest application with numerical
+output. Its children must be leaves since a star propagates.
+Its operator must be zero, hence $x$. Its operand must be
+$y$ since $x\,x$ is excluded.
 \newpage
 \begin{proof}[Proof of Theorem~\ref{order}]
 First note that when $L>0$, a positive literal of weight
 $H$ has a path to $E_H$. If $j<H$ then $i=H+1$, so first use $K(j,H)$.
+If $j=H$ start directly at $K(i,H)$.
 At $K(a,H)$ with $a>1$ follow a literal occurrence of
 $K(a-1,H)$ from $x\,y$. Repeat to reach $E_H$. Each
 individual path opens the current constant, then follows the
 chosen occurrence by child choices, prefix removal and left
-projection at unary names as on page 18. Every intermediate
-constant root has first index at least two and positive second
-index. The opened rules introduce no $F$.
+projection at unary names as on page 18. The concatenated path can visit intermediate constants.
+Each has first index at least two and positive second index,
+so none is an assigned $F$ or $E$. The opened rules introduce no $F$.
 
-For $k\ge 2h+C+D+20$ put
+Let $m$ be the largest index in the two evaluated inputs,
+including zero. For $k\ge 2h+C+D+20+m$ put
 \[
  s=k+D-C,\qquad f=k+D-1,\qquad p=s+L-1.
 \]
@@ -1211,9 +1215,14 @@ in $T_{k+1}$, and attains positive weight $s+L$.
 In particular the first rule can be used freely on $U_k$.
 \newpage
 \paragraph{Separation.}
-In each case the endpoint is assigned a later stage and is
-absent from the current set. Indeed $F_{k+D}$ is just beyond
-$f$, and $E_{s+L}$ just beyond $p$. Before the endpoint the
+When $L>0$ the pair for $k$ comprises $T_k$ then $U_k$.
+It assigns the two roots $F_k,E_s$ in the indicated order.
+Conversely $E_j$ belongs to the pair for $k=j-D+C$ when
+this is in range. Thus $F_{k+D}$ and $E_{s+L}$ are assigned
+at $k+D$ and $k+L$ respectively. Both are later.
+For $L=0$ only $F_{k+D}$ is needed. In each case the
+endpoint is absent from the current set. At $T_k$ the
+endpoint is just beyond $f$, and at $U_k$ just beyond $p$. Before the endpoint the
 only assigned root visited is the start. Every term on the
 path is in the next set, hence in all later sets.
 
@@ -1245,7 +1254,7 @@ of $T_k$ are assigned at or after its stage. Their sets contain $T_k$, proving
 Lemma~\ref{kcut} for this set in full congruence.
 
 \paragraph{Decision.}
-Increase $k$ to include the inputs. As on page 19, go left
+The choice of $k$ puts both inputs in $T_k$. As on page 19, go left
 to $F_1$ and then from $F_i$ to $F_{i+D}$ by retained
 occurrences, stopping at the first mark. This gives access
 from every nonstack, with every step before stopping inside
