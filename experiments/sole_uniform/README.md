@@ -1345,3 +1345,97 @@ give another 2,240 comparisons.
 The observations are literal.
 Neither computation decides equality
 of arbitrary words.
+
+## Short bodies and equal final leaves
+
+Run `python3 experiments/sole_uniform/brief.py`
+for [the short table](../../notes/2026-12-14-sole-uniform-brief-counts.md).
+Enumerate one slot or two with two
+through five slot leaves in total,
+all binary shapes and all x,y labels.
+Keep the 1,005 cases in the table.
+Compare the numerical test at J₀
+and J₀+7 on both assignments and
+both sorts of high argument. Check
+its success separately on every
+tree without a mixed bottom.
+
+For each retained letter construct
+actual named products and check
+the sort and count in equation (1)
+for 1≤i≤4, 0≤j≤4. Follow U paths
+to the parameter for 0≤i,p≤2
+including C and S calls. Construct
+C and the square right sides at
+1≤p≤2, 0≤j≤2, checking weights
+and literal square agreement. The
+square check repeats for each j.
+This is a control on the equations,
+without any equality oracle or
+assumption that the bounded test
+passes. See [output](../../results/sole-uniform-brief.json)
+and the [separate Lean check](../../reviews/sole-uniform-brief.md#lean).
+
+## Periodic cores with equal leaves
+
+Run `python3 experiments/sole_uniform/double.py`
+for the [stream argument](../../notes/2026-12-14-sole-uniform-double.md).
+Take all 60 combinations of binary
+chains of length zero through three
+and choices of α,w. At every phase
+use nine rigid bases, including an
+inert parameter, E and its opening,
+combinations by J and two designated
+squares. Use counts k=0,1,2. For
+α=x,w=y ending in a chain x, add
+three arguments made to force the
+inner deletion with h=0,1,2.
+Check that the uncorrected expression
+differs in all 93 such constructions.
+
+Compare the proposed template against
+applying each operator in order,
+with the ordinary stream test at
+**every** stream application. Check
+the stream law, two successive
+deletions at zero, E paths, marked
+lengths and the all-y formula for
+the right path to a positive prefix.
+The latter has a cap of 500 steps.
+The comparisons project exposed
+children until literal agreement or
+an exposed disagreement. Nontermination
+or exhaustion of the cap would give
+no verdict. These checks use no
+stack operands, so only E and S
+need openings here. They are not a
+general equality algorithm.
+See [output](../../results/sole-uniform-double.json).
+
+## One-slot jumps with the same maximum
+
+Run `python3 experiments/sole_uniform/jumps.py` for
+[the mixed grammar](../../notes/2026-12-14-sole-uniform-jumps.md).
+Take every grammar tree with zero
+through three steps above cores,
+counted over the whole tree. Give
+each core any exponent from 1,2,4.
+At 2h+11 and 2h+16 in the notation
+of the proof, trace both assignments.
+In this path calculation a nonempty
+D on a nonstack retains only its
+left path to the stripped input.
+A U call on the route charges its
+specified number of left choices.
+Hence no claim is made to check
+the discarded branches of D and U
+or actual shortest distances.
+
+Require exactly the multiset of
+jumps read off the original grammar
+in each path tree. Count all maximal
+occurrences and record the longest
+such path used. Check stack sorts
+and counts in the contraction through
+i=3, j=3 with i positive. See
+[output](../../results/sole-uniform-jumps.json).

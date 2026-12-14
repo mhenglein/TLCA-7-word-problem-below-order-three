@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "E_paths": 1144,
+    "delta_paths": 252,
+    "forced_corrections": 93,
+    "marked_ranks": 6813,
+    "max_nodes": 72217,
+    "pure": 4,
+    "stream_laws": 7191,
+    "successive_trims": 2397,
+    "x": 30,
+    "y": 26
+  },
+  "python": "3.12.4",
+  "sha256": {
+    "double.py": "1a4f5ba0fc1c0b897425f5a4370871015ae3aad94db2d69569e40a3e77bcdc55",
+    "layer.py": "fd2d5356083f637de88bf5105be9cbb9680e78dc47215a081a7c31d27e70b9c9"
+  }
+}
