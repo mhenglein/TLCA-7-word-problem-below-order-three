@@ -8,7 +8,7 @@ The [earlier product](2026-12-14-sole-copy-tail.md) asks for Y=(P r) P inside it
 
 ## What suffices
 
-Write S₀=P, Sᵢ₊₁=P Sᵢ, and Pᵏu for k prefixes on u. Write ≡ for conversion. By [the fresh argument](2026-12-14-sole-fresh-count.md), ≡ on these words is generated in application contexts by
+Write S₀=P, Sᵢ₊₁=P Sᵢ, and Pᵏu for k prefixes on u. Write ≡ for conversion. By [the fresh argument](2026-12-14-sole-fresh-count.md), now checked in [C121](../research/claims/C121.md) at D=2 with V₁=x and V₂=y, ≡ on these words is generated in application contexts by
 
     (P a) b → a ((b a) b).
 
@@ -37,7 +37,7 @@ The rigid values are finite constructor trees from the following list. Here r is
 | B(j,r), j≥1 | (P R) Sⱼ where R represents r |
 | Kₘ, m≥2 | the finite word below |
 
-Use B(0,r) as another notation for Y(r,1). Define h₀(u)=u on words and
+Write B(0,r) for Y(r,1). Only positive indices are constructors named B. Define h₀(u)=u on words and
 
     hᵢ₊₁(u)=hᵢ((u Sᵢ) u),           Sᵢ u ≡ P hᵢ(u).                   (4)
 
@@ -81,7 +81,7 @@ We need literal computations as well. These checks concern only newly made nodes
 
 1. For rigid t, (t · nᵢ) · t = κ(Xᵢ(t)). No exception has a stack as last argument, so the first application is raw. At the second the C test is impossible, since the right input would have to contain the strictly larger left input. For the B test, Hⱼ(J(t,nᵢ)) contains t properly. Indeed the starting tree is not a seed Zₘ and cannot be any intermediate tree leading from a seed to Dₘ, since its last argument is a stack. Successive X operations cannot reach a Dₘ from it. To see this, strip matching outer X nodes from a proposed equality. An X node cannot be a seed, whose left child is a B or Y symbol. Thus Hⱼ uses no κ change on this input. This rules out t=B(j,Hⱼ(J(t,nᵢ))). Only κ remains possible.
 2. In building Dₘ from the seed with · instead of J, no replacement occurs before the final node. At the seed the last argument is prefixed, so only D₂ could match, exactly when m=2. At later stages use check 1. Distinct seeds have different markers, and no proper stage already equals its own final tree. The calculation ends at Kₘ.
-3. In building C(r,k) the inner X(t,σⁱr) are raw. At each stage t is the initial Y or one of those X trees. It contains r properly. The first product t · σⁱr cannot trigger C. It cannot be a Dₘ either. For D₂ one would need t=Y(K₂,1), but an inner step requires k≥2. For larger m one would need t=J(u,n₀), impossible for these t. If i=0 the B test also fails, since Hⱼ(t) contains r properly. Here t is neither a seed nor a stage from a seed, because the inner X operations use nonstack second inputs and the starting symbol is Y. At the second product the C test again fails by size. Its right input t is neither a positive B symbol nor a prefixed value, and the last argument of its left child is a nonstack. This excludes the other tests. Thus the final J(r,t) alone triggers the Y rule.
+3. In building C(r,k) the inner X(t,σⁱr) are raw. At each stage t is the initial Y or one of those X trees. It contains r properly. At the first product t · σⁱr with i>0, the right input has a prefix at the root. This excludes the Y and B tests, since each requires a rigid right input. For i=0 a match with C(t,k′) would require the right input r to contain t, which already contains r properly. The first product cannot be a Dₘ either. For D₂ one would need t=Y(K₂,1), but an inner step requires k≥2. For larger m one would need t=J(u,n₀), impossible for these t. If i=0 the B test also fails, since Hⱼ(t) contains r properly. Here t is neither a seed nor a stage from a seed, because the inner X operations use nonstack second inputs and the starting symbol is Y. At the second product the C test again fails by size. Its right input t is neither a positive B symbol nor a prefixed value, and the last argument of its left child is a nonstack. This excludes the other tests. Thus the final J(r,t) alone triggers the Y rule.
 4. Both products in (r · ω) · r are raw. For the first, no test ends in ω. For the second, use the same size argument as in check 1 with J(r,ω). This cannot be a seed or an intermediate stage. No Dₘ matches. Also E · ω is raw.
 
 For example Y(r,1)=r · Y(r,1) and K₂=Y(K₂,1) · σK₂. The second equality checks the first positive stack beyond the fixed prefix ω.
