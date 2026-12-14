@@ -903,3 +903,38 @@ are small product and path controls.
 They do not test the asymptotic bound
 or lift arbitrary common reducts.
 [Output](../../results/sole-uniform-lift.json).
+
+## Specializing a high nonstack
+
+Run `python3 experiments/sole_uniform/unary_lift.py`.
+The seven lists from the previous check
+use N=2,3. This time the symbolic marker
+has no stack index and the parameter in
+the eager calculation contains an S of
+index N+2. The 14 operands include ordinary
+prefixes, two markers and the new raw
+and zero-layer forms. The loop compares
+2,744 products and as many layers, 588
+ordinary or W openings, 392 raw decreases
+after exposure and 28 square openings.
+Node conventions, ordinary layer traversal
+and the use of an eager product for Φ(R)
+are shared with the previous check.
+
+A second loop on the ordinary products
+reads all intermediate counts through N−2
+and the last two positions of the right
+delays. It checks both positive-stack
+distances from u, as well as the last
+predecessor for the positive prefix case.
+Include N=6 at V₂=x, V₃=y. There are
+208 intermediate counts, 15 zero,
+45 positive and 60 nonstack cases.
+The largest ordinary DAGs had 66,508
+nodes at specialization and 7,587 on
+the paths. The 400,000 node cap would
+give UNKNOWN. These are finite checks
+of the formulas in the [ordinary proof](../../notes/2026-12-14-sole-uniform-unary-equal.md).
+They do not test the eventual threshold
+or arbitrary equality.
+[Output](../../results/sole-uniform-unary-lift.json).

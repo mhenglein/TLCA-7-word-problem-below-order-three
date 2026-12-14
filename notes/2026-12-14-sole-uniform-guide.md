@@ -224,12 +224,18 @@ with one variable reduces to closed
 comparison on that same letter, including
 at the tie. The [second part](2026-12-14-sole-uniform-decode.md)
 explains how to recover the open words.
-For the unary application of a long
-prefix to a rigid parameter the result
-so far concerns [finite observations](2026-12-14-sole-uniform-marker.md).
-See the [review](../reviews/sole-uniform-lift.md).
-The reduction alone does not decide
-the remaining closed comparisons.
+See the [ground review](../reviews/sole-uniform-lift.md).
+Under a fixed finite ground restriction,
+the [unary result](2026-12-14-sole-uniform-unary-lift.md)
+also tests full equality at any sufficiently
+long prefix on **any** rigid parameter.
+It uses [nonreturn](2026-12-14-sole-uniform-unary-return.md)
+and [recovery of both operands](2026-12-14-sole-uniform-unary-equal.md).
+This strengthens the earlier [finite
+observations](2026-12-14-sole-uniform-marker.md).
+See the [unary review](../reviews/sole-uniform-unary-lift.md).
+The reductions alone do not decide
+the remaining comparisons.
 
 Other first arguments with repeated variables and
 bodies outside this y-headed family remain to be treated.
