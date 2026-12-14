@@ -58,7 +58,7 @@ One algorithm takes the list and two finite nonempty closed
 application trees over $P$ and decides full untyped $\beta\eta$
 conversion of their lambda translations.
 \end{theorem}
-Appendices A and D also allow the increase inside a tail.
+Appendices A, D and E also allow the increase inside a tail.
 
 \paragraph{The difficulty.}
 Take $d=3$ and $V_3=(y\,(y\,x))\,y$. The records are $(1,0)$
@@ -1109,4 +1109,203 @@ Adding the tail $(x\,y)\,x$ to the example gives $M=1$,
 $D=1$ and produces $F_{s+1}$ from $E_s$. This is a second
 way out at the same boundary. The unrestricted single-letter
 question remains open.
+
+\newpage
+\section{Two different bounds}
+
+When both kinds of constant can increase, give them separate
+bounds. Allow one more $F$ first, then one more positive weight.
+If we choose the difference of the two bounds correctly, one
+of the two rules already fits after the first increase.
+
+Call $K(i,j)$ positive when $j>0$. Give it weight
+$w(i,j)=\max(i-1,j)$ as in~\cite{equations}, keeping the
+$F$ indices of page 4. Take the records on page 1 and put
+\begin{align*}
+ C&=\max(\{0\}\cup\{p-1:(p,0)\in X\}),\\
+ A_*&=\max(\{0\}\cup\{\max(p-2,q-1):(p,q)\in X,\ q>0\}),\\
+ G&=\max(\{-1\}\cup\{\max(p-3,q-2):(p,q)\in Y,\ q>0\}),\\
+ L&=\max(A_*,C+G-D).
+\end{align*}
+Here $X,Y$ in membership tests denote the sets of records.
+
+\begin{theorem}\label{order}
+Use the syntax of page 1. Suppose $D\ge1$ and some tail
+contains $(y^{D+1}x)\,y$. If $L=0$ or $A_*\ne C+G-D$,
+full untyped $\beta\eta$ conversion of closed application trees
+over $P$ is uniformly decidable. No test on $M$ is needed.
+\end{theorem}
+
+\paragraph{Successors.}
+By the literal calculation on page 4 we have the bounds
+\[
+\begin{array}{c|cc}
+\text{opening}&F\text{ index}&\text{positive weight}\\ \hline
+ F_i,\ i>1&i+D&i+G\\
+ E_j,\ j>0&j+C&j+A_*
+\end{array}
+\]
+Indeed $Y$ shifts positive coordinates by $i-2$, and $X$
+by $j-1$. The spine gives $K(i,i-1)$ or $F_j$, respectively.
+Both bounds in the first column are attained, using the
+displayed occurrence for $F_i$. The first positive bound is
+attained too, and the second whenever $A_*>0$. At $F_1$ the
+coordinates are at most $\max(1,h)$ and $F_{1+D}$ is present.
+
+At $K(i,j)$ for $i\ge2$, $j>0$, only bottom pairs record.
+The spine gives $K(j,i-1)$ and the only other possible
+successor is $K(i-1,j)$ from $x\,y$. Neither increases weight.
+If $L>0$ then $x\,y$ occurs. Indeed $G\le D$, so $C>0$ or
+$A_*>0$. This requires a numerical subvalue greater than one
+under $X$. The first numerical application has to pair the
+zero leaf $x$ with $y$.
+\newpage
+\begin{proof}[Proof of Theorem~\ref{order}]
+First note that when $L>0$, a positive literal of weight
+$H$ has a path to $E_H$. If $j<H$ then $i=H+1$, so first use $K(j,H)$.
+At $K(a,H)$ with $a>1$ follow a literal occurrence of
+$K(a-1,H)$ from $x\,y$. Repeat to reach $E_H$. Each
+individual path opens the current constant, then follows the
+chosen occurrence by child choices, prefix removal and left
+projection at unary names as on page 18. Every intermediate
+constant root has first index at least two and positive second
+index. The opened rules introduce no $F$.
+
+For $k\ge 2h+C+D+20$ put
+\[
+ s=k+D-C,\qquad f=k+D-1,\qquad p=s+L-1.
+\]
+Bound $F$ indices and positive weights in that order. Take
+sets of all terms with the indicated bounds,
+\[
+ T_k:(f,p)\quad\subseteq\quad U_k:(f+1,p)
+                    \quad\subseteq\quad T_{k+1}:(f+1,p+1).
+\]
+All unary indices are allowed. At $T_k$ mark
+\[
+ F_k,\ldots,F_{k+D-1},\qquad E_s,\ldots,E_{s+L-1}.
+\]
+Earlier $F$ and $E$ rules stay in $T_k$. Indeed $k-1+G\le p$,
+$s-1+A_*\le p$ and $k-1+D=s-1+C=f$. At $F_1$ the height
+bound suffices. Rules other than those for marked constants preserve both bounds.
+
+\paragraph{One assigned root per stage.}
+For $L=0$ omit $U_k$. Assign $F_k$ to $T_k$ and follow
+$F_{k+D}$ in its opening. All visited terms belong to $T_{k+1}$.
+There are no marked $E$.
+
+For $L>0$ assign roots in increasing order of sets as follows.
+The arrows give the endpoints to follow, using the positive
+path above whenever the endpoint is an $E$.
+\[
+\begin{array}{c|cc}
+ &T_k&U_k\\ \hline
+ A_*>C+G-D&F_k\to F_{k+D}&E_s\to E_{s+L}\\
+ A_*<C+G-D&E_s\to F_{k+D}&F_k\to E_{s+L}
+\end{array}
+\]
+In the first row $k+G<s+L=s+A_*$. In the second
+$s+A_*<s+L=k+G$. Thus the first opening always fits
+in $U_k$, including all its other records. The second fits
+in $T_{k+1}$, and attains positive weight $s+L$.
+In particular the first rule can be used freely on $U_k$.
+\newpage
+\paragraph{Separation.}
+In each case the endpoint is assigned a later stage and is
+absent from the current set. Indeed $F_{k+D}$ is just beyond
+$f$, and $E_{s+L}$ just beyond $p$. Before the endpoint the
+only assigned root visited is the start. Every term on the
+path is in the next set, hence in all later sets.
+
+Number the stages in their increasing order. Omit rules of
+assigned roots above an arbitrary stage number $c$. Keep all
+other rules. The parallel proof of Section 3 works with this
+collection of omissions. We show that the root assigned to
+each stage equals only itself in its set. Use empty sets below the first stage. Descend from $c$,
+since above $c$ this holds by inertness.
+
+Write $S$ for the current set and $z$ for its assigned root.
+Before the endpoint, no match in $S$ can have a later assigned
+root. Separation at its stage would force that literal root
+on the path. At the endpoint, separation there excludes
+\emph{all} matches in $S$ because the endpoint is absent.
+
+Suppose $z$ equals a different term $t$ of $S$. Carry a match
+from $t$ along the path. Whenever the matching term is $z$,
+reuse $t$ by transitivity, keeping the current position. Every
+remaining matching root can be projected within $S$. Indeed
+an earlier assigned root respects the bounds, including the
+first root of a pair when $S=U_k$. Unassigned roots respect
+them as well. Each step therefore transports a match within
+$S$ and consumes one edge. This contradicts the endpoint and
+proves the induction.
+
+Any finite proof survives at some $c$. All marked constants
+of $T_k$ are assigned at or after its stage. Their sets contain $T_k$, proving
+Lemma~\ref{kcut} for this set in full congruence.
+
+\paragraph{Decision.}
+Increase $k$ to include the inputs. As on page 19, go left
+to $F_1$ and then from $F_i$ to $F_{i+D}$ by retained
+occurrences, stopping at the first mark. This gives access
+from every nonstack, with every step before stopping inside
+$T_k$. The distance and length arguments of Sections 5--6
+apply. Choose a separate $k_0$ as on page 19 using the
+new finite constant set. Lemma~\ref{bound} still bounds
+all unary rises. Appendices B--C and the comparison of
+Section 7 now apply without change.
+\end{proof}
+\newpage
+\paragraph{Examples in both orders.}
+Take $V_3=(x\,y)\,((y\,(y\,x))\,y)$ as on page 18. Each row
+below adds one $V_4$. All have $D=1$. The last column gives
+the roots in increasing order of sets. The proof treats them
+in reverse.
+\[
+\begin{array}{c|rrrr|c}
+ V_4&C&G&A_*&L&\text{roots}\\ \hline
+ (x\,y)\,x&1&-1&0&0&F_k\\
+ (x\,y)\,(x\,y)&0&-1&1&1&F_k,\ E_{k+1}\\
+ (x^3y)\,x&3&-1&0&1&E_{k-2},\ F_k
+\end{array}
+\]
+In the first row, admit $F$ through $k$ and positive weights
+through $k-1$. Thus $E_k$ is absent. In the second, $E_{k+1}$
+leads to $K(k+2,k+2)$ and then $E_{k+2}$. Separate $E_{k+1}$
+with $F_{k+1}$ allowed before separating $F_k$ with $F_{k+1}$
+excluded. In the last row $F_k$ reaches $K(k,k-1)$ and
+then $E_{k-1}$, while $E_{k-2}$ reaches $F_{k+1}$.
+
+\paragraph{Why the tie is different.}
+Use the same $V_3$ and take
+\[
+ V_4=(x\,y)\,x,\quad V_5=(x\,y)\,(x\,y),\quad
+ V_6=x\,(y\,(y\,x)).
+\]
+Now $C=G=A_*=D=1$. Both $F_k$ and $E_k$ introduce
+$F_{k+1}$ and positive weight $k+1$. Neither opening fits
+after increasing just one bound. This only obstructs the
+given order. It does not imply undecidability.
+
+\section*{Lean verification of the order argument}
+
+Use the updated
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/fe24fe5f52067514b75fb1baf9f4086e1cd778a4/formal/FrontierResearch/ProofDescent.lean\#L69}{\texttt{ProofDescent.descent}}.
+Give $T_k,U_k$ ranks $2k,2k+1$, respectively, or use rank $k$
+for $T_k$ alone if $L=0$. Give unassigned roots index zero
+and use the projections
+on page 19. A match at the current rank is to the unique
+assigned constant. The concrete paths and bounds above are
+ordinary proofs.
+
+The endpoint may have a lower rank than some allowed term.
+For $V_4=y\,(x^4 y)$ we have $A_*=4$, $C=0$, $G=-1$.
+At $T_k$, $F_{k+1}$ is absent but $E_{k+4}$ is allowed.
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/fe24fe5f52067514b75fb1baf9f4086e1cd778a4/formal/FrontierResearch/ProofDescent.lean\#L24}{\texttt{Walk.stop}}
+therefore requires only absence of the endpoint index, besides
+its rise and membership at that later stage.
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/fe24fe5f52067514b75fb1baf9f4086e1cd778a4/formal/FrontierResearch/ProofDescent.lean\#L146}{\texttt{skip}} permits
+4 while stopping at 3, and
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/fe24fe5f52067514b75fb1baf9f4086e1cd778a4/formal/FrontierResearch/ProofDescent.lean\#L158}{\texttt{present}} checks failure of
+the absence test when 4 itself is proposed.
 \end{document}
