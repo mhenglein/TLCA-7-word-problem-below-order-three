@@ -267,29 +267,70 @@ $b\ge M+8$ for the largest exponent $M\ge1$. Leave closed
 \]
 Only these exceptions can leave the allowed set.
 
+\paragraph{Observations.}
+For a rigid input record the right stack index, or $*$ for a
+nonstack, then go left and repeat. Projection makes each finite
+part invariant under equality. A run at offset $h$ starts after
+$h$ left choices. We check exactly the blocks of~\cite[pp.~5--6]{powers}.
+
+In $A(n_t,v)$ with $v$ rigid, the spine starts as
+$J(J(v,n_t),n_t)$. For inner $x$ the first wrapping is
+$J(J(v,n_t),v)$. For $x^my$ the inner value is a nonstack
+by the mixed product, then $v$ acts as rigid operator. Each
+further wrapping still starts with $v$, giving a rigid term.
+Only the leaf $x$ supplies a stack. Thus the observations before
+reaching $v$ are precisely
+\[
+ W_t=c_d\cdots c_3\,t\,t,\qquad
+ c_i=t\ \text{if } V_i=x,\quad c_i=*\ \text{otherwise}.
+\]
+Consequently $K(i,j)$ begins with $W_0\cdots W_{i-2}$ from
+$H_{i-1}$. We next compute the short part before its next constant.
+\newpage
+For $j>0$ the first two spine products give
+$Q_{i-1}(K(j,i-1))$. From then on each argument is put unchanged
+on the right by $J$. Thus we read positions $d$ down to three,
+then a star at the request, which leads left to $K(j,i-1)$.
+At zero read positions $d$ down to four, then one star. Indeed
+at position three the operator is $\sigma K(i,i-1)$. A stack
+$n_t$ gives $Q_t(K(i,i-1))$, a nonstack gives $J$ with rigid
+right child, and both pass left to $K(i,i-1)$. At every recorded
+tail a leaf $x,y$ gives $i-1,j$ respectively. A nonleaf gives a
+star by the table calculation. The first wrapping gives a
+nonstack, and the two mixed products of each further wrapping
+keep it a nonstack. Copies inside these arguments are never
+inspected along this path.
+
+The short lengths are therefore $d-1$ and $d-2$. Replacing all
+$p$ by one leaves every block and the next constant unchanged.
+Induction on the number of constant transitions proves identity
+of every finite observation sequence at a constant with that of
+the earlier grammar.
+
 \begin{lemma}\label{cut}
 An exception equals only itself among allowed terms.
 \end{lemma}
 \begin{proof}
-Use the observations of~\cite[pp.~5--6]{powers}. At each
-left position record the index of the right stack, or $*$ for
-a nonstack. A run at offset $h$ begins after $h$ left choices.
-Each $A(n_t,v)$ with $v$ rigid contributes the block
-$W_t=c_d\cdots c_3\,t\,t$ with $c_i=t$ for $V_i=x$ and $*$
-otherwise. New wrappings still give nonstacks. At a constant
-$K(i,j)$ we read $W_0\cdots W_{i-2}$, then a short part of
-length $d-1$ for $j>0$ or $d-2$ at zero. The latter skips
-position three. Both end in a star. Thus the alignment lemma
-still applies. In any exceptional $E_r$, a run
-$W_0\cdots W_{q-2}$ for $q\ge8$ must start at a constant of
-first index at least $q$.
+We give the alignment argument of~\cite[p.~6]{powers}.
+In any exceptional $E_r$, a run $W_0\cdots W_{q-2}$ for $q\ge8$
+must start at a constant of first index at least $q$.
+Indeed the $d$th place is zero followed by $d(q-2)$ places with
+no zero. An earlier zero in a complete $W_0$ would repeat at
+its end. No later complete block in the same group has a zero.
+A zero in a short part repeats within $3d$ places if the next
+constant has first index at least two, or if it is $K(1,j)$
+with $j\ge2$, leading to $F_j$. From $K(1,1)$ or $F_1$ there
+can be no final large entry. Thus this is a genuine $W_0$.
+If its starting index were $2\le i<q$, place $di-1$ should be
+$i-1$, but ends the short part in a star or starts the next
+constant $K(i,i-1)$ with zero or a star in the $j=0$ case.
 
-At offset $d-1$ in $E_s$ we reach $F_s$ and no later first
-index exceeds $s$. Taking $q=s$ for the larger of two indices
-distinguishes the exceptions. Choose a maximum power at position
-$t$. After $h$ left choices, $1\le h\le d-t$, the run for $F_s$
-begins at offset $d-1-h$. This lies strictly inside the first
-short part of every $E_r$. Alignment excludes equality since $s\ge9$.
+At offset $d-1$ in $E_s$ we reach $F_s$ and no later first index
+exceeds $s$. Taking $q=s$ for the larger index distinguishes two
+exceptions. Choose a maximum power at position $t$. After $h$ left
+choices with $1\le h\le d-t$, the run for $F_s$ begins at offset
+$d-1-h$. This lies strictly inside the first short part of every
+$E_r$. Alignment excludes equality since $s\ge9$.
 \newpage
 After $d-t$ left choices take $R$. Only the selected argument
 \[
@@ -310,16 +351,34 @@ $K(j,i-2)$. At $E_j$ jump again. Its definition has only first
 indices $j>b$. Thus the same long run excludes exceptions along
 the walk, and prefixes differ in sort.
 
-Omit the rule of a later external target absent from a proposed
-finite proof of equality. Such targets exist since jumps add
-$M$. The parallel argument on page 4 still works without this rule.
-Project to the first visit to this target.
-Only the literal target can reduce to that atom, since other
-openings have root $J$. From an allowed term reaching it requires
-opening an exception. At a positive address this contradicts
-avoidance. At the start pairwise distinction forces $E_s$ itself.
-\end{proof}
+\paragraph{Projection to a fresh constant.}
+Suppose a finite congruence proof equates $E_s$ with an allowed
+term $u$. Write it as a finite chain of contextual equation
+instances in either direction. Collect all literal constants
+in every term, context, actual parameter and both sides of every
+instance. Far enough on the walk there is an external constant
+$T$ outside this finite set, since the jumps keep increasing
+the second coordinate. Stop at its first visit. Delete only the
+rule for $T$. The chain is still valid. Other definitions may
+mention $T$.
 
+In this reduced system the parallel argument on page 4 works
+unchanged, with $T$ inert. Only $T$ can reduce to $T$. At equal
+rigid roots different from $T$, expose both roots. If they did
+not open in a common reduct, open the common name there too,
+copying any parameter reductions after opening. The resulting
+$J$ gives equal corresponding children in this reduced system.
+Prefix removal also preserves equality. Induction along the walk
+therefore takes $u$ to the literal $T$ at the same address.
+Every earlier pair is also equal under the full rules.
+
+Until opening an exception, all choices and openings on the
+$u$ side preserve allowed terms. This follows from the table
+and absence of new constants in unary rules. Hence an exception
+must be opened. At a positive address this contradicts avoidance.
+At the start pairwise distinction forces $u=E_s$.
+\end{proof}
+\newpage
 \section{Two choices of distance}
 
 For nonstacks measure the shortest path to a target by $L,R$
@@ -341,7 +400,6 @@ go to $K(s,s+M)$ then successively lower the first coordinate
 to one. Repeat until $s>b-M$. Every indicated occurrence is
 accessible, since $J$ exposes both children and each unary name
 exposes its parameter.
-\newpage
 \paragraph{Without inner powers, target any positive prefix.}
 Here the target is $\sigma v$ with $v$ nonstack. If all $p=1$
 we may use~\cite{powers}. Otherwise take a tail $\key p(x)$
@@ -360,13 +418,21 @@ Here $A(a,a)$ starts with a rigid first product, so the second
 places $a$ on the right. Further products preserve it. This
 gives a path to a prefix even at $d=3$.
 
-\paragraph{Distance laws.}
-In both cases breadth-first search computes a finite distance
-$\dist$ on every nonstack. It is invariant under equality by
-projection and recognition of the target. Indeed, follow a shortest
-path on either side. Equality preserves each intermediate sort,
-each chosen child up to equality and arrival at the target. A stack gets infinite
-distance. At $J$ add one to the smaller child distance.
+\paragraph{Invariance.}
+Breadth-first search computes a finite distance $\dist$ on each
+allowed nonstack. Equal allowed inputs are either both targets
+or both outside the target, by Lemma~\ref{cut} or by sort.
+For a shortest path of positive length, both sides are outside.
+The first choice is possible on both and gives equal allowed
+terms by projection. Induction on path length gives a path of
+at most that length on the other side. Interchange sides for
+equality of distances. A stack gets infinite distance.
+\newpage
+\section{Additive distances}
+
+At $J$ add one to the smaller child distance. With inner powers
+each nonstack prefix adds one. In both cases these are precisely
+the possible first choices outside a target.
 
 Every $Q_j$ adds one to its parameter distance. The left child
 gives the upper bound. For the converse consider its rule on a
@@ -380,15 +446,48 @@ $C_j^p(J_z^m(n_j))$, respectively, where $J_z(v)=J(z,v)$.
 This gives the example on page 1.
 
 With an inner power, opening any unary name on $z$ introduces
-no literal $K$. Without powers, $H_j$ uses only $J$, stacks and
+no literal $K$. Indeed each mixed step uses a formal nonstack
+with no constant, and the steps on two nonstacks create none.
+Without powers, $H_j$ uses only $J$, stacks and
 its rigid input, since all spine and tail operators start rigid.
 Thus $G_j$ uses only $J$, stacks, $Q_j$ and $z$, introducing
 no prefix or positive $Z$. In either case, before entering a copy
-of $z$, every step stays in the indicated grammar by substitution.
-No path can reach a target there. Entry costs at least one step.
+of $z$, every step stays in the indicated grammar. Formally,
+mark every occurrence of the input. A step outside the marks
+takes a subcontext or substitutes the marked parameter in its
+formal rule. Induction on the number of steps thus excludes
+the target until the first visit to a mark. At that visit the
+whole input remains. The visit costs at least one step.
 This proves the $Q$ law. With inner powers the same argument
-covers positive $Z$, and each nonstack prefix also adds one.
+covers positive $Z$ as well.
 
+\begin{lemma}\label{weight}
+Consider the formal nonstack contexts $D$ over one rigid hole
+$z$, stacks, $J$ and $Q$, also allowing positive $Z$ and
+nonstack prefixes in the exception case. There is no literal
+$K$. For every allowed rigid $v$,
+$\dist(D[v])=w(D)+\dist(v)$, with $w(z)=0$ and $w(D)>0$
+otherwise.
+\end{lemma}
+\begin{proof}
+Every rigid subcontext has a hole on its left descent. At $J$
+take the rigid operator, at a unary name the rigid parameter.
+These proper subterms can end only at $z$. Remove initial
+prefixes to see that every nonstack subcontext contains a hole.
+
+Induct on the formal context. The hole is immediate. At a name
+or prefix the preceding distance laws add one to the inductive
+weight. For $J(U,n_i)$ use $1+w(U)$ since the other child is
+a stack. For $J(U,V)$ with $V$ nonstack put $a=\dist(v)$.
+Induction on both subcontexts gives
+\[
+ 1+\min(w(U)+a,w(V)+a)=1+\min(w(U),w(V))+a .
+\]
+This includes any number of occurrences in either child. Hence
+even a path switching to a cheaper copy gives the same additive
+term $a$. Each nontrivial case adds at least one.
+\end{proof}
+\newpage
 \section{Frames and the algorithm}
 
 Start with the finite set $S$ of the two input values, allowed
@@ -396,9 +495,9 @@ constants and their nonexceptional definitions, closed under
 subterms. Without inner powers also close under opening positive
 $Z_k$. This is finite. With $a=\sigma^k r$ the tail $\key p(x)$
 on $a,n_0$ gives $Q_0^{p-1}(Z_k(r))$. The remaining products
-with two nonstacks introduce no names. Only the same positive
-$Z$ can recur.
-\newpage
+with two nonstacks introduce no names. Thus the only new positive $Z$ occurrences copy the
+same name and parameter or come from that parameter.
+
 With inner powers close the unary symbols in $S$ under occurrence
 in their formal rules. In $H_j$ the additional $Q_l$ have $l<j$
 by the mixed induction on page 3. In detail, apply $n_t$ to a rigid
@@ -408,7 +507,8 @@ positive index, or adds prefixes only at zero. Further wrappings
 use nonstacks. The remaining application of $n_{t-1}$ is on a
 rigid input. Hence $G_j$ has no larger index. In a $Z_k$ rule
 $x^my$ starts with $Z_{k-1}(r)$, followed by products of
-nonstacks, and each wrapping gives $Q_0$. No new positive
+nonstacks, and each wrapping of that power gives $Q_0$.
+For $\key p(x)$ the formula above is unchanged. No new positive
 subscript exceeds $k$. Thus finitely many symbols suffice.
 
 \paragraph{Representation.}
@@ -419,40 +519,70 @@ the formal rules. Take the following frames, using a rigid hole $z$.
 $Z_k$ and one nonstack prefix,
 \item every $J$-rooted subcontext of their formal right sides.
 \end{itemize}
-Every rigid subcontext has $z$ on its left descent. Indeed no
-literal $K$ occurs. At $J$ follow its rigid operator, at $Q$ or
-$Z$ its rigid parameter. These proper subterms can end only at
-$z$. A nonstack subcontext is such a rigid term with zero or
-more prefixes. Induction using page 7 gives
-$\dist(D[v])=w(D)+\dist(v)$.
-Give the hole weight zero. Add one at a name or prefix, and one
-to the minimum nonstack child weight at $J$. All copies have the
-same distance. Thus each frame has positive weight.
+A $J$ frame or name expects a rigid input. A prefix takes any
+nonstack. Lists are outermost first and are applied to a base
+from inside out. Lemma~\ref{weight} gives each nonprefix frame
+positive weight and a prefix frame has weight one. Thus distance
+is base distance plus list weight.
 
-\paragraph{Moves.}
-With an empty list use the base. Its children and the children
-of allowed constant definitions are available in $S$. For a
-unary name with a frame rule, take its parameter as base and
-use the indicated child context. With a nonempty list pop a prefix or a matching name
-for its parameter. Otherwise take the chosen child of the $J$
-context or of the formal name rule. A stack ends the comparison.
-For any other child $D$ read off its prefixes and unary names,
-then one frame for a remaining $J$ context or none for $z$.
-Replacing the top by just this list leaves the suffix unchanged.
-Indeed decoding the suffix as $v$ gives $D[v]$ by induction on
-that chain. The same suffix supplies every copy of $z$. A $J$ frame or name
-expects a rigid input and a prefix takes any nonstack.
+\paragraph{Encoding a child.}
+Write $[D]$ for the list of frames of a nonstack child of a
+formal rule or a $J$ subcontext. The hole has empty list. For
+a prefix or name prepend its frame to the list of its argument.
+Stop at a $J$, using just its single context frame. For any
+suffix describing $v$ of the required sort, placing $[D]$ before
+it describes $D[v]$. This follows by induction down the chain.
+At $J$ the context frame uses the same suffix at every hole.
+No simplification to a base is allowed even if that base would
+have the same value.
+\newpage
+\begin{lemma}\label{local}
+On two nonempty lists the continuing moves are exactly top
+replacements independent of the well-sorted suffixes.
+\end{lemma}
+\begin{proof}
+A nonempty list has a prefix, unary name or $J$ as its outer
+constructor. Thus neither stack nor constant tests, including
+the exception test, apply. A prefix against a rigid side fails
+by sort. Two prefixes pop. Matching unary symbols, including
+their indices and identifying $Z_0=Q_0$, pop for the parameter
+test. These moves put the empty replacement on each side.
 
-Without inner powers only rigid values can have nonempty lists.
-A prefix remains a base, since the new contexts have none.
-Stripping a prefix stays in $S$. With inner powers prefixes can
-be frames. A nonempty list cannot itself be a literal exception. In either
-case all nonterminal descriptions therefore
-have distance equal to the base distance plus the list weight.
-On a segment as on page 2, both original suffixes have strictly
-smaller distance than each visited side, including at return.
-The two sides agree in distance at each visit. The start and end
-need not have the same distance.
+In all remaining cases both sides are rigid and split. A $J$
+frame already gives its two formal children. A $Q$ or $Z$ frame
+gives the children of its rule on $z$, since computation commutes
+with rigid substitution. In either case a chosen child is a
+literal stack or a nonstack context. The distinction follows
+from its syntax since the hole is rigid. A stack on either side
+ends that child comparison. Otherwise on each side replace the
+top by $[D]$ for its chosen child. Page 10 proves exact decoding
+without reading either suffix. All $J$ and unary inputs remain
+rigid where required, even if a child starts with a prefix. The
+only test of a newly exposed top is at the next comparison.
+\end{proof}
+
+\paragraph{Empty lists.}
+Use the base itself. Its literal children, parameter and prefix
+predecessor are in $S$ when applicable. A nonexceptional constant
+can use its definition in $S$. Without powers a positive $Z$
+also has its definition there. For a name with a frame rule take
+the parameter as base and use the child encoding on page 10.
+Any nonempty opposing side uses its own indicated replacement.
+Without powers a prefix always remains a base, since no frame
+generates one. Hence all possibilities at an empty side form a
+finite computable set of outcomes.
+
+\paragraph{Repetition.}
+Above the largest finite base distance both lists are nonempty.
+On a segment as on page 2 the two sides agree in distance at
+each visit, including both endpoints. Both original suffixes are
+strictly below that common distance throughout. Neither can be
+exposed. The moves just proved therefore repeat on return to the
+same two frames. Each returning frame still accepts its new suffix.
+The parameter test depends only on the names, never on their
+arguments. Even if a replay would later fail a distance test,
+the same basic path exists. No equality of starting and ending
+heights is required.
 \newpage
 \begin{proof}[Proof of Theorem~\ref{main}]
 After the cited special cases, use the rules on page 4 with
@@ -463,15 +593,19 @@ For a rise bound $W$, take the maximum of zero, the total weight
 of any replacement and the distances of the finitely many
 nonstack successors of single bases. This works even if the other side
 is a nonempty list. Above the maximum base distance both lists
-are nonempty. The two top frames determine all continuing moves,
-including the case of matching names. A pair comparing entire
-constants cannot arise there.
+are nonempty. Lemma~\ref{local} supplies the replacement rules
+needed for the repetition argument.
 
-Apply Lemma~\ref{height}. Reject unequal distances, a distance above
+Take $N$ to be the square of the number of frames and $B$
+the greatest finite base distance, or zero if none. Apply
+Lemma~\ref{height}. Reject unequal distances, a distance above
 the bound, or an ordered pair of descriptions already on this
 branch. For the first comparison use the common initial distance
 as $h_0$, rejecting a mismatch first. These extra rejections
-preserve all true answers. Every branch is finite and branching
+preserve all true answers by that bound and strict decrease of
+proof cost. Each frame weighs at least one, so the bound limits
+list length over a finite alphabet and a finite base set. Every
+branch is finite and branching
 is finite, so the test terminates. Acceptance implies equality
 by induction on the finite tree. Page 4 gives both implications
 for full conversion.
