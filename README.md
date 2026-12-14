@@ -8,7 +8,9 @@
 
 **What changed.** [Lean now checks the simulation](formal/FrontierResearch/PairTape.lean) from any supplied binary Turing table to both two-letter comparisons. The same letter X does two jobs. With T it computes the next state. With itself it repeats the computation. Even [comparing consecutive inputs](research/claims/C082.md) is as hard as the halting problem.
 
-**One fixed binary letter remains open.** The gap is comparing two divergent inputs for [the remaining non-erasing letters](research/questions/Q005.md). The [new working paper](output/pdf/equations.pdf) gives a decision even when a single stack equation leads to infinitely many others. It covers [specific lists of nested arguments](research/claims/C124.md). [Editable LaTeX](paper/equations.tex). Lean verifies the [conversion step](formal/FrontierResearch/SolePrefix.lean#L148) and the [single-exit lemma](formal/FrontierResearch/SingleExit.lean#L192). The value calculation and the algorithm have ordinary proofs.
+**One fixed binary letter remains open.** The gap is comparing two divergent inputs for [the remaining non-erasing letters](research/questions/Q005.md). The [stack equation paper](output/pdf/equations.pdf) gives a decision even when a single stack equation leads to infinitely many others. It covers [specific lists of nested arguments](research/claims/C124.md). [Editable LaTeX](paper/equations.tex). Lean verifies the [conversion step](formal/FrontierResearch/SolePrefix.lean#L148) and the [single-exit lemma](formal/FrontierResearch/SingleExit.lean#L192). The value calculation and the algorithm have ordinary proofs.
+
+The [later analysis](research/claims/C126.md) handles several large terms from the same equation. For [larger jumps](research/claims/C127.md), the proof follows one occurrence by its path from the root. [Lean checks the rule for several exits](formal/FrontierResearch/ManyExits.lean#L107). The path construction is an ordinary argument.
 
 The [repeated-argument paper](output/pdf/copies.pdf) treats x (y x … x) with any positive number of x arguments. A [separate argument](research/claims/C122.md) handles x (y x y).
 
@@ -42,7 +44,7 @@ Use Python 3.12 and Lean with Lake 4.33.1. No external Lean packages are needed.
 python3.12 scripts/check_formal.py
 ```
 
-For a clean run with experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See the [combined receipt](results/exit-check.json), [replay record](research/approaches/A249.md) and [exact axiom sets](formal/audit.json).
+For a clean run with experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See the [combined receipt](results/routes-check.json), [replay record](research/approaches/A256.md) and [exact axiom sets](formal/audit.json).
 
 ## Papers and build instructions
 

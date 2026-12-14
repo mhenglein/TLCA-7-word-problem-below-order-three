@@ -45,7 +45,7 @@ For J=0, confluence suffices. A finite equality proof gives a common forward red
 1. If A=1, use a maximizing positive record in X.
 2. Otherwise C+H=1. Reach F_{b+C} and use its positive successor of largest level, including the initial successor when H=0.
 
-Any positive K(i,j) of level r>0 reaches E_r. If j<r then i−1=r, so use K(j,i−1) first. From a marker with second index r, use the x y occurrence to decrease the first index until it is one. Thus E_b reaches E_{b+1}. The single-exit lemma applies. It is legitimate to keep E_M as a free constant even though expanding it reaches arbitrarily high levels.
+Any positive K(i,j) of level r>0 reaches E_r. If j<r then i−1=r, so use K(j,i−1) first. When j=r the original marker already has the desired second index. In either case, if the first index exceeds one, use the x y occurrence to decrease it until it is one. Thus E_b reaches E_{b+1}. The single-exit lemma applies. It is legitimate to keep E_M as a free constant even though expanding it reaches arbitrarily high levels.
 
 ## Without x y
 
@@ -53,7 +53,7 @@ Suppose x y occurs in no V. In the X run the only possible pair is (1,0). Indeed
 
 This also bounds the effects of the reverse assignment. A positive successor of Fₖ with k>0 has index difference at most L+1. This holds for K(k+1,k) and for K(p+k−1,q+k−1), since p and q are positive numerical answers at most L+1. So after this positive chain the next F index is at most L+1. Direct F transitions from positive k decrease k. Successors of F₀ already have bounded level.
 
-Let M be chosen as above. No F index reached from either input exceeds M. For an initial positive marker of level at most M−4 this follows from nonincrease of level up to the first F. The previous paragraph proves the invariant for all later F visits. Between visits positive levels are at most M+H. Therefore forward closure of the input markers is finite and effective, even if H is large. Confluence again suffices.
+Let M be chosen as above. No F index reached from either input exceeds M. For an initial positive marker of level at most M−4 this follows from nonincrease of level up to the first F. The previous paragraph proves the invariant for all later F visits. Between visits positive levels are at most M+H. Thus we may compute forward closure within positive levels ≤M+H and F indices ≤max(M,L+1)=M, even if H is large. Confluence again suffices.
 
 In all cases finite congruence closure on the retained equations and the inputs decides the question. The application to βη uses [SolePrefix.criterion](../formal/FrontierResearch/SolePrefix.lean#L148). The single-exit step is the ordinary lemma, with a [Lean version for binary trees](../formal/FrontierResearch/SingleExit.lean#L192). The transitions, these bounds and their use in the algorithm are ordinary proofs.
 

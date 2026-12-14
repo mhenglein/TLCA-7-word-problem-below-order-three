@@ -4435,7 +4435,10 @@
         "research/claims/C122.md",
         "research/claims/C123.md",
         "research/claims/C124.md",
-        "research/claims/C125.md"
+        "research/claims/C125.md",
+        "research/claims/C126.md",
+        "research/claims/C127.md",
+        "research/claims/C128.md"
       ],
       "reviews": []
     },
@@ -7725,7 +7728,7 @@
       "status": "established",
       "path": "research/claims/C124.md",
       "owner": "Codex TLCA-7-infinite-stack",
-      "next_step": "Test an earlier cut in the two-exit case.",
+      "next_step": "C126 covers a branching equation by changing the retained set.",
       "depends_on": [
         "C121",
         "C123",
@@ -7751,7 +7754,7 @@
       "status": "established",
       "path": "research/claims/C125.md",
       "owner": "Codex TLCA-7-exit-lean",
-      "next_step": "Try a finite region with more than one exit.",
+      "next_step": "C128 treats paths avoiding several exits.",
       "depends_on": [
         "A245",
         "A246",
@@ -7764,6 +7767,199 @@
       ],
       "reviews": [
         "reviews/single-exit.md"
+      ]
+    },
+    {
+      "id": "A250",
+      "title": "Cut the system before it branches",
+      "status": "completed",
+      "path": "research/approaches/A250.md",
+      "owner": "Codex TLCA-7-earlier",
+      "next_step": "C127 covers some larger jumps.",
+      "depends_on": [
+        "C123",
+        "C124",
+        "C125"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-earlier.md"
+      ],
+      "reviews": [
+        "reviews/sole-earlier.md"
+      ]
+    },
+    {
+      "id": "A251",
+      "title": "Check the two bounds and the missing equation",
+      "status": "completed",
+      "path": "research/approaches/A251.md",
+      "owner": "Codex TLCA-7-earlier-reader",
+      "next_step": "Preserve both endpoint bounds and the negative shift.",
+      "depends_on": [
+        "A250"
+      ],
+      "evidence": [
+        "reviews/sole-earlier.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A252",
+      "title": "Use a marker address to distinguish many exits",
+      "status": "completed",
+      "path": "research/approaches/A252.md",
+      "owner": "Codex TLCA-7-route",
+      "next_step": "Check the case of a maximal record hidden behind a smaller one.",
+      "depends_on": [
+        "A250",
+        "C123",
+        "C124"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-route.md"
+      ],
+      "reviews": [
+        "reviews/sole-route.md"
+      ]
+    },
+    {
+      "id": "A253",
+      "title": "Check the address lemma and left-spine positions",
+      "status": "completed",
+      "path": "research/approaches/A253.md",
+      "owner": "Codex TLCA-7-route-reader",
+      "next_step": "Preserve the positive address length condition.",
+      "depends_on": [
+        "A252"
+      ],
+      "evidence": [
+        "reviews/sole-route.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A254",
+      "title": "Restrict a finite comparison at several distinct exits",
+      "status": "completed",
+      "path": "research/approaches/A254.md",
+      "owner": "Codex TLCA-7-routes-lean",
+      "next_step": "Separate the finite comparison theorem from the stack argument.",
+      "depends_on": [
+        "A245",
+        "A252"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ManyExits.lean"
+      ],
+      "reviews": [
+        "reviews/many-exits.md"
+      ]
+    },
+    {
+      "id": "A255",
+      "title": "Audit the comparison bound for many exits",
+      "status": "completed",
+      "path": "research/approaches/A255.md",
+      "owner": "Codex TLCA-7-routes-review",
+      "next_step": "Keep child avoidance explicit.",
+      "depends_on": [
+        "A254",
+        "A252"
+      ],
+      "evidence": [
+        "reviews/many-exits.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A256",
+      "title": "Combine the stack arguments and verify many exits",
+      "status": "completed",
+      "path": "research/approaches/A256.md",
+      "owner": "Codex TLCA-7-routes-release",
+      "next_step": "Issue 368 records the publication checks, SHA and CI.",
+      "depends_on": [
+        "A249",
+        "A250",
+        "A251",
+        "A252",
+        "A253",
+        "A254",
+        "A255"
+      ],
+      "evidence": [
+        "results/routes-check.json",
+        "formal/FrontierResearch/ManyExits.lean",
+        "formal/audit.json",
+        "notes/2026-12-14-sole-earlier.md",
+        "notes/2026-12-14-sole-route.md"
+      ],
+      "reviews": [
+        "reviews/sole-earlier.md",
+        "reviews/sole-route.md",
+        "reviews/many-exits.md"
+      ]
+    },
+    {
+      "id": "C126",
+      "title": "Two ways to bound nested arguments",
+      "status": "established",
+      "path": "research/claims/C126.md",
+      "owner": "Codex TLCA-7-earlier",
+      "next_step": "C127 supplies a sufficient test for larger jumps.",
+      "depends_on": [
+        "A250",
+        "A251",
+        "C123",
+        "C125"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-earlier.md",
+        "research/approaches/A250.md"
+      ],
+      "reviews": [
+        "reviews/sole-earlier.md"
+      ]
+    },
+    {
+      "id": "C127",
+      "title": "Sufficient tests for arbitrarily large jumps",
+      "status": "established",
+      "path": "research/claims/C127.md",
+      "owner": "Codex TLCA-7-route",
+      "next_step": "Handle a maximal record that is not first.",
+      "depends_on": [
+        "C126",
+        "A252",
+        "A253"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-route.md",
+        "research/approaches/A252.md"
+      ],
+      "reviews": [
+        "reviews/sole-route.md"
+      ]
+    },
+    {
+      "id": "C128",
+      "title": "Restricting finite congruence at several exits",
+      "status": "established",
+      "path": "research/claims/C128.md",
+      "owner": "Codex TLCA-7-routes-lean",
+      "next_step": "Construct appropriate routes for other systems.",
+      "depends_on": [
+        "A254",
+        "A255",
+        "A256"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ManyExits.lean",
+        "results/routes-check.json",
+        "research/approaches/A254.md"
+      ],
+      "reviews": [
+        "reviews/many-exits.md"
       ]
     }
   ]

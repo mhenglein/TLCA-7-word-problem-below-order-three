@@ -1,0 +1,13 @@
+# Independent formal reading of the many-exit rule
+
+14 December 2026 · [issue 367](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/367) · [reviewed file](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/128ac71e360235c9a37addb30da46d9afac0ecdc/formal/FrontierResearch/ManyExits.lean)
+
+A separate read-only Codex reader checked the Lean statements, proofs and 14 focused reports. Verdict **PASS** for [C128](../research/claims/C128.md). The review called out several differences between this criterion and the [ordinary proof](../notes/2026-12-14-sole-route.md).
+
+* [Boundary](../formal/FrontierResearch/ManyExits.lean#L28) requires closure, a condition on retained roots and distinctness of the exits in full congruence. Its last clause needs a finite route for each exit and each bound. The route may vary with the bound. An infinite walk with the required properties supplies them all.
+* [Route](../formal/FrontierResearch/ManyExits.lean#L22) records left and right choices through its constructors. There is no explicit list of addresses. Initial root opening is free. Every selected child must be inequivalent to all exits. Opening its root again preserves that guard by transitivity and the rule equation.
+* The note assumes constructor roots in every definition. Lean permits an arbitrary exit definition, and a retained definition may even have a retained bare root. The hypotheses are sufficient for [confined](../formal/FrontierResearch/ManyExits.lean#L41).
+* [Bound](../formal/FrontierResearch/ManyExits.lean#L53) takes zero for reflexivity, i+m when opening the left marker i, the unchanged bound on a right opening and the sum of both bounds at a pair. The strict comparisons and all cases check out. [Separate](../formal/FrontierResearch/ManyExits.lean#L79) excludes atoms, pairs and retained markers before applying distinctness. [Criterion](../formal/FrontierResearch/ManyExits.lean#L107) uses the existing [finite comparison equivalence](../formal/FrontierResearch/SingleExit.lean#L65).
+* The two chains have a [valid boundary](../formal/FrontierResearch/ManyExits.lean#L151). The positive and negative examples are theorem applications. [Unguarded reach](../formal/FrontierResearch/ManyExits.lean#L185) shows two exits with unbounded unrestricted reach for which dropping equations changes an equality.
+
+The reviewer confirmed the 14 empty axiom lists. See [A256](../research/approaches/A256.md) for separate clean replay. The note now records the scope differences. No objection remains. Neither the observations on stack values nor their avoiding paths have been formalized.

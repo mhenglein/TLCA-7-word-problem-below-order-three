@@ -1002,6 +1002,34 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-exit-release
   - Next: Issue 361 records the main release, CI and public readback.
 
+- [A250: Cut the system before it branches](../research/approaches/A250.md) (completed)
+  - Owner: Codex TLCA-7-earlier
+  - Next: C127 covers some larger jumps.
+
+- [A251: Check the two bounds and the missing equation](../research/approaches/A251.md) (completed)
+  - Owner: Codex TLCA-7-earlier-reader
+  - Next: Preserve both endpoint bounds and the negative shift.
+
+- [A252: Use a marker address to distinguish many exits](../research/approaches/A252.md) (completed)
+  - Owner: Codex TLCA-7-route
+  - Next: Check the case of a maximal record hidden behind a smaller one.
+
+- [A253: Check the address lemma and left-spine positions](../research/approaches/A253.md) (completed)
+  - Owner: Codex TLCA-7-route-reader
+  - Next: Preserve the positive address length condition.
+
+- [A254: Restrict a finite comparison at several distinct exits](../research/approaches/A254.md) (completed)
+  - Owner: Codex TLCA-7-routes-lean
+  - Next: Separate the finite comparison theorem from the stack argument.
+
+- [A255: Audit the comparison bound for many exits](../research/approaches/A255.md) (completed)
+  - Owner: Codex TLCA-7-routes-review
+  - Next: Keep child avoidance explicit.
+
+- [A256: Combine the stack arguments and verify many exits](../research/approaches/A256.md) (completed)
+  - Owner: Codex TLCA-7-routes-release
+  - Next: Issue 368 records the publication checks, SHA and CI.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -1498,11 +1526,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C124: A decision with infinitely many reachable stack equations](../research/claims/C124.md) (established)
   - Owner: Codex TLCA-7-infinite-stack
-  - Next: Test an earlier cut in the two-exit case.
+  - Next: C126 covers a branching equation by changing the retained set.
 
 - [C125: Only the inside rules are needed at a single exit](../research/claims/C125.md) (established)
   - Owner: Codex TLCA-7-exit-lean
-  - Next: Try a finite region with more than one exit.
+  - Next: C128 treats paths avoiding several exits.
+
+- [C126: Two ways to bound nested arguments](../research/claims/C126.md) (established)
+  - Owner: Codex TLCA-7-earlier
+  - Next: C127 supplies a sufficient test for larger jumps.
+
+- [C127: Sufficient tests for arbitrarily large jumps](../research/claims/C127.md) (established)
+  - Owner: Codex TLCA-7-route
+  - Next: Handle a maximal record that is not first.
+
+- [C128: Restricting finite congruence at several exits](../research/claims/C128.md) (established)
+  - Owner: Codex TLCA-7-routes-lean
+  - Next: Construct appropriate routes for other systems.
 
 ## Experiments
 
