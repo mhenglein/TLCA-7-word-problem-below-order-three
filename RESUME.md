@@ -1,28 +1,23 @@
 # TLCA 7 · Research checkpoint
 
-14 December 2026 · [Main baseline](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/7ca62979cbc3148d136d7b61d4de1cafc788c9d0) · [Coordination issue](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/236) · [Previous snapshot](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/d66e0ed242576d4136b41a017fa05c7ffe1e40b8)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/ffbb4705d4b8070a101ac210a796f5a4c372cf92) · [Research issue](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/236) · [Previous snapshot](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/c1eab571e3a72febe48153fbb3965a7fe51de088)
 
-Main now includes work through `61c4dc580ce5ea2bb8b6a59eae730e3dbcfe0a5a` and supersedes the earlier snapshot for that work. This draft uses source revision `61c4dc580ce5ea2bb8b6a59eae730e3dbcfe0a5a` and selected files listed below. Cite the published results on main. Treat later additions as provisional.
+Main includes the verified work through `b5b915346d5623b54411179ca8f92a75e7e50574` and supersedes the earlier draft for those results. This snapshot uses research revision `b5b915346d5623b54411179ca8f92a75e7e50574` and selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-The four offsets and slot count cannot bound observation depth. Use the mirror and metric notes to test a bound depending on the whole letter. Compare with the symbolic inspection controls before claiming a decision.
+The fixed mirror example defeats every fixed depth of the current inspection. Test whether a sufficiently large input can stand for a fresh variable in the whole run. Check the marker plan before claiming uniform termination.
 
 ## Verification
 
-Check the latest issue, ownership and main before editing. Start with the pinned tools in a clean checkout.
+Read the latest issue and check ownership before editing. Use the pinned tools from a clean checkout.
 
 ```sh
 python3 -B scripts/check.py && python3 -B scripts/check_formal.py
 ```
 
-The baseline was checked separately. This draft was checked for file integrity only. Check for missing imports, ledger entries and tests. Verify the exact hypotheses and complete the relevant replay or proof review before integration. Carry only reviewed changes to a fresh branch from main and keep RESUME.md off main.
+Only file integrity was checked for the unfinished changes. Confirm the imports, proof assumptions, coverage and review records before integration. Rebuild any manuscripts from source. Carry verified changes onto a fresh branch from main and keep RESUME.md off main.
 
-## Differences from main
+## Differences from the baseline
 
-- `experiments/sole_uniform/mirror.py`
-- `notes/2026-12-14-sole-uniform-metric.md`
-- `notes/2026-12-14-sole-uniform-mirror-route.md`
-- `notes/2026-12-14-sole-uniform-mirror.md`
-- `notes/SoleUniformMetric.lean`
-- `results/sole-uniform-mirror.json`
+- `notes/2026-12-14-sole-uniform-marker-route.md`

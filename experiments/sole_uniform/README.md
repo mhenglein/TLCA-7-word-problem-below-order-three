@@ -817,3 +817,41 @@ was at most 61. Peak DAG sizes were 335 and
 29,844. [Output](../../results/sole-uniform-depth.json).
 The proof of agreement for all shorter paths
 is separate from the finite search.
+
+## One letter and two equal differences
+
+Run `python3 experiments/sole_uniform/mirror.py`.
+Use the [fixed letter](../../notes/2026-12-14-sole-uniform-mirror.md)
+in both applications. The two F selections
+give the same candidate. The symbolic test
+through depth 16 does not find a disagreement.
+This alone is inconclusive. At i=16,31,61
+the longer paths from the specified position
+give the required differing zero observation
+or the formal parameter against a product
+whose right child carries i−2 prefixes of
+that parameter. The latter is a necessary
+test. The argument excluding such a return
+at large stages is separate.
+
+For the [distances](../../notes/2026-12-14-sole-uniform-metric.md)
+compare both exhibited paths from each
+source to both targets at those same three
+indices. There are 24 path witnesses and
+each is checked at both costs. Also use
+uniform-cost search through all actual
+child choices, with no rank or layer
+pruning. In the [output](../../results/sole-uniform-mirror.json)
+the key gives i, the application and τ,
+and each entry lists first E then F with
+the X,Y distances in order. Use i=4,6
+with both costs plus i=7 on the ground
+at both costs and in unary with τ=1.
+All 44 distances agreed. These are small
+checks outside the theorem's sufficient
+range. The uniform-cost search settled
+140,098 vertices in total. The largest
+search DAG had 94,878 nodes. Crossing
+400,000 concrete nodes or 200,000 symbolic
+nodes would give UNKNOWN. The marker for
+the inert argument is K(293,291).
