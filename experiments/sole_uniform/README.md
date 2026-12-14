@@ -1304,3 +1304,44 @@ literally from both inputs in all
 490 openings. The floor tests local
 identities only.
 [Output](../../results/sole-uniform-overlap.json).
+
+## Branch observations with no direct leaf
+
+Run `python3 experiments/sole_uniform/branches.py` for
+the [path test](../../notes/2026-12-14-sole-uniform-branches-paths.md).
+Four fixed pairs of trailing count
+and minimum right choices are
+(0,2), (1,2), (0,3), (2,4).
+Use a short deterministic placement
+with a cap of 100 on the trial left
+run, assemble actual trees and
+check the observations from the
+trees alone for the desired primary
+paths. In each case the same pair
+fails if the root loses the required
+left depth and also for at least
+one single deletion outside that
+pair. Test all pairs of six values
+at floor 16 in both specializations.
+These 288 openings give 20,160
+comparisons of visible leaves before
+and after specialization. The
+[output](../../results/sole-uniform-branches.json)
+includes all addresses in the first
+tree. The short placement is tested
+only in these four examples.
+
+Run `python3 experiments/sole_uniform/branch_growth.py`
+for the [changed initial part](../../notes/2026-12-14-sole-uniform-branches-family.md#3-equal-growth-in-all-four-evaluations).
+Use all four trees, the four
+orientations with zero and levels
+h+2,h+11 for h the new height.
+Compute the maximum new index by
+actual term traversal and the
+separate arithmetic calculation.
+Every rise is one. The same paths
+give another 2,240 comparisons.
+[Output](../../results/sole-uniform-branch-growth.json).
+The observations are literal.
+Neither computation decides equality
+of arbitrary words.
