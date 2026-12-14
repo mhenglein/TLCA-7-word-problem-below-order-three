@@ -15,6 +15,14 @@ normalization assumption. At d=0 the letter η-reduces to the
 identity. The one-letter question for unrestricted bodies
 [Q005](../research/questions/Q005.md) remains **open**.
 
+**Additional fixed-letter result.**
+For d≥3 and V₁=x the [per-letter decision](2026-12-14-sole-uniform-per-letter.md)
+allows all remaining slots, including x x,
+y y and simultaneous positive ties.
+The proof needs three integers chosen
+for the letter. The uniform result
+above is independent of these integers.
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)
@@ -236,6 +244,22 @@ observations](2026-12-14-sole-uniform-marker.md).
 See the [unary review](../reviews/sole-uniform-unary-lift.md).
 The reductions alone do not decide
 the remaining comparisons.
+
+### The fixed-letter decision at positive ties
+
+For V₁=x and d≥3, [recognition](2026-12-14-sole-uniform-recognize.md)
+identifies the argument at a boundary
+match even without a bound on right turns.
+[A small presentation on one argument](2026-12-14-sole-uniform-prune.md)
+gives one on the fresh rigid argument.
+This leaves one question per boundary
+symbol. A [single count over all ground
+restrictions](2026-12-14-sole-uniform-per-letter.md)
+then suffices for the unary step, in
+addition to the two ground integers.
+This gives a decision for each fixed
+letter in this family. See the [review
+and checked scope](../reviews/sole-uniform-per-letter.md).
 
 Other first arguments with repeated variables and
 bodies outside this y-headed family remain to be treated.

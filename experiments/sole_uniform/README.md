@@ -938,3 +938,43 @@ of the formulas in the [ordinary proof](../../notes/2026-12-14-sole-uniform-unar
 They do not test the eventual threshold
 or arbitrary equality.
 [Output](../../results/sole-uniform-unary-lift.json).
+
+## Moving to the next unary index
+
+Run `python3 experiments/sole_uniform/per_letter.py`
+for the [per-letter argument](../../notes/2026-12-14-sole-uniform-per-letter.md).
+Use the same seven lists as for symbolic
+stacks. Treat K(101,103) as z and forbid
+**all** K openings in the checker. Compare
+the image under z ↦ σz before and after
+each product and A* evaluation on the
+16 operands in the script. Check shifted
+U,S,Q,Z equations on three parameters.
+Include the explicit J and label index
+checks for U,Z on z. Check both lengths
+to the parameter directly at j=2,3 and
+their successors on two rigid arguments.
+
+The initial depth 96 search was
+inconclusive on the mirror list. The
+final checker uses a stack for building
+finite proofs. Each solved pair has
+a height from identity, congruence or
+matching J exposures of two roots.
+A cycle, 200,000 pending and solved
+pairs or a DAG of 400,000 nodes would
+give UNKNOWN. No true answer is inferred
+from revisiting an active pair.
+
+There were 3,584 product or layer checks
+including 326 nonliteral pairs, 210
+equations, 35 explicit label presentations
+and 112 parameter paths with 232 steps.
+The largest proof height was 863. The
+largest pair table had 16,592 entries and
+the largest DAG 86,309 nodes. These are
+checks on small terms using the existing
+products and a separate shift and proof
+traversal. They give no verdict on the
+eventual number of positive answers.
+[Output](../../results/sole-uniform-per-letter.json).
