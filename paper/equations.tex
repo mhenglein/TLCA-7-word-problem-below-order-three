@@ -71,9 +71,9 @@ from copies of this expression.
 On this alphabet $\eqb$ is exactly joinability by $(P\,a)\,b\to a\,A(a,b)$
 at any position. Apply the four-rule theorem~\cite{head} on open words.
 Variables, splitting and head steps preserve joins. For fresh $z$,
-any reduct of $s\,z$ after $k$ root steps has the form
+after $k$ contractions at the whole root, $s\,z$ becomes
 $c\,(z\,u_1\cdots u_{kd})$ with $s\to^*P^k c$~\cite{copies}.
-A left step lifts under the $k$ prefixes. A right step can only change
+Here $P^k c$ means $k$ prefixes on $c$. Left steps lift under them. A right step can only change
 a $u_i$, since $z$ heads the spine. A root step uses $c=P\,a$,
 exposes $a$ and appends $d$ arguments, even if they copy $z$.
 Thus a common reduct determines the same $k$ and $c$, giving a join
@@ -209,8 +209,8 @@ a constructor even if the term is itself a marker in $S$. Thus the
 minimum depth would be strictly greater than the one from $e$.
 
 Expansions are confluent since distinct occurrences are disjoint and
-each rule is unique. Take two paths to a common forward reduct. If either
-input is $e$, both are $e$. Otherwise take a root step in $S$ if used,
+each rule is unique. Take two paths to a common forward reduct. By separation, a path starting
+at $e$ forces the other to start there too. Otherwise take a root step in $S$ if used,
 or split equal constructors. Induct on total path length, breaking ties
 by the height of the common reduct. Identical inputs need no step.
 \end{proof}
