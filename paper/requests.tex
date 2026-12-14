@@ -491,8 +491,8 @@ kind. Induct on $j$ for both mixed orders, again starting with
 $n_j\app b$ for every nonstack $b$. At zero take the prefix.
 Otherwise the first product $b\app n_{j-1}$ in $A(n_{j-1},b)$
 is rigid. For $U$ form $n_{j-1}\app b$ at the preceding stage.
-It is a nonstack. The next two applications of $U$ therefore use
-two nonstacks. The spine stays rigid, and the preceding stage
+It is a nonstack. Thus in $(b\app(n_{j-1}\app b))\app b$ both remaining
+products use two nonstacks. The spine stays rigid, and the preceding stage
 gives one prefix on a rigid result.
 
 Next apply a nonstack to $n_j$, inducting also on its prefix
@@ -501,9 +501,21 @@ and $j>0$. In $A(a,n_j)$ the first two products are as on
 page 2. In $U$ the inner $a\app n_j$ is rigid by the shorter prefix
 count. Acting on this with $n_j$ gives one prefix, so the last
 application uses $Q_j$. Finally apply $a$ to the rigid body.
-Throughout, mixed products preserve the set of literal $K$ in
-the nonstack input. Indeed no step creates a $K$ or discards
-a rigid operand.
+At $j=0$ the initial clauses are $n_0\app b=\sigma b$ and,
+for a left nonstack, either $J$ or $Z_k$. A $U$ inside the
+definition of $Z_k$ is computed separately in Appendix~D.
+
+\begin{lemma}\label{keepK}
+A mixed product retains exactly the literal $K$ of its nonstack input.
+\end{lemma}
+\begin{proof}
+Use the same inductions. Two nonstacks retain the union of their
+constants, since $J$ retains both inputs and the recursive body
+uses both variables. Each mixed base clause retains its rigid input.
+In either recursive order the first spine product therefore retains
+all constants. All further products preserve them and no step
+multiplies two stacks.
+\end{proof}
 
 For rigid $v$ we still have $n_j\app v=\sigma H_j(v)$.
 In a layer $A(n_t,v)$ the new $U$ gives
@@ -512,8 +524,11 @@ $H_j$ uses just $J$, prefixes, stacks and copies of its argument.
 The constant calculation below verifies the remaining root cases.
 The substitution and representative proofs in Lemma~\ref{exact}
 then apply verbatim, with the same earlier transfer lemma.
-Lemma~\ref{projection} applies even if one $K$ rule is withheld,
-with that constant then treated as an atom.
+For any subset of the rules, retaining a whole parameterized
+rule or none of its instances, the parallel proof of
+Lemma~\ref{projection} still gives common reducts. A withheld
+name is an inert constructor. Projection holds whenever both
+roots expose $J$, and a withheld $K$ is an irreducible atom.
 
 
 \newpage
@@ -555,8 +570,12 @@ Allow the finite set of constants
    K(i,j)\quad(j>0,\ \max(i-1,j)\le b),
    \qquad F_i\quad(i\le b).
 \]
-The table stays inside except at $E_b$. The other rules add no
-constants. We show that $E_b$ can be left unopened.
+Let $M$ be this set less $E_b$. Each rule in $M$ uses only
+$M\cup\{E_b\}$. Indeed the first row gives first indices at most
+$b$ and second indices at most $b$. In the second row $j<b$,
+so $j+1\le b$. In the last two rows $i\le b$ and $2\le b$.
+The other rules add no constants by Lemma~\ref{keepK} and the
+two-nonstack calculation.
 
 \paragraph{Left observations.}
 The next literal constant along the left spine of $K(i,j)$ is
@@ -574,13 +593,14 @@ calculations above.
 \newpage
 \section{The exceptional constant}
 
-\begin{lemma}\label{onecut}
-Among terms using only allowed constants, $E_b$ equals only itself.
+\begin{lemma}\label{zeroalign}
+For every list of length $d-2\ge1$ containing $U$ and $b\ge8$,
+the sequence from $E_b$ contains no run $U_0\cdots U_{b-1}$.
 \end{lemma}
 \begin{proof}
-First the sequence from $E_b$ contains no run $U_0\cdots U_{b-1}$.
 Its spine visits $F_b$, then $K(b,b-1)$ and the decreasing
-chain to $F_1$. No first index exceeds $b$.
+chain to $F_1$. No first index exceeds $b$. At $d=3$ the last
+block repeats just one star.
 
 In a proposed run the last zero of $U_0$ is followed by $d(b-1)$
 entries without zero. It cannot be an earlier zero inside an actual
@@ -594,7 +614,12 @@ the large entry $b-1$ cannot occur. Thus the proposed run starts
 at a constant $K(i,j)$ with $2\le i\le b$. Its entry $di-1$
 would have to be $i-1$. Instead the short part ends in a star
 at $j>0$, or the next $U_0$ begins there at $j=0$.
+\end{proof}
 
+\begin{lemma}\label{onecut}
+Among terms using only allowed constants, $E_b$ equals only itself.
+\end{lemma}
+\begin{proof}
 Use child directions $L,R$ at exposed $J$ and a separate descent
 through a prefix. To enter the parameter of any $Q$ or $Z$ take
 $L$ after opening it. Thus every literal constant is accessible.
@@ -608,8 +633,9 @@ subterm of the current definition. Going left at $J$ and taking
 parameters reaches a literal constant. By the table each possible
 constant has a coordinate above $b$. Its own complete blocks or
 those of the next constant contain the run. A prefix is already
-distinguishable. Take the last visited term $v$ equal to $E_b$,
-allowing a return during the first jump.
+distinguishable. By Lemma~\ref{zeroalign} every visit up to equality
+to $E_b$ lies in the finite prefix strictly before $K(b,b+1)$.
+Take the last such term $v$, possibly an intermediate $J$ there.
 
 Suppose $t$ on allowed constants equals $E_b$. Fix a finite proof
 of $t\approx v$. Choose a later constant outside the allowed set
@@ -700,28 +726,41 @@ possible further positive-subscript $Z$ outside the parameter are
 the same $Z_k(r)$ and $Z_{k-1}(r)$ when $k>1$. Decreasing the
 index at a fixed parameter gives a finite list. Do not open $Q$.
 
-A side can leave $S$ only by opening a $Q_j(r_0)$ in $S$.
-Until returning to $S$, the only way to keep encountering
-requests is to follow their displayed addresses. In fact both
-changes $D$ contain no names outside their inputs. Leaving those
-addresses leads through a finite constructor expression to $r_0$ or
-a stack, or stops. Thus on an infinite branch avoiding $S$ from
-some time on, that side eventually follows consecutive request paths.
-
-More precisely every term visited outside $S$ has the form
+\begin{lemma}\label{contexts}
+Every term outside $S$ reached by a side of a branch has the form
 \[
- C\big[D_{j,a_1}(\cdots D_{j,a_m}(r_0)\cdots)\big],
- \qquad a_i\in\{T,U\}.
+ C[p],\qquad p=D_{j,a_1}(\cdots D_{j,a_m}(r_0)\cdots),
+ \qquad a_i\in\{T,U\},\quad Q_j(r_0)\in S .
 \]
-Here $C,j,r_0$ range over finite lists. Use the starting requests
-in $S$. For each take the subterms of its rule computed with a
-formal parameter and the subterms of either change, including the
-parameter itself. These give the contexts $C$, which may repeat
-their input. Entering a new request adds a change to its parameter.
-After leaving a request path, descent through a change removes
-its outer layer and uses one of the listed contexts. Entering the
-original parameter returns to $S$. These alternatives account for
-prefix descents too. Erase identity changes $D_{0,T}$.
+The contexts $C$ range over a finite list. After initial prefixes,
+a nonstack $C[p]$ reaches $p$ by a fixed number of left steps.
+On an infinite branch avoiding $S$ from some point on, each side
+eventually follows consecutive request paths.
+\end{lemma}
+\begin{proof}
+A side can leave $S$ only by opening a $Q_j(r_0)$ there.
+Use as contexts all subterms of the rule for $Q_j(z)$ and of
+$D_{j,a}(z)$ with a formal rigid $z$, including $z$ and $Q_j(z)$.
+Take these for each of the finitely many starting indices.
+They contain no $K$, so a rigid context must reach $z$ by going
+left at $J$ and taking parameters at $Q$.
+
+Follow a branch. A constructor descent stays in these subterms.
+At a displayed new request $Q_j(D_{j,a}(p))$ we can take
+$D_{j,a}(p)$ as the next parameter. Until this point the hole
+denotes the \emph{old} $p$. For instance at $d=3$ and $U$,
+the right child of $Q_0(p)$ contains $Q_0(J(p,n_0))$ on the
+right but reaches $p$ on the left. The new parameter is used
+only on entering that request.
+
+Entering $p$ instead removes an outer change by descent through
+its fixed context, or reaches $r_0\in S$. Indeed changes introduce
+only $J$, stacks and prefixes. Once off the request paths or
+in a parameter comparison, each further step before $S$ takes
+a proper subterm of a finite constructor term. Erase identity
+changes $D_{0,T}$. These cases give the representation by induction
+and prove the final assertion.
+\end{proof}
 
 \begin{lemma}\label{fixed}
 On an infinite branch neither side could revisit a fixed term
@@ -730,12 +769,9 @@ infinitely often.
 \begin{proof}
 Otherwise the opposing terms on these visits are distinct by the
 repetition test. Pass to a subsequence with fixed $C,j,r_0$ and
-$m$ tending to infinity. The context must use its input. Strip its initial prefixes. The rigid part reaches the input
-by a fixed number of $L$ steps. Indeed $C$ has no $K$ of its own.
-Going left at $J$ or taking the parameter of $Q$ can end only at
-the formal input, since no stack is rigid. The observations of the
-fixed opponent after that same offset must therefore agree with
-those of the changing parameters to unbounded initial lengths.
+$m$ tending to infinity. By Lemma~\ref{contexts} the fixed
+opponent's observations after a fixed offset must agree to
+unbounded initial lengths with those of these parameters.
 
 At $j=0$ each remaining change prepends a zero, yet the eventual
 $F_1$ block contains a star. At $j>0$ each change prepends
@@ -755,7 +791,8 @@ impossible by the period two argument on page 6.
 \begin{proof}[Proof of Theorem~\ref{extension}]
 It remains to prove termination. Suppose a branch is infinite.
 By Lemma~\ref{fixed} and finiteness of $S$, both sides eventually
-avoid $S$. They must then follow consecutive request paths.
+avoid $S$. By Lemma~\ref{contexts} both then follow consecutive
+request paths. No bound on nesting is needed.
 Simultaneous starts are impossible. Comparing two requests either
 stops or enters their finite parameters. No new request can then
 be encountered before returning to $S$.
