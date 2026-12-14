@@ -108,6 +108,7 @@ import FrontierResearch.SoleSubterm
 import FrontierResearch.SoleOrigin
 import FrontierResearch.SolePrefix
 import FrontierResearch.SingleExit
+import FrontierResearch.ManyExits
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -1939,3 +1940,18 @@ import FrontierResearch.SingleExit
 #print axioms FrontierResearch.SingleExit.Example.yes
 #print axioms FrontierResearch.SingleExit.Example.no
 #print axioms FrontierResearch.SingleExit.Example.fails
+
+#print axioms FrontierResearch.ManyExits.Avoid.other
+#print axioms FrontierResearch.ManyExits.confined
+#print axioms FrontierResearch.ManyExits.bound
+#print axioms FrontierResearch.ManyExits.separate
+#print axioms FrontierResearch.ManyExits.restrict
+#print axioms FrontierResearch.ManyExits.criterion
+#print axioms FrontierResearch.ManyExits.Example.tag
+#print axioms FrontierResearch.ManyExits.Example.injective
+#print axioms FrontierResearch.ManyExits.Example.safe
+#print axioms FrontierResearch.ManyExits.Example.path
+#print axioms FrontierResearch.ManyExits.Example.valid
+#print axioms FrontierResearch.ManyExits.Example.yes
+#print axioms FrontierResearch.ManyExits.Example.no
+#print axioms FrontierResearch.ManyExits.Example.unguarded

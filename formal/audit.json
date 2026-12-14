@@ -12886,6 +12886,76 @@
       "name": "FrontierResearch.SingleExit.Example.fails",
       "module": "FrontierResearch.SingleExit",
       "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ManyExits.Avoid.other",
+      "module": "FrontierResearch.ManyExits",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ManyExits.confined",
+      "module": "FrontierResearch.ManyExits",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ManyExits.bound",
+      "module": "FrontierResearch.ManyExits",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ManyExits.separate",
+      "module": "FrontierResearch.ManyExits",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ManyExits.restrict",
+      "module": "FrontierResearch.ManyExits",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ManyExits.criterion",
+      "module": "FrontierResearch.ManyExits",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ManyExits.Example.tag",
+      "module": "FrontierResearch.ManyExits",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ManyExits.Example.injective",
+      "module": "FrontierResearch.ManyExits",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ManyExits.Example.safe",
+      "module": "FrontierResearch.ManyExits",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ManyExits.Example.path",
+      "module": "FrontierResearch.ManyExits",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ManyExits.Example.valid",
+      "module": "FrontierResearch.ManyExits",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ManyExits.Example.yes",
+      "module": "FrontierResearch.ManyExits",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ManyExits.Example.no",
+      "module": "FrontierResearch.ManyExits",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ManyExits.Example.unguarded",
+      "module": "FrontierResearch.ManyExits",
+      "allowed_axioms": []
     }
   ]
 }
