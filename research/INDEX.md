@@ -1054,6 +1054,54 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-hidden-release
   - Next: Issue 374 records the revision and public readback.
 
+- [A263: Follow a repeated mixed request with a changing parameter](../research/approaches/A263.md) (completed)
+  - Owner: Codex TLCA-7-mixed-orbit
+  - Next: Treat a request followed by leaves as in A265.
+
+- [A264: Test the recursive product on actual closed words](../research/approaches/A264.md) (completed)
+  - Owner: Codex TLCA-7-orbit-reader
+  - Next: Preserve the predecessor in the product substitution.
+
+- [A265: Place one repeated request anywhere in a leaf list](../research/approaches/A265.md) (completed)
+  - Owner: Codex TLCA-7-position
+  - Next: A266 allows several requests.
+
+- [A266: Compare growing requests on both sides of a branch](../research/approaches/A266.md) (completed)
+  - Owner: Codex TLCA-7-relay
+  - Next: Test a changed parameter inside the repeated subtree.
+
+- [A267: Test alignment of requests on both sides of a branch](../research/approaches/A267.md) (completed)
+  - Owner: Codex TLCA-7-relay-reader
+  - Next: Keep the explicit phase and repetition tests.
+
+- [A268: Transfer guarded finite addresses through a comparison](../research/approaches/A268.md) (completed)
+  - Owner: Codex TLCA-7-trace
+  - Next: Consider the concrete encoding of the sorted stack values.
+
+- [A269: Audit transfer of a path from an equal starting term](../research/approaches/A269.md) (completed)
+  - Owner: Codex TLCA-7-trace-reader
+  - Next: Distinguish a fresh endpoint from an arbitrary endpoint.
+
+- [A270: Write the comparison with several growing requests](../research/approaches/A270.md) (completed)
+  - Owner: Codex TLCA-7-requests
+  - Next: Keep the short direct comparison and its two rejection rules.
+
+- [A271: Reconstruct the growing request paper independently](../research/approaches/A271.md) (completed)
+  - Owner: Codex TLCA-7-requests-reader
+  - Next: Preserve the exact alphabet and transfer dependency.
+
+- [A272: Check the finite address proof with all existing results](../research/approaches/A272.md) (completed)
+  - Owner: Codex TLCA-7-trace-gate
+  - Next: Verify unchanged proof paths at publication.
+
+- [A273: Direct checks on small products and branching comparisons](../research/approaches/A273.md) (completed)
+  - Owner: Codex TLCA-7-request-trials
+  - Next: Keep the two cycle controls separate from the direct tests.
+
+- [A274: Integrate the growing request theorem and formal address proof](../research/approaches/A274.md) (completed)
+  - Owner: Codex TLCA-7-requests-release
+  - Next: Issue 386 records the exact SHA, public readback and CI.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -1566,11 +1614,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C128: Restricting finite congruence at several exits](../research/claims/C128.md) (established)
   - Owner: Codex TLCA-7-routes-lean
-  - Next: Construct appropriate routes for other systems.
+  - Next: C131 transfers an escape condition from an equal representative.
 
 - [C129: A uniform decision using only the three subtree exclusions](../research/claims/C129.md) (established)
   - Owner: Codex TLCA-7-hidden
-  - Next: Determine how to handle a repeated argument inside a tail.
+  - Next: C130 handles a list containing the special repeated request.
+
+- [C130: A decision for any list of leaves and repeated mixed requests](../research/claims/C130.md) (established)
+  - Owner: Codex TLCA-7-relay
+  - Next: Handle a mixed argument whose inner parameter is an application.
+
+- [C131: An equal starting term preserves escape by finite addresses](../research/claims/C131.md) (established)
+  - Owner: Codex TLCA-7-trace
+  - Next: Construct avoiding routes for more specific ground systems.
 
 ## Experiments
 

@@ -2,7 +2,7 @@
 
 From the repository root run `python3.12 scripts/check_formal.py` with Lean and Lake 4.33.1 on PATH. This uses Lean core and the standard distribution. No external Lean package is needed.
 
-The [formal check](../research/approaches/A256.md) covers 1,842 named declarations and 124 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
+The [formal check](../research/approaches/A272.md) covers 1,852 named declarations and 125 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
 
 ## A proof rule on the full alphabet
 
@@ -10,7 +10,9 @@ The [formal check](../research/approaches/A256.md) covers 1,842 named declaratio
 
 ## One fixed letter
 
-[ManyExits.criterion](FrontierResearch/ManyExits.lean#L107) restricts finite congruence at multiple exits. A [route](FrontierResearch/ManyExits.lean#L22) can open a root definition, but every chosen child must be inequivalent to every exit. [The examples](FrontierResearch/ManyExits.lean#L151) include two disjoint chains and a failure with unrestricted reach alone. All 14 new theorems are axiom-free. The [application to several stack equations](../research/claims/C127.md) is ordinary mathematics.
+[ExitTrace.project](FrontierResearch/ExitTrace.lean#L23) matches each finite address from a comparison. [Omission](FrontierResearch/ExitTrace.lean#L68) preserves a literal marker whose equation was excluded. [Transfer](FrontierResearch/ExitTrace.lean#L94) preserves escape along unbounded avoiding routes from any equal term. [Four controls](FrontierResearch/ExitTrace.lean#L109) include the allowed rule that breaks literal preservation. All ten results are axiom-free. [The application](../research/claims/C129.md) remains ordinary mathematics.
+
+[ManyExits.criterion](FrontierResearch/ManyExits.lean#L107) restricts finite congruence at multiple exits. A [route](FrontierResearch/ManyExits.lean#L22) can open a root definition, but every chosen child must be inequivalent to every exit. [The examples](FrontierResearch/ManyExits.lean#L151) include two disjoint chains and a failure with unrestricted reach alone. All 14 theorems are axiom-free. The [application to several stack equations](../research/claims/C127.md) is ordinary mathematics.
 
 [SingleExit.criterion](FrontierResearch/SingleExit.lean#L192) restricts an infinite system of ground equations to a [region with one exit](FrontierResearch/SingleExit.lean#L131). A finite equality proof preserves all [depths of sufficiently fresh markers](FrontierResearch/SingleExit.lean#L101). The [controls](FrontierResearch/SingleExit.lean#L210) include failure without unbounded reach. All 15 results are axiom-free. The [application to stack values](../output/pdf/equations.pdf) is ordinary mathematics.
 

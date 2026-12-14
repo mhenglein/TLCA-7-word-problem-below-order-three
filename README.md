@@ -8,9 +8,11 @@
 
 **What changed.** [Lean now checks the simulation](formal/FrontierResearch/PairTape.lean) from any supplied binary Turing table to both two-letter comparisons. The same letter X does two jobs. With T it computes the next state. With itself it repeats the computation. Even [comparing consecutive inputs](research/claims/C082.md) is as hard as the halting problem.
 
-**One fixed binary letter remains open.** The gap is comparing two divergent inputs for [the remaining non-erasing letters](research/questions/Q005.md). For P x y = x (y x x V₃ … V_d), the [stack equation paper](output/pdf/equations.pdf) now gives a [uniform decision](research/claims/C129.md) whenever no V contains x x, y y or (y U) y. The algorithm needs only finitely many equations, even when expanding one of them reaches infinitely many others. [Editable LaTeX](paper/equations.tex).
+**One fixed binary letter remains open.** The gap is comparing two divergent inputs for [the remaining non-erasing letters](research/questions/Q005.md). For P x y = x (y x x V₃ … V_d) with d≥3, the [stack equation paper](output/pdf/equations.pdf) now gives a [uniform decision](research/claims/C129.md) whenever no V contains x x, y y or (y U) y. The algorithm needs only finitely many equations, even when expanding one of them reaches infinitely many others. [Editable LaTeX](paper/equations.tex).
 
-The key is the number of child choices needed to reach a larger index. One increase is cheap. A second needs quadratically many choices. Lean checks the [conversion step](formal/FrontierResearch/SolePrefix.lean#L148) and the restriction rules for [one exit](formal/FrontierResearch/SingleExit.lean#L192) and [several exits](formal/FrontierResearch/ManyExits.lean#L107). The index bounds and the decision procedure have ordinary proofs.
+The key is the number of child choices needed to reach a larger index. One increase is cheap. A second needs quadratically many choices. Lean checks the [conversion step](formal/FrontierResearch/SolePrefix.lean#L148) and the restriction rules for [one exit](formal/FrontierResearch/SingleExit.lean#L192) and [several exits](formal/FrontierResearch/ManyExits.lean#L107). [Lean also checks how a path transfers to an equal tree](formal/FrontierResearch/ExitTrace.lean#L94). The index bounds and the decision procedure have ordinary proofs.
+
+A [second decision](research/claims/C130.md) allows each V to be x, y or (y x) y. That last choice can make the same computation reappear with a larger argument. Comparing corresponding children lets us detect a mismatch or reduce to smaller questions. [Eight-page paper](output/pdf/requests.pdf) · [LaTeX](paper/requests.tex). The decision is an ordinary proof.
 
 The [repeated-argument paper](output/pdf/copies.pdf) treats x (y x … x) with any positive number of x arguments. A [separate argument](research/claims/C122.md) handles x (y x y).
 
@@ -44,7 +46,7 @@ Use Python 3.12 and Lean with Lake 4.33.1. No external Lean packages are needed.
 python3.12 scripts/check_formal.py
 ```
 
-For a clean run with experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See the [combined receipt](results/routes-check.json), [replay record](research/approaches/A256.md) and [exact axiom sets](formal/audit.json).
+For a clean run with experiments, use `python3.12 scripts/reproduce.py --formal --output /tmp/TLCA-7-check-$(date +%s)`. See the [combined receipt](results/trace-check.json), [replay record](research/approaches/A272.md) and [exact axiom sets](formal/audit.json).
 
 ## Papers and build instructions
 
@@ -54,6 +56,7 @@ The main paper gives the result and the two uses of X on page 1. Pages 2–3 pro
 | --- | --- | --- |
 | **Two fixed binary combinators suffice for an undecidable word problem** | [LaTeX](paper/tlca7.tex) | [PDF](output/pdf/tlca7.pdf) |
 | A Turing table on two counters | [LaTeX](paper/minsky-1967.tex) | [PDF](output/pdf/minsky-1967.pdf) |
+| A growing argument in a one-letter word problem · working paper | [LaTeX](paper/requests.tex) | [PDF](output/pdf/requests.pdf) |
 | A finite test for an infinite family of stack equations · working paper | [LaTeX](paper/equations.tex) | [PDF](output/pdf/equations.pdf) |
 | A binary combinator that passes back repeated arguments · working paper | [LaTeX](paper/copies.tex) | [PDF](output/pdf/copies.pdf) |
 | Comparing one recursive binary combinator · working paper | [LaTeX](paper/sole.tex) | [PDF](output/pdf/sole.pdf) |
@@ -77,7 +80,7 @@ export SOURCE_DATE_EPOCH=1797120000
 tectonic -Z deterministic-mode -o "$out" paper/tlca7.tex
 ```
 
-For the stack equations use `paper/equations.tex` in the same command. To build all sixteen, replace the last command with `for f in paper/*.tex; do tectonic -Z deterministic-mode -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. See the [earlier publication check](reviews/edge-publication.md), [nested-call readback](reviews/subterm-publication.md), [call theorem readback](reviews/origin-publication.md), [repeated-argument checks](reviews/copies-publication.md), [first stack edition](reviews/equations-publication.md) and [extended edition](reviews/equations-extension.md).
+For the two latest papers use `paper/equations.tex` or `paper/requests.tex` in the same command. To build all seventeen, replace the last command with `for f in paper/*.tex; do tectonic -Z deterministic-mode -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. See the [earlier publication check](reviews/edge-publication.md), [nested-call readback](reviews/subterm-publication.md), [call theorem readback](reviews/origin-publication.md), [repeated-argument checks](reviews/copies-publication.md), [first stack edition](reviews/equations-publication.md), [extended edition](reviews/equations-extension.md) and [growing requests](reviews/requests-paper.md).
 
 ## Research history
 

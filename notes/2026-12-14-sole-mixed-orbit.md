@@ -93,7 +93,7 @@ Its right path never stops. Only the last occurrence of Y is new. In particular 
 
 ## 4. Recognizing the positive requests
 
-On a rigid term record the right stack index or a star for a nonstack, then pass to L. Repeat forever. Equality implies identical observations by projection. No converse for infinite sequences is used.
+On a rigid term record the right stack index or a star for a nonstack, then pass to L. Repeat forever. This always stays rigid. A path that instead takes R can stop at a stack or a prefixed nonstack. Equality implies identical observations by projection. No converse for infinite sequences is used.
 
 Every such sequence eventually follows the left path of F₁. Indeed J, Y and Z pass to their left child or parameter, and the Fᵢ rules pass through the finite terms for u above. For i>1 these contain only F₁ after elimination of the positive K. At F₁ the observations repeat the block
 
@@ -111,7 +111,7 @@ There are two positions on a positive right path. They can never be confused.
 * A request Yⱼ(r) cannot equal R(Y_l(s)) with j,l>0. Otherwise apply R then L. This equates Dⱼ(r) to H_l(s). If the last list entry is y, the first observation of Dⱼ(r) is j and that of H_l(s) is a star. If it is x, the second observation of H_l(s) is zero. The second observation of Dⱼ(r) is j or a star, since the next right child in its left spine is a list entry or A(u,r). With the empty list the second observation of Dⱼ(r) is the first of Hⱼ(r), a star, and that of H_l(s) is zero.
 * Two requests Yⱼ(r),Y_l(s) are equal exactly when j=l and r≈s. Necessity of parameter equality follows by L. Two right choices followed by L give Hⱼ(r)≈H_l(s). If j<l, cancel the first j observation blocks. The sequence for r must then equal that for s with Uⱼ … U_{l−1} prepended. Repetition would give positive indices forever. Interchange the sides for l<j. Sufficiency follows by congruence.
 
-Consequently, to compare Yⱼ(r) with any rigid t, follow literal right children of J in t until a different root is reached. Reject a nonrigid value, an F or a Z. Indeed a matching right path would never stop and could not become periodic. For the latter point, a repeated position even after some initial steps would give a repeated even position by doubling the period and moving one step if necessary. This contradicts the iterate argument at the new parameter.
+The following shortcut uses **one final T and only leaves before it**. In the [general comparison](2026-12-14-sole-relay.md) the right path need not return to Y, so compare actual observations and children there. Here, to compare Yⱼ(r) with any rigid t, follow literal right children of J in t until a different root is reached. Reject a nonrigid value, an F or a Z. Indeed a matching right path would never stop and could not become periodic. For the latter point, a repeated position even after some initial steps would give a repeated even position by doubling the period and moving one step if necessary. This contradicts the iterate argument at the new parameter.
 
 If t ends in Y_l(s), the number of right choices must be even, say 2q, and j=l. Odd length would match a request against the other position. Compare Hⱼ iterated q times on r with s. Also compare every corresponding pair of left children along the 2q choices. These conditions are necessary by projection and sufficient by the displayed expansion and congruence. No further test of the positive right path is needed.
 

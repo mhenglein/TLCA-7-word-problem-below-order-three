@@ -4439,7 +4439,9 @@
         "research/claims/C126.md",
         "research/claims/C127.md",
         "research/claims/C128.md",
-        "research/claims/C129.md"
+        "research/claims/C129.md",
+        "research/claims/C130.md",
+        "research/claims/C131.md"
       ],
       "reviews": []
     },
@@ -7948,7 +7950,7 @@
       "status": "established",
       "path": "research/claims/C128.md",
       "owner": "Codex TLCA-7-routes-lean",
-      "next_step": "Construct appropriate routes for other systems.",
+      "next_step": "C131 transfers an escape condition from an equal representative.",
       "depends_on": [
         "A254",
         "A255",
@@ -8082,7 +8084,7 @@
       "status": "established",
       "path": "research/claims/C129.md",
       "owner": "Codex TLCA-7-hidden",
-      "next_step": "Determine how to handle a repeated argument inside a tail.",
+      "next_step": "C130 handles a list containing the special repeated request.",
       "depends_on": [
         "C123",
         "C126",
@@ -8105,6 +8107,286 @@
         "reviews/sole-align.md",
         "reviews/sole-cost.md",
         "reviews/equations-extension.md"
+      ]
+    },
+    {
+      "id": "A263",
+      "title": "Follow a repeated mixed request with a changing parameter",
+      "status": "completed",
+      "path": "research/approaches/A263.md",
+      "owner": "Codex TLCA-7-mixed-orbit",
+      "next_step": "Treat a request followed by leaves as in A265.",
+      "depends_on": [
+        "C121",
+        "C122",
+        "C123"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-mixed-orbit.md"
+      ],
+      "reviews": [
+        "reviews/sole-mixed-orbit.md"
+      ]
+    },
+    {
+      "id": "A264",
+      "title": "Test the recursive product on actual closed words",
+      "status": "completed",
+      "path": "research/approaches/A264.md",
+      "owner": "Codex TLCA-7-orbit-reader",
+      "next_step": "Preserve the predecessor in the product substitution.",
+      "depends_on": [
+        "A263"
+      ],
+      "evidence": [
+        "reviews/sole-mixed-orbit.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A265",
+      "title": "Place one repeated request anywhere in a leaf list",
+      "status": "completed",
+      "path": "research/approaches/A265.md",
+      "owner": "Codex TLCA-7-position",
+      "next_step": "A266 allows several requests.",
+      "depends_on": [
+        "A263"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-position.md"
+      ],
+      "reviews": [
+        "reviews/sole-relay.md"
+      ]
+    },
+    {
+      "id": "A266",
+      "title": "Compare growing requests on both sides of a branch",
+      "status": "completed",
+      "path": "research/approaches/A266.md",
+      "owner": "Codex TLCA-7-relay",
+      "next_step": "Test a changed parameter inside the repeated subtree.",
+      "depends_on": [
+        "A263",
+        "A265",
+        "C121"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-relay.md"
+      ],
+      "reviews": [
+        "reviews/sole-relay.md",
+        "reviews/requests-paper.md"
+      ]
+    },
+    {
+      "id": "A267",
+      "title": "Test alignment of requests on both sides of a branch",
+      "status": "completed",
+      "path": "research/approaches/A267.md",
+      "owner": "Codex TLCA-7-relay-reader",
+      "next_step": "Keep the explicit phase and repetition tests.",
+      "depends_on": [
+        "A265",
+        "A266"
+      ],
+      "evidence": [
+        "reviews/sole-relay.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A268",
+      "title": "Transfer guarded finite addresses through a comparison",
+      "status": "completed",
+      "path": "research/approaches/A268.md",
+      "owner": "Codex TLCA-7-trace",
+      "next_step": "Consider the concrete encoding of the sorted stack values.",
+      "depends_on": [
+        "C128",
+        "A257"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ExitTrace.lean"
+      ],
+      "reviews": [
+        "reviews/exit-trace.md"
+      ]
+    },
+    {
+      "id": "A269",
+      "title": "Audit transfer of a path from an equal starting term",
+      "status": "completed",
+      "path": "research/approaches/A269.md",
+      "owner": "Codex TLCA-7-trace-reader",
+      "next_step": "Distinguish a fresh endpoint from an arbitrary endpoint.",
+      "depends_on": [
+        "A268"
+      ],
+      "evidence": [
+        "reviews/exit-trace.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A270",
+      "title": "Write the comparison with several growing requests",
+      "status": "completed",
+      "path": "research/approaches/A270.md",
+      "owner": "Codex TLCA-7-requests",
+      "next_step": "Keep the short direct comparison and its two rejection rules.",
+      "depends_on": [
+        "A263",
+        "A265",
+        "A266"
+      ],
+      "evidence": [
+        "paper/requests.tex",
+        "output/pdf/requests.pdf"
+      ],
+      "reviews": [
+        "reviews/requests-paper.md"
+      ]
+    },
+    {
+      "id": "A271",
+      "title": "Reconstruct the growing request paper independently",
+      "status": "completed",
+      "path": "research/approaches/A271.md",
+      "owner": "Codex TLCA-7-requests-reader",
+      "next_step": "Preserve the exact alphabet and transfer dependency.",
+      "depends_on": [
+        "A270"
+      ],
+      "evidence": [
+        "reviews/requests-paper.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A272",
+      "title": "Check the finite address proof with all existing results",
+      "status": "completed",
+      "path": "research/approaches/A272.md",
+      "owner": "Codex TLCA-7-trace-gate",
+      "next_step": "Verify unchanged proof paths at publication.",
+      "depends_on": [
+        "A256",
+        "A268"
+      ],
+      "evidence": [
+        "results/trace-check.json",
+        "formal/FrontierResearch/ExitTrace.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/exit-trace.md"
+      ]
+    },
+    {
+      "id": "A273",
+      "title": "Direct checks on small products and branching comparisons",
+      "status": "completed",
+      "path": "research/approaches/A273.md",
+      "owner": "Codex TLCA-7-request-trials",
+      "next_step": "Keep the two cycle controls separate from the direct tests.",
+      "depends_on": [
+        "A266",
+        "A270"
+      ],
+      "evidence": [
+        "research/approaches/A273.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A274",
+      "title": "Integrate the growing request theorem and formal address proof",
+      "status": "completed",
+      "path": "research/approaches/A274.md",
+      "owner": "Codex TLCA-7-requests-release",
+      "next_step": "Issue 386 records the exact SHA, public readback and CI.",
+      "depends_on": [
+        "A262",
+        "A263",
+        "A264",
+        "A265",
+        "A266",
+        "A267",
+        "A268",
+        "A269",
+        "A270",
+        "A271",
+        "A272",
+        "A273"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-relay.md",
+        "formal/FrontierResearch/ExitTrace.lean",
+        "results/trace-check.json",
+        "paper/requests.tex",
+        "output/pdf/requests.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-mixed-orbit.md",
+        "reviews/sole-relay.md",
+        "reviews/exit-trace.md",
+        "reviews/requests-paper.md"
+      ]
+    },
+    {
+      "id": "C130",
+      "title": "A decision for any list of leaves and repeated mixed requests",
+      "status": "established",
+      "path": "research/claims/C130.md",
+      "owner": "Codex TLCA-7-relay",
+      "next_step": "Handle a mixed argument whose inner parameter is an application.",
+      "depends_on": [
+        "C120",
+        "C121",
+        "A266",
+        "A267",
+        "A270",
+        "A271",
+        "A273",
+        "A274"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-mixed-orbit.md",
+        "notes/2026-12-14-sole-position.md",
+        "notes/2026-12-14-sole-relay.md",
+        "research/approaches/A273.md",
+        "paper/requests.tex",
+        "output/pdf/requests.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-mixed-orbit.md",
+        "reviews/sole-relay.md",
+        "reviews/requests-paper.md"
+      ]
+    },
+    {
+      "id": "C131",
+      "title": "An equal starting term preserves escape by finite addresses",
+      "status": "established",
+      "path": "research/claims/C131.md",
+      "owner": "Codex TLCA-7-trace",
+      "next_step": "Construct avoiding routes for more specific ground systems.",
+      "depends_on": [
+        "C128",
+        "A268",
+        "A269",
+        "A272",
+        "A274"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ExitTrace.lean",
+        "results/trace-check.json",
+        "research/approaches/A268.md"
+      ],
+      "reviews": [
+        "reviews/exit-trace.md"
       ]
     }
   ]
