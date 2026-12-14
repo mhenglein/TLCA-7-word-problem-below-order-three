@@ -31,8 +31,9 @@
 
 \title{Two fixed binary combinators suffice\\ for an undecidable word problem}
 \author{}
-\date{13 December 2026}
+\date{13 December 2026 \quad \hyperref[oneletterguide]{\underline{One-letter results, p.~9}} \quad \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three}{\underline{Updates}}}
 
+\newcommand{\updatebase}{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/872d6b6a85436be8340975ced9602bd96e2c3ef6}
 \begin{document}
 \maketitle
 
@@ -414,7 +415,7 @@ counts. Expanding the trees leaves only $y,b$.
 \subsection{Fix one machine}
 Fix a recognizer of the halting set of machine-input pairs. This set
 is computably enumerable complete by pairing a recognizer with its input.
-By \href{https://www.scss.tcd.ie/Martin.Emms/2062/PossReading/finite_and_infinite_machines_minsky.pdf\#page=138}{Minsky, \emph{Computation: Finite and Infinite Machines},
+By \href{https://cba.mit.edu/events/03.11.ASE/docs/Minsky.pdf\#page=5}{Minsky, \emph{Computation: Finite and Infinite Machines},
 Theorem 14.1-1, p.~257}, one fixed two-counter program simulates it
 with an effective encoding of its input. Use the convention of
 \cm, Definition 2. Increment advances. Decrement advances on zero,
@@ -505,4 +506,64 @@ Run \texttt{python3.12 scripts/check\_formal.py} from the repository root with L
 \bibitem{conway} J. H. Conway. \href{https://gwern.net/doc/cs/computable/1972-conway.pdf\#page=2}{Unpredictable iterations}. 1972, pp.~220--221.
 \bibitem{criterion} \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/f2178d67e1e1f64c0163203c19eed5888e8ad179/output/pdf/head.pdf}{Four proof rules for equality below order three}. TLCA 7 project, 2026.
 \end{thebibliography}
+\clearpage
+\section*{What if there is only one letter?}\label{oneletterguide}
+\noindent\textit{Research update, 14 December 2026}
+\hfill\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three}{\underline{Current results}}
+
+\medskip
+\noindent The two letters on page 1 are fixed before the input is given.
+Could just one proper binary combinator $P$ have an undecidable word
+problem for full untyped $\beta\eta$ conversion?
+\href{\updatebase/research/questions/Q005.md}{\underline{This remains open.}}
+The absence of a normal form in either word is allowed.
+
+\subsection*{Some families admit a uniform algorithm}
+A word over $P$ is a finite nonempty application tree with every leaf
+labelled $P$. For the following results take
+\[
+ P\,x\,y=x\,(y\,V_1\cdots V_d),\qquad d\ge1,
+\]
+where each $V_i$ is an application tree over $x,y$. In each of the cases
+below a single algorithm takes the syntax of $P$ and both words. In
+particular, it needs no extra number chosen separately for each $P$.
+
+\begin{itemize}
+\item Every pair of sibling leaves in $y\,V_1\cdots V_d$ consists of
+different variables. This is the
+\href{\updatebase/notes/2026-12-14-sole-uniform-guide.md}{\underline{mixed case}}.
+\item The first argument $V_1$ is $x$. The
+\href{\updatebase/notes/2026-12-14-sole-uniform-two.md}{\underline{initial argument proof}}
+allows arbitrary remaining trees.
+\item Each $V_i$ is a leaf, or some suffix of leaves contains both $x$
+and $y$. In the latter case the earlier arguments are arbitrary.
+See the \href{\updatebase/notes/2026-12-14-sole-uniform-leaves.md}{\underline{leaf lists}}
+and \href{\updatebase/notes/2026-12-14-sole-uniform-leading.md}{\underline{suffix argument}}.
+\item The final argument is $y$ and at least one earlier $V_i$ is $x$.
+They need not be adjacent. In the
+\href{\updatebase/notes/2026-12-14-sole-uniform-spaced.md}{\underline{proof for separated positions}},
+the first finite bound limits the ground equations. The remaining
+ground data then determine a second bound on the unary equations.
+\end{itemize}
+
+\noindent For example $P\,x\,y=x\,(y\,(x\,x)\,x\,(y\,y)\,y)$ satisfies
+the last condition. It fails the first condition twice. Its first
+argument after the head $y$ is a tree, and only the last argument
+belongs to the final run of leaves. Thus the last case adds coverage.
+
+\subsection*{What has been checked?}
+These are ordinary proofs. The
+\href{\updatebase/reviews/sole-uniform-spaced.md}{\underline{review of the two bounds}}
+identifies the conditional Lean lemmas and the limits of the finite
+experiments. The \href{\updatebase/notes/2026-12-14-sole-uniform-pair.md}{\underline{joint address}}
+and \href{\updatebase/notes/2026-12-14-sole-uniform-sibling.md}{\underline{sibling tests}}
+give further sufficient conditions. None of these arguments supplies
+a decision for every possible $P$. The
+\href{\updatebase/research/claims/C084.md}{\underline{two-letter simulation}}
+uses both letters throughout.
+
+\medskip
+\noindent\small Evidence at \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/872d6b6a85436be8340975ced9602bd96e2c3ef6}{\underline{872d6b6}}.
+Earlier \href{\updatebase/output/pdf/length.pdf}{\underline{length argument}}
+and \href{\updatebase/research/claims/C143.md}{\underline{descent lemma}}.
 \end{document}
