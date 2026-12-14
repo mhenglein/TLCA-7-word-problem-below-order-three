@@ -406,12 +406,16 @@ first index at least $i$. Only $F_{i-1}$ can use as few as $di-2$ places.
 \section{Separation and the cost of one jump}
 \begin{lemma}\label{low}
 A positive marker of weight $h\ge L+8$ equals no finite tree
-whose markers are low at $h$.
+in which every literal marker is low at $h$.
 \end{lemma}
 \begin{proof}
 Construct an infinite walk avoiding equality to every low marker.
-A finite tree matching it would have to encounter a literal marker
-after finitely many child choices. An atom could not continue.
+If a finite tree of the indicated kind equals our starting marker,
+choose a later marker outside the tree whose rule the proof omits.
+Weights on the walk will be unbounded. By Appendix B the same
+address in the tree reaches that marker. Project equality to the
+first literal marker of the tree on this path, before opening it.
+A visited tree would equal a low marker.
 
 Start from $\K ij$ of weight $h$ with $j>0$. If $j<h$ then $i=h+1$.
 Follow the left spine to $\K jh$. From $\K ah$ with $a\ge2$
@@ -424,13 +428,15 @@ successors coincide. A prefix on a nonstack is
 distinguishable from a rigid root. Thus we can reach $E_h$.
 
 From $E_u$ with $u\ge h$ take a jump. Every head in $\W1u$
-has first index at least $u$. Any intermediate $F_k$, $k=u+c$,
+has first index at least $u$. At $u=h$ the initial head $F_{h-1}$
+itself is excluded by its two aligned runs. Any intermediate $F_k$, $k=u+c$,
 has first index above $h$ or is the forbidden $F_{h-1}$.
 In $\W{k+1}0$ each head has first index at least $k$.
 Only $k=h-1$ needs further inspection. Then $c=-1$ and a first
 index $k$ requires $p=1$ in $Y$. If $q>0$ then $q\ge2$, since
 $(1,1)$ would require $x\,x$. Thus the second index is at least
-$h$. At $q=0$ the head is the forbidden $F_{h-2}$.
+$h$. At $q=0$ the only $Y$ record is $(1,0)$ by Appendix B, giving
+the forbidden $F_{h-2}$.
 Only the chosen successor itself is visited as a literal marker in
 each transition. We reach a positive weight $u+\Delta$ and can
 descend to $E_{u+\Delta}$ as before. Iterate, taking infinitely many
@@ -477,24 +483,35 @@ and once at $F_k$ we have only a decrease in the zero column
 or a positive weight at most $k+g$. In fact we cannot reach
 another $E$ so quickly.
 
-At the first successor, each $F$ index and both $i-1,j$ for a positive
-marker are at least $N$. This joint lower bound falls by at most one
-per transition. In the zero column a positive successor has both
-indices at least $k$. At a positive pair the possible updates are
-$(i-1,j)$ and $(j,i-1)$. Throughout the next $\lfloor N/2\rfloor$ transitions
-it is at least $N/3$. Each such transition costs at least $N/3$.
-Indeed every marker in $\W ij$ lies at depth at least $i-1$. After
-the innermost $A$, the stack product puts $i-1$ layers $A(n_t,v)$
-around a rigid input $v$. Each layer returns a $J$ tree, with every
-marker below its root in an intact copy of $v$. The product strips
-prefixes but never takes a rigid operand apart. Induct on its
-calculation to see that when $v$ is the only source of markers,
-every inherited marker stays inside such a copy.
+Every literal marker in $\W ij$ has depth at least $i-1$.
+Begin with the rigid innermost $A$, counting even a marker in the
+last tail at depth zero. Before adding the final prefix, cancelled
+in $W$, the outer stack product applies $i-1$ layers
+$v\mapsto A(n_t,v)$ to this value for $t=i-2,\ldots,0$.
 
-Since $\lfloor N/2\rfloor N/3>2TN$, these bounds cover every
-literal marker in the final tree. Even a marker farther below the
-position reached is at most one successor transition beyond the
-last opened definition.
+In one layer replace the rigid input $v$ by a fresh rigid constant $z$.
+No other marker arises by Lemma~\ref{product}. Substitution $z\mapsto v$
+commutes with the computation by induction on \eqref{prod}. It preserves
+categories, prefix counts and predecessors. The prefix and $J$ clauses
+commute literally and stack pairs use only indices. In the recursive
+clause use induction on the products inside $A$ in evaluation order,
+then on the final product. The layer with $z$ has a new $J$ root,
+since its spine starts with a rigid operator. Thus every marker after
+substitution lies inside an intact copy one or more levels deeper.
+This proves the bound for every occurrence.
+
+Put $m(F_k)=k$ and $m(\K ij)=\min(i-1,j)$ for $j>0$.
+At the first successor $m\ge r-1\ge N$. For $m\ge2$ it drops by at
+most one. The positive pair of coordinates $(i-1,j)$ becomes
+$(i-2,j)$ or $(j-1,i-1)$. From $F_k$ the next zero index is
+$k-1$ if present. The main positive successor has $m=k$ and the
+others have $p+k-2\ge k-1$, $q+k-1\ge k$.
+Thus through the next $\lfloor N/2\rfloor$ transitions $m\ge N/3$,
+excluding every $E$. Each costs at least $N/3$ by the depth bound.
+Since $\lfloor N/2\rfloor N/3>2TN$, strictly fewer can be taken.
+This leaves room for one more transition. Every literal marker in
+the reached tree is the last visited marker or a successor of the
+last one opened, even far from the chosen path.
 
 We verify lowness. The initial $E_r$ goes on its left spine to
 $F_{r-1}$ with $r-1\le h-3$. At any positive weight $\le h-1$
@@ -509,8 +526,9 @@ on the spine is $\K{k+1}k$, so only small $F$ indices recur.
 For $c=-1$, every reached $F$ index is at most $r-1\le h-3$,
 as required.
 
-The possible exception $F_{h-1}$ needs $r+c=h-1$, hence
-$c=\Delta$ and $g=0$. Expand each such occurrence once. Its positive
+For $F_{h-1}$ we need $h-1\le r+c\le b-1+\Delta=h-1$.
+Thus $r=b-1$, $c=\Delta$ and $0\le g\le\Delta-c=0$.
+Expand every such occurrence once. Its positive
 successors still have weight at most $h-1$, with both indices at least $h-1$,
 and any zero-column successor is $F_{h-2}$, allowed here.
 The resulting equal tree has only low markers.
@@ -553,11 +571,16 @@ $u-1>M$, including the possible intermediate zero column.
 This walk avoids all exits up to equality from the end of the first
 jump on. It visits infinitely many distinct external markers.
 
-Take the \emph{last} visited tree $v$ equal to $E_b$. If a tree $t$
-over retained markers and exits equals $E_b$, it equals $v$ by a finite
-proof. Choose a later external marker whose definition is unused
-in that proof. From $t$ follow the same address to it. This forces a
-first exit. At positive address length, projection would give an
+Take the \emph{last} visited tree $v$ equal to $E_b$. It need not be a root opening of $E_b$.
+For any $t$ equal to $v$, fix a finite proof, even one using all
+exit equations. The walk from $v$ reaches arbitrarily large external
+markers whose definitions the proof omits. By address preservation
+the same addresses reach these markers from $t$. Projection gives
+equal subtrees at each corresponding child choice. Thus avoidance
+at positive address length transfers, in particular to $t=E_b$.
+
+If $t$ over retained markers and exits equals $E_b$, apply this
+argument to $t$ and $v$. Reaching such a marker forces a first exit. At positive address length, projection would give an
 exit up to equality on the walk from $v$ after the last such visit.
 At length zero $t$ itself is an exit, necessarily $E_b$.
 
