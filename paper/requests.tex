@@ -42,6 +42,8 @@ copies of $P$, full untyped $\beta\eta$ conversion of their lambda
 translations is decidable.
 \end{theorem}
 
+Appendix~A allows $(y\,(x\,y))\,y$ as a fourth choice, even without $T$.
+
 Statman asked about mixtures of all proper unary and binary
 letters~\cite{statman}. Two fixed binary letters suffice for
 undecidability~\cite{pair}. Whether one suffices remains open here.
@@ -455,4 +457,347 @@ ordinary mathematical proofs only. They have not been checked in Lean.
 \bibitem{copies} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/2d92128913af89f0b6ebbe2c965da573172cc8d6/output/pdf/copies.pdf}{A binary combinator that passes back repeated arguments}, 2026.
 \bibitem{leaves} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/2d92128913af89f0b6ebbe2c965da573172cc8d6/research/claims/C120.md}{Every argument after two copies may be either variable}, 2026.
 \end{thebibliography}
+
+\newpage
+\normalsize
+\appendix
+\section{When even the zero request can change}
+
+Write $U=(y\,(x\,y))\,y$. The subscripted $U_t$ will still
+denote an observation block.
+\begin{theorem}\label{extension}
+For $d\ge3$ take any $V_3,\ldots,V_d$ from $x,y,T,U$. Full untyped
+$\beta\eta$ conversion of finite nonempty application trees over the
+single $P$ on page 1 is decidable uniformly in this list.
+\end{theorem}
+
+Assume $U$ occurs. The other cases are Theorem~\ref{main}
+and~\cite{leaves}. Write $Q_0=Z_0$ and $Q_j=Y_j$ for $j>0$.
+For $d=3$ with sole tail $U$, two right choices now take
+\[
+ Q_0(r)\ \longmapsto\ Q_0(J(r,n_0)).
+\]
+This invalidates the finite closure in Lemma~\ref{closure}.
+Moreover $K(1,j)$ can lead to $K(1,j+1)$, so eliminating
+positive second indices no longer works. We bound the constants
+first. We then show that a growing parameter cannot match one
+fixed term to increasing depths.
+
+\paragraph{The product stays finite.}
+Use \eqref{prod} and \eqref{rules} with the new $A$. Two nonstacks
+still give a rigid term without new names. In the proof of
+Lemma~\ref{total} the new bottom pair $x\,y$ has one leaf of each
+kind. Induct on $j$ for both mixed orders, again starting with
+$n_j\app b$ for every nonstack $b$. At zero take the prefix.
+Otherwise the first product $b\app n_{j-1}$ in $A(n_{j-1},b)$
+is rigid. For $U$ form $n_{j-1}\app b$ at the preceding stage.
+It is a nonstack. The next two applications of $U$ therefore use
+two nonstacks. The spine stays rigid, and the preceding stage
+gives one prefix on a rigid result.
+
+Next apply a nonstack to $n_j$, inducting also on its prefix
+count. Outside the immediate cases the operator is $\sigma a$
+and $j>0$. In $A(a,n_j)$ the first two products are as on
+page 2. In $U$ the inner $a\app n_j$ is rigid by the shorter prefix
+count. Acting on this with $n_j$ gives one prefix, so the last
+application uses $Q_j$. Finally apply $a$ to the rigid body.
+Throughout, mixed products preserve the set of literal $K$ in
+the nonstack input. Indeed no step creates a $K$ or discards
+a rigid operand.
+
+For rigid $v$ we still have $n_j\app v=\sigma H_j(v)$.
+In a layer $A(n_t,v)$ the new $U$ gives
+$J(J(v,\sigma H_t(v)),v)$. Induction on $j$ shows that
+$H_j$ uses just $J$, prefixes, stacks and copies of its argument.
+The constant calculation below verifies the remaining root cases.
+The substitution and representative proofs in Lemma~\ref{exact}
+then apply verbatim, with the same earlier transfer lemma.
+Lemma~\ref{projection} applies even if one $K$ rule is withheld,
+with that constant then treated as an atom.
+
+
+\newpage
+\section{Which constants can occur}
+
+Write $F_i=K(i,0)$ and $E_j=K(1,j)$ for $j>0$. The table lists the
+literal constants in a single opening, before any further rule.
+Entries from $T$ apply only if $T$ occurs.
+\[
+\begin{array}{c|ccc}
+\text{case}&\text{spine}&T&U\\ \hline
+ i>1,\ j>0 &K(j,i-1)&K(j,i-1)&K(i-1,j)\\
+ i=1,\ j>0 &F_j&F_j&K(j,j+1)\\
+ i>1,\ j=0 &K(i,i-1)&F_i&F_{i-1}\\
+ i=1,\ j=0 &F_1&F_1&F_2
+\end{array}
+\]
+For $j>0$ put $v=K(j,i-1)$. In $A(n_{i-1},n_j)$ the first two
+applications give $\sigma v$ and $Q_{i-1}(v)$. A $T$ gives
+$Q_j(v)$. In $U$ with $i>1$, first compute $\sigma K(i-1,j)$.
+The next mixed product retains this sole constant and gives a
+single prefix. The last application uses $Q_j$. At $i=1$ the inner
+product is $n_{j+1}$, giving $Q_j(K(j,j+1))$ for $U$.
+
+At $j=0$ the first two products are $n_i$ and $\sigma v$ with
+$v=K(i,i-1)$. A $T$ gives $\sigma F_i$. A $U$ gives
+$Z_1(F_{i-1})$ if $i>1$ and $\sigma F_2$ otherwise. At position
+three a stack $n_t$ gives $Q_t(v)$ and a nonstack $a$ gives
+$J(v,A(v,a))$. Both return to $v$ by $L$ after exposure. Further
+arguments use $J$. If position three is a leaf a fourth argument
+exists. In every row the final $H_{i-1}$ adds no names.
+Thus all root rules give $J$.
+
+For example $E_1$ reaches $K(1,2)=E_2$ directly through $U$.
+From $E_2$ we reach $K(2,3)$ and then $E_3$.
+Choose $b\ge8$ above all indices in the two evaluated inputs.
+Allow the finite set of constants
+\[
+   K(i,j)\quad(j>0,\ \max(i-1,j)\le b),
+   \qquad F_i\quad(i\le b).
+\]
+The table stays inside except at $E_b$. The other rules add no
+constants. We show that $E_b$ can be left unopened.
+
+\paragraph{Left observations.}
+The next literal constant along the left spine of $K(i,j)$ is
+$K(j,i-1)$ at $j>0$ and $K(i,i-1)$ at zero. Each positive step
+decreases the sum. From $F_i$ with $i>1$, two positive steps
+after the zero step reduce $(i,i-1)$ to $(i-1,i-2)$.
+Every sequence eventually repeats the $F_1$ block of length
+$d-2$ on page 6, with stars also for $U$.
+Each $H_j$ still prepends $U_0,\ldots,U_{j-1}$ with a star
+for $U$. At $K(i,j)$ there are $i-1$ such complete blocks,
+then a short part ending in a star, of length $d-1$ for $j>0$
+and $d-2$ for $j=0$. These counts follow from the two spine
+calculations above.
+
+\newpage
+\section{The exceptional constant}
+
+\begin{lemma}\label{onecut}
+Among terms using only allowed constants, $E_b$ equals only itself.
+\end{lemma}
+\begin{proof}
+First the sequence from $E_b$ contains no run $U_0\cdots U_{b-1}$.
+Its spine visits $F_b$, then $K(b,b-1)$ and the decreasing
+chain to $F_1$. No first index exceeds $b$.
+
+In a proposed run the last zero of $U_0$ is followed by $d(b-1)$
+entries without zero. It cannot be an earlier zero inside an actual
+$U_0$, and no complete block with positive index contains zero.
+In a short part there would be fewer than $d$ places left.
+If the next constant has first index at least two, a new $U_0$
+ends within another $d$ entries. If the next constant is $K(1,j)$
+with $j\ge2$, pass just $d-1$ entries more to $F_j$ and then
+read $U_0$. Both give a zero too soon. From $K(1,1)$ or $F_1$
+the large entry $b-1$ cannot occur. Thus the proposed run starts
+at a constant $K(i,j)$ with $2\le i\le b$. Its entry $di-1$
+would have to be $i-1$. Instead the short part ends in a star
+at $j>0$, or the next $U_0$ begins there at $j=0$.
+
+Use child directions $L,R$ at exposed $J$ and a separate descent
+through a prefix. To enter the parameter of any $Q$ or $Z$ take
+$L$ after opening it. Thus every literal constant is accessible.
+From $E_b$ take the $U$ occurrence of $K(b,b+1)$, then follow
+$K(i,j)$ to $K(i-1,j)$ at $i>1$ using the same column of
+the table. At $E_{b+1}$ repeat and continue forever.
+
+From $K(b,b+1)$ onward every visited rigid term has the forbidden
+run. Indeed during each descent or later jump it is a literal
+subterm of the current definition. Going left at $J$ and taking
+parameters reaches a literal constant. By the table each possible
+constant has a coordinate above $b$. Its own complete blocks or
+those of the next constant contain the run. A prefix is already
+distinguishable. Take the last visited term $v$ equal to $E_b$,
+allowing a return during the first jump.
+
+Suppose $t$ on allowed constants equals $E_b$. Fix a finite proof
+of $t\approx v$. Choose a later constant outside the allowed set
+on this path whose rule is absent from the proof. Omit just that
+rule. In the resulting system the address from $v$ still reaches
+the chosen constant, stopping before opening it. Project equality
+at each step. An unmatched constructor or an atom against an
+exposed $J$ would contradict the common reduct property. Only
+the literal target can reduce to that atom, since all other openings
+give $J$. Hence the path from $t$ reaches it too.
+
+This requires a first opening of $E_b$. Each matched child is
+equal even in the full system, so a positive number of child steps
+before this opening would contradict the last visit. With zero
+steps $t$ itself is $E_b$, since all openings give $J$.
+\end{proof}
+
+\newpage
+\section{Changing parameters and finite tests}
+
+For a rigid $r$ and $j\ge0$ set
+\[
+  D_{j,T}(r)=H_j(r),\qquad D_{j,U}(r)=H_j(J(r,n_j)).
+\]
+Put $u=H_j(r)$. The rule for $Q_j(r)$ now gives
+\[
+ J(r,J(u,A(u,r))\,b_3\cdots b_d),\qquad
+ b_t=\begin{cases}
+ r&V_t=x,\\
+ n_j&V_t=y,\\
+ Q_j(D_{j,a}(r))&V_t=a\in\{T,U\}.
+ \end{cases}
+\]
+As on page 5 juxtaposition here uses $J$. Indeed $n_j\app r=\sigma u$
+and $r\app n_j=J(r,n_j)$. This includes $j=0$. Outside the new
+requests the contexts use only $J$, prefixes, stacks and the
+parameter. The new requests have addresses $RL^{d-t}R$.
+
+\begin{lemma}\label{indices}
+$Q_j(r)\approx Q_l(s)$ iff $j=l$ and $r\approx s$.
+\end{lemma}
+\begin{proof}
+Project to $L$ for the parameters. Also follow the address of any
+$U$ then $L$ to equate $D_{j,U}(r)$ and $D_{l,U}(s)$. The former
+prepends $U_0\cdots U_{j-1}$ followed by the entry $j$ to the
+observations of $r$. The number of positive entries added strictly
+increases with $j$, even from zero to one. Each original parameter
+has only finitely many positive entries. Subtract their equal counts
+to get $j=l$. Congruence gives the converse.
+\end{proof}
+
+For $Z_k(r)$ at $k>0$ use page 5 with $a=\sigma^k r$. In the
+initial $A(a,n_0)$ the new $U$ gives $Q_0(Z_{k-1}(r))$, since
+$a\app n_0=Z_{k-1}(r)$. The subsequent layers on two nonstacks
+introduce no new names.
+
+\paragraph{Comparison.}
+At recursion depth $n$, starting at zero, check all paths of at most
+$n$ child choices, using the full rules, even beyond $E_b$.
+Expose rigid roots as needed, check categories and stack indices,
+and descend through corresponding $J$ children or matching prefixes.
+Reject any difference. This finite test never decides a positive
+answer by itself.
+
+For the actual calls accept identity and reject a repeated ordered
+pair on the branch. Reject $E_b$ against a different term by
+Lemma~\ref{onecut}. Use literal stack equality, strip matching
+prefixes and reject different categories. For two $Q$ use
+Lemma~\ref{indices}. For matching $Z_k$ at $k>0$ compare
+parameters. Otherwise expose $J$ at both rigid roots and compare
+both pairs of children. Only these calls increase the recursion
+depth, including the calls on parameters and predecessors.
+
+All recursive inputs use allowed constants. The tests are necessary
+by projection, and the child answers suffice by congruence. For
+equal inputs a smallest common reduct strictly decreases in size
+at every actual call by the argument on page 7, justifying rejection
+of repetition.
+
+\newpage
+\section{Why a fixed term cannot recur}
+
+Collect a finite set $S$ starting with the two inputs, all allowed
+constants and their right sides except that of $E_b$. Take all
+subterms. Close also under opening a root $Z_k$ for $k>0$ and
+taking subterms. By the calculation on the preceding page the only
+possible further positive-subscript $Z$ outside the parameter are
+the same $Z_k(r)$ and $Z_{k-1}(r)$ when $k>1$. Decreasing the
+index at a fixed parameter gives a finite list. Do not open $Q$.
+
+A side can leave $S$ only by opening a $Q_j(r_0)$ in $S$.
+Until returning to $S$, the only way to keep encountering
+requests is to follow their displayed addresses. In fact both
+changes $D$ contain no names outside their inputs. Leaving those
+addresses leads through a finite constructor expression to $r_0$ or
+a stack, or stops. Thus on an infinite branch avoiding $S$ from
+some time on, that side eventually follows consecutive request paths.
+
+More precisely every term visited outside $S$ has the form
+\[
+ C\big[D_{j,a_1}(\cdots D_{j,a_m}(r_0)\cdots)\big],
+ \qquad a_i\in\{T,U\}.
+\]
+Here $C,j,r_0$ range over finite lists. Use the starting requests
+in $S$. For each take the subterms of its rule computed with a
+formal parameter and the subterms of either change, including the
+parameter itself. These give the contexts $C$, which may repeat
+their input. Entering a new request adds a change to its parameter.
+After leaving a request path, descent through a change removes
+its outer layer and uses one of the listed contexts. Entering the
+original parameter returns to $S$. These alternatives account for
+prefix descents too. Erase identity changes $D_{0,T}$.
+
+\begin{lemma}\label{fixed}
+On an infinite branch neither side could revisit a fixed term
+infinitely often.
+\end{lemma}
+\begin{proof}
+Otherwise the opposing terms on these visits are distinct by the
+repetition test. Pass to a subsequence with fixed $C,j,r_0$ and
+$m$ tending to infinity. The context must use its input. Follow a
+fixed path through it to that input, using $L$ through a request.
+As the tested depths tend to infinity, this path on the fixed side
+must arrive at one fixed rigid term. Its observations must agree
+to unbounded initial lengths with those of the changing parameters.
+
+At $j=0$ each remaining change prepends a zero, yet the eventual
+$F_1$ block contains a star. At $j>0$ each change prepends
+$U_0\cdots U_{j-1}$ with an optional $j$. The fixed sequence must
+be an infinite concatenation of these blocks. Indeed select an
+infinite subsequence with the same first choice, then one with
+the same second choice, and continue. Each selected finite prefix
+agrees with the fixed observations. For $j>1$ this forces infinitely
+many positive entries. For $j=1$ only finitely many extra ones are
+possible. The tail then repeats $U_0$ and the $F_1$ block,
+impossible by the period two argument on page 6.
+\end{proof}
+
+\newpage
+\section{Two moving sides}
+
+\begin{proof}[Proof of Theorem~\ref{extension}]
+It remains to prove termination. Suppose a branch is infinite.
+By Lemma~\ref{fixed} and finiteness of $S$, both sides eventually
+avoid $S$. They must then follow consecutive request paths.
+Simultaneous starts are impossible. Comparing two requests either
+stops or enters their finite parameters. No new request can then
+be encountered before returning to $S$.
+
+Thus the directions coincide, grouped on each side into words
+$RL^nR$. At a start on one side the other is inside a word.
+The forced $R$ finishes that other word. The next $R$ can only
+finish the word $RR$. Repeating this argument forces the last
+position to be $T$ or $U$ and all remaining choices to be right.
+Each request faces the right child of an opened request.
+
+\paragraph{Both indices positive.}
+Compare after $R$ then $L$ at observation $d-1$ as on page 6.
+From $Q_j(r)$ we reach the spine $J(u,A(u,r))\,b_3\cdots b_{d-1}$.
+Its first $d-2$ observations precede $u=H_j(r)$. The next is a
+star since the final position is $T$ or $U$. From the other side,
+the right child of an opened $Q_l(s)$, the two choices give
+$D_{l,a}(s)$ for that last position $a$. Its observation $d-1$
+is zero. The finite test must eventually detect the difference.
+
+\paragraph{An index is zero.}
+A final $T$ leaves this request unchanged after $RR$, contrary
+to Lemma~\ref{fixed}. A final $U$ changes its parameter $s$ to
+$J(s,n_0)$ at each return. Hence the initial run of zeros grows
+without bound. Look when the other side is at a request facing
+the right child of this zero request. After $R$ then $L$ that
+child gives $J(s,n_0)$. On the other side the spine above has a
+star at position $d-2$ from $A(u,r)$, also when $j=0$. Eventually
+the growing run has a zero there. This fails the finite test even
+at $d=3$, when we compare the first entries.
+
+There is no infinite branch. Every depth test is finite and
+branching is finite, so the entire comparison terminates.
+Lemma~\ref{exact} with the extended product gives both implications
+for conversion.
+\end{proof}
+
+\paragraph{Scope.}
+The argument uses the specific two parameter changes. For instance,
+replacing $x\,y$ in $U$ by $x\,(x\,y)$ can send $E_b$ to $K(b,b+2)$.
+Even $E_{b-1}$ could leave the allowed constants.
+The single exception used above would no longer suffice.
+The appendix is ordinary mathematics with the same Lean-checked
+transfer as on page 8.
+
 \end{document}
