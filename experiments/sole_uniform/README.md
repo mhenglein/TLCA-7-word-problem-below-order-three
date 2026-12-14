@@ -233,3 +233,43 @@ and 825 progressions. Peak DAG size was 40,949. Testing
 the nine contractions on height-four combs too reached
 the 400,000 node cap at x (x (x (x y))). That attempted
 extension is inconclusive.
+
+## Periodic prefixes
+
+For the [periodic branch](../../notes/2026-12-14-sole-uniform-periodic.md)
+run `python3 experiments/sole_uniform/periodic.py`. The
+[output](../../results/sole-uniform-periodic.json) gives the
+interpreter and source hashes. All 60 choices through m=3
+are included. Compare each stack of index 0,1,2 and each
+phase with every such operand by one root contraction.
+For each phase test four rigid parameters with 0,1,2
+prefixes. With t=ω₀ these are t · t, t · n₀, J(t · t,t)
+and J(t · n₀,n₀). Test actual products against the raw
+template C, the untrimmed outer application on the
+exchanged chain where needed, λ, the stream equation and
+a second return at zero prefixes. The two computations
+share ordinary products. Check T versus P^N T and P T
+on these divergent examples.
+
+The auxiliary comparison here tries direct proofs through
+depth 80. An earlier attempt through m=2 stopped at that
+cap at x (y ((y x) y)). The revised test detects a repeated
+pair on one branch. This gives a genuine negative for the
+auxiliary comparison because a true required child has a
+strictly smaller minimum common reduct. For equal Q or Z
+roots take the parameter, using its reduct if the name
+survives, and the exposed left child otherwise. At different
+roots a true rigid comparison must have an exposed J or
+matching L,B label in its common reduct, with the child
+reducts proper subterms. Identical roots as entire values
+stop immediately. This argument does not give a general
+depth bound. The depth, 5,000-pair trajectory and 400,000
+node caps all raise errors. No other failure to find a proof
+is interpreted as inequality.
+
+The revised tests passed 3,220 stack and stream comparisons,
+3,072 ordinary-operand stream equations, 1,536 exchanged
+chains and 1,024 double returns, encountering one repeated
+pair. The largest DAG had 60,129 nodes. These are checks
+of the specified cases. The decision proof uses the
+finite automaton for arbitrary auxiliary comparisons.

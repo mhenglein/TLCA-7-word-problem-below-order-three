@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "ground_exposures": 1592,
+    "largest_DAG": 60129,
+    "letters": 60,
+    "ordinary_stream_contractions": 3072,
+    "period_pairs": 60,
+    "repeated_pairs": 1,
+    "stack_stream_contractions": 3220,
+    "swapped_chains": 1536,
+    "trims": 4096,
+    "two_returns": 1024
+  },
+  "python": "3.12.4",
+  "sources": {
+    "check.py": "651275064c3e96832b029b032879ea29a7056d797080bcdfccb61a624af24c8b",
+    "periodic.py": "83f20554ae0be9eb1e5f6ba9957cd20cdb1331cadec4fbc3e4616867cb9f243d"
+  }
+}
