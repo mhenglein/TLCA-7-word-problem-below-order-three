@@ -39,6 +39,11 @@ copies of that final leaf, so a
 mixed list of leaves after three
 arbitrary arguments suffices. See
 [review](../reviews/sole-uniform-repeat.md).
+With [a projection depending on
+the class](2026-12-14-sole-uniform-prefixed.md)
+just **two** arbitrary arguments
+before that mixed list suffice.
+See [review](../reviews/sole-uniform-prefixed.md).
 
 **Every list of leaves.**
 [All orders and multiplicities](2026-12-14-sole-uniform-leaves.md)

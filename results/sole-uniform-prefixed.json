@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "also_prefixed": 1008,
+    "excluded_x": 2304,
+    "excluded_y": 1296,
+    "extra_G_x": 1188,
+    "extra_G_y": 1188,
+    "extra_U_x": 1116,
+    "extra_U_y": 1116,
+    "letters": 1080,
+    "max_depth_x": 4,
+    "max_depth_y": 4,
+    "ordinary_G": 50544,
+    "ordinary_U": 50688
+  },
+  "floor": 12,
+  "python": "3.12.4",
+  "sha256": {
+    "layer.py": "fd2d5356083f637de88bf5105be9cbb9680e78dc47215a081a7c31d27e70b9c9",
+    "prefixed.py": "06f587268f192d31ebe4866670e6e482fd0370c6ffe59cb5661512eb8a79e8cd",
+    "repeat.py": "8c1bf41ac7028092722e14a2df8d316bef0fe3c659db208b95a0fb88c6a711b0"
+  }
+}

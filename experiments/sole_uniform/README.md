@@ -1208,3 +1208,32 @@ case. There are 55 G cases returning
 zero and 75 list recoveries. These
 are checks of literal paths only.
 [Output](../../results/sole-uniform-repeat.json).
+
+## A prefix before the mixed leaf list
+
+Run `python3 experiments/sole_uniform/prefixed.py`.
+Take all 30 right combs of one to
+four leaves for V₁, six V₂ including
+both leaves and both squares, both
+orders and one through three copies.
+Use seven values, all pairs and both
+specializations at floor 12 to check
+the opening identities for 1,080
+letters. This floor tests commutation
+only. If the first two products
+give a prefix, check the revised
+projection and construct the only
+possible opposing operands for a
+mixed match. At an ordinary-shape
+opponent search for a differing
+observation between the required
+left children, using the full
+ordinary exposures after specialization.
+There were 3,600 such tests. Each
+gave a witness at depth at most 4.
+The bounds were depth 24 and 256
+seen pairs per test. The remaining
+1,008 candidates also had a prefix.
+The checks do not compute the
+predicate on classes.
+[Output](../../results/sole-uniform-prefixed.json).
