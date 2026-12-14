@@ -113,6 +113,7 @@ import FrontierResearch.ExitTrace
 import FrontierResearch.FrameBound
 import FrontierResearch.RelativeLength
 import FrontierResearch.ProofDescent
+import FrontierResearch.Retention
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -2005,3 +2006,14 @@ import FrontierResearch.ProofDescent
 #print axioms FrontierResearch.ProofDescent.Example.alias
 #print axioms FrontierResearch.ProofDescent.Example.skip
 #print axioms FrontierResearch.ProofDescent.Example.present
+
+#print axioms FrontierResearch.Retention.recurrent
+#print axioms FrontierResearch.Retention.enough
+#print axioms FrontierResearch.Retention.follow
+#print axioms FrontierResearch.Retention.transport
+#print axioms FrontierResearch.Retention.retain
+#print axioms FrontierResearch.Retention.restrict
+#print axioms FrontierResearch.Retention.Example.transient
+#print axioms FrontierResearch.Retention.Example.saved
+#print axioms FrontierResearch.Retention.Example.outsideChild
+#print axioms FrontierResearch.Retention.Example.missed
