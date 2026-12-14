@@ -182,5 +182,25 @@ At every tie with first argument x, a
 retains finitely many ground equations but still
 allows unbounded unary indices. See the
 [review of paired propagation](../reviews/sole-uniform-retain.md).
+For one fixed tied letter
+[exponentially many classes](2026-12-14-sole-uniform-cancel.md)
+can be exceptional for cancellation in
+a single unary opening. The
+[review](../reviews/sole-uniform-cancel.md)
+records the scope of the counterexample.
+The [required slot](2026-12-14-sole-uniform-slot.md)
+settles that particular letter and the last
+example in the two-intermediate-set note.
+It uses the remaining directions from
+the last competing match. See the
+[review](../reviews/sole-uniform-slot.md).
+[Symbolic observations](2026-12-14-sole-uniform-window.md)
+test both children at every candidate
+position for all sufficiently large indices.
+With fixed offsets the depth needed by this
+test [can grow without bound](2026-12-14-sole-uniform-depth.md).
+The constructed family nevertheless has a
+uniform decision. See the [review and Lean
+scope](../reviews/sole-uniform-window.md).
 Other first arguments with repeated variables and
 bodies outside this y-headed family remain to be treated.
