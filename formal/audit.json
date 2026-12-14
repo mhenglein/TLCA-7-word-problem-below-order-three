@@ -13138,6 +13138,41 @@
       "name": "FrontierResearch.RelativeLength.Example.cycle",
       "module": "FrontierResearch.RelativeLength",
       "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ProofDescent.below",
+      "module": "FrontierResearch.ProofDescent",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ProofDescent.impossible",
+      "module": "FrontierResearch.ProofDescent",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ProofDescent.lift",
+      "module": "FrontierResearch.ProofDescent",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ProofDescent.descent",
+      "module": "FrontierResearch.ProofDescent",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ProofDescent.Example.twoSteps",
+      "module": "FrontierResearch.ProofDescent",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ProofDescent.Example.useDescent",
+      "module": "FrontierResearch.ProofDescent",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ProofDescent.Example.alias",
+      "module": "FrontierResearch.ProofDescent",
+      "allowed_axioms": []
     }
   ]
 }

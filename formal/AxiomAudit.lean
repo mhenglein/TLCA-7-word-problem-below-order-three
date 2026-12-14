@@ -112,6 +112,7 @@ import FrontierResearch.ManyExits
 import FrontierResearch.ExitTrace
 import FrontierResearch.FrameBound
 import FrontierResearch.RelativeLength
+import FrontierResearch.ProofDescent
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -1994,3 +1995,11 @@ import FrontierResearch.RelativeLength
 #print axioms FrontierResearch.RelativeLength.Example.indices
 #print axioms FrontierResearch.RelativeLength.Example.shortBranch
 #print axioms FrontierResearch.RelativeLength.Example.cycle
+
+#print axioms FrontierResearch.ProofDescent.below
+#print axioms FrontierResearch.ProofDescent.impossible
+#print axioms FrontierResearch.ProofDescent.lift
+#print axioms FrontierResearch.ProofDescent.descent
+#print axioms FrontierResearch.ProofDescent.Example.twoSteps
+#print axioms FrontierResearch.ProofDescent.Example.useDescent
+#print axioms FrontierResearch.ProofDescent.Example.alias
