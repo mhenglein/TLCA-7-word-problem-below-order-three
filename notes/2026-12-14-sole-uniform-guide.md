@@ -194,5 +194,13 @@ example in the two-intermediate-set note.
 It uses the remaining directions from
 the last competing match. See the
 [review](../reviews/sole-uniform-slot.md).
+[Symbolic observations](2026-12-14-sole-uniform-window.md)
+test both children at every candidate
+position for all sufficiently large indices.
+With fixed offsets the depth needed by this
+test [can grow without bound](2026-12-14-sole-uniform-depth.md).
+The constructed family nevertheless has a
+uniform decision. See the [review and Lean
+scope](../reviews/sole-uniform-window.md).
 Other first arguments with repeated variables and
 bodies outside this y-headed family remain to be treated.

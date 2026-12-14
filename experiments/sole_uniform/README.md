@@ -772,3 +772,48 @@ label and nine entered the marker. All 15
 survivors came from rejected choices.
 Peak DAG size 17,973. The calculation
 does not check unbounded equivalence.
+
+## Both children of a possible switch
+
+Run `python3 experiments/sole_uniform/window.py` for
+the [symbolic test](../../notes/2026-12-14-sole-uniform-window.md).
+On the 392 deduplicated lists of `slot.tails`,
+333 are outside the tie or pass the tests
+preceding the slot test. The slot test adds
+31, including the former missing letter.
+Use depth six for the remaining 28. All pass
+the symbolic comparison. A search with no
+distinguishing path at that depth would be
+UNKNOWN. The 20 choices with no candidate
+are counted separately. Of the 54 compared
+pairs, four are at E and 50 at F.
+
+* On 30 pairs the immediate right observation
+  differs. RLR works once and RLLR 19 times.
+  There are four later-tag differences at L.
+* The symbolic evaluator uses pairs of integers
+  for indices and delays repeated layers. It
+  tracks the permission for a comparison of
+  later labels. The additional threshold for
+  affine comparisons was at most 17. This
+  supplements the earlier, larger thresholds.
+* Replay every witness in the other evaluator
+  at i=31 using actual projected moves and
+  K(53,59) as the marker. This checks the
+  observations on the paths. Peak DAG sizes
+  were 269 symbolic and 19,498 concrete.
+  [Output](../../results/sole-uniform-window.json).
+
+Run `python3 experiments/sole_uniform/depth.py` for
+the [depth family](../../notes/2026-12-14-sole-uniform-depth.md).
+Use n=5,…,9 and both applications. Check the
+unchanged offsets and the sole candidate.
+No mismatch up to depth n−1 was found.
+On each pair the specified longer path gave
+a positive prefix against zero. The longest
+path used 16 moves. Check the symbolic counts
+and replay at i=100. The extra affine threshold
+was at most 61. Peak DAG sizes were 335 and
+29,844. [Output](../../results/sole-uniform-depth.json).
+The proof of agreement for all shorter paths
+is separate from the finite search.
