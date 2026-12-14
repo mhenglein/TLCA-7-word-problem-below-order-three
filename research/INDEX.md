@@ -866,6 +866,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-sole-image-reader
   - Next: Retain the strict state-height argument even for false queries.
 
+- [A216: Remove fresh tests on one recursive binary letter](../research/approaches/A216.md) (completed)
+  - Owner: Codex TLCA-7-sole-weak
+  - Next: Seek a test for weak conversion in this family.
+
+- [A217: Check removal of fresh tests when doubles no longer cancel](../research/approaches/A217.md) (completed)
+  - Owner: Codex TLCA-7-sole-weak-reader
+  - Next: Retain both boundary failures and the exception to diagonal cancellation.
+
+- [A218: Integrate the weak-conversion result with the reviewed comparison work](../research/approaches/A218.md) (completed)
+  - Owner: Codex TLCA-7-weak-release
+  - Next: Issue 330 records the revision and public verification.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -1319,6 +1331,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C113: Reduce all y G comparisons to recognition of updates](../research/claims/C113.md) (established)
   - Owner: Codex TLCA-7-sole-image
   - Next: Control the reverse reduction for varying a or find an undecidable image predicate.
+
+- [C114: Remove fresh tests for all non-erasing recursive letters with a compound update](../research/claims/C114.md) (established)
+  - Owner: Codex TLCA-7-sole-weak
+  - Next: Use weak conversion to attack the image predicate or prove a fixed-letter lower bound.
 
 ## Experiments
 

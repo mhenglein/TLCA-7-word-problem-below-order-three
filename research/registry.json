@@ -4423,7 +4423,8 @@
         "research/claims/C110.md",
         "research/claims/C111.md",
         "research/claims/C112.md",
-        "research/claims/C113.md"
+        "research/claims/C113.md",
+        "research/claims/C114.md"
       ],
       "reviews": []
     },
@@ -6854,6 +6855,83 @@
       ],
       "reviews": [
         "reviews/sole-image.md"
+      ]
+    },
+    {
+      "id": "A216",
+      "title": "Remove fresh tests on one recursive binary letter",
+      "status": "completed",
+      "path": "research/approaches/A216.md",
+      "owner": "Codex TLCA-7-sole-weak",
+      "next_step": "Seek a test for weak conversion in this family.",
+      "depends_on": [
+        "C019",
+        "C086",
+        "C087"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-weak.md"
+      ],
+      "reviews": [
+        "reviews/sole-weak.md"
+      ]
+    },
+    {
+      "id": "A217",
+      "title": "Check removal of fresh tests when doubles no longer cancel",
+      "status": "completed",
+      "path": "research/approaches/A217.md",
+      "owner": "Codex TLCA-7-sole-weak-reader",
+      "next_step": "Retain both boundary failures and the exception to diagonal cancellation.",
+      "depends_on": [
+        "A216"
+      ],
+      "evidence": [
+        "reviews/sole-weak.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A218",
+      "title": "Integrate the weak-conversion result with the reviewed comparison work",
+      "status": "completed",
+      "path": "research/approaches/A218.md",
+      "owner": "Codex TLCA-7-weak-release",
+      "next_step": "Issue 330 records the revision and public verification.",
+      "depends_on": [
+        "A204",
+        "A209",
+        "A216",
+        "A217"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-weak.md",
+        "results/origin-check.json"
+      ],
+      "reviews": [
+        "reviews/sole-weak.md"
+      ]
+    },
+    {
+      "id": "C114",
+      "title": "Remove fresh tests for all non-erasing recursive letters with a compound update",
+      "status": "established",
+      "path": "research/claims/C114.md",
+      "owner": "Codex TLCA-7-sole-weak",
+      "next_step": "Use weak conversion to attack the image predicate or prove a fixed-letter lower bound.",
+      "depends_on": [
+        "C019",
+        "C086",
+        "C087",
+        "A216",
+        "A217"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-weak.md",
+        "research/approaches/A216.md"
+      ],
+      "reviews": [
+        "reviews/sole-weak.md"
       ]
     }
   ]
