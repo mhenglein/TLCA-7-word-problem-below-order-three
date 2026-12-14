@@ -12956,6 +12956,56 @@
       "name": "FrontierResearch.ManyExits.Example.unguarded",
       "module": "FrontierResearch.ManyExits",
       "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ExitTrace.avoid",
+      "module": "FrontierResearch.ExitTrace",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ExitTrace.project",
+      "module": "FrontierResearch.ExitTrace",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ExitTrace.omitted",
+      "module": "FrontierResearch.ExitTrace",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ExitTrace.forget",
+      "module": "FrontierResearch.ExitTrace",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ExitTrace.address",
+      "module": "FrontierResearch.ExitTrace",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ExitTrace.transfer",
+      "module": "FrontierResearch.ExitTrace",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ExitTrace.Example.openFirst",
+      "module": "FrontierResearch.ExitTrace",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ExitTrace.Example.same",
+      "module": "FrontierResearch.ExitTrace",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ExitTrace.Example.changed",
+      "module": "FrontierResearch.ExitTrace",
+      "allowed_axioms": []
+    },
+    {
+      "name": "FrontierResearch.ExitTrace.Example.deeper",
+      "module": "FrontierResearch.ExitTrace",
+      "allowed_axioms": []
     }
   ]
 }

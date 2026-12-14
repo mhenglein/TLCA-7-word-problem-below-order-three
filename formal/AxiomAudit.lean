@@ -109,6 +109,7 @@ import FrontierResearch.SoleOrigin
 import FrontierResearch.SolePrefix
 import FrontierResearch.SingleExit
 import FrontierResearch.ManyExits
+import FrontierResearch.ExitTrace
 
 #print axioms FrontierResearch.compare_iff
 #print axioms FrontierResearch.invariant
@@ -1955,3 +1956,14 @@ import FrontierResearch.ManyExits
 #print axioms FrontierResearch.ManyExits.Example.yes
 #print axioms FrontierResearch.ManyExits.Example.no
 #print axioms FrontierResearch.ManyExits.Example.unguarded
+
+#print axioms FrontierResearch.ExitTrace.avoid
+#print axioms FrontierResearch.ExitTrace.project
+#print axioms FrontierResearch.ExitTrace.omitted
+#print axioms FrontierResearch.ExitTrace.forget
+#print axioms FrontierResearch.ExitTrace.address
+#print axioms FrontierResearch.ExitTrace.transfer
+#print axioms FrontierResearch.ExitTrace.Example.openFirst
+#print axioms FrontierResearch.ExitTrace.Example.same
+#print axioms FrontierResearch.ExitTrace.Example.changed
+#print axioms FrontierResearch.ExitTrace.Example.deeper
