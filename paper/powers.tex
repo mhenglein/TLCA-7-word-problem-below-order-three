@@ -1,0 +1,515 @@
+% Standalone build from repository root. Use an empty directory for OUTPUT.
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode -o OUTPUT paper/powers.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Nested requests in a one-letter word problem},pdfauthor={TLCA 7 project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eqb}{\mathrel{\equiv}}
+\newcommand{\app}{\mathbin{\cdot}}
+\newcommand{\Hh}[2]{H_{#1}(#2)}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\title{Nested requests in a one-letter word problem}
+\author{TLCA 7 project}
+\date{14 December 2026\\[2pt]\normalsize\itshape Working paper}
+\newcommand{\UU}[1]{U_{#1}}
+\newcommand{\Ka}[2]{K(#1,#2)}
+\newcommand{\QQ}[2]{Q_{#1}(#2)}
+\newcommand{\D}[3]{D_{#1,#2}(#3)}
+\newcommand{\pow}[3]{J_{#1}^{#2}(#3)}
+\begin{document}
+\maketitle
+
+\section{The result}
+
+Use left association and write $x^0y=y$, $x^{m+1}y=x\,(x^my)$.
+Let $T=(y\,x)\,y$ and $\UU m=(y\,(x^my))\,y$ for $m\ge1$.
+These expressions are parts of a body. There is only one letter.
+\begin{theorem}\label{main}
+Choose $d\ge3$ and each $V_3,\ldots,V_d$ independently from
+$x,y,T,\UU1,\UU2,\ldots$. Put
+\[
+  P=\lambda x\,y.\,x\,A(x,y),\qquad A(x,y)=y\,x\,x\,V_3\cdots V_d.
+\]
+Given the list and any two finite nonempty application trees over $P$,
+full untyped $\beta\eta$ conversion of their translations is decidable.
+\end{theorem}
+
+This is a restricted follow-up to Statman's question~\cite{statman}.
+The case through $\UU1$ was proved in~\cite[Theorem 7]{requests}.
+Suppose the largest exponent in the list is $M\ge2$. The proof
+uses the value construction of that paper, recalled below.
+
+\paragraph{One argument can contain another request.}
+A request is a name for an application that would otherwise ask to
+be evaluated again. Opening a request of index $j$ can return a
+request with the same index and a larger argument. That argument
+can itself contain requests. The key is that the newly introduced
+ones inside the argument have index less than $j$. Hence on a path
+the pending changes to the argument group into a bounded number
+of blocks, even though each block can be arbitrarily long.
+
+\paragraph{Example.}
+Take $d=3$ and $\UU2$ alone. At index zero, two right choices
+replace a rigid argument $r$ by $J(r,J(r,n_0))$, where $J$ is
+application and $n_0$ represents $P$. Each change puts a nonstack
+on the right. A constant in the system already gives an infinite
+sequence of nonstacks. To tell them apart we will also check a
+short path to the right. The new layer reaches $n_0$ in two steps.
+The constant instead reaches a prefixed term in three.
+
+\paragraph{Conversion.}
+By the transfer theorem~\cite[Lemma 2]{copies}, full conversion
+here is having a common reduct by $(P\,a)\,b\to a\,A(a,b)$ in
+application contexts. The result permits any nonempty argument
+list after $y$. We use no normalization assumption.
+
+\newpage
+\section{Values and equations}
+
+A value is a stack $n_i$ or a nonstack $\sigma^k r$, $k\ge0$.
+Set $\sigma n_i=n_{i+1}$. The rigid terms $r$ are
+$J(r,b)$ with any value $b$, constants $\Ka ij$ with $i>0$,
+and unary names $\QQ jr$ and $Z_k(r)$ with $k>0$. Other indices
+may be zero. Write $Z_0=Q_0$. Evaluate $P$ as $n_0$ and each
+application by the first matching clause
+\begin{align*}
+ n_0\app b&=\sigma b,& r\app b&=J(r,b),\\
+ n_i\app n_j&=\sigma\Ka ij\quad(i>0),&
+ (\sigma^{k+1}r)\app n_0&=Z_k(r),\\
+ (\sigma r)\app n_j&=\QQ jr,&
+ (\sigma a)\app b&=a\app A(a,b).
+\end{align*}
+Compute $A$ with this product. For rigid $v$ form $H_j(v)$
+by applying $A(n_t,-)$ for $t=j-1,\ldots,0$ in that order.
+In particular $H_0(v)=v$. Use the rules
+\begin{align*}
+ \Ka ij&\to H_{i-1}(A(n_{i-1},n_j)),\\
+ Z_k(r)&\to a\app A(a,n_0)\qquad (k>0,\ a=\sigma^k r),\\
+ \QQ jr&\to J(r,A(r,n_j)).
+\end{align*}
+
+\begin{lemma}\label{product}
+The product is total. Two nonstacks give a rigid term without
+new names. Mixed products retain precisely the constants of their
+nonstack input. For rigid $v$, $n_j\app v=\sigma H_j(v)$.
+Outside $v$ the only names introduced by $H_j$ are $Q_l$ with $l<j$.
+\end{lemma}
+\begin{proof}
+For two nonstacks induct on total prefix count. The last clause
+removes one prefix before substitution. Each bottom pair of leaves
+uses both variables. All nonleaves already evaluated are rigid,
+so every further product has smaller count.
+
+Induct on $j$ for both mixed orders. First compute $n_j\app b$
+for all nonstacks $b$. At zero use the prefix. Otherwise in
+$A(n_{j-1},b)$ the first product $b\app n_{j-1}$ is rigid by the
+preceding stage. In $\UU m$ iterate $n_{j-1}$ on $b$ at that stage.
+All outputs are nonstacks. The next two products use two nonstacks.
+The spine stays rigid. Applying $n_{j-1}$ to the result gives one
+prefix on a rigid term.
+
+Next apply a nonstack to $n_j$, inducting on its prefix count.
+Outside immediate cases $j>0$ and the operator is $\sigma a$.
+In $A(a,n_j)$ the first product is one prefix on a rigid term,
+the second is rigid. In $\UU m$ the inner $a\app n_j$ uses a shorter
+prefix count and gives a rigid term. Further applications of $a$
+keep it rigid. Applying $n_j$ then gives one prefix, so the last
+application uses $Q_j$, as for $T$. Finally apply $a$ to the rigid
+body. No mixed step multiplies two stacks or loses a rigid input.
+
+\newpage
+On rigid input, the successive body evaluations give the stated
+$H_j$ identity. To bound new names, prove simultaneously that
+$n_j$ applied to $v$ or $\sigma v$ introduces only $Q_l$ with
+$l<j$. At zero it adds a prefix. For $j>0$ the first spine product
+is $J$ or $Q_{j-1}$. In $\UU m$ the iterates of $n_{j-1}$ either
+add prefixes at index zero or repeatedly give one prefix on a rigid
+term. The latter use the preceding bound. All other products
+are constructor cases, two nonstacks, or the final application
+of $n_{j-1}$ to a rigid term.
+\end{proof}
+
+For example with $\UU2$ present, $H_2(v)$ can contain
+$Q_0(H_1(v))$ from applying $n_1$ twice to $v$.
+This is why nesting must be taken into account.
+
+\section{The constant equations}
+
+Write $F_i=K(i,0)$ and $E_j=K(1,j)$ for $j>0$. Here are all literal
+$K$ in one rule for $K(i,j)$. Include each tail column only when
+such an argument occurs.
+\[
+\begin{array}{c|ccc}
+&\text{spine}&T&\UU m\\ \hline
+ i>1,\ j>0 &K(j,i-1)&K(j,i-1)&K(i-1,j)\\
+ i=1,\ j>0 &F_j&F_j&K(j,j+m)\\
+ i>1,\ j=0 &K(i,i-1)&F_i&F_{i-1}\\
+ i=1,\ j=0 &F_1&F_1&F_{m+1}
+\end{array}
+\]
+For $i>1$ the inner power starts with $\sigma K(i-1,j)$.
+The remaining factors preserve this one constant by
+Lemma~\ref{product}. At $i=1$ the power gives $n_{j+m}$, so
+$\UU m$ supplies $Q_j(K(j,j+m))$ at $j>0$ and $\sigma F_{m+1}$
+at zero. With $j>0$ the spine after two products is
+$Q_{i-1}(K(j,i-1))$. A $T$ gives $Q_j(K(j,i-1))$.
+At $j=0$ the spine then has $\sigma K(i,i-1)$ and $T$ gives
+$\sigma F_i$. The third application makes it rigid. A leaf there
+implies a further application since $\UU M$ occurs. Hence every
+rule has root $J$.
+
+Let $\approx$ be finite congruence under these rules. As in
+\cite[Lemmas 3--4]{requests}, conversion is exactly $\approx$ on
+values. In detail the product respects congruence by induction
+on its calculation. Rules preserve sorts and prefixes, and no
+product inspects the inside of a rigid term. They ensure
+$(\sigma a)\app b\approx a\app A(a,b)$ at the exceptional clauses.
+Conversely represent $n_i$ by $S_i=P^iP$ with iterated prefixes.
+Let $h_0(w)=w$, $h_{i+1}(w)=h_i(A(S_i,w))$. Then $S_i\,w$
+converts to $P\,h_i(w)$. Represent $K(i,j)$ by $h_i(S_j)$,
+$J$ by application, $\sigma$ by a prefix, $Q_j(r)$ by $(P\,r)\,S_j$
+and $Z_k(r)$ by $(P^{k+1}r)\,P$ on representatives. Induction
+makes the product represent application. Thus each rule preserves
+conversion, cancelling a common $P$ for $K$ by page 1.
+
+\newpage
+\section{A finite set of exceptions}
+
+Parallel reduction acting in the arguments and optionally opening
+the old root has the diamond property. Join the arguments by induction
+and repeat the joining steps in each copy of the same right side.
+Thus equality is having a common finite reduct, even with any one
+$K$ rule omitted. After exposing $J$, equality projects to the two
+children $L,R$. In particular $L$ of any $Q$ or $Z$ is its parameter.
+
+At each rigid root record the index of the right child if a stack,
+a star otherwise. Continue down the left spine. By the calculations
+on page 3, $H_j(r)$ prepends blocks $W_0,\ldots,W_{j-1}$ to the
+observations of $r$. Each $W_t$ has length $d$, with reversed
+positions $d$ down to 3 giving $t$ for $x$ and stars otherwise,
+then $t,t$. At $K(i,j)$ there are $i-1$ complete blocks then a
+short part ending in a star. For $j>0$ its length is $d-1$
+and the next constant is $K(j,i-1)$. At zero its length is $d-2$
+and the next is $K(i,i-1)$. Indeed the third product then gives
+$Q_t(K(i,i-1))$ for a stack argument $n_t$ or a $J$ with the
+same left child otherwise. The short parts count the remaining
+spine arguments and this last star.
+
+All sequences eventually reach $F_1$. Positive steps decrease the
+index sum, and from $F_i$ at $i>1$ the zero step and two positive
+ones lead to $K(i-1,i-2)$. The $F_1$ block repeats with length
+$d-2$, giving zeros for leaves and stars for nonleaves down to
+position 4, then a star.
+
+Choose $b\ge M+8$ above all input indices. Allow $K(i,j)$ at
+$j>0$ with $\max(i-1,j)\le b$ and $F_i$ for $i\le b$. The table
+stays inside except possibly at
+\[
+                 E_s,\qquad b-M<s\le b .
+\]
+Indeed all other $E_j$ have $j+m\le b$, and $m+1\le b$.
+
+\begin{lemma}\label{align}
+In any exceptional $E_r$, each run $W_0\cdots W_{q-2}$ with
+$q\ge8$ starts at a constant of first index at least $q$.
+\end{lemma}
+\begin{proof}
+Its $d$th entry is a zero followed by $d(q-2)$ places free of
+zero. It must end a true $W_0$. An earlier zero there would
+repeat. A zero in a short part is followed within $3d$ places by
+another zero if the next constant has first index at least two,
+or if it is $K(1,j)$ with $j\ge2$, which leads to $F_j$.
+From $K(1,1)$ or $F_1$ the final large entry cannot occur.
+At a genuine start of first index $2\le i<q$, entry $di-1$
+would have to be $i-1$. Instead the short part ends in a star or
+the next $W_0$ begins there.
+\end{proof}
+
+\newpage
+\begin{lemma}\label{cut}
+An exception equals only itself among terms using allowed constants.
+\end{lemma}
+\begin{proof}
+The left spine of $E_s$ first reaches $F_s$ at offset $d-1$
+and never sees a larger first index. Lemma~\ref{align} at this
+offset separates the exceptions pairwise.
+
+At $E_s$ choose any occurrence of $\UU M$.
+Take $k$ left choices, where $k\le d-3$ counts the later arguments,
+then $R$ to $Q_s(K(s,s+M))$ and $L$ to $K(s,s+M)$. After $h$
+left choices with $1\le h\le k$, the run through $W_{s-2}$ now
+starts at offset $d-1-h$. No exception has that run so early.
+
+From the right choice onward every visited rigid term has a run
+through $W_{b-1}$. Indeed $s+M>b$. From $K(i,j)$ at $i>1$ and
+$j>b$ take an actual $\UU M$ reference to $K(i-1,j)$. At $E_j$
+repeat the jump and continue. To reach an occurrence take child
+choices, stripping prefixes and using $L$ for any parameter. Thus
+intermediate terms are literal subterms of the current definition.
+On a descent its only constants are $K(j,i-1)$ and $K(i-1,j)$.
+On later jumps all first indices are $j>b$. Going left in a rigid
+subterm reaches one of these constants, whose own complete blocks
+or those of its next constant supply the run. Prefixes already
+differ from exceptions. Hence every positive address on this walk
+avoids equality to every exception.
+
+Given a finite proof equating an allowed term with $E_s$, omit the
+rule of a later external constant on the walk absent from the proof.
+Project to that address. Only the literal target can reduce to that
+atom since every other opening has root $J$. From the allowed term
+one must therefore open an exception. Until then taking children
+and every permitted opening preserve the allowed set. At a positive
+address this contradicts avoidance. At address zero the term itself
+is an exception, necessarily $E_s$.
+\end{proof}
+
+\section{How a request changes}
+
+Set $J_r^0(v)=v$, $J_r^{m+1}(v)=J(r,J_r^m(v))$. In the rule for
+$Q_j(r)$ put $u=H_j(r)$ and use juxtaposition for $J$.
+The right side and changes are
+\[
+ J(r,J(u,A(u,r))\,b_3\cdots b_d),\quad
+ D_{j,T}(r)=u,\quad D_{j,m}(r)=H_j(J_r^m(n_j)).
+\]
+Indeed $n_j\app r=\sigma u$. A leaf supplies $r$ or $n_j$.
+Each $T$ or $\UU m$ at position $t$ supplies $Q_j(D_{j,a}(r))$,
+with $a=T$ or $m$, at $RL^{d-t}R$. Every other new request has
+index below $j$ by Lemma~\ref{product}, since $A(u,r)$ uses two
+nonstacks. No positive $Z$ is introduced outside the parameter.
+
+\newpage
+\begin{lemma}\label{index}
+$Q_j(r)\approx Q_l(s)$ iff $j=l$ and $r\approx s$.
+\end{lemma}
+\begin{proof}
+Project to $L$ for the parameters and through one $\UU M$
+address then $L$ for the changed parameters. The change prepends
+$W_0\cdots W_{j-1}$ then a star since $M\ge2$. The number of
+positive entries of any fixed sequence is finite. Counting the
+added positive entries distinguishes different indices except
+zero and one. In that case the sequence beginning with a star
+followed by the observations of $r$ would repeat $W_0$ forever.
+Its tail would have periods $d,d-2$, hence two by comparing
+positions $i,i+d,i+2$. Two adjacent zeros and a star in $W_0$
+exclude this. Congruence suffices conversely.
+\end{proof}
+
+\paragraph{A refined observation.}
+At each rigid term on the left spine also follow right choices
+for at most $\max(3,M)$ steps. Record the distance to the first
+nonrigid value and whether it is a prefix or a stack, with the
+index if a stack. Record if all steps give rigid values.
+Each such entry refines the original one and respects equality.
+
+\paragraph{The comparison.}
+Start at recursion depth zero. At depth $n$ check categories,
+stack indices and nonstack prefix counts. Compare the first $n$
+refined observations of the rigid parts, using the full equations
+for these finite tests. Reject any difference. For the recursive
+calls use the following rules.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Accept identity. Reject a repeated ordered pair on this
+branch. Reject an exception against a different term.
+\item Compare stacks literally and strip matching prefixes.
+Compare two $Q$ roots by Lemma~\ref{index}. For equal $Z_k$
+subscripts compare parameters.
+\item Otherwise expose $J$ at both rigid roots and compare both
+pairs of children. Each recursive call increases depth by one.
+\end{enumerate}
+
+These calls stay inside the allowed set. On equal inputs the
+minimum size of a common reduct strictly decreases in each call.
+For a pair requiring $J$ exposure, a common reduct has root $J$.
+Move initial parameter steps past an opening by repeating them
+in each copy. The child pairs now have the corresponding smaller
+common reducts. For matching names use the parameter of a surviving
+name or the left child after opening. Thus repetition rejects
+soundly. All other tests follow from projection and
+Lemmas~\ref{cut} and~\ref{index}. Acceptance preserves equality
+backwards by the rules and congruence.
+
+\paragraph{A finite starting set.}
+Take both inputs, all allowed constants and all their definitions
+except those of the exceptions. Close under subterms and opening
+a root $Z_k$ for $k>0$. In $A(\sigma^k r,n_0)$ a $T$ gives the
+same $Z_k(r)$ and $\UU m$ gives $Q_0$ on an expression built from
+$r,Z_{k-1}(r)$ and constructors. Further layers use two nonstacks.
+Thus new positive $Z$ outside $r$ can only repeat or lower the
+subscript on $r$. This gives a finite set $S$. Do not open $Q_0$.
+
+\newpage
+\section{Descent through nested requests}
+
+A side can leave $S$ only by opening a request. For a formal rigid
+input $z$, consider finite contexts made from $z,J$, prefixes,
+stacks and $Q$ of bounded indices. They have no $K$ or positive $Z$.
+All copies of the hole receive the same input. Composition $C B$
+means $C[B[z]]$. Write $D_j^*$ for an arbitrary finite composition
+of changes at index $j$, omitting identity changes.
+
+\begin{lemma}\label{layers}
+From any fixed finite list of these contexts descend until reaching
+the input. All terms visited up to that point lie in a finite union
+of patterns
+\[
+ C_0 D_{j_1}^* C_1\cdots D_{j_h}^* C_h[z],
+ \qquad j_1<\cdots<j_h
+\]
+with fixed contexts $C_i$. An infinite descent before that stop
+eventually follows only consecutive displayed request paths at one
+fixed index.
+\end{lemma}
+\begin{proof}
+Induct on the upper bound on request indices and then on the
+starting context size. Without requests all steps are proper
+descents. At a constructor use size induction on its children.
+A stack or the hole ends the descent.
+
+At $Q_j(B[z])$ keep $r=B[z]$ intact at first. Following displayed
+paths gives $Q_j(w(r))$ for $w$ in $D_j^*$. Intermediate points
+on these paths use finitely many subcontexts of the defining rule
+on $w(r)$. If this continues forever the infinite assertion holds.
+
+Otherwise leaving these paths enters the current parameter or
+one of finitely many off-path subcontexts on it. The latter have
+indices strictly below $j$, since all new $Q_j$ were at the
+displayed positions. Use the lower-index induction up to the
+current parameter. Append $D_j^* B$ on the inside of the resulting
+patterns, preserving the strict index order.
+
+On entering $w(r)$ peel off its first change if any. That change
+is itself a fixed context of lower indices. Use the lower-index
+induction with the remaining suffix as input. This again appends
+just $D_j^* B$ on the inside. Continue through the finitely many
+layers. At any time only the current incomplete layer and its
+unentered suffix matter. If a descent in a layer is infinite its
+induction hypothesis already gives the assertion. At $r$ use size
+induction on the proper subcontext $B$ of the starting request.
+This adds a finite union of alternatives. For $j=0$ the lower
+case has only constructors.
+\end{proof}
+
+Apply the lemma from each $Q_j(r_0)$ in $S$ with $r_0$ as the
+input. Entering $r_0$ returns to $S$. Every rigid formal context
+has a fixed left offset to its input. Take $L$ through $J$ and
+the parameter of $Q$. The only possible rigid leaf is the hole.
+
+\newpage
+\section{Why a fixed opponent cannot recur}
+
+\begin{lemma}\label{fixed}
+On an infinite branch neither side visits a fixed term infinitely
+often.
+\end{lemma}
+\begin{proof}
+Otherwise the opposing terms on these visits are distinct by
+the repetition test. Discard those in $S$. Choose a fixed pattern
+and starting input occurring infinitely often. From the outside,
+fix each bounded block by taking a subsequence until the first
+unbounded block of changes. Such a block exists since otherwise
+there would only be finitely many terms. Take lengths tending to
+infinity. Strip initial prefixes. The fixed outer contexts together
+reach the input of this first growing block at a fixed left offset.
+
+The observations of a fixed rigid term would therefore match those
+of arbitrarily long compositions at one index $j$, to increasing
+lengths. Select infinite subsequences fixing the first change, then
+the second, and so on. The fixed sequence must agree with each
+initial segment forced by the selected changes. This includes the
+refined entries wherever the segment determines them. Each change
+adds at least one left position after erasing $D_{0,T}$.
+
+At $j>1$ the complete blocks force infinitely many positive
+entries, impossible on the eventual $F_1$ sequence. Consider $j=0$
+or $1$. No added position has a prefixed immediate right child.
+In $W_0$ each such child is $n_0$, a rigid input or the rigid
+result of $T$ or $\UU m$. In $J_r^m(n_j)$ the immediate right
+child is a stack or rigid. If any $T$ or $\UU m$ occurs at
+position 4 or later, the repeated $F_1$ block has a prefixed
+immediate right child $\sigma F_1$ or $\sigma F_{m+1}$.
+This is already a contradiction.
+
+Thus the sole nonleaf must be $V_3=\UU M$. At $j=0$ every change
+adds a star. For $d>3$ the repeated block has a zero. At $d=3$
+three right choices from $F_1$ give a prefix. Indeed its right
+child is $A(F_1,\sigma F_{M+1})$. The last $\UU M$ in this body
+has a rigid operator and right child $\sigma F_{M+1}$. From a
+changed parameter $J_r^M(n_0)$ the first nonrigid term on the right
+is a stack after $M$ choices. The refined observations differ.
+
+At $j=1$ each change adds $W_0$ then a star from $J_r^M(n_1)$.
+That star has a right path to a positive stack after $M$ choices.
+This never happens in the repeated block. Each leaf there gives
+$n_0$ immediately. At the last position the first right child is
+again $A(F_1,\sigma F_{M+1})$. At $d=3$ two further choices give
+a prefix. Otherwise the next gives either a prefix or $F_1$,
+whose own right child at $d>3$ is $n_0$. This exhausts the cases.
+\end{proof}
+
+\newpage
+\section{The two changing sides}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose a branch is infinite. By Lemma~\ref{fixed} both sides
+eventually avoid the finite set $S$. By Lemma~\ref{layers} they
+then follow consecutive displayed paths at fixed indices. A
+simultaneous start stops or enters the parameters. Neither occurs
+on this suffix. The intermediate roots are $J$, so the directions
+on the two sides agree.
+
+At a start on one side the other is inside a word $RL^kR$.
+The forced $R$ finishes the other word, leaving the two states
+start and $R$. The next choice must again be $R$, so it can
+only complete $RR$. The states exchange sides. Repeating forces
+all subsequent choices to be right and the final argument to be
+$T$ or $\UU m$.
+
+Thus $Q_j(r)$ faces the right child of an opened $Q_l(s)$.
+Compare after $R,L$ by ignoring the first observation of the next
+call on the two $R$ children. From the first term we reach the spine
+$J(u,A(u,r))\,b_3\cdots b_{d-1}$ with $u=H_j(r)$.
+On the other side we reach the changed parameter.
+At $j,l>0$ observation $d-1$ gives a star from the start of $W_0$
+and zero from the penultimate position of $W_0$.
+
+If either index is zero, take the recurring order with $l=0$.
+A final $T$ repeats the zero request. A final $\UU1$ produces
+an arbitrarily long run of zeros, but the first spine has a star
+at $d-2$ from $A(u,r)$. With final $\UU m$, $m\ge2$, each fixed
+initial position of the changed zero parameter eventually reaches
+$n_0$ after exactly $m$ right choices. For $j>0$ the two zeros
+in $W_0$ on the first side disagree already.
+
+For $j=l=0$ consider position $d-2$ on the first spine. This
+is $J(r,A(r,r))$. Three right choices give $A(r,r)$, then
+$J(J(r,J_r^m(r)),r)$, then $r$. By now $r$ itself has undergone
+the same final change, so it takes a further $m$ choices to reach
+$n_0$. Thus the first $m$ choices are rigid, unlike on the other
+side. This includes $d=3$ and $m=2$.
+
+Each disagreement is at a fixed position and is eventually tested.
+There is no infinite branch. Finite branching gives termination,
+and the value criterion gives both implications for conversion.
+\end{proof}
+
+\section*{Lean verification}
+\small
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/30ae6f416c8feff16ef71be32ec42cae43b155c9/formal/FrontierResearch/SolePrefix.lean\#L148}{\texttt{SolePrefix.criterion}}
+checks the transfer on page 1. The product, restrictions and decision
+above are ordinary proofs. The general one-letter question is open here.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{statman} R. Statman. \href{https://tlca.di.unito.it/opltlca/problem7.pdf}{Problem 7}, TLCA list.
+\bibitem{requests} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/30ae6f416c8feff16ef71be32ec42cae43b155c9/output/pdf/requests.pdf}{A growing argument in a one-letter word problem}, 2026.
+\bibitem{copies} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/30ae6f416c8feff16ef71be32ec42cae43b155c9/output/pdf/copies.pdf}{A binary combinator that passes back repeated arguments}, 2026.
+\end{thebibliography}
+\end{document}
