@@ -117,6 +117,36 @@ positive pairs, including high
 diagonals, are covered by the tables.
 See [review](../reviews/sole-uniform-exits.md).
 
+**Resolving a tie by its addresses.**
+In a tied pass an additional
+[finite test on positions](2026-12-14-sole-uniform-address.md)
+settles the infinite family with four
+positive exponents there, including
+all 19 ties of the first-return sample.
+Lean checks the comparison of shortest
+paths given the last-visit properties.
+See [review](../reviews/sole-uniform-address.md).
+
+**Using both missing symbols.**
+[The joint test](2026-12-14-sole-uniform-pair.md)
+compares the same prefix set in both
+columns. It decides any bracketing
+and ordering of the four blocks at
+all positive exponents. A common
+quadratic part can cancel in the
+ground calculation. Lean checks
+the finite block cases. See
+[review](../reviews/sole-uniform-pair.md).
+
+**Comparisons beside a matched address.**
+[The sibling and period tests](2026-12-14-sole-uniform-sibling.md)
+give further uniform cases, including
+the last example of the joint test.
+At first slots y,x equal right
+counts in the two minimum paths
+suffice even with arbitrary later
+slots. See [review](../reviews/sole-uniform-sibling.md).
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)

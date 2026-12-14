@@ -1,0 +1,32 @@
+{
+  "counts": {
+    "aligned": 2,
+    "alternative_origins": 98,
+    "both_long": 17,
+    "eliminated_by_five": 1344,
+    "expanded": 5858,
+    "four_block_arrangements": 672,
+    "ground_displacement": 89,
+    "ground_prefix": 8,
+    "long": 82,
+    "mixed": 56,
+    "previous_ground": 44,
+    "previous_unary": 44,
+    "sets": 258,
+    "short": 56,
+    "survive_four": 8,
+    "unary_displacement": 24,
+    "unary_prefix": 4,
+    "unary_residual": 4
+  },
+  "python": "3.12.4",
+  "sha256": {
+    "address.py": "36734854ece4919781002954f3bfd891d55f2143857506ce5295e7f4b2e1c73c",
+    "brief.py": "43ecaa44d375f729c577f4243df502f629f6aa081fc4e4444c241f0983418458",
+    "exits.py": "679bc646ed96fda79db127b076593356d830149e7efbf8238c3b29adc191fed4",
+    "first_returns.py": "4ebd6799d80950e278a45bdb62283125be24d30f8f9c0ca39e602636f73140c8",
+    "layer.py": "fd2d5356083f637de88bf5105be9cbb9680e78dc47215a081a7c31d27e70b9c9",
+    "pair.py": "924a9e35fc26458c78f50922f0d4700134c77d1c4b742b839d877d4a8c25ad65",
+    "pair_graph.py": "726fa02b347940bafeb2e9ba9a308e699726bbcc4fd43031bf3497bdc6ea5807"
+  }
+}

@@ -4,6 +4,8 @@
 
 [Read the paper (PDF)](output/pdf/tlca7.pdf) · [Editable LaTeX](paper/tlca7.tex) · [Lean proof](formal/FrontierResearch/PairResult.lean) · [Reproduce the checks](#what-is-verified)
 
+For one letter, the [joint address test](notes/2026-12-14-sole-uniform-pair.md) and [sibling comparisons](notes/2026-12-14-sole-uniform-sibling.md) settle more cases. These are sufficient tests with ordinary proofs. The unrestricted one-letter case remains open.
+
 [New one-letter cases](notes/2026-12-14-sole-uniform-guide.md) include every right comb V in P x y = x (y V) and a [mixed family with unbounded jumps](notes/2026-12-14-sole-uniform-jumps.md). The decisions are ordinary proofs with supporting Lean lemmas. The unrestricted one-letter question remains open.
 
 [Every list of leaves](notes/2026-12-14-sole-uniform-leaves.md) is now covered for P x y = x (y V₁ … V_d). Arbitrary earlier arguments are allowed if the list ends in [a block of leaves containing both x and y](notes/2026-12-14-sole-uniform-leading.md). A [further criterion](notes/2026-12-14-sole-uniform-overlap.md) allows arbitrary trailing trees under three position tests. A [finite path test](notes/2026-12-14-sole-uniform-branches.md) even covers some lists with no single leaves. These are ordinary proofs with supporting Lean lemmas. The unrestricted one-letter question remains open.
