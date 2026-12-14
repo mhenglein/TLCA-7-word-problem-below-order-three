@@ -610,3 +610,54 @@ operator the result can be rigid. There
 were 144 rigid siblings in total. The test
 requires a positive prefix only at outer y,
 which includes the example in the proof.
+
+## Turns through arbitrary products
+
+Run `python3 experiments/sole_uniform/turns.py`. See
+[the test](../../notes/2026-12-14-sole-uniform-turns.md)
+and [results](../../results/sole-uniform-turns.json).
+Use all distinct lists from the spacing check and
+the application pairs in `cases` on six ties,
+including C=0. Three resulting lists leave the
+numerical tie. The remaining 300 are tested at
+i=16,24 with both ground and unary assignments.
+The marked unary parameter is K(53,59).
+Use the delayed evaluator from the spacing check.
+A missing first K after 5,000 steps is UNKNOWN.
+
+* For every distinct subtree in each list compare
+  the two numerical prefix predictions with the
+  products. At each predicted start check the
+  literal or H endpoint on the ground, and the
+  left argument and high right observation for
+  unary products. At a high first coordinate and
+  low positive second check the third compulsory
+  zero and the shorter return separately.
+* For every maximum occurrence replay the path.
+  At each proper position after the entrance test
+  both required runs by actual stack observations,
+  or the two high unary observations using literal
+  equality to the chosen parameter. For j>i test
+  the exact later literal after d−1 left steps.
+  This second check does not read the table.
+  If a position survives, its selection must have
+  been rejected. Surviving these observations
+  gives no verdict on equality.
+
+The 2,324 paths through V included 1,448 right
+choices at star operators. Of 120,688 inspected
+positions, 140 survived the observation checks.
+All were on excluded choices. There were 576
+third-zero and 576 shorter-return checks.
+Of 254 passing letters, 118 had C>0 and lacked
+a pair of selections under the earlier syntax
+restriction. One had C=0. Rejections included
+14 on the unselected branch, 26 at the terminal
+and six on the path. Peak DAG size was 57,951.
+
+The first replay used a raw right child when
+the operator had zero prefixes. At i=16 with
+operator (y x) y and operand (x y) x this
+retained a prefix. The corrected test strips
+on entry at that choice as required. No product
+formula changed.

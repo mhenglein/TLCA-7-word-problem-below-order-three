@@ -169,5 +169,9 @@ requires disagreement only with a whole list ending
 at the later label. That list can actually agree
 even when the right children distinguish the paths.
 See the [review](../reviews/sole-uniform-suffix.md).
+[Arbitrary turns](2026-12-14-sole-uniform-turns.md)
+also allow right choices behind nonnumerical operators
+under a finite test for competing matches on the
+other branch. See the [review](../reviews/sole-uniform-turns.md).
 Other first arguments with repeated variables and
 bodies outside this y-headed family remain to be treated.
