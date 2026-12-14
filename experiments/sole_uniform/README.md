@@ -938,3 +938,80 @@ of the formulas in the [ordinary proof](../../notes/2026-12-14-sole-uniform-unar
 They do not test the eventual threshold
 or arbitrary equality.
 [Output](../../results/sole-uniform-unary-lift.json).
+
+## Moving to the next unary index
+
+Run `python3 experiments/sole_uniform/per_letter.py`
+for the [per-letter argument](../../notes/2026-12-14-sole-uniform-per-letter.md).
+Use the same seven lists as for symbolic
+stacks. Treat K(101,103) as z and forbid
+**all** K openings in the checker. Compare
+the image under z ↦ σz before and after
+each product and A* evaluation on the
+16 operands in the script. Check shifted
+U,S,Q,Z equations on three parameters.
+Include the explicit J and label index
+checks for U,Z on z. Check both lengths
+to the parameter directly at j=2,3 and
+their successors on two rigid arguments.
+
+The initial depth 96 search was
+inconclusive on the mirror list. The
+final checker uses a stack for building
+finite proofs. Each solved pair has
+a height from identity, congruence or
+matching J exposures of two roots.
+A cycle, 200,000 pending and solved
+pairs or a DAG of 400,000 nodes would
+give UNKNOWN. No true answer is inferred
+from revisiting an active pair.
+
+There were 3,584 product or layer checks
+including 326 nonliteral pairs, 210
+equations, 35 explicit label presentations
+and 112 parameter paths with 232 steps.
+The largest proof height was 863. The
+largest pair table had 16,592 entries and
+the largest DAG 86,309 nodes. These are
+checks on small terms using the existing
+products and a separate shift and proof
+traversal. They give no verdict on the
+eventual number of positive answers.
+[Output](../../results/sole-uniform-per-letter.json).
+
+## Ground support and the last positive delay
+
+Run `python3 experiments/sole_uniform/advice.py`
+for the [ground replacement argument](../../notes/2026-12-14-sole-uniform-ground-prune.md).
+Use the seven lists in lift.py. On each
+use N=max(3,h+1), h at least one.
+Specialize symbolic offsets 0 to 3.
+Inspect K support directly with a cut
+at N+1 to cover both edges of the
+symbolic smallness bounds, including
+the extra unit for R on a positive
+small stack. This tests the support
+formula alone, without the larger gap
+needed in the theorem. Also check the
+final mixed delays on K(1,0) at N=3,4
+with prefix counts 0,1,2,3. Locate
+the last Q, the initial nonstack segment
+and the later H start by walking.
+
+The first trial hit the 400,000 node
+cap in an opening at the mirror letter.
+That run is UNKNOWN. For the recorded
+run limit nonstack support examples and
+paired opening checks to N+c≤5, keeping
+all stack support and delay checks.
+The direct support traversal agreed on
+125 accepted and 71 rejected examples.
+There were 76 opening checks and 56 last
+steps, with 132 initial nonstack checks
+and 14 versus 28 observations at the
+two positive cases. The largest DAG
+had 8,547 nodes. These are bounded
+checks of the formulas using the same
+product implementation. They do not
+decide the symbolic questions.
+[Output](../../results/sole-uniform-advice.json).
