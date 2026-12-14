@@ -34,7 +34,7 @@ Calculate a product with the following rules. In a body calculation use this sam
     (σᵏ⁺¹r) · n₀ = Zₖ(r),       (σr) · nⱼ = Yⱼ(r)         (j>0),
     (σa) · b = a · A(a,b)        in every remaining case.
 
-**Totality.** Two nonstacks give a rigid result, using no new K, Z or Y. Induct on their combined prefix count. When computing A(a,b), the first two leaf inputs at every bottom pair are different. Each application already computed is rigid. Every sum in this body is thus at most the original sum minus one. The final application also has smaller sum.
+**Totality.** Two nonstacks give a rigid result, using no new K, Z or Y. Induct on their combined prefix count. In (σa) · b the body is A(a,b), with x replaced by the predecessor a. Every bottom pair has one leaf of each variable. The substituted values can coincide. Each application already computed is rigid. Every sum in this body is thus at most the original sum minus one. The final application also has smaller sum. For example, put F=K(1,0). The closed word (P P) P gives σF. The square (σF) · (σF) calls F · A(F,σF), whose first body application (σF) · F uses A(F,F). The successive prefix sums are two, one and zero.
 
 Next induct on j for the two mixed orders. Compute nⱼ · a for every nonstack a first. At j=0 this is σa. Otherwise A(n_{j−1},a) starts with a · n_{j−1}, rigid by the previous stage. All further applications on the spine and the one in the last argument have rigid operators after this initial product. Thus nⱼ · a is a single prefix on a rigid term by the previous stage, including the prefix rule when j=1.
 
@@ -66,7 +66,7 @@ Conversely the representative of a product converts to the application of the re
 
 ## 3. Three kinds of right path
 
-At a rigid root, open its rule if necessary to expose J. Write L and R for its left and right children. Equality respects these projections. R may stop being rigid. The following formulas specify what happens. Set d=m+3.
+At a rigid root, open its rule if necessary to expose J. Write L and R for its left and right children. Equality respects these projections. In particular R(Yⱼ(r)) refers to the right child after opening the request. R may stop being rigid. The following formulas specify what happens. Set d=m+3.
 
 **Ground constants.** For j>0 put u=K(j,i−1). The body in the rule for K(i,j) is built by starting at B_{i−1}(u), appending the m stack arguments, then Bⱼ(u), using J. Thus all positive second indices can be eliminated by expanding these K rules only, since the sum i+j drops by one. This also eliminates such K inside the other right sides. Keep only Fᵢ=K(i,0) for i≥1. The letter F in this note uses the first index itself.
 
@@ -119,7 +119,7 @@ If t ends in Y_l(s), the number of right choices must be even, say 2q, and j=l. 
 
 Measure a term by the maximum nesting of Y on a branch, assigning a fixed weight to each F leaf. Give F₁ weight zero. Its rule has no Y, including when m>0. For i>1 give Fᵢ the maximum Y nesting in its expanded rule with Fᵢ and F₁ counted as zero. This works because no occurrence of Fᵢ lies under a Y. In the case m=0 the two-nonstack product forming A(u,σFᵢ) introduces no names. In the other case σFᵢ is just the final argument. The H layers introduce no names either. Thus opening an F does not increase the measure. Nor does opening a Z, which uses only its own recurrence and the given parameter. Taking a child cannot increase it.
 
-Induct on the sum of the two measures. A comparison with a Y root is answered by section 4, using only smaller sums. Every left child examined on the Y side is built from its parameter by applications of H and D without new names. The last comparison also drops the outer Y. On the opposite side only descendants or the last parameter are used. The case of sum zero needs no Y rule.
+Induct on the sum of the two measures. A comparison with a Y root is answered by section 4, using only smaller sums. Every left child examined on the Y side is built from its parameter by applications of H and D without new names. The last comparison also drops the outer Y. On the opposite side only descendants or the last parameter are used. The case of sum zero needs no Y rule. For each Y test evaluate the generated H and D comparisons recursively by this induction, starting new finite tables for those comparisons as needed. These auxiliary terms need not already belong to the parent table.
 
 For a fixed comparison, close its two terms under taking subterms and opening F and Z at the root, but never Y. This gives a finite set. The ground rules involve only the initial F indices and F₁. They supply a finite list of further Z subterms. Opening Zₖ(r) can give only that same Zₖ(r) or names already in r. In particular opening an inner occurrence in its enclosing context is not an operation of this closure.
 
