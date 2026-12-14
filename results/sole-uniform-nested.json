@@ -1,0 +1,34 @@
+{
+  "checks": {
+    "E_exception": 1,
+    "E_jump": 994,
+    "F_jump": 32,
+    "F_second_run": 994,
+    "K_openings": 4473,
+    "Z_jumps": 132,
+    "chosen_paths": 238,
+    "diagonal_required": 78,
+    "high_Z_tests": 1090,
+    "high_letters": 545,
+    "high_mixed_tests": 6540,
+    "indirect_rise": 28,
+    "letters": 497,
+    "local_safety_predicates": 30907,
+    "mixed_products": 7952,
+    "mixed_witnesses": 4366,
+    "peak_DAG": 105044,
+    "positive_rise": 44,
+    "positive_tie": 8,
+    "root_contractions": 4473,
+    "unary_openings": 4970,
+    "with_xy": 119,
+    "without_xy": 378
+  },
+  "python": "3.12.4",
+  "sources": {
+    "check.py": "651275064c3e96832b029b032879ea29a7056d797080bcdfccb61a624af24c8b",
+    "diagonal.py": "c7e2e1ea4c85df6c8f929c403ec9b307eae97bb3123912ca0c35f022fd4ad021",
+    "local.py": "6d7611bf3c518824c81fdac04022f7fb47e704a16503ce9ee7b09ad33749c001",
+    "nested.py": "99cd4eae5828e1bb59c2fafae4cfe83c06cfbe8484cd3a22f5f16d63d826aff0"
+  }
+}

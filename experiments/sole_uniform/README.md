@@ -367,3 +367,55 @@ distinct DAG nodes per letter. Peak DAG size was
 186,298 with the same 400,000 cap. The proof uses the
 [generalized finite comparison](../../notes/2026-12-14-sole-uniform-projection.md)
 to accommodate these subterms.
+
+## Arbitrary nesting of y y
+
+Run `python3 experiments/sole_uniform/nested.py`. See the
+[ordinary argument](../../notes/2026-12-14-sole-uniform-nested.md)
+and the [versioned counts and hashes](../../results/sole-uniform-nested.json).
+Take every tree v on two through five leaves with y y and
+without x x. Use v alone, after x and after x x. For
+p=2,3 and t=1,2 put y^p x and y^t y together in either
+order in a single application w. Use w alone, with x y
+after it, or after (x^u y) x for u=1,2, with or without
+a final (y^{p+u} x) y. Include y (x y) alone and remove
+duplicate lists.
+
+* Test the nine contractions at proof depth 192, K
+  openings through i=3,j=2 and Q through 3, S,Z at
+  1,2,3. Check literal and numerical support, groups,
+  second runs, safety on subterms of unary openings and
+  mixed products, and whether the weight formula matches
+  actual numerical swaps and decrements. Test both
+  orders at j=1,2 and prefix counts 1 through 4.
+  Require the selected Z literal on the rigid parameter
+  K(29,31) even below the height threshold at positive
+  rise. Compare both route tests by searching the DAG
+  with and without permitting a diagonal first literal.
+  The test counts syntactic edges, including prefixes.
+* To reach large indices, use an additional evaluator
+  keeping just the stack or the prefix count, parameter
+  identity and new Z labels. It uses the proven support
+  property of two-nonstack products. For m=H+1 and
+  2H in the notation of §5 check the Z rule and both
+  mixed orders at stacks 1,2,3. Include p=4 and u=3
+  in the ranges of this evaluator.
+
+The full tests passed on 497 letters, 8 positive ties,
+4,473 contractions and as many K openings. Of 238
+selected paths, 78 searches required permission for a
+diagonal on the way. This checks the need to relax the
+intermediate condition. The backward lower bound and
+all unbounded quantifiers are ordinary proof steps.
+Peak DAG size was 105,044. The high-index summary
+passed on 545 letters, 1,090 Z and 6,540 mixed tests.
+
+An earlier run without proof memoization reached depth
+96 at x³(y y). A broader full run at depth 192 reached
+the 400,000 DAG cap at u=3, p=3, t=2, low on the left,
+with the final F source. Those interrupted checks are
+UNKNOWN. The additional summary does not certify the
+missing full DAGs. Initially that summary required a
+source attaining the zero floor too. At V₂=y y, m=31
+only Z₃₀ occurred. The recorded test requires attainment
+only at positive rise, as in the proof.

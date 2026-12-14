@@ -137,11 +137,13 @@ either x or y when V₁=x. The second proof uses a more general
 The [review](../reviews/sole-uniform-second-comb.md) distinguishes
 a checked observation lemma from these ordinary arguments.
 
-A next question is whether nested diagonal applications can be
-admitted. Already x x in A(n_t,b) can supply K(t,t) for t>0
-when b is a nonstack. The old argument that the layer contains
-no new literal then fails. Can one cut these extra constants
-while still detecting a correct stack index in a long run?
-A y y can additionally force a prefixed operand to request its
-own product. These are obstacles inside the y-headed family.
-Other one-letter bodies remain outside even that family.
+[Arbitrary nesting of y y](2026-12-14-sole-uniform-nested.md)
+removes the position and comb requirements for y y,
+allowing every V after the first either to avoid x x
+or to be an entire pure right comb of x. See the
+[review](../reviews/sole-uniform-nested.md) and the
+[shortest-path lemma](2026-12-14-sole-uniform-shortest.md).
+The next difficulty is (x x) y, since at the last
+layer of a left stack acting on a nonstack the same
+product may be needed again. Other one-letter bodies
+remain outside even the y-headed family.
