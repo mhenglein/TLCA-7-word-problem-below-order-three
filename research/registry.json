@@ -4446,7 +4446,9 @@
         "research/claims/C133.md",
         "research/claims/C134.md",
         "research/claims/C135.md",
-        "research/claims/C136.md"
+        "research/claims/C136.md",
+        "research/claims/C137.md",
+        "research/claims/C138.md"
       ],
       "reviews": []
     },
@@ -8899,7 +8901,7 @@
       "status": "established",
       "path": "research/claims/C135.md",
       "owner": "Codex TLCA-7-distance",
-      "next_step": "Handle a rule generating larger Z subscripts, or separate them without enumerating them.",
+      "next_step": "Use C137 when a maximal growth tail is present. Test hidden occurrences with length gap d(k+1)−1.",
       "depends_on": [
         "C121",
         "C133",
@@ -8941,6 +8943,266 @@
       ],
       "reviews": [
         "reviews/frame-bound.md"
+      ]
+    },
+    {
+      "id": "A297",
+      "title": "Read a growing index by left choices back to the same argument",
+      "status": "completed",
+      "path": "research/approaches/A297.md",
+      "owner": "Codex TLCA-7-growing-index",
+      "next_step": "Test an intermediate application with a large gap of the expected residue.",
+      "depends_on": [
+        "C121",
+        "C135",
+        "C136"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-growing-index.md"
+      ],
+      "reviews": [
+        "reviews/sole-growth.md",
+        "reviews/sole-relative.md"
+      ]
+    },
+    {
+      "id": "A298",
+      "title": "Can one word store two independently readable states?",
+      "status": "completed",
+      "path": "research/approaches/A298.md",
+      "owner": "Codex TLCA-7-coded-control",
+      "next_step": "Seek a closed data domain that does not require two open selectors.",
+      "depends_on": [
+        "C081",
+        "C085",
+        "A012"
+      ],
+      "evidence": [
+        "research/approaches/A012.md",
+        "notes/2026-12-13-routing.md",
+        "research/claims/C085.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A299",
+      "title": "Synchronized head expansion can miss a finite comparison",
+      "status": "completed",
+      "path": "research/approaches/A299.md",
+      "owner": "Codex TLCA-7-deep-head",
+      "next_step": "Allow different numbers of head steps and justify when to split.",
+      "depends_on": [
+        "C019",
+        "C097",
+        "C136"
+      ],
+      "evidence": [
+        "research/claims/C019.md",
+        "research/claims/C097.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A300",
+      "title": "Check constant growth and alignment at both kinds of exception",
+      "status": "completed",
+      "path": "research/approaches/A300.md",
+      "owner": "Codex TLCA-7-growth-reader",
+      "next_step": "Recheck the exceptional bands for an indirect jump.",
+      "depends_on": [
+        "A297"
+      ],
+      "evidence": [
+        "reviews/sole-growth.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A301",
+      "title": "Test the two path lengths with a changing parameter",
+      "status": "completed",
+      "path": "research/approaches/A301.md",
+      "owner": "Codex TLCA-7-length-reader",
+      "next_step": "Check the right minus left length gap at any new intermediate position.",
+      "depends_on": [
+        "A297"
+      ],
+      "evidence": [
+        "reviews/sole-relative.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A302",
+      "title": "Compare left projection lengths to different parameters",
+      "status": "completed",
+      "path": "research/approaches/A302.md",
+      "owner": "Codex TLCA-7-relative-length",
+      "next_step": "Track the three required spans when parameters are different.",
+      "depends_on": [
+        "A297"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RelativeLength.lean"
+      ],
+      "reviews": [
+        "reviews/relative-length.md"
+      ]
+    },
+    {
+      "id": "A303",
+      "title": "Compare the formal spans with the projection argument",
+      "status": "completed",
+      "path": "research/approaches/A303.md",
+      "owner": "Codex TLCA-7-relative-reader",
+      "next_step": "Specify the projection at exceptional constants in every application.",
+      "depends_on": [
+        "A302"
+      ],
+      "evidence": [
+        "reviews/relative-length.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A304",
+      "title": "Replay the length comparison with the earlier results",
+      "status": "completed",
+      "path": "research/approaches/A304.md",
+      "owner": "Codex TLCA-7-length-gate",
+      "next_step": "Preserve all earlier sets on the next combined audit.",
+      "depends_on": [
+        "A293",
+        "A302"
+      ],
+      "evidence": [
+        "results/length-check.json",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/relative-length.md"
+      ]
+    },
+    {
+      "id": "A305",
+      "title": "Explain two distances for the growing index decision",
+      "status": "completed",
+      "path": "research/approaches/A305.md",
+      "owner": "Codex TLCA-7-length-paper",
+      "next_step": "Keep both cutoffs and the formal scope in the paper.",
+      "depends_on": [
+        "A294",
+        "A297",
+        "A302"
+      ],
+      "evidence": [
+        "paper/length.tex",
+        "output/pdf/length.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-length-paper.md"
+      ]
+    },
+    {
+      "id": "A306",
+      "title": "Reconstruct the proof from the statement and article",
+      "status": "completed",
+      "path": "research/approaches/A306.md",
+      "owner": "Codex TLCA-7-length-paper-reader",
+      "next_step": "Recheck each position in the walk if the required grammar changes.",
+      "depends_on": [
+        "A305"
+      ],
+      "evidence": [
+        "reviews/sole-length-paper.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A307",
+      "title": "Integrate the growing index decision and the formal length comparison",
+      "status": "completed",
+      "path": "research/approaches/A307.md",
+      "owner": "Codex TLCA-7-length-release",
+      "next_step": "Issue 419 records exact release, checks, CI and handoff.",
+      "depends_on": [
+        "A296",
+        "A297",
+        "A298",
+        "A299",
+        "A300",
+        "A301",
+        "A302",
+        "A303",
+        "A304",
+        "A305",
+        "A306"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-growing-index.md",
+        "results/length-check.json",
+        "formal/FrontierResearch/RelativeLength.lean",
+        "paper/length.tex",
+        "output/pdf/length.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-growth.md",
+        "reviews/sole-relative.md",
+        "reviews/relative-length.md",
+        "reviews/sole-length-paper.md"
+      ]
+    },
+    {
+      "id": "C137",
+      "title": "A finite decision when both constants and unary indices can grow",
+      "status": "established",
+      "path": "research/claims/C137.md",
+      "owner": "Codex TLCA-7-growing-index",
+      "next_step": "Investigate matching child lengths when the growth occurs below another application.",
+      "depends_on": [
+        "C121",
+        "C135",
+        "C136",
+        "A297",
+        "A300",
+        "A301",
+        "A305",
+        "A306",
+        "A307"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-growing-index.md",
+        "research/approaches/A297.md",
+        "paper/length.tex",
+        "output/pdf/length.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-growth.md",
+        "reviews/sole-relative.md",
+        "reviews/sole-length-paper.md"
+      ]
+    },
+    {
+      "id": "C138",
+      "title": "A left projection invariant compares lengths to different parameters",
+      "status": "established",
+      "path": "research/claims/C138.md",
+      "owner": "Codex TLCA-7-relative-length",
+      "next_step": "The concrete paths and distance invariant require a separate interpretation.",
+      "depends_on": [
+        "A302",
+        "A303",
+        "A304",
+        "A307"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/RelativeLength.lean",
+        "results/length-check.json",
+        "research/approaches/A302.md"
+      ],
+      "reviews": [
+        "reviews/relative-length.md"
       ]
     }
   ]

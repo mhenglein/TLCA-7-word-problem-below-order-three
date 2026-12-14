@@ -2,13 +2,15 @@
 
 From the repository root run `python3.12 scripts/check_formal.py` with Lean and Lake 4.33.1 on PATH. This uses Lean core and the standard distribution. No external Lean package is needed.
 
-The [formal check](../research/approaches/A293.md) covers 1,865 named declarations and 126 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
+The [formal check](../research/approaches/A304.md) covers 1,875 named declarations and 127 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
 
 ## A proof rule on the full alphabet
 
 [CostTransfer.backwards](FrontierResearch/CostTransfer.lean#L129) keeps the index of a counted comparison when pulling it back along [weak reductions](FrontierResearch/WeakOpen.lean#L14) of either or both words. Both paths may contract inside arguments. The result holds for open words, including duplication and erasure. The [nested-call decision](../research/claims/C100.md) uses this lemma and an ordinary argument for a finite set of comparisons.
 
 ## One fixed letter
+
+[RelativeLength.offset](FrontierResearch/RelativeLength.lean#L45) compares paths to two parameters. At every earlier position the weight must exceed that of the endpoint. [Different indices](FrontierResearch/RelativeLength.lean#L60) and [a short branch](FrontierResearch/RelativeLength.lean#L71) then exclude matches. A [fixed point](FrontierResearch/RelativeLength.lean#L119) tests the strict inequality. All ten results are axiom-free. [The application](../output/pdf/length.pdf#page=13) supplies the concrete weight and projections by ordinary arguments.
 
 [FrameBound.cap](FrontierResearch/FrameBound.lean#L43) bounds a trace using the number of possible high labels and a bound on one increase. [Replay](FrontierResearch/FrameBound.lean#L143) and [rejection](FrontierResearch/FrameBound.lean#L186) handle a return to the same top symbols while both original tails stay hidden. [Examples](FrontierResearch/FrameBound.lean#L200) include a terminating return that exposes the tails. The [formal scope](../research/claims/C136.md) excludes the interpretation of the lists and distances for [the decision in the paper](../output/pdf/distance.pdf).
 

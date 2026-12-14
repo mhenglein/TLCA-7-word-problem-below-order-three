@@ -1190,6 +1190,50 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-distance-release
   - Next: Issue 408 records release, CI, checks and handoff.
 
+- [A297: Read a growing index by left choices back to the same argument](../research/approaches/A297.md) (completed)
+  - Owner: Codex TLCA-7-growing-index
+  - Next: Test an intermediate application with a large gap of the expected residue.
+
+- [A298: Can one word store two independently readable states?](../research/approaches/A298.md) (completed)
+  - Owner: Codex TLCA-7-coded-control
+  - Next: Seek a closed data domain that does not require two open selectors.
+
+- [A299: Synchronized head expansion can miss a finite comparison](../research/approaches/A299.md) (completed)
+  - Owner: Codex TLCA-7-deep-head
+  - Next: Allow different numbers of head steps and justify when to split.
+
+- [A300: Check constant growth and alignment at both kinds of exception](../research/approaches/A300.md) (completed)
+  - Owner: Codex TLCA-7-growth-reader
+  - Next: Recheck the exceptional bands for an indirect jump.
+
+- [A301: Test the two path lengths with a changing parameter](../research/approaches/A301.md) (completed)
+  - Owner: Codex TLCA-7-length-reader
+  - Next: Check the right minus left length gap at any new intermediate position.
+
+- [A302: Compare left projection lengths to different parameters](../research/approaches/A302.md) (completed)
+  - Owner: Codex TLCA-7-relative-length
+  - Next: Track the three required spans when parameters are different.
+
+- [A303: Compare the formal spans with the projection argument](../research/approaches/A303.md) (completed)
+  - Owner: Codex TLCA-7-relative-reader
+  - Next: Specify the projection at exceptional constants in every application.
+
+- [A304: Replay the length comparison with the earlier results](../research/approaches/A304.md) (completed)
+  - Owner: Codex TLCA-7-length-gate
+  - Next: Preserve all earlier sets on the next combined audit.
+
+- [A305: Explain two distances for the growing index decision](../research/approaches/A305.md) (completed)
+  - Owner: Codex TLCA-7-length-paper
+  - Next: Keep both cutoffs and the formal scope in the paper.
+
+- [A306: Reconstruct the proof from the statement and article](../research/approaches/A306.md) (completed)
+  - Owner: Codex TLCA-7-length-paper-reader
+  - Next: Recheck each position in the walk if the required grammar changes.
+
+- [A307: Integrate the growing index decision and the formal length comparison](../research/approaches/A307.md) (completed)
+  - Owner: Codex TLCA-7-length-release
+  - Next: Issue 419 records exact release, checks, CI and handoff.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -1730,11 +1774,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C135: A distance bound decides repeated wrappings with independent inner powers](../research/claims/C135.md) (established)
   - Owner: Codex TLCA-7-distance
-  - Next: Handle a rule generating larger Z subscripts, or separate them without enumerating them.
+  - Next: Use C137 when a maximal growth tail is present. Test hidden occurrences with length gap d(k+1)−1.
 
 - [C136: A height bound for finite traces and replay above two tails](../research/claims/C136.md) (established)
   - Owner: Codex TLCA-7-frame-bound
   - Next: The abstract label and list results leave the concrete interpretation outside Lean.
+
+- [C137: A finite decision when both constants and unary indices can grow](../research/claims/C137.md) (established)
+  - Owner: Codex TLCA-7-growing-index
+  - Next: Investigate matching child lengths when the growth occurs below another application.
+
+- [C138: A left projection invariant compares lengths to different parameters](../research/claims/C138.md) (established)
+  - Owner: Codex TLCA-7-relative-length
+  - Next: The concrete paths and distance invariant require a separate interpretation.
 
 ## Experiments
 

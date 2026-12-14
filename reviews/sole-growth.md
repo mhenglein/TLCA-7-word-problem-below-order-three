@@ -1,0 +1,9 @@
+# The constant cutoff with two kinds of exceptional index
+
+14 December 2026 · [issue 412](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/412) · [initial note](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/f75eade74e956491d2c060c5c1651907d63764ef/notes/2026-12-14-sole-growing-index.md) · [revision](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/commit/1051cc91f53f4c0882a5241158dd755b96520047)
+
+**Pass after revision, for the constant argument.** The independent reader challenged the assertion that a mixed nonleaf cannot give a stack. The reader gave two valid examples under the short-part assignments. At F_i the sibling y x returns n_i. At E_s the sibling x y returns n_{s+1}. The reader did not find a βη collision. An argument that declared every short-part nonleaf to be a star would have a gap.
+
+The integrator distinguished the two assignments in the note and on [pages 4–6](../output/pdf/length.pdf#page=4). Only the complete blocks use a rigid second input. In a short part use the actual numbers. A numerical nonleaf has a zero left leaf and adds one to a numerical child. With just one positive assignment a chain of this form must end at that positive leaf since a pair of the zero leaf is forbidden. In particular only a zero leaf can produce zero. At (0,0) the height bound suffices. This also gives the shift used to bound both exceptional bands.
+
+On rereading the revision the same reader accepted the repair, conditional on that stack induction. An earlier numerical record cannot affect the decisive position di−1. It is the final star or a zero or star starting the next constant. The reader rechecked both types of exit, the first and last possible chosen position and their coincidence at d=3. No outstanding objection on these pages. [A300](../research/approaches/A300.md) records separate finite checks. The [unary reading](sole-relative.md) assumes this lemma.
