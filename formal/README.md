@@ -2,13 +2,15 @@
 
 From the repository root run `python3.12 scripts/check_formal.py` with Lean and Lake 4.33.1 on PATH. This uses Lean core and the standard distribution. No external Lean package is needed.
 
-The [formal check](../research/approaches/A323.md) covers 1,884 named declarations and 128 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
+The [formal check](../research/approaches/A332.md) covers 1,894 named declarations and 129 modules, including submodules in a shared namespace. The [separate simulation checks](../results/minsky-1967/README.md) also audit 15 example declarations and seven concrete runs.
 
 ## A proof rule on the full alphabet
 
 [CostTransfer.backwards](FrontierResearch/CostTransfer.lean#L129) keeps the index of a counted comparison when pulling it back along [weak reductions](FrontierResearch/WeakOpen.lean#L14) of either or both words. Both paths may contract inside arguments. The result holds for open words, including duplication and erasure. The [nested-call decision](../research/claims/C100.md) uses this lemma and an ordinary argument for a finite set of comparisons.
 
 ## One fixed letter
+
+[Retention.recurrent](FrontierResearch/Retention.lean#L9) gives two integers for a bounded count sequence. It uses propext, Classical.choice and Quot.sound. [Enough](FrontierResearch/Retention.lean#L28) checks a stopping condition. [Transport](FrontierResearch/Retention.lean#L72) and [restrict](FrontierResearch/Retention.lean#L110) prove preservation given [answers](FrontierResearch/Retention.lean#L59) and a finite [trace](FrontierResearch/Retention.lean#L93). These steps are axiom-free. Two of the four examples use propext. See [C145](../research/claims/C145.md) and the [source review](../reviews/sole-retention-lean.md). The [four-page paper](../output/pdf/retention.pdf) supplies the trace and the application by ordinary mathematics.
 
 [ProofDescent.descent](FrontierResearch/ProofDescent.lean#L69) separates marked indices by descending from a bound on one proof. [Impossible](FrontierResearch/ProofDescent.lean#L45) reuses the lower representative at any return. The [two-step path](FrontierResearch/ProofDescent.lean#L99) changes a bit and jumps over one index. The [negative control](FrontierResearch/ProofDescent.lean#L128) merges two indices. [The original sufficient condition](../research/claims/C140.md) puts the endpoint above all small labels. [The generalization](../research/claims/C143.md) needs only its absence. The [new walk](FrontierResearch/ProofDescent.lean#L146) stops at 3 when 4 is allowed. The [second control](FrontierResearch/ProofDescent.lean#L158) checks the failure of absence at 4. All nine results are axiom-free. [Theorem 9](../output/pdf/length.pdf#page=14) and [Theorem 13](../output/pdf/length.pdf#page=20) supply the required walks by ordinary arguments.
 

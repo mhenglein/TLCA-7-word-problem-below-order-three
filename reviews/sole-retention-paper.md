@@ -1,0 +1,5 @@
+# Independent reading of the retention paper is pending
+
+14 December 2026 · [issue 446](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/446). **Incomplete.** The read-only review of [the draft](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/commit/568a961282872990a8a6a918d6cdcddefc1a7af7) was stopped during the project pause. No verdict is recorded. The two mathematical checks and the source review are separate.
+
+On resumption, start from [Statman](https://tlca.di.unito.it/opltlca/problem7.pdf) and [RTA 96](https://www.cs.tau.ac.il/~nachum/rtaloop/problems/96.html). Reconstruct [the clarified paper](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/7816790752099526b3a9727ec387dc9f79d87598/paper/retention.tex) using [the length paper](../output/pdf/length.pdf) before opening Lean or the other reviews. Check the two quantifiers, the tie and unequal rises, the common reduct induction, the bound on Q and the application of Appendices B and C. [A335](../research/approaches/A335.md) lists the remaining release checks.

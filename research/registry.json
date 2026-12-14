@@ -4453,7 +4453,9 @@
         "research/claims/C140.md",
         "research/claims/C141.md",
         "research/claims/C142.md",
-        "research/claims/C143.md"
+        "research/claims/C143.md",
+        "research/claims/C144.md",
+        "research/claims/C145.md"
       ],
       "reviews": []
     },
@@ -9515,7 +9517,7 @@
       "status": "completed",
       "path": "research/approaches/A320.md",
       "owner": "Codex TLCA-7-tied-order",
-      "next_step": "Distinguish an actual match from the failure of both intermediate sets.",
+      "next_step": "Seek a uniform decision at the tie. C144 gives a nonuniform proof.",
       "depends_on": [
         "A318"
       ],
@@ -9650,7 +9652,7 @@
       "status": "established",
       "path": "research/claims/C142.md",
       "owner": "Codex TLCA-7-column-order",
-      "next_step": "Test a positive tie and separate this problem from the unrestricted one-letter question.",
+      "next_step": "For each fixed letter C144 covers positive ties. Decide whether the comparison is uniform at those ties.",
       "depends_on": [
         "C121",
         "C136",
@@ -9696,6 +9698,230 @@
       ],
       "reviews": [
         "reviews/sole-missing-index.md"
+      ]
+    },
+    {
+      "id": "A327",
+      "title": "Guess a fixed number of facts about each large boundary",
+      "status": "completed",
+      "path": "research/approaches/A327.md",
+      "owner": "Codex TLCA-7-boundary",
+      "next_step": "Find an invariant for cases without any growing unary index.",
+      "depends_on": [
+        "A320",
+        "C139",
+        "C142"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-boundary.md"
+      ],
+      "reviews": [
+        "reviews/sole-retention.md",
+        "reviews/sole-inert.md"
+      ]
+    },
+    {
+      "id": "A328",
+      "title": "Try to force a representative off the chosen reduction",
+      "status": "completed",
+      "path": "research/approaches/A328.md",
+      "owner": "Codex TLCA-7-retention-reader",
+      "next_step": "In new applications prove that child projections stay represented.",
+      "depends_on": [
+        "A327"
+      ],
+      "evidence": [
+        "reviews/sole-retention.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A329",
+      "title": "Check the unary rise independently of other constant jumps",
+      "status": "completed",
+      "path": "research/approaches/A329.md",
+      "owner": "Codex TLCA-7-inert-reader",
+      "next_step": "Check that every nonstack reaches a target before using the distance.",
+      "depends_on": [
+        "A327"
+      ],
+      "evidence": [
+        "reviews/sole-inert.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A330",
+      "title": "Keep small representatives through a finite comparison",
+      "status": "completed",
+      "path": "research/approaches/A330.md",
+      "owner": "Codex TLCA-7-representatives",
+      "next_step": "Apply the abstract lemma only after constructing a finite trace.",
+      "depends_on": [
+        "A327"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Retention.lean"
+      ],
+      "reviews": [
+        "reviews/sole-retention-lean.md"
+      ]
+    },
+    {
+      "id": "A331",
+      "title": "Check whether the trace assumes the desired equality",
+      "status": "completed",
+      "path": "research/approaches/A331.md",
+      "owner": "Codex TLCA-7-retention-lean-reader",
+      "next_step": "Check the concrete obligations anew for any other semantics.",
+      "depends_on": [
+        "A330"
+      ],
+      "evidence": [
+        "reviews/sole-retention-lean.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A332",
+      "title": "Replay the restriction theorem and the earlier results together",
+      "status": "completed",
+      "path": "research/approaches/A332.md",
+      "owner": "Codex TLCA-7-retention-gate",
+      "next_step": "Compare all proof and reproduction inputs with this gate.",
+      "depends_on": [
+        "A323",
+        "A330"
+      ],
+      "evidence": [
+        "results/retention-check.json",
+        "formal/AxiomAudit.lean",
+        "formal/audit.json"
+      ],
+      "reviews": [
+        "reviews/sole-retention-lean.md"
+      ]
+    },
+    {
+      "id": "A333",
+      "title": "Make the fixed-letter quantifier explicit",
+      "status": "completed",
+      "path": "research/approaches/A333.md",
+      "owner": "Codex TLCA-7-retention-paper",
+      "next_step": "Keep the dependence of both integers on the letter explicit.",
+      "depends_on": [
+        "A327",
+        "A330"
+      ],
+      "evidence": [
+        "paper/retention.tex",
+        "output/pdf/retention.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-retention-paper.md"
+      ]
+    },
+    {
+      "id": "A334",
+      "title": "Reconstruct the paper from the original question",
+      "status": "blocked",
+      "path": "research/approaches/A334.md",
+      "owner": "Codex TLCA-7-retention-paper-reader",
+      "next_step": "Resume the independent paper-first review. No verdict before the pause.",
+      "depends_on": [
+        "A333"
+      ],
+      "evidence": [
+        "reviews/sole-retention-paper.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A335",
+      "title": "Resume the draft on retaining a finite set of equations",
+      "status": "blocked",
+      "path": "research/approaches/A335.md",
+      "owner": "Codex TLCA-7-retention-release",
+      "next_step": "Resume at issue 447 after independent reading. No main release yet.",
+      "depends_on": [
+        "A326",
+        "A327",
+        "A328",
+        "A329",
+        "A330",
+        "A331",
+        "A332",
+        "A333",
+        "A334"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-boundary.md",
+        "formal/FrontierResearch/Retention.lean",
+        "results/retention-check.json",
+        "paper/retention.tex",
+        "output/pdf/retention.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-retention.md",
+        "reviews/sole-inert.md",
+        "reviews/sole-retention-lean.md",
+        "reviews/sole-retention-paper.md"
+      ]
+    },
+    {
+      "id": "C144",
+      "title": "Decide each fixed letter with a growing unary occurrence",
+      "status": "supported",
+      "path": "research/claims/C144.md",
+      "owner": "Codex TLCA-7-boundary",
+      "next_step": "Treat other one-letter syntax or decide uniformity at a positive tie.",
+      "depends_on": [
+        "C121",
+        "C136",
+        "C137",
+        "C138",
+        "C139",
+        "C140",
+        "C145",
+        "A327",
+        "A328",
+        "A329",
+        "A333",
+        "A334",
+        "A335"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-boundary.md",
+        "research/approaches/A327.md",
+        "paper/retention.tex",
+        "output/pdf/retention.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-retention.md",
+        "reviews/sole-inert.md",
+        "reviews/sole-retention-paper.md"
+      ]
+    },
+    {
+      "id": "C145",
+      "title": "Retain equality by projecting through small representatives",
+      "status": "supported",
+      "path": "research/claims/C145.md",
+      "owner": "Codex TLCA-7-representatives",
+      "next_step": "Give the concrete finite comparison independently in each application.",
+      "depends_on": [
+        "A330",
+        "A331",
+        "A332",
+        "A335"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Retention.lean",
+        "results/retention-check.json",
+        "research/approaches/A330.md"
+      ],
+      "reviews": [
+        "reviews/sole-retention-lean.md"
       ]
     }
   ]

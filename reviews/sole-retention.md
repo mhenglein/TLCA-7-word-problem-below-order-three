@@ -1,0 +1,11 @@
+# Projecting representatives without opening a witness
+
+14 December 2026 · [issue 440](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/440) · [A328](../research/approaches/A328.md). Integrator's record of a separate read-only mathematical review of §§1–2 of the [candidate](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/29e508e2d1470c3053943827b67b6545f12985bc/notes/2026-12-14-sole-boundary.md). The reader did not establish the final comparison procedure.
+
+**Reader's conclusion.** No alias counterexample under the common reduct and projection assumptions of [the earlier article](../output/pdf/length.pdf#page=3). Counts have finite range. The largest count occurring infinitely often and a threshold above all larger counts exist classically. Each positive proof is finite and hence fits in a common larger square. The two integer parameters are unspecified. The argument gives no way of extracting a working program from the letter alone.
+
+**Induction challenge.** A witness to equality with a small J need not reduce to a chosen common reduct W. Treating it as if it did would leave a circular proof. Require actual reductions from U,V to W, restricted equalities from them to the representatives and root sort preservation. When the root opens, steps on the parameter commute past that opening by repeating them in each copy. Otherwise descend on the retained unary parameter using the exposed left child. The reader required projection under the restricted relation too.
+
+**Scope objection.** The reader suggested J(n₀,n₁) as a rigid value with no path to a constant. This objection does not apply to [the sorted grammar](../output/pdf/length.pdf#page=2). J has a rigid left input and n₀ is a stack. In a finite rigid term every left child of J and every unary parameter is rigid, so descending through these positions must reach a constant. The [four-page proof](../output/pdf/retention.pdf) makes the sort argument explicit. A grammar allowing stacks on the left would need another argument.
+
+**Disposition.** The paper states the induction with all actual terms, uses a common reduct only for those terms, gives projection for both systems and takes R over all growing occurrences. Neither the existence of these two integers nor the candidate argument resolves uniformity at a positive tie.

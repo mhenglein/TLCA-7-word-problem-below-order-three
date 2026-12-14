@@ -1284,7 +1284,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A320: A common endpoint does not distinguish two simultaneous exits](../research/approaches/A320.md) (completed)
   - Owner: Codex TLCA-7-tied-order
-  - Next: Distinguish an actual match from the failure of both intermediate sets.
+  - Next: Seek a uniform decision at the tie. C144 gives a nonuniform proof.
 
 - [A321: The endpoint only has to be missing](../research/approaches/A321.md) (completed)
   - Owner: Codex TLCA-7-missing-index
@@ -1309,6 +1309,42 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [A326: Integrate the two orders with the weaker endpoint condition](../research/approaches/A326.md) (completed)
   - Owner: Codex TLCA-7-order-release
   - Next: Issue 438 records the main revision, checks and outstanding work.
+
+- [A327: Guess a fixed number of facts about each large boundary](../research/approaches/A327.md) (completed)
+  - Owner: Codex TLCA-7-boundary
+  - Next: Find an invariant for cases without any growing unary index.
+
+- [A328: Try to force a representative off the chosen reduction](../research/approaches/A328.md) (completed)
+  - Owner: Codex TLCA-7-retention-reader
+  - Next: In new applications prove that child projections stay represented.
+
+- [A329: Check the unary rise independently of other constant jumps](../research/approaches/A329.md) (completed)
+  - Owner: Codex TLCA-7-inert-reader
+  - Next: Check that every nonstack reaches a target before using the distance.
+
+- [A330: Keep small representatives through a finite comparison](../research/approaches/A330.md) (completed)
+  - Owner: Codex TLCA-7-representatives
+  - Next: Apply the abstract lemma only after constructing a finite trace.
+
+- [A331: Check whether the trace assumes the desired equality](../research/approaches/A331.md) (completed)
+  - Owner: Codex TLCA-7-retention-lean-reader
+  - Next: Check the concrete obligations anew for any other semantics.
+
+- [A332: Replay the restriction theorem and the earlier results together](../research/approaches/A332.md) (completed)
+  - Owner: Codex TLCA-7-retention-gate
+  - Next: Compare all proof and reproduction inputs with this gate.
+
+- [A333: Make the fixed-letter quantifier explicit](../research/approaches/A333.md) (completed)
+  - Owner: Codex TLCA-7-retention-paper
+  - Next: Keep the dependence of both integers on the letter explicit.
+
+- [A334: Reconstruct the paper from the original question](../research/approaches/A334.md) (blocked)
+  - Owner: Codex TLCA-7-retention-paper-reader
+  - Next: Resume the independent paper-first review. No verdict before the pause.
+
+- [A335: Resume the draft on retaining a finite set of equations](../research/approaches/A335.md) (blocked)
+  - Owner: Codex TLCA-7-retention-release
+  - Next: Resume at issue 447 after independent reading. No main release yet.
 
 ## Claims
 
@@ -1878,11 +1914,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C142: Use separate bounds when both kinds of constants grow](../research/claims/C142.md) (established)
   - Owner: Codex TLCA-7-column-order
-  - Next: Test a positive tie and separate this problem from the unrestricted one-letter question.
+  - Next: For each fixed letter C144 covers positive ties. Decide whether the comparison is uniform at those ties.
 
 - [C143: A missing endpoint suffices for descent](../research/claims/C143.md) (established)
   - Owner: Codex TLCA-7-missing-index
   - Next: Supply the concrete path and bounds independently.
+
+- [C144: Decide each fixed letter with a growing unary occurrence](../research/claims/C144.md) (supported)
+  - Owner: Codex TLCA-7-boundary
+  - Next: Treat other one-letter syntax or decide uniformity at a positive tie.
+
+- [C145: Retain equality by projecting through small representatives](../research/claims/C145.md) (supported)
+  - Owner: Codex TLCA-7-representatives
+  - Next: Give the concrete finite comparison independently in each application.
 
 ## Experiments
 

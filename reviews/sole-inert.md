@@ -1,0 +1,12 @@
+# Recheck the decision after keeping only some constant rules
+
+14 December 2026 · [issue 441](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/441) · [A329](../research/approaches/A329.md). Integrator's account of the independent read-only mathematical review of §3 of the [candidate](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/29e508e2d1470c3053943827b67b6545f12985bc/notes/2026-12-14-sole-boundary.md).
+
+**Conditional verdict.** Given an effective c preserving equality on the input pair, the reader found no failure of product, projection, reachability or sort in the remaining procedure. The [separate review](sole-retention.md) addresses how c is found with two fixed parameters.
+
+1. On x=σᵏz and y=n₀ the selected subtree (y^u x) y gives Z_{k+u−1}(z). Only a chain y^u x can carry a large prefix count into an application to the stack y. Thus R is the maximum of u−1 among those occurrences.
+2. On x=n_{i−1}, y=n₀ the same subtree gives σF_{i+R} for a maximizing occurrence, even at i=1. The literal persists through products. Take the left path at a positive second index. Its next constant has lower index sum. From F_i with i>1 the three transitions lower it. Reach F₁ unless already stopped. Following copies of the selected subtree then crosses c.
+3. Keep the finite square of active constants and every larger literal from the inputs and all those active definitions. No unary opening introduces a new constant. An inert literal can only match itself. The first child of any active unary opening is its parameter. Projection at active names, stacks, nonstack prefixes and J survives retention.
+4. In [Appendices B and C](../output/pdf/length.pdf#page=15) take the Z bound k+R−1 and the endpoint k+R. Keep the last R names marked. The [Q bound](../output/pdf/length.pdf#page=8) is still necessary. Arbitrary unary indices are allowed in the equality relation. Only a finite set is needed for the comparison.
+
+**Caution retained.** No argument bounds all K successors by i+R. That substitution in the constant bound can fail, as the R=1, D=4 example in [A327](../research/approaches/A327.md) shows. The [four-page proof](../output/pdf/retention.pdf) uses R for unary growth and for the particular path. It keeps the full numerical bound for counting possible exits. The reader's conditional conclusion does not by itself decide full conversion.
