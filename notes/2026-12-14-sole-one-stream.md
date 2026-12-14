@@ -1,8 +1,8 @@
 # A decision procedure for the single letter P x y = x (y x)
 
-14 December 2026 · [A226](../research/approaches/A226.md) · ordinary proof
+14 December 2026 · [A226](../research/approaches/A226.md) · ordinary proof · [independent reading](../reviews/sole-one-stream.md)
 
-**Theorem.** For P=λx y.x (y x), full untyped βη conversion of any two finite closed application trees of P is decidable. This includes pairs in which neither word normalizes.
+**Theorem.** For P=λx y.x (y x), full untyped βη conversion of any two finite closed application trees of P is decidable. This includes pairs in which neither word normalizes. Only this fixed letter is being decided here.
 
 The crucial word is the one from the [stack calculation](2026-12-13-stack-domain.md). Put S₀=P, Sᵢ₊₁=P Sᵢ and T=S₂ P. Then
 
@@ -18,6 +18,13 @@ Use the following disjoint constructors. The rules concern finite trees only.
 * A special value ω represents T.
 * A rigid value is E, L(r), or J(r,b). Here r is rigid and b is any value. E represents T T, L(r) represents T applied to the representative of r, and J(r,b) represents ordinary application of the two representatives.
 * There can also be one or more prefixes on a rigid value. A prefix represents application of P on the left.
+
+Equivalently the nonstack grammar is D ::= ω | r | S⁺(r), with r ::= E | L(r) | J(r,b), b ::= nᵢ | D, and S⁺ any positive number of prefixes. For the rigid input in the trimming rule below use the following finite loop.
+
+    trim(r):
+        while r has the form J(s,ω):
+            r = s
+        return r
 
 Call all nonstack values D. Let σ increment a stack index, fix ω and add one prefix to a rigid or already prefixed rigid value. Let k count the stack index on stacks, zero on ω and rigid values, and the number of prefixes otherwise. When k(a)>0 write a=σc by removing one prefix. Write ⟦a⟧ for the representative just specified. Then ⟦σa⟧ ≡ P ⟦a⟧, including at ω.
 
@@ -47,7 +54,7 @@ All these products are rigid. Induct on k(a)+k(b), processing left inputs other 
 
 ### Exactly one stack
 
-Again use the sum of counts and handle a left ω last. The result belongs to D, and is rigid if the left input belongs to D. At n₀ this follows from σ, and the rigid case is immediate.
+Use mutual induction for the two orders of a mixed product, on the sum of the two counts. At each sum handle a left ω last. The result belongs to D, and is rigid if the left input belongs to D. At n₀ this follows from σ, and the rigid case is immediate.
 
 * With a=σc a positive stack and b in D, b · c is a smaller mixed product with rigid result. Then c · (b · c) is mixed at smaller sum.
 * With a=σc in D and b a stack, b · c is a smaller mixed product in D. Now c · (b · c) has both inputs in D, already settled irrespective of counts.

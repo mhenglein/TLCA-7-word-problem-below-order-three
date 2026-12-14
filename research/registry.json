@@ -4424,7 +4424,13 @@
         "research/claims/C111.md",
         "research/claims/C112.md",
         "research/claims/C113.md",
-        "research/claims/C114.md"
+        "research/claims/C114.md",
+        "research/claims/C115.md",
+        "research/claims/C116.md",
+        "research/claims/C117.md",
+        "research/claims/C118.md",
+        "research/claims/C119.md",
+        "research/claims/C120.md"
       ],
       "reviews": []
     },
@@ -6932,6 +6938,419 @@
       ],
       "reviews": [
         "reviews/sole-weak.md"
+      ]
+    },
+    {
+      "id": "A219",
+      "title": "Track one finite list of concrete rules through all the image queries",
+      "status": "completed",
+      "path": "research/approaches/A219.md",
+      "owner": "Codex TLCA-7-image-cycle",
+      "next_step": "Determine whether a true image expansion can cycle at bounded ranks.",
+      "depends_on": [
+        "C112",
+        "C113",
+        "C114"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-image-cycle.md"
+      ],
+      "reviews": [
+        "reviews/sole-image-cycle.md"
+      ]
+    },
+    {
+      "id": "A220",
+      "title": "Test two right-headed recursive encodings",
+      "status": "completed",
+      "path": "research/approaches/A220.md",
+      "owner": "Codex TLCA-7-encoded-loop",
+      "next_step": "Test encodings on other bodies with an explicit branching mechanism.",
+      "depends_on": [
+        "C081",
+        "C085"
+      ],
+      "evidence": [
+        "sources/bibliography.md",
+        "research/approaches/A220.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A221",
+      "title": "Test the rank cutoff on a body with one left edge",
+      "status": "completed",
+      "path": "research/approaches/A221.md",
+      "owner": "Codex TLCA-7-short-spine",
+      "next_step": "Seek a classification of the remaining one-edge bodies.",
+      "depends_on": [
+        "C048",
+        "C049",
+        "C086"
+      ],
+      "evidence": [
+        "research/approaches/A221.md",
+        "notes/2026-12-14-sole-fresh-count.md"
+      ],
+      "reviews": [
+        "reviews/sole-one-stream.md"
+      ]
+    },
+    {
+      "id": "A222",
+      "title": "Audit the projection through a fixed list of ground rules",
+      "status": "completed",
+      "path": "research/approaches/A222.md",
+      "owner": "Codex TLCA-7-ground-reader",
+      "next_step": "Keep the class count separate from syntactic finiteness.",
+      "depends_on": [
+        "A219"
+      ],
+      "evidence": [
+        "reviews/sole-image-cycle.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A223",
+      "title": "Calculate the smallest common height at the first matching rank",
+      "status": "completed",
+      "path": "research/approaches/A223.md",
+      "owner": "Codex TLCA-7-shallow",
+      "next_step": "Look for a test of negative branches without exact repetition.",
+      "depends_on": [
+        "A157",
+        "C091",
+        "C112",
+        "C114"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-shallow.md"
+      ],
+      "reviews": [
+        "reviews/sole-shallow.md"
+      ]
+    },
+    {
+      "id": "A224",
+      "title": "Reconstruct the exact minimum of common heights",
+      "status": "completed",
+      "path": "research/approaches/A224.md",
+      "owner": "Codex TLCA-7-shallow-reader",
+      "next_step": "Keep the original argument in the direct comparison.",
+      "depends_on": [
+        "A223"
+      ],
+      "evidence": [
+        "reviews/sole-shallow.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A225",
+      "title": "Count the prefixes removed at a fresh argument",
+      "status": "completed",
+      "path": "research/approaches/A225.md",
+      "owner": "Codex TLCA-7-fresh-count",
+      "next_step": "Seek a complete decision beyond repeated arguments.",
+      "depends_on": [
+        "A220",
+        "A221",
+        "C019",
+        "C048"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-fresh-count.md"
+      ],
+      "reviews": [
+        "reviews/sole-one-stream.md"
+      ]
+    },
+    {
+      "id": "A226",
+      "title": "Decide the full comparison over x (y x) by finite application values",
+      "status": "completed",
+      "path": "research/approaches/A226.md",
+      "owner": "Codex TLCA-7-one-stream",
+      "next_step": "Use the exceptional product analysis for a longer list of arguments.",
+      "depends_on": [
+        "A225"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-one-stream.md"
+      ],
+      "reviews": [
+        "reviews/sole-one-stream.md"
+      ]
+    },
+    {
+      "id": "A227",
+      "title": "Independently check recovery of prefixes and the one-copy algebra",
+      "status": "completed",
+      "path": "research/approaches/A227.md",
+      "owner": "Codex TLCA-7-stream-reader",
+      "next_step": "Preserve the exceptional stack order and the coverage of open tests.",
+      "depends_on": [
+        "A225",
+        "A226"
+      ],
+      "evidence": [
+        "reviews/sole-one-stream.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A228",
+      "title": "Pass back any positive number of copies of the first input",
+      "status": "completed",
+      "path": "research/approaches/A228.md",
+      "owner": "Codex TLCA-7-copies",
+      "next_step": "Test lists containing both parameters.",
+      "depends_on": [
+        "A225",
+        "A226",
+        "C019"
+      ],
+      "evidence": [
+        "paper/copies.tex",
+        "output/pdf/copies.pdf",
+        "reviews/copies-publication.md"
+      ],
+      "reviews": [
+        "reviews/copies-paper.md"
+      ]
+    },
+    {
+      "id": "A229",
+      "title": "Reconstruct the proof for every positive number of copies",
+      "status": "completed",
+      "path": "research/approaches/A229.md",
+      "owner": "Codex TLCA-7-copies-reader",
+      "next_step": "Check further changes to either exceptional case.",
+      "depends_on": [
+        "A228"
+      ],
+      "evidence": [
+        "reviews/copies-paper.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A232",
+      "title": "Keep the first two arguments and vary the rest independently",
+      "status": "completed",
+      "path": "research/approaches/A232.md",
+      "owner": "Codex TLCA-7-copy-tail",
+      "next_step": "Check x (y x y).",
+      "depends_on": [
+        "A228",
+        "C117"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-copy-tail.md"
+      ],
+      "reviews": [
+        "reviews/sole-copy-tail.md"
+      ]
+    },
+    {
+      "id": "A233",
+      "title": "Check the role of the second copy in mixed tails",
+      "status": "completed",
+      "path": "research/approaches/A233.md",
+      "owner": "Codex TLCA-7-tail-reader",
+      "next_step": "Keep the two initial x arguments explicit.",
+      "depends_on": [
+        "A232"
+      ],
+      "evidence": [
+        "reviews/sole-copy-tail.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C120",
+      "title": "Every argument after two copies may be either variable",
+      "status": "established",
+      "path": "research/claims/C120.md",
+      "owner": "Codex TLCA-7-copy-tail",
+      "next_step": "Solve the circular product for x (y x y).",
+      "depends_on": [
+        "A232",
+        "A233",
+        "C117",
+        "C119"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-copy-tail.md",
+        "research/approaches/A232.md"
+      ],
+      "reviews": [
+        "reviews/sole-copy-tail.md"
+      ]
+    },
+    {
+      "id": "A231",
+      "title": "Read back the exact Lean dependencies of the ordinary results",
+      "status": "completed",
+      "path": "research/approaches/A231.md",
+      "owner": "Codex TLCA-7-copies-source",
+      "next_step": "Preserve the distinction between the earlier formal inputs and ordinary claims.",
+      "depends_on": [
+        "A228",
+        "A223"
+      ],
+      "evidence": [
+        "reviews/copies-source.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A230",
+      "title": "Integrate the finite-support, height and repeated-argument results",
+      "status": "completed",
+      "path": "research/approaches/A230.md",
+      "owner": "Codex TLCA-7-copies-release",
+      "next_step": "Issue 342 records the integrated SHA, readback and limits.",
+      "depends_on": [
+        "A219",
+        "A220",
+        "A221",
+        "A222",
+        "A223",
+        "A224",
+        "A225",
+        "A226",
+        "A227",
+        "A228",
+        "A229",
+        "A231",
+        "A232",
+        "A233"
+      ],
+      "evidence": [
+        "paper/copies.tex",
+        "output/pdf/copies.pdf",
+        "reviews/copies-publication.md",
+        "results/origin-check.json"
+      ],
+      "reviews": [
+        "reviews/sole-image-cycle.md",
+        "reviews/sole-shallow.md",
+        "reviews/sole-one-stream.md",
+        "reviews/copies-paper.md",
+        "reviews/copies-source.md",
+        "reviews/sole-copy-tail.md"
+      ]
+    },
+    {
+      "id": "C115",
+      "title": "Every true image expansion uses one finite list of ground equations",
+      "status": "established",
+      "path": "research/claims/C115.md",
+      "owner": "Codex TLCA-7-image-cycle",
+      "next_step": "Can support of the required tests be bounded before finding a proof?",
+      "depends_on": [
+        "C112",
+        "C113",
+        "C114",
+        "A219",
+        "A222"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-image-cycle.md",
+        "research/approaches/A219.md"
+      ],
+      "reviews": [
+        "reviews/sole-image-cycle.md"
+      ]
+    },
+    {
+      "id": "C116",
+      "title": "Exact minimum height at the first common rank",
+      "status": "established",
+      "path": "research/claims/C116.md",
+      "owner": "Codex TLCA-7-shallow",
+      "next_step": "Recognize nonrepeating infinite branches.",
+      "depends_on": [
+        "C091",
+        "C112",
+        "C114",
+        "A223",
+        "A224"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-shallow.md",
+        "research/approaches/A223.md"
+      ],
+      "reviews": [
+        "reviews/sole-shallow.md"
+      ]
+    },
+    {
+      "id": "C117",
+      "title": "A fresh argument recovers all removed prefixes",
+      "status": "established",
+      "path": "research/claims/C117.md",
+      "owner": "Codex TLCA-7-fresh-count",
+      "next_step": "Use the transfer in further one-letter decisions.",
+      "depends_on": [
+        "C019",
+        "C048",
+        "A225",
+        "A227"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-fresh-count.md",
+        "research/approaches/A225.md"
+      ],
+      "reviews": [
+        "reviews/sole-one-stream.md"
+      ]
+    },
+    {
+      "id": "C118",
+      "title": "A single infinite prefix gives a decision over x (y x)",
+      "status": "established",
+      "path": "research/claims/C118.md",
+      "owner": "Codex TLCA-7-one-stream",
+      "next_step": "Check the generalization C119 at both small block lengths.",
+      "depends_on": [
+        "C117",
+        "A226",
+        "A227"
+      ],
+      "evidence": [
+        "notes/2026-12-14-sole-one-stream.md",
+        "research/approaches/A226.md"
+      ],
+      "reviews": [
+        "reviews/sole-one-stream.md"
+      ]
+    },
+    {
+      "id": "C119",
+      "title": "A uniform decision for passing back any positive number of copies",
+      "status": "established",
+      "path": "research/claims/C119.md",
+      "owner": "Codex TLCA-7-copies",
+      "next_step": "Allow a list with both parameters or formalize the finite values.",
+      "depends_on": [
+        "C019",
+        "C117",
+        "C118",
+        "A228",
+        "A229"
+      ],
+      "evidence": [
+        "paper/copies.tex",
+        "output/pdf/copies.pdf",
+        "research/approaches/A228.md",
+        "reviews/copies-publication.md"
+      ],
+      "reviews": [
+        "reviews/copies-paper.md",
+        "reviews/copies-source.md"
       ]
     }
   ]

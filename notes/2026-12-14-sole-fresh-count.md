@@ -1,6 +1,6 @@
 # What a fresh final variable remembers
 
-14 December 2026 · [A225](../research/approaches/A225.md) · ordinary proof
+14 December 2026 · [A225](../research/approaches/A225.md) · ordinary proof · [independent reading](../reviews/sole-one-stream.md)
 
 Write P⁰a=a and Pⁿ⁺¹a=P(Pⁿa). Use only application, variables and a single proper binary letter P. A weak step replaces a fully supplied P by its body on its arguments anywhere in this syntax. A join is a common weak reduct. For each of the following choices of P, two words have βη-convertible lambda translations exactly when they have a join. The words may be open.
 
@@ -21,7 +21,7 @@ for z absent from both words. This suffices by induction on the finite proof. Co
 
     c (z w₁ … w_{kd})         with s →* Pᵏc,
 
-for some k≥0. For k=0 the displayed argument is z. Initially take k=0 and c=s. An internal step in c can also be made under the k prefixes. An internal step on the right preserves the length of the application spine starting at z. A root step requires c=P b and gives b applied to the old right side with exactly d further arguments appended, by the formula for A. Use k+1 and b. These are all possible steps. In particular no inspection of the terms wᵢ is needed. At a join the final argument has the same number of applications on both sides. Thus the two k agree and the word Pᵏc is a join of s,t.
+for some k≥0. For k=0 the displayed argument is z. Initially take k=0 and c=s. An internal step in c can also be made under the k prefixes. An internal step on the right preserves the length of the application spine starting at z. A root step requires c=P b and gives b applied to the old right side with exactly d further arguments appended, by the formula for A. Use k+1 and b. These are all possible steps. In particular no inspection of the terms wᵢ is needed. At a join the final argument has the same number of applications on both sides. Since d>0, the two k agree. Unique parsing of the application gives the same c, so Pᵏc is a join of s,t.
 
 **Second family.** Induct on the sum of the two path lengths to the given join. Until the first root step the word has the form s' z with s →* s'. A root step requires s'=P a and leaves a word with head z and exactly d arguments. All further steps are in those arguments. The same description holds on the other side. If only one side fires, the other still has an operator free of z, whereas the fired side's operator contains z. This is impossible. No firing on either side gives a join by removing the last z.
 
@@ -48,6 +48,6 @@ so T exposes every prefix count. In contrast
     U → S₁ (S₁ S₁) →* S₁ S₃ → P (S₃ P)
       →* P² ((S₃ S₁) P).
 
-Here S₁ S₁ reduces to S₃ and S₃ P reduces via S₂ S₃ to S₁ (S₃ S₁). The product (S₃ S₁) P exposes no prefix because S₃ S₁ has no entry in the stack table. Hence U exposes precisely zero, one and two prefixes. This excludes T ≡ U for full βη conversion. The same argument accepts T ≡ P T directly.
+Here S₁ S₁ reduces to S₃ and S₃ P reduces via S₂ S₃ to S₁ (S₃ S₁). The product (S₃ S₁) P exposes no prefix because S₃ S₁ has no entry in the stack table. By weak confluence, any three prefixes exposed by U would survive at a common reduct of this last word. Hence U exposes precisely zero, one and two prefixes. This excludes T ≡ U for full βη conversion. The same argument accepts T ≡ P T directly.
 
 The coincidence theorem reduces these families to weak conversion. It does not by itself decide that relation. The general [one-letter question](../research/questions/Q005.md) includes still other bodies.

@@ -1,6 +1,6 @@
 # The smallest height of a common reduct
 
-14 December 2026 · [A223](../research/approaches/A223.md) · ordinary proof
+14 December 2026 · [A223](../research/approaches/A223.md) · ordinary proof · [independent reading](../reviews/sole-shallow.md)
 
 Fix a single binary letter
 
@@ -14,7 +14,7 @@ This gives a terminating test for any instance with finitely many reachable pair
 
 ## The comparison
 
-Use r(P)=0, r(f v)=1+r(f) if f is non-bare and 1+r(v) otherwise. The three shapes are bare P, partial S(a) and saturated k u with k non-bare. A saturated operator is itself of this last shape. For a list of requested pairs the answer is one plus the maximum of their answers, with 1+∞=∞.
+Use r(P)=0, r(f v)=1+r(f) if f is non-bare and 1+r(v) otherwise. The three shapes are bare P, partial S(a) and saturated k u with k non-bare. A saturated operator is itself of this last shape. For example R u is saturated but its operator R is partial. For a list of requested pairs the answer is one plus the maximum of their answers, with 1+∞=∞.
 
 1. On identical inputs return their height. On unequal ranks or different shapes return ∞. Two partials S(a),S(c) request a,c.
 2. At saturated rank two compare R u and R v. Find the first common value of the two rank sequences of Fⁱ(u) and Fʲ(v), starting at time zero. If none exists return ∞. Otherwise request the pair R,R and the pair of states at this first common rank.
@@ -25,7 +25,7 @@ The call calculation is finite. On a non-bare w, r(F(w))=r(w)+d. At P the first 
 
 ## Why heights work
 
-By [C114](2026-12-14-sole-weak.md) conversion coincides here with weak convertibility. By [weak confluence](../formal/FrontierResearch/WeakOpen.lean#L169) this is equivalent to having a common weak reduct. Indeed, along a finite zigzag extend a common reduct by confluence at each forward edge, and prepend a reduction at each backward edge. All terms remain closed P-trees. The rank and three shapes are invariant. Contraction cannot lower height. At a redex the old height is max(h(a)+2,h(u)+1), and the new height is max(h(a)+2,h(B(a,u))+1), with h(B(a,u))≥h(u). The inequality persists under contexts. This proves the identical-input rule. At partial inputs only the stored word can reduce. The partial rule follows.
+By the ordinary result [C114](2026-12-14-sole-weak.md) conversion coincides here with weak convertibility. Separately, by [weak confluence](../formal/FrontierResearch/WeakOpen.lean#L169) this is equivalent to having a common weak reduct. Indeed, along a finite zigzag extend a common reduct by confluence at each forward edge, and prepend a reduction at each backward edge. All terms remain closed P-trees. The rank and three shapes are invariant. Contraction cannot lower height. At a redex the old height is max(h(a)+2,h(u)+1), and the new height is max(h(a)+2,h(B(a,u))+1), with h(B(a,u))≥h(u). The inequality persists under contexts. This proves the identical-input rule. At partial inputs only the stored word can reduce. The partial rule follows.
 
 The critical operation is to project an actual common reduct onto a smaller one. Use the [left factor algorithm L](2026-12-13-sole-factors.md). For any natural m,
 

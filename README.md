@@ -8,11 +8,13 @@
 
 **What changed.** [Lean now checks the simulation](formal/FrontierResearch/PairTape.lean) from any supplied binary Turing table to both two-letter comparisons. The same letter X does two jobs. With T it computes the next state. With itself it repeats the computation. Even [comparing consecutive inputs](research/claims/C082.md) is as hard as the halting problem.
 
-**One fixed binary letter remains open.** The gap is comparing two divergent inputs for [the remaining non-erasing letters](research/questions/Q005.md). The [one-letter paper](output/pdf/sole.pdf) gives three Lean-checked decisions for P x y = (x x) B(x,y). The [latest](formal/FrontierResearch/SoleSiteDecide.lean#L73) bounds height only where an argument can change. The [four-page paper](output/pdf/subterm.pdf) handles [nested calls under two syntax tests](research/claims/C105.md). Lean checks [the key inequality](formal/FrontierResearch/SoleSubterm.lean#L244). The finite search for this class has an ordinary proof.
+**One fixed binary letter remains open.** The gap is comparing two divergent inputs for [the remaining non-erasing letters](research/questions/Q005.md). The [repeated-argument paper](output/pdf/copies.pdf) gives an ordinary decision proof for every P x y=x (y x … x), with any fixed positive number of x arguments. [Editable LaTeX](paper/copies.tex). After two initial x arguments, [each further argument can be x or y](research/claims/C120.md). The same calculation stalls at x (y x y).
+
+The [one-letter paper](output/pdf/sole.pdf) gives three Lean-checked decisions for P x y = (x x) B(x,y). The [latest](formal/FrontierResearch/SoleSiteDecide.lean#L73) bounds height only where an argument can change. The [four-page paper](output/pdf/subterm.pdf) handles [nested calls under two syntax tests](research/claims/C105.md). Lean checks [the key inequality](formal/FrontierResearch/SoleSubterm.lean#L244). The finite search for this class has an ordinary proof.
 
 [When one recursive call need not advance](output/pdf/origin.pdf) gives a [Lean-checked rule](formal/FrontierResearch/SoleOrigin.lean#L93) for P x y = (x x) (y G). If a saturated state has no predecessor, compare it with the other state at a single time determined by rank. A [branching family with squares](research/claims/C110.md) uses this rule in an ordinary decision proof.
 
-For any such G, [one question suffices](research/claims/C113.md). Given a and t, is t equal to w G(a,w) for some w? A [shorter candidate](research/claims/C112.md) gives the converse reduction. Composing the two reductions can repeat the same question. These are ordinary proofs.
+For any such G, [one question suffices](research/claims/C113.md). Given a and t, is t equal to w G(a,w) for some w? A [shorter candidate](research/claims/C112.md) gives the converse reduction. Composing the two reductions can repeat the same question. [One finite list of ground equations](research/claims/C115.md) covers all the tests generated on a true input. A [direct comparison](research/claims/C116.md) instead tracks the smallest common height and rejects repeated pairs. Infinite nonrepeating branches remain open. These are ordinary proofs.
 
 ## Why two letters work
 
@@ -48,6 +50,7 @@ The main paper gives the result and the two uses of X on page 1. Pages 2–3 pro
 | --- | --- | --- |
 | **Two fixed binary combinators suffice for an undecidable word problem** | [LaTeX](paper/tlca7.tex) | [PDF](output/pdf/tlca7.pdf) |
 | A Turing table on two counters | [LaTeX](paper/minsky-1967.tex) | [PDF](output/pdf/minsky-1967.pdf) |
+| A binary combinator that passes back repeated arguments · working paper | [LaTeX](paper/copies.tex) | [PDF](output/pdf/copies.pdf) |
 | Comparing one recursive binary combinator · working paper | [LaTeX](paper/sole.tex) | [PDF](output/pdf/sole.pdf) |
 | When one recursive call need not advance · working paper | [LaTeX](paper/origin.tex) | [PDF](output/pdf/origin.pdf) |
 | Nested calls in a one-letter word problem · working paper | [LaTeX](paper/subterm.tex) | [PDF](output/pdf/subterm.pdf) |
@@ -69,7 +72,7 @@ export SOURCE_DATE_EPOCH=1797120000
 tectonic -Z deterministic-mode -o "$out" paper/tlca7.tex
 ```
 
-For the new working paper, use `paper/origin.tex` in the same command. To build all fourteen, replace the last command with `for f in paper/*.tex; do tectonic -Z deterministic-mode -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. See the [earlier publication check](reviews/edge-publication.md), [nested-call readback](reviews/subterm-publication.md) and [call theorem readback](reviews/origin-publication.md).
+For the repeated-argument working paper, use `paper/copies.tex` in the same command. To build all fifteen, replace the last command with `for f in paper/*.tex; do tectonic -Z deterministic-mode -o "$out" "$f" || exit 1; done`. Once the packages are cached, add `--only-cached` for offline builds. See the [earlier publication check](reviews/edge-publication.md), [nested-call readback](reviews/subterm-publication.md), [call theorem readback](reviews/origin-publication.md) and [repeated-argument checks](reviews/copies-publication.md).
 
 ## Research history
 

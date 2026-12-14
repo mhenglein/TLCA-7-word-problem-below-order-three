@@ -878,6 +878,66 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: Codex TLCA-7-weak-release
   - Next: Issue 330 records the revision and public verification.
 
+- [A219: Track one finite list of concrete rules through all the image queries](../research/approaches/A219.md) (completed)
+  - Owner: Codex TLCA-7-image-cycle
+  - Next: Determine whether a true image expansion can cycle at bounded ranks.
+
+- [A220: Test two right-headed recursive encodings](../research/approaches/A220.md) (completed)
+  - Owner: Codex TLCA-7-encoded-loop
+  - Next: Test encodings on other bodies with an explicit branching mechanism.
+
+- [A221: Test the rank cutoff on a body with one left edge](../research/approaches/A221.md) (completed)
+  - Owner: Codex TLCA-7-short-spine
+  - Next: Seek a classification of the remaining one-edge bodies.
+
+- [A222: Audit the projection through a fixed list of ground rules](../research/approaches/A222.md) (completed)
+  - Owner: Codex TLCA-7-ground-reader
+  - Next: Keep the class count separate from syntactic finiteness.
+
+- [A223: Calculate the smallest common height at the first matching rank](../research/approaches/A223.md) (completed)
+  - Owner: Codex TLCA-7-shallow
+  - Next: Look for a test of negative branches without exact repetition.
+
+- [A224: Reconstruct the exact minimum of common heights](../research/approaches/A224.md) (completed)
+  - Owner: Codex TLCA-7-shallow-reader
+  - Next: Keep the original argument in the direct comparison.
+
+- [A225: Count the prefixes removed at a fresh argument](../research/approaches/A225.md) (completed)
+  - Owner: Codex TLCA-7-fresh-count
+  - Next: Seek a complete decision beyond repeated arguments.
+
+- [A226: Decide the full comparison over x (y x) by finite application values](../research/approaches/A226.md) (completed)
+  - Owner: Codex TLCA-7-one-stream
+  - Next: Use the exceptional product analysis for a longer list of arguments.
+
+- [A227: Independently check recovery of prefixes and the one-copy algebra](../research/approaches/A227.md) (completed)
+  - Owner: Codex TLCA-7-stream-reader
+  - Next: Preserve the exceptional stack order and the coverage of open tests.
+
+- [A228: Pass back any positive number of copies of the first input](../research/approaches/A228.md) (completed)
+  - Owner: Codex TLCA-7-copies
+  - Next: Test lists containing both parameters.
+
+- [A229: Reconstruct the proof for every positive number of copies](../research/approaches/A229.md) (completed)
+  - Owner: Codex TLCA-7-copies-reader
+  - Next: Check further changes to either exceptional case.
+
+- [A230: Integrate the finite-support, height and repeated-argument results](../research/approaches/A230.md) (completed)
+  - Owner: Codex TLCA-7-copies-release
+  - Next: Issue 342 records the integrated SHA, readback and limits.
+
+- [A231: Read back the exact Lean dependencies of the ordinary results](../research/approaches/A231.md) (completed)
+  - Owner: Codex TLCA-7-copies-source
+  - Next: Preserve the distinction between the earlier formal inputs and ordinary claims.
+
+- [A232: Keep the first two arguments and vary the rest independently](../research/approaches/A232.md) (completed)
+  - Owner: Codex TLCA-7-copy-tail
+  - Next: Check x (y x y).
+
+- [A233: Check the role of the second copy in mixed tails](../research/approaches/A233.md) (completed)
+  - Owner: Codex TLCA-7-tail-reader
+  - Next: Keep the two initial x arguments explicit.
+
 ## Claims
 
 - [C001: Unary comparison by canonical folding](../research/claims/C001.md) (established)
@@ -1335,6 +1395,30 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C114: Remove fresh tests for all non-erasing recursive letters with a compound update](../research/claims/C114.md) (established)
   - Owner: Codex TLCA-7-sole-weak
   - Next: Use weak conversion to attack the image predicate or prove a fixed-letter lower bound.
+
+- [C115: Every true image expansion uses one finite list of ground equations](../research/claims/C115.md) (established)
+  - Owner: Codex TLCA-7-image-cycle
+  - Next: Can support of the required tests be bounded before finding a proof?
+
+- [C116: Exact minimum height at the first common rank](../research/claims/C116.md) (established)
+  - Owner: Codex TLCA-7-shallow
+  - Next: Recognize nonrepeating infinite branches.
+
+- [C117: A fresh argument recovers all removed prefixes](../research/claims/C117.md) (established)
+  - Owner: Codex TLCA-7-fresh-count
+  - Next: Use the transfer in further one-letter decisions.
+
+- [C118: A single infinite prefix gives a decision over x (y x)](../research/claims/C118.md) (established)
+  - Owner: Codex TLCA-7-one-stream
+  - Next: Check the generalization C119 at both small block lengths.
+
+- [C119: A uniform decision for passing back any positive number of copies](../research/claims/C119.md) (established)
+  - Owner: Codex TLCA-7-copies
+  - Next: Allow a list with both parameters or formalize the finite values.
+
+- [C120: Every argument after two copies may be either variable](../research/claims/C120.md) (established)
+  - Owner: Codex TLCA-7-copy-tail
+  - Next: Solve the circular product for x (y x y).
 
 ## Experiments
 

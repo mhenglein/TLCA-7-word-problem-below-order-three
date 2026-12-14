@@ -1,8 +1,8 @@
 # A finite set of ground equations follows every required comparison
 
-14 December 2026 · [A219](../research/approaches/A219.md) · ordinary proof
+14 December 2026 · [A219](../research/approaches/A219.md) · ordinary proof · [independent reading](../reviews/sole-image-cycle.md)
 
-Fix any tree G(x,y). Use finite closed trees on one letter
+Fix any nonempty application tree G(x,y). Use finite closed trees on one letter
 
     P x y=(x x) B(x,y),        B(a,w)=w G(a,w).
 
@@ -41,7 +41,7 @@ These are literal recovery and congruence preservation. In particular, B(a,·) i
 
 View a product by the pair of ~ classes of its two children. Internal steps leave this pair unchanged. Root changes are precisely the edges supplied by T, with endpoints taken modulo ~. Any such edge can be used from any representative of its starting pair by congruence. Thus two products are ~ related precisely when there is a finite path between their pairs. This argument is about paths of presentations. It does not assume that a product is determined by its two factors in the reverse direction.
 
-* For partial words the operator is bare and there is no root edge.
+* The bare word has no edge. For a partial word the operator is bare and there is no root edge. Equality of two partials in this congruence therefore reduces to equality of the stored inputs.
 * For saturated words above rank two each edge connects a partial-operator presentation S(c) v to a saturated-operator presentation D(c) B(c,v). At either end the other endpoint is unique as a pair of classes. In the forward direction use cancellation of S, immediate because a partial has no root step. In reverse use cancellation of D followed by recovery with p. Hence every component is a singleton or a single undirected edge, disregarding duplicates.
 * At saturated rank two the only operator is R. The state classes have a subset of the arrows [v] → [F(v)]. There is at most one successor and at most one predecessor, by recovery. Rank grows strictly on each arrow, including at P. Every simple path is monotone, since a turn would require two distinct predecessors or two distinct successors. States of equal rank in a component therefore have the same class.
 
