@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "C_paths": 63,
+    "E_maximum": 354,
+    "F_jumps": 81,
+    "H_layers_selected": 126,
+    "K_openings": 1593,
+    "R_paths": 81,
+    "both_maxima": 12,
+    "greatest_gap": 24,
+    "ground_right": 63,
+    "indirect_F": 21,
+    "left_parameter": 135,
+    "letters": 177,
+    "local_safety_predicates": 12975,
+    "nonprincipal_subterms": 13933,
+    "nonrigid_right": 615,
+    "peak_DAG": 186298,
+    "positive_groups": 1062,
+    "positive_rise": 36,
+    "prefix_counts": 1062,
+    "root_contractions": 1593,
+    "route_steps": 4086,
+    "second_F_runs": 354,
+    "selected_routes": 180,
+    "small_minimum": 354,
+    "smaller_literal": 229,
+    "two_lengths": 3129,
+    "unary_rules": 1770
+  },
+  "python": "3.12.4",
+  "sources": {
+    "check.py": "651275064c3e96832b029b032879ea29a7056d797080bcdfccb61a624af24c8b",
+    "diagonal.py": "c7e2e1ea4c85df6c8f929c403ec9b307eae97bb3123912ca0c35f022fd4ad021",
+    "local.py": "6d7611bf3c518824c81fdac04022f7fb47e704a16503ce9ee7b09ad33749c001",
+    "second_comb.py": "bb393fbc21268921303e0d67a1e4d91c2c6a8d2c032e551bea813a96b50b8eb7"
+  }
+}

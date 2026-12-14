@@ -127,7 +127,17 @@ under their stated hypotheses. The complete decision has an
 ordinary proof. These local research notes do not change the
 shared claims, article or Lean inventory.
 
-A next question is whether diagonal applications in A can be
+### Further extension with V₁=x
+
+[Pure right combs](2026-12-14-sole-uniform-diagonal.md) and
+[the second-position extension](2026-12-14-sole-uniform-second-comb.md)
+also allow each other V to be an entire pure right comb in
+either x or y when V₁=x. The second proof uses a more general
+[finite comparison](2026-12-14-sole-uniform-projection.md).
+The [review](../reviews/sole-uniform-second-comb.md) distinguishes
+a checked observation lemma from these ordinary arguments.
+
+A next question is whether nested diagonal applications can be
 admitted. Already x x in A(n_t,b) can supply K(t,t) for t>0
 when b is a nonstack. The old argument that the layer contains
 no new literal then fails. Can one cut these extra constants

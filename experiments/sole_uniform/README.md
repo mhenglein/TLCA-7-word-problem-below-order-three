@@ -323,3 +323,47 @@ allowance. These failures of stronger hypotheses are
 consistent with the separate bounds. Peak DAG size
 was 16,878 with the 400,000 cap. These checks do not test
 automaton closure or quantify over arbitrarily high pairs.
+
+## A pure second y comb
+
+Run `python3 experiments/sole_uniform/second_comb.py` for the
+[proof without the position restriction](../../notes/2026-12-14-sole-uniform-second-comb.md).
+The [output](../../results/sole-uniform-second-comb.json)
+gives the source hashes and Python version. At u=1,2,3
+take Y_u alone, and with each of the 48 mixed alternatives
+through four leaves. Add ten longer controls for each u,
+using (x^c y) x and (y^c x) y at c=2,3, including nesting
+and equal positive rises. Counts include repeated cases.
+
+* Check K through i=3,j=2, both E maxima, the actual
+  K(i,u) and the indirect jump through E at k=u+2 when
+  C>1. Check the nine contractions through proof depth
+  96. An initial run at depth 32 was inconclusive at
+  Y₃ with (x y) (x y). This is an increase of the
+  search limit on the same test.
+* Use K(29,31) as rigid parameter. At Q through index
+  three, S,Z at 1,2,3 check unary supports, local safety,
+  bounds and occurrences where the path to the first
+  literal misses the parameter. Verify observed prefix
+  counts at the d-spaced positions of the right child
+  of Z.
+* For each positive source of growth follow the actual
+  sequence of child projections and stripping from Z_m
+  to Z_{m+R} or Z_{m+C−1} as appropriate, also when
+  only one of the two is largest. At matching maxima
+  check both. Check the destination, lower intermediate
+  Z indices, return parameters, sort obstructions and
+  the two length bounds on the visited positions. The
+  tests use short indices. The long-layer and periodic
+  arguments are mathematical steps outside this run.
+
+The 177 lists include 12 positive ties. All 1,593 root
+contractions, 1,593 K openings, 21 indirect F paths,
+1,770 unary openings and 1,062 prefix counts passed.
+The 63 paths through C and 81 through R used 4,086
+steps. There were 13,933 rigid subterms containing the
+parameter with a different first literal, counting
+distinct DAG nodes per letter. Peak DAG size was
+186,298 with the same 400,000 cap. The proof uses the
+[generalized finite comparison](../../notes/2026-12-14-sole-uniform-projection.md)
+to accommodate these subterms.
