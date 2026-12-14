@@ -1015,3 +1015,29 @@ checks of the formulas using the same
 product implementation. They do not
 decide the symbolic questions.
 [Output](../../results/sole-uniform-advice.json).
+
+## A ground walk with one layer removed
+
+Run `python3 experiments/sole_uniform/ground_pump.py`.
+See [the tail and Q arguments](../../notes/2026-12-14-sole-uniform-lower.md).
+For the seven lists in lift.py, N=3,4,
+take the three stack inputs 0,1,N
+and K(1,0) with 0,1,2 prefixes.
+Compare the direct delay omitting the
+outer layer with d left choices and
+read the positive blocks. For each Q
+index from 1 to N compare the right
+path on K(1,0) and U₁(K(1,0)) against
+the expected H and its complete blocks.
+
+The checks covered 84 terminals, 42
+U parameters, 180 residuals and 396
+zero-free observations. There were 98
+Q paths with 704 observations and
+42 checks of the following block.
+Largest DAG 20,956 nodes, cap
+400,000. These are finite controls
+using the earlier evaluator. They
+do not decide a success set or test
+the eventual separation threshold.
+[Output](../../results/sole-uniform-ground-pump.json).
