@@ -1660,3 +1660,38 @@ choices and the actual high prefix
 or free name on that argument.
 These controls do not test arbitrary
 parameters or establish a cutoff.
+
+## Last layer of a high action
+
+Run `python3 experiments/sole_uniform/terminal.py`.
+See [output](../../results/sole-uniform-terminal.json)
+and [cancellation](../../notes/2026-12-14-sole-uniform-terminal.md).
+Use d=3 with second slot x, third
+slot y y and first slot a nonleaf
+containing x through four leaves,
+plus the four longer examples in
+main. Use level 17 for both types
+of high first argument. Compare
+the resulting layers on unordered
+pairs from stacks 0,1,2,5,16,17,18
+and prefixes 0,1,2,4,15 on each
+of two bases, an inert constant
+or the layer on two zero stacks.
+Use the same base when comparing
+prefixes. Count each stack pair
+only once per first slot and pass.
+
+Use literal full products with one
+B per layer, independent of the
+path and period formulas. Expand
+a B only for a needed J exposure.
+Check up to 2,000 distinct pairs
+in breadth-first order. If that
+limit is reached, also inspect the
+first 160 positions on the left
+path and their right children.
+Only a mismatch of stack, prefix
+count or inert head gives separation.
+An exhausted search is unknown.
+The sample does not establish the
+general theorem or its threshold.

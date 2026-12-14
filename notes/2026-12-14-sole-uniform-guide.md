@@ -160,6 +160,20 @@ a conditional bound on the size of
 the observed argument. See the
 [review](../reviews/sole-uniform-second.md).
 
+**Cancelling a long common operator.**
+Suppose d≥3, V₂=x and V₁ is a
+nonleaf containing x. Then
+[(P^g r) s and (P^g r) t](2026-12-14-sole-uniform-terminal.md)
+are convertible exactly when s
+and t are, for all sufficiently
+large g computed from the letter
+alone. Open and divergent words
+are allowed. This also removes
+the reverse d−1 exception of the
+preceding test when m≥f+1 or when
+the operator of V₁ is a right
+comb of x's. See [review](../reviews/sole-uniform-terminal.md).
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)
