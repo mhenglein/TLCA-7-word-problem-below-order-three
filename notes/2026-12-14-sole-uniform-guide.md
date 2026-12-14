@@ -1,0 +1,137 @@
+# A uniform decision when every bottom pair is mixed
+
+14 December 2026 · [issue 432](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/432) · [issue 236](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/236) · local research branch from `fe1539aa4405fe7c7e1d8f8b31512c0a38d83f8c`
+
+**Ordinary result.** Given the letter and both words, decide
+unrestricted untyped βη conversion of two finite nonempty
+application trees on the one letter
+
+    P x y = x A,       A = y V₁ … V_d,       d ≥ 1,
+
+where each V is an arbitrary application tree on x and y and
+**no subtree of A is x x or y y**. Equivalently every node
+with two leaf children has different children. There is no
+normalization assumption. At d=0 the letter η-reduces to the
+identity. The one-letter question for unrestricted bodies
+[Q005](../research/questions/Q005.md) remains **open**.
+
+## Which cases need a new argument?
+
+On the main revision the [two-bound theorem](../research/claims/C142.md)
+allows two initial x arguments after y. It requires a maximal
+unary rise and treats both strict orders and zero second rise.
+The positive tie A★=C+G−D>0 can defeat both proposed
+intermediate sets, as [A320](../research/approaches/A320.md)
+explains. We do not infer inequivalence from that failure.
+
+The [per-letter proof](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/5d1998d83a21c3ca8eff4bd714b25e87add670a6/notes/2026-12-14-sole-boundary.md)
+in [439](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/439)
+and [447](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/447)
+allows the tie and actual rise 0<R≤D. At a proposed boundary
+each question is uniformly semidecidable. The largest recurrent
+number N of yes answers and a threshold B after which the count
+never exceeds N are supplied separately for each letter. Given
+N and B, searching for a successful boundary, bounding the
+finite proofs there and running the remaining comparison are
+effective. That proof gives no uniform choice of N and B.
+
+Here there is a different computable cutoff. No recurrence
+question has to be decided. Neither result changes the
+[two-letter theorem](../research/claims/C081.md) or its
+[binary tape simulation](../research/claims/C084.md).
+
+## How to use the proof
+
+Use [C121](../research/claims/C121.md) to pass in both directions
+between βη conversion and weak joinability. Its hypothesis on
+the right argument is exactly a y head with a nonempty list.
+Every row below has it. Test the tree shape first.
+
+| Case | Decision |
+|---|---|
+| d≥3, V₁=x | [Positive cut](2026-12-14-sole-uniform.md) with [arbitrary V₂](2026-12-14-sole-uniform-local.md). At R=0 use the [finite argument](2026-12-14-sole-uniform-finite.md). |
+| d=2, V₁=x | [Two positions](2026-12-14-sole-uniform-short.md) for a nonleaf V₂. For leaves use [C119](../research/claims/C119.md) or [C122](../research/claims/C122.md). |
+| d≥2, V₁ nonleaf | [Whole-tree records](2026-12-14-sole-uniform-mixed.md) and, at its positive tie, [contacts off the left path](2026-12-14-sole-uniform-hidden.md). |
+| d=1, V₁=x | [C118](../research/claims/C118.md). |
+| d=1, V₁ a nonleaf right comb | [Stack trajectories](2026-12-14-sole-uniform-one.md#3-v-is-a-right-comb) and ground congruence closure. |
+| d=1, V₁ not a right comb | Strip outer leaf operators. If what remains is (α β) w with three leaves, use [periodic prefixes](2026-12-14-sole-uniform-periodic.md). Otherwise use [the other stack table](2026-12-14-sole-uniform-one.md#2-v-is-not-a-right-comb) with the whole-tree proof. |
+
+V₁=y is excluded by the first bottom pair y y. A right comb
+has only leaves as operators. Determine R by taking the maximum
+of zero and u−1 over subtrees (y^u x) y in **all of A**,
+where y⁰x=x and y^{u+1}x=y (y^u x). For V₁=x the part outside
+the tails contributes at most zero. The right-comb and periodic
+rows have their own comparisons.
+
+## Why the algorithm is uniform
+
+* Products compute the two values. Rigid constants K(i,j)
+  record an application of two stacks. The cases in the table
+  specify the small exceptions, including a periodic prefix
+  where counting a finite number of prefixes would give a
+  wrong answer. Equality uses a finite common reduct, even
+  on divergent inputs.
+* In the positive cut, stop K(a,H) for H≥4a, with a computed
+  using the heights and sizes in the appropriate row. Long runs
+  identify the first literal in an opposing term. Its origin in
+  an input or one opening sharply limits the support available
+  for the next comparison. This proves separation on projections
+  of the inputs, sufficient to omit the stopped equations.
+  No assumption that all representatives are small is needed.
+* At a nonleaf V₁ the stack may have disappeared from immediate
+  observations. At the hard tie both bottom orientations occur.
+  A y x contact on a side branch detects it. Left lengths and
+  cancellation align the runs, and two groups of consecutive
+  distances determine their phase. All window and size bounds
+  are explicit. Factorization is used to prove alignment only.
+* After this cut the F column can be bounded alone. A ceiling
+  on a hypothetical finite proof justifies downward induction.
+  The ceiling is never an algorithm input. The same is true for
+  unary rules at positive rise. Distances used for comparison
+  there terminate by access to a stopped constant. At zero rise
+  a [finite table search](2026-12-14-sole-uniform-finite.md#5-computing-an-automaton-uniformly)
+  avoids any such premise. It intersects all automata passing
+  a decidable closure test. Exact equality is among them.
+* In a deterministic stack trajectory follow the explicit cycle
+  or progression until the specified finite cut. In the periodic
+  case compute the modulus from the letter, use finite comparison
+  for auxiliary equality and shorten by decreasing marked length.
+
+The bounds can be very large. The [computations](../experiments/sole_uniform/README.md)
+check individual proof obligations. They do not implement
+the full decision.
+
+## Checks and limits
+
+[Review of the first cut](../reviews/sole-uniform.md) ·
+[local](../reviews/sole-uniform-local.md) ·
+[short](../reviews/sole-uniform-short.md) ·
+[mixed](../reviews/sole-uniform-mixed.md) ·
+[hidden](../reviews/sole-uniform-hidden.md) ·
+[one position](../reviews/sole-uniform-one.md) ·
+[periodic](../reviews/sole-uniform-periodic.md).
+
+An additional independent reader checked the six-way dispatch
+and the proof interfaces together at `f0e9b75c4a7d38cb239b1eb109413559c9c39d4a`.
+The reader withdrew an objection to §2 of the mixed argument.
+At d=2, V₁=y^u x, V₂=y, the first y in the body contributes
+one more application. Thus A=(y^{u+1}x) y and R=u=t.
+Direct checks with `Mixed((power("y",u,"x"),"y"))` in
+[mixed.py](../experiments/sole_uniform/mixed.py) gave R=1,2,3
+and singleton supports F₃,F₅,F₇ in the D opening, respectively.
+
+Lean checks the existing weak transfer, and separately the
+[numerical obstruction](../reviews/sole-uniform-lean.md)
+and [phase arithmetic](../reviews/sole-uniform-phase.md)
+under their stated hypotheses. The complete decision has an
+ordinary proof. These local research notes do not change the
+shared claims, article or Lean inventory.
+
+A next question is whether diagonal applications in A can be
+admitted. Already x x in A(n_t,b) can supply K(t,t) for t>0
+when b is a nonstack. The old argument that the layer contains
+no new literal then fails. Can one cut these extra constants
+while still detecting a correct stack index in a long run?
+A y y can additionally force a prefixed operand to request its
+own product. These are obstacles inside the y-headed family.
+Other one-letter bodies remain outside even that family.

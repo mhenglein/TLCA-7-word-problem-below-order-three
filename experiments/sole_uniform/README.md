@@ -2,7 +2,10 @@
 
 14 December 2026 · [issue 432](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/432) · [proof at positive rise](../../notes/2026-12-14-sole-uniform.md) · [finite case](../../notes/2026-12-14-sole-uniform-finite.md) · [second y](../../notes/2026-12-14-sole-uniform-second.md)
 
-The result concerns one binary letter P x y = x (y x z V₃ … V_d),
+See the [case guide](../../notes/2026-12-14-sole-uniform-guide.md)
+for the combined decision on P x y=x A, A=y V₁ … V_d, d≥1,
+with no x x or y y in A, and the precise proof status.
+The first two controls concern P x y = x (y x z V₃ … V_d),
 d≥3, z=x or y. No tail contains x x or y y. The list may be
 part of the input. A positive tie of the old bounds is allowed.
 The tests below try to falsify particular steps in the proof.
