@@ -1505,3 +1505,37 @@ and [second output](../../results/sole-uniform-return-tails.json).
 The second covers all nine mixed
 bottom patterns, with bits in
 xx, xy, yx, yy order.
+
+## Addresses of the shared target
+
+Run `python3 experiments/sole_uniform/address.py`.
+The [output](../../results/sole-uniform-address.json)
+records counts on the simultaneous
+ties of the first sample above, then
+two sets of 336 trials. Those permute
+the four E,T terms and use every
+bracketing and partition into slots,
+with exponents (1,1,1,1) and (2,3,1,2)
+in the notation of [the test](../../notes/2026-12-14-sole-uniform-address.md).
+Trials in separate sets may overlap.
+
+At f=4B and 4B+13 the test builds
+words by marking the two syntactic
+patterns. Compare these sets against
+a traversal of reduced product trees.
+The traversal identifies the target
+by its name, keeps the full left
+spine needed at each delay and
+drops alternative copies. This
+checks the address arithmetic,
+assuming the proof that the dropped
+copies cannot improve a minimum.
+It shares the short counts and the
+earlier test of which tables tie.
+Four small assertions include
+partial covers and different sets
+with the same cost. These checks
+do not compute a stabilized cutoff
+or test conversion of words. A
+residual means the comparison of
+the two sets is inconclusive.

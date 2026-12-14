@@ -117,6 +117,16 @@ positive pairs, including high
 diagonals, are covered by the tables.
 See [review](../reviews/sole-uniform-exits.md).
 
+**Resolving a tie by its addresses.**
+In a tied pass an additional
+[finite test on positions](2026-12-14-sole-uniform-address.md)
+settles the infinite family with four
+positive exponents there, including
+all 19 ties of the first-return sample.
+Lean checks the comparison of shortest
+paths given the last-visit properties.
+See [review](../reviews/sole-uniform-address.md).
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)
