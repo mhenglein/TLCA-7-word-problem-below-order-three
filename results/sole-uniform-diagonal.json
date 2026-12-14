@@ -1,0 +1,28 @@
+{
+  "checks": {
+    "F_jumps": 36,
+    "K_openings": 1512,
+    "Q_with_new_constants": 400,
+    "S_exceeds_Z_rise": 43,
+    "divergent_sort_conflicts": 4,
+    "letters": 168,
+    "local_safety_predicates": 6592,
+    "mixed_products": 3024,
+    "peak_DAG": 16878,
+    "positive_R": 12,
+    "positive_groups": 1008,
+    "principal_tests": 144982,
+    "root_contractions": 1512,
+    "second_F_runs": 336,
+    "selected_routes": 150,
+    "smaller_literal": 574,
+    "unary_rules": 1680,
+    "wrong_shorter_match": 6
+  },
+  "python": "3.12.4",
+  "sources": {
+    "check.py": "651275064c3e96832b029b032879ea29a7056d797080bcdfccb61a624af24c8b",
+    "diagonal.py": "c7e2e1ea4c85df6c8f929c403ec9b307eae97bb3123912ca0c35f022fd4ad021",
+    "local.py": "6d7611bf3c518824c81fdac04022f7fb47e704a16503ce9ee7b09ad33749c001"
+  }
+}

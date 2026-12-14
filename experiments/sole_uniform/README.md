@@ -276,3 +276,50 @@ chains and 1,024 double returns, encountering one repeated
 pair. The largest DAG had 60,129 nodes. These are checks
 of the specified cases. The decision proof uses the
 finite automaton for arbitrary auxiliary comparisons.
+
+## Diagonal products
+
+Run `python3 experiments/sole_uniform/diagonal.py` for
+[the pure-comb extension](../../notes/2026-12-14-sole-uniform-diagonal.md).
+The [output](../../results/sole-uniform-diagonal.json) includes
+hashes and interpreter version. Use the 48 allowed mixed
+trees through four leaves including the two leaves. Pair
+each with x x in either order and with y y last. Add
+four single pure X arguments, eight pairs of pure arguments
+and twelve longer controls. Include a comb on the second
+position with the double-prefix convention and both kinds
+of repeated argument together.
+
+* Compare the nine root contractions with ordinary body
+  substitution through depth 32, so the designated S
+  replacement is used by only the product side at the
+  outer step. Shared inner products make this a consistency
+  test. For the four V₂ leaf controls, T and T T both
+  diverge as in the first section and have different sorts.
+* Compare the off-diagonal support at K(i,j), i=1,…,3
+  and j=0,…,2 to the numerical records. Check the positive
+  groups and two F runs. For an unequal pair of positive
+  assignments with x y present, search the DAG for a path
+  to the selected ordered pair all of whose vertices have
+  that pair or its swap as first left literal.
+* With K(19,23) for an opaque hole, test both mixed orders
+  at prefix counts and stack indices zero through two.
+  Test Q through three and S,Z at 1,2,3. On every rigid
+  subterm with that hole require that its first literal
+  is the hole. Check local safety allowing low singletons.
+  Test the right lengths and growth bounds separately.
+* A rejected hypothesis from review has its own controls.
+  At d=2,V₂=X_u, put f=u+1. K(f,u+2) and K(f+2,u+2)
+  agree through **2f** observations, although the first
+  indices differ. Direct observations for u=1,…,6 all
+  diverged at 2f+1. The proof now uses the next run.
+
+The 168 lists passed 1,512 contractions, 1,512 K openings,
+150 selected paths, 3,024 mixed products and 1,680 unary
+openings. In 400 Q openings new constants appeared, and
+574 K tests supplied a literal below the old size bound.
+In 43 cases a Z rule introduced S above the Z growth
+allowance. These failures of stronger hypotheses are
+consistent with the separate bounds. Peak DAG size
+was 16,878 with the 400,000 cap. These checks do not test
+automaton closure or quantify over arbitrarily high pairs.
