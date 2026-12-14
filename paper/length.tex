@@ -58,6 +58,7 @@ One algorithm takes the list and two finite nonempty closed
 application trees over $P$ and decides full untyped $\beta\eta$
 conversion of their lambda translations.
 \end{theorem}
+Appendix~A also permits the largest increase inside a tail.
 
 \paragraph{The difficulty.}
 Take $d=3$ and $V_3=(y\,(y\,x))\,y$. The records are $(1,0)$
@@ -690,9 +691,9 @@ $J(Z_{k+1}(z),\sigma^k z)$ of length two. The gap at $V_3$
 is exactly $3k+2=\lambda(k)$. Even this match of lengths
 does not imply equality with $Z_k(z)$. Project right and then
 left $3k$ times. The next right children are $\sigma^k z$
-and the rigid value of $V_3$, of different sorts. A general
-test for hidden growth is still missing. The general question
-of a single fixed binary letter remains open.
+and the rigid value of $V_3$, of different sorts. Appendix~A
+covers these two examples by allowing a return. The general
+question of a single fixed binary letter remains open.
 \newpage
 \section*{Lean verification}
 
@@ -748,4 +749,221 @@ mechanization, efficiency or priority.
 \bibitem{equations} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/c18738ee58f59597c0e8f6398464064198ef74ce/output/pdf/equations.pdf}{A finite test for an infinite family of stack equations}, 2026.
 \bibitem{transfer} TLCA 7 project. \href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/c18738ee58f59597c0e8f6398464064198ef74ce/notes/2026-12-14-sole-fresh-count.md}{What a fresh final variable remembers}, first family, 2026.
 \end{thebibliography}
+
+\newpage
+\appendix
+\section{When the growing occurrence is hidden}
+
+Here is a stronger test. We need one occurrence of the largest
+increase. It can sit below other applications, even ones that
+give the exact length difference in~\eqref{gap}.
+
+\begin{theorem}\label{hidden}
+Keep the conditions of Theorem~\ref{main} except for the form
+of the required $D$ tail. In its place require a tail containing
+\[
+                          (y^{D+1}x)\,y
+\]
+as a subtree, with every record of that tail under $Y$ equal
+to $(D+2,0)$. Other tails need only obey the original tests.
+The same decision conclusion holds.
+\end{theorem}
+
+All the old $D$ tails qualify. The example $V_3=x\,(B\,x)$
+of page 12, $B=(y\,(y\,x))\,y$, now qualifies too. Under
+$Y=(1,0)$ the only record is $(3,0)$ from $B$. Under $X=(0,1)$
+it is $(1,0)$. Thus $D=1$, $M=0$.
+
+\paragraph{Constants.}
+The displayed subtree gives a nonstack at every pair of stacks.
+At $y=n_0$ it applies a positive stack to $n_0$. At positive
+$y$ the first $y\,x$ already gives a nonstack. Lemma~\ref{product}
+retains nonstacks and their literal constants in all enclosing
+products. Thus the third position check on page 3 still works.
+At $F_i$ with $i>1$, the shift on page 4 gives the sole
+constant $F_{i+D}$ throughout the selected tail. At $i=1$ the
+displayed subtree still gives $\sigma F_{1+D}$.
+
+Use the same $di-t$ left choices and right turn as on page 5.
+For $i>1$, strip any prefixes of the selected value $v$ and
+follow left to the sole constant. At $t=3$ start instead with
+$A(K(i,i-1),v)$, whose left path first reaches stripped $v$.
+Thus after the turn every rigid position has the high run as
+before. The $E$ proof and the alignment check are unchanged.
+For $F_1$ only accessibility matters. Follow a retained
+occurrence of $F_{1+D}$, using either child of $J$, left for
+a unary parameter, and prefix removal. Stop early if an
+exception intervenes. This proves Lemma~\ref{kcut} and the
+accessibility needed for~\eqref{weight}. All length calculations
+and Lemma~\ref{bound} still apply.
+
+\paragraph{The new difficulty.}
+On a path through an arbitrary application the difference of
+child lengths can be large. We will allow a match with the
+starting name on the same argument. A finite equality proof
+uses only finitely many unary rules. Starting above the last
+one it uses lets us exclude matches to larger indices first.
+\newpage
+\section{A path through a copy}
+
+Choose $k_0>h+2$ above all $Z$ indices in the input values
+and nonexceptional constant rules and large enough that
+$\lambda(k_0)>(d+1)h$. Let $S_k$ consist of terms over the
+allowed constants with $Z$ indices at most $k+D-1$. Do not
+yet restrict $Q$.
+
+\begin{lemma}\label{copy}
+For $k\ge k_0$ and $Z_k(r)\in S_k$, there is a nonempty
+path to $Z_{k+D}(r)$ with these properties.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Every visited root is nonconstant. Every term on the
+path belongs to $S_{k+1}$. Before the endpoint, all positive
+$Z$ roots after the start have index below $k$.
+\item At any proper intermediate match to $Z_k(v)$ the exposed
+left child is literally $r$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use the first $R L^{dk+d-t}R$ of page 10 to enter the selected
+tail. Equation~\eqref{gap} excludes a match along the intervening
+layers as before. We now follow a copy of the displayed subtree
+on $x=\sigma^k z$, $y=n_0$. It gives $Z_{k+D}(z)$. All
+calculations are on the formal hole. Substitute $r$ afterwards.
+
+Every nonleaf in this tail is a nonstack. Every stripped length
+is at most $h$ by the height induction on page 10. Prefix
+counts are at most $h$ except on $y^a x$, whose stripped value
+is $z$. Indeed a left $n_0$ adds a prefix, and all other
+applications return rigid values. In particular any subtree
+containing the displayed occurrence has at most $h$ prefixes.
+
+Descend the syntax path. At each stage we may have the value
+or its stripped form. Remove any remaining prefixes. For a
+left $y$, continue with its operand. For a right $y$ and a
+selected occurrence in the operator, the product gives either
+a $J$ with a stack argument or a unary symbol of index at most
+$h$. Use $L$ to reach the stripped operator. Sort or
+Lemma~\ref{offset} excludes a match to $Z_k$.
+
+Otherwise the factors are nonstacks $\sigma^u W$ and $v$ with
+$W$ rigid. Their product has root $J$ with left child $W$.
+The right length is $\ell(v)+du$. Each stripping step wraps
+the preceding operand in $A(\sigma^i W,-)$. Its first product
+adds one to stripped length even if its operator has prefixes,
+and each later product adds one. If $W\ne z$ then $u\le h$,
+so the right length is at most $(d+1)h$ and~\eqref{gap}
+excludes a match. For $W=z$ the left child is exactly the
+required parameter.
+\newpage
+If the selected occurrence is in the operator, go left.
+If in the operand, take $R L^{du}$. Each layer leads to
+the previous operand stripped. Only the innermost operand
+$v$ can have prefixes. For $u=0$ this move just takes $R$.
+
+Consider intermediate products in a layer with operand of
+stripped length $a$. After the first product, each later
+product has right length at most $h+\max(a,\ell(W))$
+by induction on the tail with two nonstack inputs. Its left
+length is at least $a$, so the difference is at most $2h$.
+The first product has right length at most $h$ unless the
+operand is prefixed. Then that operand is $v$ containing the
+chosen occurrence, with at most $h$ prefixes. The right length
+is at most $\ell(W)+dh$ by the same stripping calculation.
+These differences are all at most $(d+1)h$. A nonrigid right
+child already excludes a match by sort.
+
+We have followed one intact copy, even when the product
+duplicated others. Before the endpoint all unary roots encountered
+inside the tail have low index and are left by parameter
+projection. No $K$ was opened. At unary roots the left choice goes
+directly to the stored parameter. Lemma~\ref{bound}'s calculation bounds the
+indices in the initial opening by $k+D$, as required.
+\end{proof}
+
+\section{Descending from a finite proof}
+
+For $c\ge0$ omit only the equations for $Z_j$ with $j>c$.
+Write $\approx_c$ for congruence in this system. It implies
+ordinary equality. The parallel proof of Section 3 gives
+projection at active roots and parameter comparison at matching
+inert roots.
+
+\begin{lemma}\label{descent}
+For all $k\ge k_0$, if $Z_k(r),T\in S_k$ and
+$Z_k(r)\approx_c T$, then $T=Z_k(v)$ for some $v\approx_c r$.
+\end{lemma}
+\begin{proof}
+Descend on $k$. For $k>c$ the symbol is inert, so take
+$k\le c$ and assume the result at every larger index. Use
+Lemma~\ref{copy}. Every visited term belongs to $S_l$ for
+$l>k$ because $k+D\le l+D-1$. Thus no term before the
+endpoint can match under $\approx_c$ a $Z_l(v)$ in $S_k$
+with $l>k$. The induction hypothesis at $l$ would force
+that very root. At the endpoint the induction hypothesis
+at $k+D$ excludes every match in $S_k$, even if the endpoint
+is still active.
+
+Suppose $T$ lacks root $Z_k$. It cannot have a higher index
+by the preceding argument at the start. Carry a matching term
+in $S_k$ along the path, beginning with $T$. We show it
+can always continue.
+\newpage
+At a visit before the endpoint, a matching term with root
+$Z_k$ would imply a return to the starting class. Indeed its
+parameter is $\approx_c$ equal to $r$ by left projection and
+Lemma~\ref{copy}, since ordinary equality is necessary for a
+match. In that case reuse $T$ at this very visit. Equivalently
+one may start again at the last such return.
+
+We now have a match in $S_k$ without a $Z$ root of index
+at least $k$. It cannot have exceptional constant root by
+Lemma~\ref{kcut}, since all path terms are over the allowed
+constants and have nonconstant root. The chosen projection
+transports the match. Any smaller positive $Z$ rule introduces
+indices at most $\max(h,k-1+D)$, every $Q$ rule introduces
+positive $Z$ at most $h$, and the remaining constant rules
+stay inside $S_k$. Thus the projected term still lies in $S_k$.
+
+This supplies a match at the endpoint, a contradiction.
+Consequently $T$ has root $Z_k$. Compare the parameters by
+projection at the original equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{hidden}]
+Each finite congruence proof survives for some $c$, by taking
+a bound on the $Z$ equations it uses. Lemma~\ref{descent}
+therefore holds for ordinary equality. Set $n=k_0+D-1$ and
+choose $j_0$ as on page 8. For each marked $k$ the finite
+alphabet is contained in $S_k$. This gives the conclusion
+of Lemma~\ref{zcut}. The finite descriptions, cost and
+termination argument of Section 7 apply unchanged. The
+algorithm never needs the bound $c$.
+\end{proof}
+
+\section*{Lean verification of the extension}
+
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/20ff05229ccc33672d0edafc8f2a74eda2cc7815/formal/FrontierResearch/ProofDescent.lean\#L18}{\texttt{ProofDescent.Separate}}
+asks for agreement of root indices at $k$ among small terms.
+Take index zero at all roots other than positive $Z$. Take
+small at $k$ to mean membership in $S_k$ and use $\approx_c$
+as relation.
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/20ff05229ccc33672d0edafc8f2a74eda2cc7815/formal/FrontierResearch/ProofDescent.lean\#L24}{\texttt{Walk}}
+lists the local requirements on each step and the endpoint.
+Use the indicated projection, fixing terms where the choice is
+undefined. Lemma~\ref{copy} and the rule bounds supply the
+premises.
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/20ff05229ccc33672d0edafc8f2a74eda2cc7815/formal/FrontierResearch/ProofDescent.lean\#L45}{\texttt{impossible}}
+reuses a lower representative at returns.
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/20ff05229ccc33672d0edafc8f2a74eda2cc7815/formal/FrontierResearch/ProofDescent.lean\#L69}{\texttt{descent}}
+checks the abstract downward induction.
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/20ff05229ccc33672d0edafc8f2a74eda2cc7815/formal/FrontierResearch/ProofDescent.lean\#L99}{\texttt{twoSteps}}
+changes a bit before jumping by two.
+\href{https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/blob/20ff05229ccc33672d0edafc8f2a74eda2cc7815/formal/FrontierResearch/ProofDescent.lean\#L128}{\texttt{alias}}
+shows why a real lower match can block such a walk.
+
+The path construction, constant test, interpretation of the
+relation and use of a finite proof remain ordinary arguments.
+The condition on the other records of the selected tail is
+still needed here. This extension leaves the general one-letter
+problem open.
 \end{document}
