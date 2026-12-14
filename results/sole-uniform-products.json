@@ -1,0 +1,36 @@
+{
+  "checks": {
+    "second_x": {
+      "R_below_D": 2,
+      "divergent_sort_conflicts": 235,
+      "largest_letter_DAG": 162436,
+      "letters": 235,
+      "literal_and_left_groups": 2115,
+      "positive_R": 17,
+      "root_contractions": 2115,
+      "tie_offset_-1": 2,
+      "tie_offset_-2": 2,
+      "tie_offset_0": 3,
+      "tie_offset_1": 2,
+      "unary_openings": 1175,
+      "zero_R": 218
+    },
+    "second_y": {
+      "R_below_D": 2,
+      "divergent_sort_conflicts": 235,
+      "largest_letter_DAG": 166973,
+      "letters": 235,
+      "literal_and_left_groups": 2115,
+      "positive_R": 17,
+      "root_contractions": 2115,
+      "tie_offset_-1": 2,
+      "tie_offset_-2": 2,
+      "tie_offset_0": 3,
+      "tie_offset_1": 2,
+      "unary_openings": 1175,
+      "zero_R": 218
+    }
+  },
+  "python": "3.12.4",
+  "sha256": "651275064c3e96832b029b032879ea29a7056d797080bcdfccb61a624af24c8b"
+}

@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "active_F_E": 19976,
+    "aligned_positions": 1176,
+    "lists": 22,
+    "other_positive": 4816008,
+    "positive_stops": 636,
+    "trace_symbols": 29335056,
+    "wrong_second_indices": 5880
+  },
+  "python": "3.12.4",
+  "sources": {
+    "check.py": "651275064c3e96832b029b032879ea29a7056d797080bcdfccb61a624af24c8b",
+    "positions.py": "658cf073660af1413250d994140724fba77a2a4f375ee77b27f673237d497f34"
+  }
+}

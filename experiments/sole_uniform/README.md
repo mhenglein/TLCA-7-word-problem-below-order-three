@@ -1,0 +1,93 @@
+# Controls for the uniform decision
+
+14 December 2026 · [issue 432](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/432) · [proof at positive rise](../../notes/2026-12-14-sole-uniform.md) · [finite case](../../notes/2026-12-14-sole-uniform-finite.md) · [second y](../../notes/2026-12-14-sole-uniform-second.md)
+
+The result concerns one binary letter P x y = x (y x z V₃ … V_d),
+d≥3, z=x or y. No tail contains x x or y y. The list may be
+part of the input. A positive tie of the old bounds is allowed.
+The tests below try to falsify particular steps in the proof.
+They do not implement the full decision algorithm.
+
+## Direct evaluation
+
+Run from the repository root with Python 3.12. No seeds or
+third-party packages are required. The JSON includes source
+hashes and the interpreter version. The scripts are standalone
+and outside the shared manifest.
+
+```sh
+python3 experiments/sole_uniform/check.py
+python3 experiments/sole_uniform/positions.py
+```
+
+[Product output](../../results/sole-uniform-products.json) at
+the [proof revision](../../notes/2026-12-14-sole-uniform-route.md)
+with the new scripts. For each z use all 224 allowed single tails
+on one through five leaves. Include eleven named controls, counting
+test cases rather than unique letters. The four positive ties have
+D−C equal to 0, 1, −1 and −2. Test each with separate and combined
+tails. Include R=1<D=3 both ways, and the actual last example of
+the length paper. The arithmetic labels refer to the two-copy
+tests even when rerunning the tails with z=y.
+
+* K(i,j) for 1≤i≤3, 0≤j≤2. Compare the literal K support and
+  left group in a direct product DAG to the numerical record
+  test and spine formula. Check b, the lower bound on each
+  literal, the support alternatives and the required F jump.
+* Q_j(F₁) for 0≤j≤2 and Z_i(F₁) for 1≤i≤2. Check the exposed
+  left child, support, stack and unary bounds.
+* For U,V in {P, P P, (P P) P} compare the product value of
+  (P U) V to raw body substitution by finite proofs. The raw
+  body and operator calls share the product evaluator. This is
+  a consistency test. The numerical support predictor does not
+  share that evaluator.
+
+Across both lists the run passed 4,230 constant tests, 2,350
+unary openings and 4,230 root contractions. The largest DAG
+had 166,973 nodes. The per-letter cap is 400,000 nodes, and
+the contraction proof depth is capped at 16. Exceeding either
+raises an error. A preliminary wider sweep with i≤4, j≤3
+hit the DAG cap at y (x (x (x y))). That run is inconclusive.
+
+**Divergent controls.** Put T=(P P) P. A root step gives
+P A(P,P). This is an affirmative comparison, included in the
+contraction tests. The body A(P,P) starts with T, so iterating
+at the retained occurrence gives an infinite reduction. T T
+also admits one. Both variables occur. By the nonerasing
+argument in [C049](../../research/claims/C049.md) there is no
+βη normal form. The value of T is σF₁ and that of T T is
+rigid, so this second comparison is negative. All 470 instances
+showed this sort conflict. The argument applies to every
+letter in the displayed family.
+
+## Large coordinates
+
+[Position output](../../results/sole-uniform-positions.json).
+Use the eleven controls at both z choices and m=3. Set the
+bounds as in the proof. Check the active F and E rules, both
+possible positive successors through b and the first
+coordinate crossing at a. Independently search for the
+literal string of observations of a run of index H−c, taking
+H=s,b,b+19 and r=a,a−L. Use the first 2r+3 groups in the
+sequence of K(r,H). Compare all positions to the formula and
+test five wrong second coordinates over three groups each.
+The script uses the numerical observation formula tested
+against actual products on small inputs above.
+
+All 19,976 active F and E cases, 4,816,008 other positive
+pairs, 636 stops, 1,176 aligned starts and 5,880 mismatches
+passed. Two earlier assertions were too strong.
+
+1. For H>s, u>0 can still put H−u at or above s. With the
+   high coordinate first the smaller coordinate a−u−1 is
+   disallowed until u>H−s. The proof only excludes u=0.
+2. At z=y, K(384,95) and K(384,1) agreed for the first
+   two groups of the latter in one control. Its following
+   F group matters. The third group distinguishes them, in
+   agreement with the alignment argument.
+
+[Lean scope and audit](../../reviews/sole-uniform-lean.md) and
+[independent reading](../../reviews/sole-uniform.md) distinguish
+the numerical theorem from the concrete decision proof. The
+[unrestricted question](../../research/questions/Q005.md)
+is open.
