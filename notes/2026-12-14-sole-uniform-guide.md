@@ -205,6 +205,18 @@ large observation. [Lean](SoleUniformThird.lean)
 checks the implication on classes.
 See [review](../reviews/sole-uniform-third.md).
 
+**Every length with a literal final y.**
+[The two-slot case](2026-12-14-sole-uniform-duo.md)
+completes the decision for
+P x y=x (y V₁ … V_{d−1} y).
+Even positive stacks can give
+infinite right walks. An index
+can be recovered far along such
+a walk. [Lean](SoleUniformDuo.lean)
+checks the numerical bound under
+transition and reading hypotheses.
+See [review](../reviews/sole-uniform-duo.md).
+
 ## Which cases need a new argument?
 
 On the main revision the [two-bound theorem](../research/claims/C142.md)

@@ -1833,3 +1833,66 @@ a fallback left walk of up to
 is UNKNOWN. The small samples
 test the formulas below the
 theorem's sufficient bounds.
+
+## Two slots and positive orbits
+
+From the repository root run
+
+```sh
+python3 experiments/sole_uniform/duo.py
+python3 experiments/sole_uniform/duo_paths.py
+```
+
+[Probes](duo.py) · [output](../../results/sole-uniform-duo.json)
+· [address search](duo_paths.py) · [replay](../../results/sole-uniform-duo-paths.json)
+· [proof](../../notes/2026-12-14-sole-uniform-duo.md)
+· [review](../../reviews/sole-uniform-duo.md).
+
+Use both orders of the halves of
+special(e,e,e,e), e=1,2,3, with
+the wrappers in cases(), deleting
+duplicates. Use V followed by y.
+For i=11,18 compare the delayed
+names of second_run with the
+whole products of spaced. There
+is no random seed.
+
+* Read n_i from the two mixed
+  assignments by all cheapest
+  placements, fixing the first
+  cheapest y path for a hidden x.
+  Use the block i of H_{i+13}(n₀)
+  for x. Branch after F at both
+  positions to depth eight through
+  the computed left cost. Count
+  hits of n₁ separately. Check
+  the positive orbit after each
+  of the first eleven rights.
+* At first argument n_i, σ^i z
+  or σ^i J(z,σ^{i+1} z) test
+  the six stack ends of indices
+  0,1,2,i−1,i,i+1 against each
+  other. Compare each also with
+  its only possible rigid match,
+  the right child substituted
+  for the end. z is inert.
+  The first script uses the whole
+  products and terminal.compare
+  with 1,000 pairs and a left
+  walk through 160. Missing
+  witnesses count as UNKNOWN.
+* The second script searches on
+  delayed names, using right orbits
+  then paths towards the first x,
+  with a fallback of 8,000 pairs
+  and 180 left choices per walk.
+  Replay every witness on whole
+  products. Require the **first**
+  difference in observed sort
+  or count at the same address.
+  Hash the newline-terminated
+  L,F words in loop order.
+  UNKNOWN would still be
+  inconclusive. All checks are
+  bounded and use indices below
+  the sufficient thresholds.
