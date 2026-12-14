@@ -419,3 +419,58 @@ missing full DAGs. Initially that summary required a
 source attaining the zero floor too. At V₂=y y, m=31
 only Z₃₀ occurred. The recorded test requires attainment
 only at positive rise, as in the proof.
+
+## Both kinds of square
+
+Run `python3 experiments/sole_uniform/both.py`. See the
+[ordinary proof](../../notes/2026-12-14-sole-uniform-both.md)
+and [output](../../results/sole-uniform-both.json).
+For every tree v of two through five leaves with x x
+take v alone and after x. Add twelve lists designed
+to test the two rows, and two more lists with nested
+squares. Remove duplicates. There is no random seed.
+
+* Use a DAG evaluator with an explicit last-layer
+  name. Test ordinary substitution against nine root
+  contractions to proof depth 192. Check K(i,j) at
+  i=1,2,3, j=0,1,2, including traces, both F runs,
+  supports and small extra off-diagonal literals.
+  Search for selected paths through syntax as in
+  the previous section. This counts one edge to a
+  U parameter. The d actual left choices are tested
+  separately on unary and mixed roots. Check U,Q
+  at 0 through 3, S,Z at 1 through 3 on K(41,43)
+  and both mixed orders at positive stack indices
+  through 3 and prefix counts 0 through 3.
+* Separately use the high-index summary with
+  H=8(h+d+3), n=H+2h+10. At U_n and Z_{n−1}
+  compare the maximum labels predicted by each
+  numerical record to the computed support,
+  requiring the correct parameter for all high
+  occurrences. Check both mixed orders with n
+  prefixes at stacks 1,2,3. This evaluation uses
+  the support property of the two-nonstack product.
+  The recursion limit is 5,000, the DAG cap 400,000.
+* Test the two complete exits for the all-ones
+  example in §6 directly at i=2,3 for E and F, and
+  both unary exits with index ≥2 for each tied
+  letter. These are checks of the obstruction to
+  either intermediate rectangle. No negative
+  decision is inferred at a tie.
+
+The 366 letters include all orders and five positive
+ties. All 3,294 root comparisons, 3,294 K and 5,124
+unary openings, 8,784 mixed products and 732 high
+openings passed. There were 300 direct self-requests
+and 292 K openings with extra small off-diagonal
+literals. Peak DAG size was 14,470.
+
+The old check excluding every extra off-diagonal
+literal failed at K(2,1) for V₂=(x x) x. The review
+also supplied a small weight increase at
+V₂=(x x) (x (x x)), now tested explicitly. An
+initial high-index test required **only** the maxima
+of individual records. At V₂=(x y) (x x) and n=70
+the opening of U₇₀ also had U₆₉ and other lower U.
+The final test checks both attainment and the bound.
+It saw additional lower high U in 20 tests.

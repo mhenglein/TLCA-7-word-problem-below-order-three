@@ -143,7 +143,14 @@ allowing every V after the first either to avoid x x
 or to be an entire pure right comb of x. See the
 [review](../reviews/sole-uniform-nested.md) and the
 [shortest-path lemma](2026-12-14-sole-uniform-shortest.md).
-The next difficulty is (x x) y, since at the last
-layer of a left stack acting on a nonstack the same
-product may be needed again. Other one-letter bodies
-remain outside even the y-headed family.
+
+[Delaying the last layer](2026-12-14-sole-uniform-both.md)
+also admits (x x) y and all other trees after the first
+x, with a numerical exception at a new simultaneous
+positive tie. Its test uses only the small-minimum
+positive records and the zero column. The
+[review](../reviews/sole-uniform-both.md) covers the
+shift from stacks to unary parameters and the longer
+path in the [finite comparison](2026-12-14-sole-uniform-spines.md).
+Other first arguments with repeated variables and
+bodies outside this y-headed family remain to be treated.
