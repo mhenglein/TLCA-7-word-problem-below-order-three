@@ -152,5 +152,11 @@ positive records and the zero column. The
 [review](../reviews/sole-uniform-both.md) covers the
 shift from stacks to unary parameters and the longer
 path in the [finite comparison](2026-12-14-sole-uniform-spines.md).
+At that new tie
+[direct jumps](2026-12-14-sole-uniform-direct.md)
+with [arbitrary final argument](2026-12-14-sole-uniform-direct-last.md)
+suffice when both F maxima occur as whole arguments
+at slots e≥3 and f≥4 respectively. See the
+[review](../reviews/sole-uniform-direct.md).
 Other first arguments with repeated variables and
 bodies outside this y-headed family remain to be treated.

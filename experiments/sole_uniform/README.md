@@ -474,3 +474,44 @@ of individual records. At V₂=(x y) (x x) and n=70
 the opening of U₇₀ also had U₆₉ and other lower U.
 The final test checks both attainment and the bound.
 It saw additional lower high U in 20 tests.
+
+## Simultaneous direct jumps
+
+Run `python3 experiments/sole_uniform/direct.py`. See
+[the proof](../../notes/2026-12-14-sole-uniform-direct.md)
+and [output](../../results/sole-uniform-direct.json).
+Test six tuples (C,A₀,R,G) from `cases`, all satisfying
+the positive tie. Use each list of four records from
+`both.jumps` in all orders satisfying e≥3, f≥4. Also
+use the original list with x inserted first, x added
+last, and x x added last.
+
+* At i=4,5 and j=i+R−C evaluate both ground walks and
+  both unary walks to their chosen targets. Verify the
+  exact last stack observation of the initial F run,
+  the two high unary observations with their offsets
+  and the left lengths to the rigid parameter K(41,43).
+  Compare the lengths of the children through actual
+  openings. At short positions also project the
+  remaining jump from U on the same parameter.
+* At i=15,28,50 check every proposed position of a
+  match on the two ground paths by the arithmetic of
+  the compulsory zeros in long runs. This second part
+  checks offsets without expanding those large DAGs.
+
+For [the last-argument extension](../../notes/2026-12-14-sole-uniform-direct-last.md)
+also take the tuple (3,1,1,−1) with V_d=y and
+insert V₂=y, y y, x x in turn. In each case verify
+that the high right child agrees exactly in the
+length-d comparison and check the later positions
+forcing a right return. All six such tests passed.
+
+The 66 original and three additional letters passed
+276 ground and 276 unary walks, 2,926 right length
+checks and 32,148 ground offset checks. There were 24 shorter positions where the
+remaining path from U reached the same target. Thus
+the argument using parameter equality in §4 is
+material. Peak DAG size was 38,392 out of 400,000.
+The direct walk tests use small indices. They check
+formulas for the large-index proof and do not test
+separation at arbitrary parameters or proof ceilings.

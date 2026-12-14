@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "E_offsets": 522,
+    "F_offsets": 31626,
+    "equal_lengths": 138,
+    "ground_paths": 276,
+    "last_letters": 3,
+    "letters": 66,
+    "longer_lengths": 2445,
+    "peak_DAG": 38392,
+    "possible_second_alignment": 198,
+    "right_lengths": 2926,
+    "right_returns": 6,
+    "same_target_at_shorter_length": 24,
+    "shorter_lengths": 450,
+    "unary_paths": 276
+  },
+  "python": "3.12.4",
+  "sources": {
+    "both.py": "06f9b3ffe5cf2ed9b9b5e7f165f1fe5b6bceda91f3391f7085dc40e8b619bb92",
+    "check.py": "651275064c3e96832b029b032879ea29a7056d797080bcdfccb61a624af24c8b",
+    "diagonal.py": "c7e2e1ea4c85df6c8f929c403ec9b307eae97bb3123912ca0c35f022fd4ad021",
+    "direct.py": "ba9d681e707649d0e3d10d43231844e4627e53d57851ca82bb9cf7b8c00e6746",
+    "local.py": "6d7611bf3c518824c81fdac04022f7fb47e704a16503ce9ee7b09ad33749c001",
+    "nested.py": "99cd4eae5828e1bb59c2fafae4cfe83c06cfbe8484cd3a22f5f16d63d826aff0"
+  }
+}
