@@ -1,6 +1,6 @@
 # A simpler call rule allows squares on both sides
 
-13 December 2026 · [A205](../research/approaches/A205.md) · ordinary argument for review
+13 December 2026 · [A205](../research/approaches/A205.md) · ordinary proof · [reading](../reviews/all-squares.md)
 
 **Theorem.** With C(I)=(x x) I and N(I,J)=(y C(I)) J, choose W rooted at N in the single grammar
 
@@ -48,7 +48,7 @@ The state on the right has rank n+1 and has no predecessor by the preceding proo
 
 Thus the literal split against a saturated operator is still forced. This replaces the second use of the no-double hypothesis.
 
-For a node with operator h (R q), that operator itself cannot equal D(z). Its rank is n+1 and its fixed last rank 2 differs from n or n+1 at the split of D(z). For D(h) the [previous argument](2026-12-13-sole-mixed-leaf.md#splitting-the-generated-states) uses only the bound on the last rank of h. Both arguments survive when h is a double.
+For a node with operator h (R q), that operator itself cannot equal D(z). Its rank is n+1. For saturated z the split would compare R q of rank 2 with z of rank n. For partial z=S(c), the right side must fire and the comparison would be with B(c,z) of rank n+1. For D(h) the [previous argument](2026-12-13-sole-mixed-leaf.md#splitting-the-generated-states) uses only the bound on the last rank of h. Both arguments survive when h is a double.
 
 At a starting state the new form D(t) D(R) against a partial operator S(z) would need D(R)≡B(z,u), with r(z)=p. Rank requires u=R, giving R R≡R T_W(z,R), impossible by the call rule. Split D(t) D(R) literally. The return D(R) is ordinary. Other starting states and nodes evaluated at (t,R) use the prior splits, now with the call rule available for every I.
 
@@ -63,9 +63,9 @@ For any u of rank p+2 we also have e≢T_W(z,u) for non-bare z. Indeed e must fi
 * When b=P the latter has last rank 1.
 * When b belongs to Eₚ the split would require B(t,v)≡D(b). For v=P the classes differ. For v=R the ranks are 2 and p+3. For v in Eₚ the saturated operators force b≡T_W(t,v), just excluded.
 
-**Second exclusion.** Suppose I=y y and r(z)=p. We must exclude I(a,b)≡B(z,u). A bare b gives rank 1, impossible. For b in Eₚ we need D(b)≡B(z,u), hence r(u)=p+2. A saturated u would give b≡T_W(z,u), excluded above. If u is partial, it must fire, giving final rank p+3 against p+2.
+**Second exclusion.** Suppose I=y y and r(z)=p. We must exclude I(a,b)≡B(z,u). A bare b gives rank 1, impossible. For b in Eₚ we need D(b)≡B(z,u), hence r(u)=p+2. A saturated u would give b≡T_W(z,u), excluded above. If u=S(c), this partial operator must fire against the saturated b. The new last child B(c,T_W(z,u)) has rank p+3 against the final b of rank p+2.
 
-**Third exclusion.** With T=T_{y y}(a,b), an opponent S(z) u of T would fire and violate the second exclusion. For D(T) it would force r(z)=p+1 and T≡B(z,u), so r(u)=p+1. As before, a partial u would fire, contradicting the second exclusion at rank p. For saturated u a last rank of p+3 on the right excludes b=P. In the remaining equal-rank case we would have
+**Third exclusion.** With T=T_{y y}(a,b), an opponent S(z) u of T would fire and violate the second exclusion. For D(T) it would force r(z)=p+1 and T≡B(z,u), so r(u)=p+1. As before, a partial u would fire, contradicting the second exclusion at rank p. For saturated u, a bare b=P leaves R of rank 1 against p+3. If b belongs to Eₚ then D(b) has rank p+3. The split at equal last ranks would require
 
     D(b) ≡ T_W(z,u).
 

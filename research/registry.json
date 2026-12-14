@@ -4381,7 +4381,7 @@
       "status": "open",
       "path": "research/questions/Q005.md",
       "owner": "Codex TLCA-7-sole",
-      "next_step": "Allow partial leaf values in the branching comparison or find a fixed-letter reduction.",
+      "next_step": "Decide the image test in C113 or find a fixed-letter reduction. The partial P (P P) is a concrete test.",
       "depends_on": [
         "C005",
         "C019",
@@ -4418,7 +4418,12 @@
         "research/claims/C105.md",
         "research/claims/C106.md",
         "research/claims/C107.md",
-        "research/claims/C108.md"
+        "research/claims/C108.md",
+        "research/claims/C109.md",
+        "research/claims/C110.md",
+        "research/claims/C111.md",
+        "research/claims/C112.md",
+        "research/claims/C113.md"
       ],
       "reviews": []
     },
@@ -6399,7 +6404,7 @@
       "status": "established",
       "path": "research/claims/C107.md",
       "owner": "Codex TLCA-7-bare-mark",
-      "next_step": "Allow partial leaf values together with nested bare sites.",
+      "next_step": "See C109 and C110 for partial values at nested bare sites in one grammar.",
       "depends_on": [
         "A198",
         "A199",
@@ -6420,7 +6425,7 @@
       "status": "completed",
       "path": "research/approaches/A200.md",
       "owner": "Codex TLCA-7-nested-bare",
-      "next_step": "Allow a partial value at a leaf of the branching grammar.",
+      "next_step": "See A202 and A205 for the square leaf.",
       "depends_on": [
         "C088",
         "C104",
@@ -6454,7 +6459,7 @@
       "status": "established",
       "path": "research/claims/C108.md",
       "owner": "Codex TLCA-7-nested-bare",
-      "next_step": "Test a partial right child in a mixed tree.",
+      "next_step": "See C109 for a right square and C110 for squares on both sides.",
       "depends_on": [
         "A200",
         "A201",
@@ -6468,6 +6473,387 @@
       ],
       "reviews": [
         "reviews/nested-bare.md"
+      ]
+    },
+    {
+      "id": "A202",
+      "title": "Compare generated calls when the ordinary state cannot advance",
+      "status": "completed",
+      "path": "research/approaches/A202.md",
+      "owner": "Codex TLCA-7-mixed-leaf",
+      "next_step": "See A205 for removing the restriction on left children.",
+      "depends_on": [
+        "C088",
+        "C104",
+        "C105",
+        "C108"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-mixed-leaf.md"
+      ],
+      "reviews": [
+        "reviews/mixed-leaf.md"
+      ]
+    },
+    {
+      "id": "A203",
+      "title": "Check the special call and all right-square comparisons",
+      "status": "completed",
+      "path": "research/approaches/A203.md",
+      "owner": "Codex TLCA-7-mixed-leaf-reader",
+      "next_step": "Keep original and fired pairs distinct when both operators move.",
+      "depends_on": [
+        "A202"
+      ],
+      "evidence": [
+        "reviews/mixed-leaf.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A204",
+      "title": "Combine the comparisons with the checked theorem and reading copy",
+      "status": "completed",
+      "path": "research/approaches/A204.md",
+      "owner": "Codex TLCA-7-call-right-release",
+      "next_step": "Issue 316 records the revision, CI, handoff and public checks.",
+      "depends_on": [
+        "A197",
+        "A202",
+        "A203",
+        "A205",
+        "A206",
+        "A207",
+        "A208",
+        "A209",
+        "A210",
+        "A211",
+        "A212",
+        "A213",
+        "A214",
+        "A215"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-mixed-leaf.md",
+        "notes/2026-12-13-sole-all-squares.md",
+        "results/origin-check.json",
+        "output/pdf/origin.pdf"
+      ],
+      "reviews": [
+        "reviews/mixed-leaf.md",
+        "reviews/all-squares.md",
+        "reviews/sole-origin.md",
+        "reviews/origin-paper.md",
+        "reviews/origin-publication.md",
+        "reviews/sole-factors.md",
+        "reviews/sole-image.md"
+      ]
+    },
+    {
+      "id": "C109",
+      "title": "Allow a right square in the branching comparison",
+      "status": "established",
+      "path": "research/claims/C109.md",
+      "owner": "Codex TLCA-7-mixed-leaf",
+      "next_step": "See C110 for arbitrary squares in this grammar.",
+      "depends_on": [
+        "A202",
+        "A203",
+        "C088",
+        "C104",
+        "C105",
+        "C108"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-mixed-leaf.md",
+        "research/approaches/A202.md"
+      ],
+      "reviews": [
+        "reviews/mixed-leaf.md"
+      ]
+    },
+    {
+      "id": "A205",
+      "title": "Allow squares on both sides by removing the ban on doubles",
+      "status": "completed",
+      "path": "research/approaches/A205.md",
+      "owner": "Codex TLCA-7-all-squares",
+      "next_step": "Try the higher partial value P (P P).",
+      "depends_on": [
+        "C109"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-all-squares.md"
+      ],
+      "reviews": [
+        "reviews/all-squares.md"
+      ]
+    },
+    {
+      "id": "A206",
+      "title": "Check the square extension without assuming that states avoid doubles",
+      "status": "completed",
+      "path": "research/approaches/A206.md",
+      "owner": "Codex TLCA-7-all-squares-reader",
+      "next_step": "Keep the two equal-rank exceptions explicit.",
+      "depends_on": [
+        "A205"
+      ],
+      "evidence": [
+        "reviews/all-squares.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C110",
+      "title": "Permit a square in either branch at every depth",
+      "status": "established",
+      "path": "research/claims/C110.md",
+      "owner": "Codex TLCA-7-all-squares",
+      "next_step": "Test y (y y) as a leaf in the branching case.",
+      "depends_on": [
+        "A205",
+        "A206",
+        "C109"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-all-squares.md",
+        "research/approaches/A205.md"
+      ],
+      "reviews": [
+        "reviews/all-squares.md"
+      ]
+    },
+    {
+      "id": "A207",
+      "title": "Force the original opposing state in a costed call comparison",
+      "status": "completed",
+      "path": "research/approaches/A207.md",
+      "owner": "Codex TLCA-7-sole-origin",
+      "next_step": "Explore when a predecessor can be recognized effectively.",
+      "depends_on": [
+        "C088",
+        "C104",
+        "C109",
+        "C110"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SoleOrigin.lean"
+      ],
+      "reviews": [
+        "reviews/sole-origin.md"
+      ]
+    },
+    {
+      "id": "A208",
+      "title": "Read the no-predecessor condition and the Lean proof against the question",
+      "status": "completed",
+      "path": "research/approaches/A208.md",
+      "owner": "Codex TLCA-7-sole-origin-reader",
+      "next_step": "Keep initiality separate from decidable sufficient conditions.",
+      "depends_on": [
+        "A207"
+      ],
+      "evidence": [
+        "reviews/sole-origin.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "A209",
+      "title": "Audit and replay the call criterion with the earlier results",
+      "status": "completed",
+      "path": "research/approaches/A209.md",
+      "owner": "Codex TLCA-7-origin-integrate",
+      "next_step": "Keep future proof inputs pinned to a fresh replay.",
+      "depends_on": [
+        "A192",
+        "A207",
+        "A208"
+      ],
+      "evidence": [
+        "formal/AxiomAudit.lean",
+        "formal/audit.json",
+        "formal/FrontierResearch/SoleOrigin.lean",
+        "results/origin-check.json"
+      ],
+      "reviews": [
+        "reviews/sole-origin.md"
+      ]
+    },
+    {
+      "id": "A210",
+      "title": "Isolate the conditional call comparison from its applications",
+      "status": "completed",
+      "path": "research/approaches/A210.md",
+      "owner": "Codex TLCA-7-origin-paper",
+      "next_step": "Keep the source and PDF together if the scope changes.",
+      "depends_on": [
+        "A207"
+      ],
+      "evidence": [
+        "paper/origin.tex",
+        "output/pdf/origin.pdf"
+      ],
+      "reviews": [
+        "reviews/origin-paper.md",
+        "reviews/origin-publication.md"
+      ]
+    },
+    {
+      "id": "A211",
+      "title": "Reconstruct the one-sided call theorem before reading any Lean",
+      "status": "completed",
+      "path": "research/approaches/A211.md",
+      "owner": "Codex TLCA-7-origin-paper-reader",
+      "next_step": "Retain the converse and the counterexample when extending the criterion.",
+      "depends_on": [
+        "A210"
+      ],
+      "evidence": [
+        "reviews/origin-paper.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C111",
+      "title": "Compare a call with the original opposing argument",
+      "status": "established",
+      "path": "research/claims/C111.md",
+      "owner": "Codex TLCA-7-sole-origin",
+      "next_step": "Find larger effectively recognizable classes of initial states.",
+      "depends_on": [
+        "A207",
+        "A208",
+        "A209",
+        "A210",
+        "A211",
+        "C088",
+        "C104"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SoleOrigin.lean",
+        "results/origin-check.json",
+        "paper/origin.tex",
+        "output/pdf/origin.pdf"
+      ],
+      "reviews": [
+        "reviews/sole-origin.md",
+        "reviews/origin-paper.md"
+      ]
+    },
+    {
+      "id": "A212",
+      "title": "Recover the operator from a product and a single rank",
+      "status": "completed",
+      "path": "research/approaches/A212.md",
+      "owner": "Codex TLCA-7-sole-factors",
+      "next_step": "Can recovery also control the comparisons inside the final argument?",
+      "depends_on": [
+        "C086",
+        "C088",
+        "C091",
+        "C111"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-factors.md"
+      ],
+      "reviews": [
+        "reviews/sole-factors.md"
+      ]
+    },
+    {
+      "id": "A213",
+      "title": "Challenge recovery of a left factor and the test for initiality",
+      "status": "completed",
+      "path": "research/approaches/A213.md",
+      "owner": "Codex TLCA-7-sole-factors-reader",
+      "next_step": "Keep the bare alternative for depth above one.",
+      "depends_on": [
+        "A212"
+      ],
+      "evidence": [
+        "reviews/sole-factors.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C112",
+      "title": "Recover a shorter representative of a left factor",
+      "status": "established",
+      "path": "research/claims/C112.md",
+      "owner": "Codex TLCA-7-sole-factors",
+      "next_step": "Find a decreasing measure for the remaining single equation.",
+      "depends_on": [
+        "A212",
+        "A213",
+        "C086",
+        "C088",
+        "C091",
+        "C111"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-factors.md",
+        "research/approaches/A212.md"
+      ],
+      "reviews": [
+        "reviews/sole-factors.md"
+      ]
+    },
+    {
+      "id": "A214",
+      "title": "Reduce the full comparison for y G to membership in one family of images",
+      "status": "completed",
+      "path": "research/approaches/A214.md",
+      "owner": "Codex TLCA-7-sole-image",
+      "next_step": "Handle cycles in the image predicate without assuming proof descent.",
+      "depends_on": [
+        "C086",
+        "C088",
+        "C112"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-image.md"
+      ],
+      "reviews": [
+        "reviews/sole-image.md"
+      ]
+    },
+    {
+      "id": "A215",
+      "title": "Check the two reductions for arbitrary y G and their circular composition",
+      "status": "completed",
+      "path": "research/approaches/A215.md",
+      "owner": "Codex TLCA-7-sole-image-reader",
+      "next_step": "Retain the strict state-height argument even for false queries.",
+      "depends_on": [
+        "A214"
+      ],
+      "evidence": [
+        "reviews/sole-image.md"
+      ],
+      "reviews": []
+    },
+    {
+      "id": "C113",
+      "title": "Reduce all y G comparisons to recognition of updates",
+      "status": "established",
+      "path": "research/claims/C113.md",
+      "owner": "Codex TLCA-7-sole-image",
+      "next_step": "Control the reverse reduction for varying a or find an undecidable image predicate.",
+      "depends_on": [
+        "A214",
+        "A215",
+        "C086",
+        "C088",
+        "C112"
+      ],
+      "evidence": [
+        "notes/2026-12-13-sole-image.md",
+        "research/approaches/A214.md"
+      ],
+      "reviews": [
+        "reviews/sole-image.md"
       ]
     }
   ]

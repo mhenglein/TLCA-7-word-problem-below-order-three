@@ -804,11 +804,67 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A200: Follow the other tree through arbitrary branching at a bare input](../research/approaches/A200.md) (completed)
   - Owner: Codex TLCA-7-nested-bare
-  - Next: Allow a partial value at a leaf of the branching grammar.
+  - Next: See A202 and A205 for the square leaf.
 
 - [A201: Check both branches, the three exclusions and proof descent](../research/approaches/A201.md) (completed)
   - Owner: Codex TLCA-7-nested-bare-reader
   - Next: Preserve the induction on the number of successive last arguments.
+
+- [A202: Compare generated calls when the ordinary state cannot advance](../research/approaches/A202.md) (completed)
+  - Owner: Codex TLCA-7-mixed-leaf
+  - Next: See A205 for removing the restriction on left children.
+
+- [A203: Check the special call and all right-square comparisons](../research/approaches/A203.md) (completed)
+  - Owner: Codex TLCA-7-mixed-leaf-reader
+  - Next: Keep original and fired pairs distinct when both operators move.
+
+- [A204: Combine the comparisons with the checked theorem and reading copy](../research/approaches/A204.md) (completed)
+  - Owner: Codex TLCA-7-call-right-release
+  - Next: Issue 316 records the revision, CI, handoff and public checks.
+
+- [A205: Allow squares on both sides by removing the ban on doubles](../research/approaches/A205.md) (completed)
+  - Owner: Codex TLCA-7-all-squares
+  - Next: Try the higher partial value P (P P).
+
+- [A206: Check the square extension without assuming that states avoid doubles](../research/approaches/A206.md) (completed)
+  - Owner: Codex TLCA-7-all-squares-reader
+  - Next: Keep the two equal-rank exceptions explicit.
+
+- [A207: Force the original opposing state in a costed call comparison](../research/approaches/A207.md) (completed)
+  - Owner: Codex TLCA-7-sole-origin
+  - Next: Explore when a predecessor can be recognized effectively.
+
+- [A208: Read the no-predecessor condition and the Lean proof against the question](../research/approaches/A208.md) (completed)
+  - Owner: Codex TLCA-7-sole-origin-reader
+  - Next: Keep initiality separate from decidable sufficient conditions.
+
+- [A209: Audit and replay the call criterion with the earlier results](../research/approaches/A209.md) (completed)
+  - Owner: Codex TLCA-7-origin-integrate
+  - Next: Keep future proof inputs pinned to a fresh replay.
+
+- [A210: Isolate the conditional call comparison from its applications](../research/approaches/A210.md) (completed)
+  - Owner: Codex TLCA-7-origin-paper
+  - Next: Keep the source and PDF together if the scope changes.
+
+- [A211: Reconstruct the one-sided call theorem before reading any Lean](../research/approaches/A211.md) (completed)
+  - Owner: Codex TLCA-7-origin-paper-reader
+  - Next: Retain the converse and the counterexample when extending the criterion.
+
+- [A212: Recover the operator from a product and a single rank](../research/approaches/A212.md) (completed)
+  - Owner: Codex TLCA-7-sole-factors
+  - Next: Can recovery also control the comparisons inside the final argument?
+
+- [A213: Challenge recovery of a left factor and the test for initiality](../research/approaches/A213.md) (completed)
+  - Owner: Codex TLCA-7-sole-factors-reader
+  - Next: Keep the bare alternative for depth above one.
+
+- [A214: Reduce the full comparison for y G to membership in one family of images](../research/approaches/A214.md) (completed)
+  - Owner: Codex TLCA-7-sole-image
+  - Next: Handle cycles in the image predicate without assuming proof descent.
+
+- [A215: Check the two reductions for arbitrary y G and their circular composition](../research/approaches/A215.md) (completed)
+  - Owner: Codex TLCA-7-sole-image-reader
+  - Next: Retain the strict state-height argument even for false queries.
 
 ## Claims
 
@@ -1238,11 +1294,31 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C107: Restrict the second test to bare final arguments](../research/claims/C107.md) (established)
   - Owner: Codex TLCA-7-bare-mark
-  - Next: Allow partial leaf values together with nested bare sites.
+  - Next: See C109 and C110 for partial values at nested bare sites in one grammar.
 
 - [C108: Decide arbitrary branching of the form (y C(U)) V](../research/claims/C108.md) (established)
   - Owner: Codex TLCA-7-nested-bare
-  - Next: Test a partial right child in a mixed tree.
+  - Next: See C109 for a right square and C110 for squares on both sides.
+
+- [C109: Allow a right square in the branching comparison](../research/claims/C109.md) (established)
+  - Owner: Codex TLCA-7-mixed-leaf
+  - Next: See C110 for arbitrary squares in this grammar.
+
+- [C110: Permit a square in either branch at every depth](../research/claims/C110.md) (established)
+  - Owner: Codex TLCA-7-all-squares
+  - Next: Test y (y y) as a leaf in the branching case.
+
+- [C111: Compare a call with the original opposing argument](../research/claims/C111.md) (established)
+  - Owner: Codex TLCA-7-sole-origin
+  - Next: Find larger effectively recognizable classes of initial states.
+
+- [C112: Recover a shorter representative of a left factor](../research/claims/C112.md) (established)
+  - Owner: Codex TLCA-7-sole-factors
+  - Next: Find a decreasing measure for the remaining single equation.
+
+- [C113: Reduce all y G comparisons to recognition of updates](../research/claims/C113.md) (established)
+  - Owner: Codex TLCA-7-sole-image
+  - Next: Control the reverse reduction for varying a or find an undecidable image predicate.
 
 ## Experiments
 
@@ -1310,4 +1386,4 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [Q005: Does one fixed binary letter suffice?](../research/questions/Q005.md) (open)
   - Owner: Codex TLCA-7-sole
-  - Next: Allow partial leaf values in the branching comparison or find a fixed-letter reduction.
+  - Next: Decide the image test in C113 or find a fixed-letter reduction. The partial P (P P) is a concrete test.

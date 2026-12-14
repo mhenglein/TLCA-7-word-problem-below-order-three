@@ -1,6 +1,6 @@
 # Recovering a left factor from a word and a rank
 
-13 December 2026 · [A212](../research/approaches/A212.md) · ordinary proof for review
+13 December 2026 · [A212](../research/approaches/A212.md) · ordinary proof · [independent reading](../reviews/sole-factors.md)
 
 Fix a letter P x y=(x x) B(x,y). The leftmost leaf of B is y at depth d≥1. There is no restriction on the right subtrees of this spine. All words are finite application trees over P alone. Write ≡ for full untyped βη conversion. Define
 
@@ -16,7 +16,7 @@ In particular, for B=y G and any saturated s there is just **one equality test**
 
 ## What is visible at a product
 
-Take height zero at P and one plus the maximum child height at an application. Take rank r(P)=0, r(f v)=1+r(f) when f≠P and r(P v)=1+r(v). Rank is at most height. The bare P, a partial S(a) and a saturated application with a non-bare operator are disjoint classes under conversion. Rank is invariant. For any two products whose operators are saturated, equality is equivalent to equality of the respective operators and arguments. The [first-split proof](2026-12-13-sole-cancel.md#first-splits) uses the full conversion calculus. We use no inference from a weak normal form.
+Take height zero at P and one plus the maximum child height at an application. Take rank r(P)=0, r(f v)=1+r(f) when f≠P and r(P v)=1+r(v). Rank is at most height. Call P bare, S(a)=P a partial, and k u with k≠P saturated. A **saturated operator** h is itself of the form k u with k≠P. This implies r(h)≥2. Neither positive rank nor rank at least two suffices for saturation. For example R=P P and P R are partial of ranks one and two. These three syntactic classes are disjoint under conversion. Rank is invariant. For any two products whose operators are saturated, equality is equivalent to equality of the respective operators and arguments. The [first-split proof](2026-12-13-sole-cancel.md#first-splits) uses the full conversion calculus. We use no inference from a weak normal form.
 
 Whenever r(v)>0, r(B(a,v))=r(v)+d by following the left spine. For v=P the body is an application, so in all cases
 
@@ -29,7 +29,7 @@ For saturated t=k u of rank n+1≥3 construct a pair (h,b) as follows.
 * When k is saturated, take (k,u).
 * When k=S(a), take (D(a),B(a,u)). Here r(a)=n−1≥1, so D(a) is saturated.
 
-In either case t≡h b, h is saturated of rank n, and h has the height of k, strictly below that of t. In the second case the equality follows by one step. The pair is unique up to conversion among presentations with saturated operator, by the product splitting fact. Only h and the rank of b have to be computed.
+In either case t≡h b, h is saturated of rank n, and h has the height of k, strictly below that of t. In the second case the equality follows by one step. For this rank at least three, the pair is unique up to conversion among presentations with a saturated operator, by the product splitting fact. No such assertion applies to a call R u, whose operator is partial. Only h and the rank of b have to be computed.
 
 ## The algorithm and its proof
 
