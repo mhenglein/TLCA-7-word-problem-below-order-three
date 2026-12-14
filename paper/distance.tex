@@ -271,30 +271,53 @@ Only these exceptions can leave the allowed set.
 An exception equals only itself among allowed terms.
 \end{lemma}
 \begin{proof}
-We check the two changes to the proof on pages 5--6
-of~\cite{powers}. Its alignment lemma records the right stack
-index or a star after each left choice. All nonleaf tails still
-give stars in every complete and short block. The new wrappings
-are confined to right arguments. The transition at the third
-position at zero still passes left to $K(i,i-1)$. Thus the same
-block lengths, shift exclusion and pairwise distinction apply,
-also for $M=1$ since $s\ge9$.
+Use the observations of~\cite[pp.~5--6]{powers}. At each
+left position record the index of the right stack, or $*$ for
+a nonstack. A run at offset $h$ begins after $h$ left choices.
+Each $A(n_t,v)$ with $v$ rigid contributes the block
+$W_t=c_d\cdots c_3\,t\,t$ with $c_i=t$ for $V_i=x$ and $*$
+otherwise. New wrappings still give nonstacks. At a constant
+$K(i,j)$ we read $W_0\cdots W_{i-2}$, then a short part of
+length $d-1$ for $j>0$ or $d-2$ at zero. The latter skips
+position three. Both end in a star. Thus the alignment lemma
+still applies. In any exceptional $E_r$, a run
+$W_0\cdots W_{q-2}$ for $q\ge8$ must start at a constant of
+first index at least $q$.
+
+At offset $d-1$ in $E_s$ we reach $F_s$ and no later first
+index exceeds $s$. Taking $q=s$ for the larger of two indices
+distinguishes the exceptions. Choose a maximum power at position
+$t$. After $h$ left choices, $1\le h\le d-t$, the run for $F_s$
+begins at offset $d-1-h$. This lies strictly inside the first
+short part of every $E_r$. Alignment excludes equality since $s\ge9$.
 \newpage
-At $E_s$ a maximum tail now gives
-$C_s^{p-1}(Q_s(K(s,s+M)))$. Take child choices to its literal
-constant, using $L$ at a unary name and removing prefixes. Every
-intermediate rigid subtree reaches that sole constant on the
-left. It has a coordinate above $b$. From $K(i,j)$ with $i>1$
-and $j>b$ descend to $K(i-1,j)$ by a maximum tail. All possible
-heads are $K(i-1,j)$ or $K(j,i-1)$. At $E_j$ jump again. All
-first indices on these later jumps exceed $b$. Thus the same long
-run excludes every exception after the first right choice.
-As in the cited proof, omit the rule of a fresh external constant
-on this walk and project a proposed equality to it. No other term reduces to the omitted atom, as every other
-opening has root $J$. On the allowed side reaching it requires
-opening an exception. At any positive address this contradicts
-avoidance. At the start pairwise distinction forces the same
-exception.
+After $d-t$ left choices take $R$. Only the selected argument
+\[
+                   C_s^{p-1}(Q_s(K(s,s+M)))
+\]
+remains. Its siblings can have other constants. Here every rigid
+subterm leads left to $K(s,s+M)$, the only literal constant, then
+to $K(s+M,s-1)$. Since $s+M>b$, this gives a run through
+$W_{b-1}$, impossible in any exception. For $M=1,d=3,p=1$ the
+right child $Q_b(K(b,b+1))$ already has the run through $W_{b-2}$
+at offset one, inside the short part of $E_b$.
+
+Walk to the displayed constant, using $L$ at unary names and
+stripping prefixes. From $K(i,j)$ with $i>1,j>b$ use a maximum
+tail to reach $K(i-1,j)$. Every intermediate rigid term leads left
+to this constant or $K(j,i-1)$. The former leads next to
+$K(j,i-2)$. At $E_j$ jump again. Its definition has only first
+indices $j>b$. Thus the same long run excludes exceptions along
+the walk, and prefixes differ in sort.
+
+Omit the rule of a later external target absent from a proposed
+finite proof of equality. Such targets exist since jumps add
+$M$. The parallel argument on page 4 still works without this rule.
+Project to the first visit to this target.
+Only the literal target can reduce to that atom, since other
+openings have root $J$. From an allowed term reaching it requires
+opening an exception. At a positive address this contradicts
+avoidance. At the start pairwise distinction forces $E_s$ itself.
 \end{proof}
 
 \section{Two choices of distance}
@@ -318,7 +341,7 @@ go to $K(s,s+M)$ then successively lower the first coordinate
 to one. Repeat until $s>b-M$. Every indicated occurrence is
 accessible, since $J$ exposes both children and each unary name
 exposes its parameter.
-
+\newpage
 \paragraph{Without inner powers, target any positive prefix.}
 Here the target is $\sigma v$ with $v$ nonstack. If all $p=1$
 we may use~\cite{powers}. Otherwise take a tail $\key p(x)$
@@ -327,7 +350,6 @@ definition gives $v=Q_0^{p-2}(Z_1(F_1))$. At position four or
 later this is a right argument. At position three the value is
 $J(F_1,A(F_1,v))$, whose right child starts at the rigid $v$.
 Thus we reach $Z_1(F_1)$.
-\newpage
 For $Z_1(r)$ put $a=\sigma r$ and $b'=A(a,n_0)$.
 Opening gives $J(r,A(r,b'))$. The first two products in $b'$
 give $\sigma a$ and
@@ -341,7 +363,9 @@ gives a path to a prefix even at $d=3$.
 \paragraph{Distance laws.}
 In both cases breadth-first search computes a finite distance
 $\dist$ on every nonstack. It is invariant under equality by
-projection and recognition of the target. A stack gets infinite
+projection and recognition of the target. Indeed, follow a shortest
+path on either side. Equality preserves each intermediate sort,
+each chosen child up to equality and arrival at the target. A stack gets infinite
 distance. At $J$ add one to the smaller child distance.
 
 Every $Q_j$ adds one to its parameter distance. The left child
@@ -395,22 +419,28 @@ the formal rules. Take the following frames, using a rigid hole $z$.
 $Z_k$ and one nonstack prefix,
 \item every $J$-rooted subcontext of their formal right sides.
 \end{itemize}
-Read a unary chain as individual frames until the hole or a
-$J$-rooted context, which itself takes one frame. A hole takes
-none. Each nontrivial frame $D$ adds a fixed positive weight
-to distance by the laws on page 7. Compute it by giving the
-hole weight zero and ignoring stack children. Each $J$-rooted
-context contains the hole on its left descent.
+Every rigid subcontext has $z$ on its left descent. Indeed no
+literal $K$ occurs. At $J$ follow its rigid operator, at $Q$ or
+$Z$ its rigid parameter. These proper subterms can end only at
+$z$. A nonstack subcontext is such a rigid term with zero or
+more prefixes. Induction using page 7 gives
+$\dist(D[v])=w(D)+\dist(v)$.
+Give the hole weight zero. Add one at a name or prefix, and one
+to the minimum nonstack child weight at $J$. All copies have the
+same distance. Thus each frame has positive weight.
 
 \paragraph{Moves.}
 With an empty list use the base. Its children and the children
 of allowed constant definitions are available in $S$. For a
 unary name with a frame rule, take its parameter as base and
-use the indicated child context. With a nonempty list inspect
-only the top. Pop a prefix or take the parameter by popping a
-name. Otherwise replace the top by the frames for the chosen
-child. A stack child ends the comparison. All replacements are
-valid over any tail of the required sort. A $J$ frame or name
+use the indicated child context. With a nonempty list pop a prefix or a matching name
+for its parameter. Otherwise take the chosen child of the $J$
+context or of the formal name rule. A stack ends the comparison.
+For any other child $D$ read off its prefixes and unary names,
+then one frame for a remaining $J$ context or none for $z$.
+Replacing the top by just this list leaves the suffix unchanged.
+Indeed decoding the suffix as $v$ gives $D[v]$ by induction on
+that chain. The same suffix supplies every copy of $z$. A $J$ frame or name
 expects a rigid input and a prefix takes any nonstack.
 
 Without inner powers only rigid values can have nonempty lists.
@@ -419,6 +449,10 @@ Stripping a prefix stays in $S$. With inner powers prefixes can
 be frames. A nonempty list cannot itself be a literal exception. In either
 case all nonterminal descriptions therefore
 have distance equal to the base distance plus the list weight.
+On a segment as on page 2, both original suffixes have strictly
+smaller distance than each visited side, including at return.
+The two sides agree in distance at each visit. The start and end
+need not have the same distance.
 \newpage
 \begin{proof}[Proof of Theorem~\ref{main}]
 After the cited special cases, use the rules on page 4 with
