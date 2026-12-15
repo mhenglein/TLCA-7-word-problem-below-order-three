@@ -1,0 +1,34 @@
+{
+  "counts": {
+    "auxiliary_middle_hits": 144,
+    "auxiliary_middle_letters": 6,
+    "bare_x": 192,
+    "complementary_choices": 792,
+    "context_paths": 3432,
+    "divergent_control_pairs": 312,
+    "free_head_ground": 6,
+    "free_head_unary": 6,
+    "low_U_hits": 468,
+    "middle_letters": 92,
+    "middle_tests": 736,
+    "middle_tied_in_both": 90,
+    "operand_is_x": 144,
+    "operand_reaches_end": 272,
+    "operand_reaches_prefix_action": 64,
+    "operand_reaches_stack_action": 64,
+    "paired_letters": 33,
+    "paired_tied_in_both": 33
+  },
+  "python": "3.12.4",
+  "sha256": {
+    "sole_intact/check.py": "5a1f1b5709fdcb2700b96ecd2f7e82219b20730dc31b5f050ca8fa843422c065",
+    "sole_uniform/brief.py": "43ecaa44d375f729c577f4243df502f629f6aa081fc4e4444c241f0983418458",
+    "sole_uniform/exits.py": "679bc646ed96fda79db127b076593356d830149e7efbf8238c3b29adc191fed4",
+    "sole_uniform/final_y.py": "f0e1d6818f12ab568183677934b162963b5ece03108a283eb104de4888e1ce6b",
+    "sole_uniform/first_returns.py": "4ebd6799d80950e278a45bdb62283125be24d30f8f9c0ca39e602636f73140c8",
+    "sole_uniform/layer.py": "fd2d5356083f637de88bf5105be9cbb9680e78dc47215a081a7c31d27e70b9c9",
+    "sole_uniform/second_run.py": "e7b7439ee53c3fb9a2792accd3f3ece4cff87b7b58938e31dc6262f3acccbd6f",
+    "sole_uniform/spaced.py": "a20807ba40269a27a2e875f82501556e18d770a93f6b50f4e1b59fc7bf7de70f",
+    "sole_uniform/wrap.py": "d8588baaa2bbc792d7e404cf23d6fbe93ed71f0ee9a5f4150c3a83ac724cc8d2"
+  }
+}

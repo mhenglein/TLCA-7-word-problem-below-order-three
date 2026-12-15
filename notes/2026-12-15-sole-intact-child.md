@@ -42,6 +42,7 @@ parameters themselves or this context proof is impossible.
   also the overlap Q₀=Z₁.
 * For a whole U_m or a residual, the position is P_q on
   n₀,σ^m u. At q=d its second right child is σ^m u.
+  Thus ground is impossible, and the unary case forces m=j.
   At q=1 with m>0 the first product again has a nonempty
   right delay. Otherwise F gives V_q evaluated on these
   inputs, since even the first product has rigid result.

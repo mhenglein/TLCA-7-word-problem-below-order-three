@@ -23,7 +23,8 @@ large fixed ceiling H=i. For m=i and m=i−1 put
     unary      b_m = σ^m z,      M_m = U_m(z),
     v_m = W*(n₀,b_m).
 
-Use the inert rigid z in the ordinary unary system. Choose i
+Use the inert rigid z and the [uncompiled U opening](2026-12-14-sole-uniform-spaced-unary-system.md#1-two-systems)
+in the ordinary unary system. Choose i
 past the smallness margins for i−1 as well, including the
 fixed ground levels in the unary pass. Both M_m are active.
 They open literally to J(v_m,v_m). Moreover on **any** rigid
@@ -79,7 +80,7 @@ take T=(P P) P. The pairs
 have two divergent inputs each. All three are nonstacks as
 literal words, since A contains a fork as operator.
 [C048](../research/claims/C048.md) rules out βη normal forms.
-The first pair takes one contraction. In the second pair
+The first pair takes one weak contraction (two β steps). In the second pair
 the products are σ K(1,0) and σ² K(1,0). No rigid equation
 changes those counts. Exactness and [C121](../research/claims/C121.md)
 give the negative answer for full βη conversion.

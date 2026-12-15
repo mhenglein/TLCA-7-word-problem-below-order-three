@@ -90,8 +90,8 @@ stripping equal ordinary prefixes. Use the following rules
 on the left, where the assignment is h₀ and rigid v.
 
 * At a literal x read h₀ before stripping. If x is the operator
-  of the current application, stop there at the stripped raw R₀(D), with operand D a subtree
-  value. On ground the result has one prefix. A unary x x
+  of the current application, stop there at the stripped
+  raw R₀(D), with operand D a subtree value. On ground the result has one prefix. A unary x x
   gives T₀ with operand h₀.
 * If the operator contains x and is a nonleaf, take L to
   its stripped value. Indeed every nonleaf here is a
@@ -119,7 +119,7 @@ Take 2p consecutive rights on the two lists. The left now
 gives D. The right gives e more layers on some operand,
 with first inputs
 
-    h₀, h₁, …, h_{e−1}       from outside to inside.
+    A*(h₀,A*(h₁,…A*(h_{e−1},end)…)).
 
 This order follows directly by taking the suffix of the
 actual delay from p through p+e−1. It includes the square
