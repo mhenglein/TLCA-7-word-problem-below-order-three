@@ -1,13 +1,15 @@
 # TLCA 7 · Research checkpoint
 
-15 December 2026 · [Main](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/0382706b6a36c134e8c5f92d9141f9d6d3245247) · [Issue 236](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/236) · [Previous draft](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/472faab0325dccc62f50b554d656717d32846191)
+15 December 2026 · [Main](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/0382706b6a36c134e8c5f92d9141f9d6d3245247) · [Issue 432](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/issues/432) · [Previous draft](https://github.com/mhenglein/TLCA-7-word-problem-below-order-three/tree/b23c5e806154bc1b0aeb353e0d2aed8dee9fff0f)
 
-**Superseded by main.** The earlier files here are retained as a historical snapshot. Start from the linked publication. Do not merge this archive into main.
+This is a provisional research checkpoint. Keep the review notes on this branch. Integrate only reviewed changes into current main. The earlier draft was superseded by the linked main. This checkpoint uses that publication as its source base.
 
-Main includes the written decision argument for last slots B y under three syntax conditions. The finite JSON reproduced exactly. The standalone Lean collision lemmas passed with warnings treated as errors.
+## [Test complementary slots by transporting a repeated mark](notes/2026-12-15-sole-intact.md)
+
+This written argument attempts to remove the ban on complementary y slots, retaining the spine and occurrence conditions. The child and middle cases are included. Local links and patch hygiene checked. Independent verification of the argument remains pending.
 
 ## Next check
 
-Can a repeated intermediate mark be lowered without a small representative for its hidden parameter? Unrestricted one-letter conversion is open.
+Check the termination rank in the middle case and test cheaper occurrences of x in the final argument. The general one-letter problem remains open.
 
-Research checkout through `f7093af47c7c3b7f01c8ce165f0f93bfd827e7c9`. The linked issue records ownership and review status.
+Research checkout through `e700b5302117be53450761d0f632b31752b707e0`. Recheck the issue for current ownership before resuming.

@@ -12,14 +12,21 @@ spine y V₁ … V_t evaluated at
 the inputs of the current layer.
 We use full openings and the
 usual collapse in unary exclusions.
-We check all positions on the
-following left walks, before the
-stripped end.
+We check the positions required
+on the following left walks,
+before the stripped end.
 
 * [Ground lowering §1](2026-12-14-sole-uniform-spaced-ground-lower.md#1-intermediate-positions)
   uses first arguments n_i,
   i from 0 or 1 through N−1,
-  with any nonstack end.
+  with a nonstack end. For E
+  allow any such end. For G use
+  only the original proper
+  intermediate positions with
+  stripped end a bounded plain
+  image. This includes the start
+  of the shorter list and excludes
+  the start of the full list.
 * [Unary reading §5](2026-12-14-sole-uniform-spaced-unary-read.md#5-walks-needed-for-small-representatives)
   uses first arguments σ^i r,
   i from 0 through N−1, end
@@ -60,9 +67,13 @@ A comb ending in x is low. Here
 only results of positive count or
 stack sort are at issue.
 For t=1 on a positive stack
-one may simply exclude the
-position by its prefix against
-a rigid value.
+the actual left walk has
+stripped the first product.
+It gives H_j on the first
+slot value. At this large
+j the outermost layer has
+rigid F child by (1), so
+cannot give n_j.
 
 ## 2. Positions on the competing walks
 
@@ -131,8 +142,13 @@ minimum size by [the jump
 bound](2026-12-14-sole-uniform-final-y-prefix.md#3-the-cost-of-testing-a-parameter).
 This excludes the last case.
 
-The G exclusion is unchanged
-by part 1 §2. The Z exclusion
+The G exclusion on those proper
+positions is unchanged by part
+1 §2. The bounded plain end
+is used for displacements near
+that end. The full list itself
+can give G_j on the image of
+I_{j−N}(n₀). The Z exclusion
 uses the right child of an
 attachment as an ordinary slot
 or a delay at the first product.
@@ -158,8 +174,9 @@ at V₂,V₃. The cost assumption
 on B holds since the earlier
 slots acquire only additional
 left edges. For either mark
-put v=(B y)*(n₀,b). Its opening
-is literally
+(use s=r in the unary case)
+put v=(B y)*(n₀,b). The mark opens
+literally to
 
     J(v,v).
 
@@ -178,7 +195,8 @@ with positive special input
 the first product is a prefixed
 raw, the second an ordinary
 application on its stripped term
-or Q with the special right index.
+or Q with ordinary low or
+special right index.
 The last y is attached literally.
 At a special prefix the first
 product is a designated square
