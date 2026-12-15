@@ -6,7 +6,9 @@
 
 For `P x y = x (y V₁ … V_d)`, [a final y suffices at every length](notes/2026-12-14-sole-uniform-duo.md). For d ≥ 1, if V_d = y, every earlier slot may be any application tree on x and y. The algorithm decides βη equality of two finite nonempty words on P even if both diverge. The [review](reviews/sole-uniform-duo.md) separates the written proof from the supporting Lean lemmas and finite tests. The unrestricted one-letter problem remains open.
 
-The last slot can also be [an application B y](notes/2026-12-14-sole-uniform-wrap.md) when d ≥ 4 and three syntax tests hold. They constrain the left spine of B, the position of x and complementary y slots. The written proof covers divergent words. [Lean checks a collision](notes/SoleUniformWrap.lean) when the last test is dropped.
+The last slot can also be [an application B y](notes/2026-12-15-sole-intact.md) when d ≥ 4 and B has at least three applications on its left spine. In earlier slots, count left edges to an x that is a whole slot or a right child. At least one such x must occur. No right-child x in B may cost less than that minimum. Complementary slots may both be y, including the middle case. The written decision covers two divergent words.
+
+The [earlier test](notes/2026-12-14-sole-uniform-wrap.md) excluded these complementary slots. [Lean checks a collision](notes/SoleUniformWrap.lean) and a [square example](notes/2026-12-15-sole-intact-square.md) explains why the decision must consider the whole repeated mark. See the [proof review](reviews/sole-intact.md).
 
 For one letter, the [joint address test](notes/2026-12-14-sole-uniform-pair.md) and [sibling comparisons](notes/2026-12-14-sole-uniform-sibling.md) settle more cases. These are sufficient tests with ordinary proofs. The unrestricted one-letter case remains open.
 
