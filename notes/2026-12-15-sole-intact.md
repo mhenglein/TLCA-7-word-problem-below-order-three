@@ -20,7 +20,9 @@ In particular V_t and V_{d−t} can both be y, even at t=d/2.
 The [five-slot square](2026-12-14-sole-uniform-wrap-marks.md#3-a-counterexample-without-2)
 with V₁=V₄=y, arbitrary V₂,V₃ satisfying the occurrence test
 and B=y V₁ V₂ V₃ gives a strict enlargement of that syntax.
-The old collision is real. We make no claim that every other
+In one [explicit square](2026-12-15-sole-intact-square.md)
+the hidden argument has no small representative even after
+the shift. We make no claim that every other
 sufficient test fails on that square.
 
 ## Algorithm and scope of the change
@@ -93,6 +95,8 @@ uses O_{6G} in fixed-ceiling lowering and O_a, a=6g, in
 ranked lowering. The ground extended syntax still has **plain**
 ends here.
 
+Use the old marked-opponent clause first at the ground raw
+root. A full list can have a G presentation at its very start.
 Follow the old left walk using the specified representatives.
 Stop at the first opposing marked root before the end, if one
 occurs. Up to there, use actual common subreducts at H in
