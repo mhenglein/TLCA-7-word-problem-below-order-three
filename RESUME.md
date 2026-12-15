@@ -6,10 +6,10 @@ This is a provisional research checkpoint. Keep the review notes on this branch.
 
 ## [Test complementary slots by transporting a repeated mark](notes/2026-12-15-sole-intact.md)
 
-This written argument attempts to remove the ban on complementary y slots, retaining the spine and occurrence conditions. The child and middle cases are included. Local links and patch hygiene checked. Independent verification of the argument remains pending.
+This written argument attempts to remove the ban on complementary y slots, retaining the spine and occurrence conditions. The child and revised middle cases and the [square example](notes/2026-12-15-sole-intact-square.md) are included. Local links and patch hygiene checked. Independent verification of the argument remains pending.
 
 ## Next check
 
 Check the termination rank in the middle case and test cheaper occurrences of x in the final argument. The general one-letter problem remains open.
 
-Research checkout through `e700b5302117be53450761d0f632b31752b707e0`. Recheck the issue for current ownership before resuming.
+Research checkout through `6e08f17274e4dcbc82a44f1f65abbff9c4c91ed0`. Check current ownership before resuming.

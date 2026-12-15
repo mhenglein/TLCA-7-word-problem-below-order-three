@@ -89,8 +89,8 @@ from the left, comparing actual projections in (2) and
 stripping equal ordinary prefixes. Use the following rules
 on the left, where the assignment is h₀ and rigid v.
 
-* A literal x exposes h₀ as a value. At a literal x operator
-  stop at the stripped raw R₀(D), with operand D a subtree
+* At a literal x read h₀ before stripping. If x is the operator
+  of the current application, stop there at the stripped raw R₀(D), with operand D a subtree
   value. On ground the result has one prefix. A unary x x
   gives T₀ with operand h₀.
 * If the operator contains x and is a nonleaf, take L to
@@ -114,7 +114,7 @@ is a nonstack or n_p, with K(p,p) active in the latter case.
 In the unary case it acts on a nonstack. Thus the right
 action must also expose.
 
-Strip the ground result, or take F on the unary action.
+Use the once-stripped ground result, or take F on the unary action.
 Take 2p consecutive rights on the two lists. The left now
 gives D. The right gives e more layers on some operand,
 with first inputs
