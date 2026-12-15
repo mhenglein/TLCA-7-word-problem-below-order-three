@@ -43,9 +43,9 @@ The proofs in the notes address equality modulo the rules.
   mark and the exact end in each case. The 33 paired letters
   give 792 earlier right choices, and the six auxiliary
   letters give 144 middle hits. There are 468 further hits
-  at U₀. At a unary paired letter, check every q from 1
-  through d on the path to the first marked action
-  (3,432 positions). These checks use indices below some
+  on the directly evaluated U₀ opening. For each unary
+  paired example check every q from 1 through d as a split
+  point on the path to the first marked action (3,432 checks). These checks use indices below some
   asymptotic bounds. They do not test the jump inequality.
   The 312 divergent pairs count both signs from the square
   note on all 39 letters, with repetitions across the two
@@ -64,8 +64,8 @@ The proofs in the notes address equality modulo the rules.
   of the proposed middle comparison give the same W value
   on four left choices and on the first right choice.
   Three left choices and one right on both sides compare
-  V₁ against V₅ and give the first x test. For p=4,13 and j=p+2 height(A)+10 it splits every
-  case in both presentations and stages (736 comparisons).
+  V₁ against V₅ and give the first x test. For p=4,13
+  and j=p+2 height(A)+10 it splits every case in both presentations and stages (736 comparisons).
   At a raw in the residual operand check an actual further
   observation. On ground V₂ distinguishes n₀ from the
   positive suffix. In the unary case the low action has
